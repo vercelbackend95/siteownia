@@ -1,0 +1,29 @@
+{
+  "palettes": [
+    "oxblood-grey",
+    "oxblood-grey",
+    "oxblood-grey"
+  ],
+  "types": [
+    "funnel",
+    "mona",
+    "figtree"
+  ],
+  "dealt": [
+    "funnel",
+    "mona",
+    "figtree"
+  ],
+  "moments": [
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-02T21:11:01.271Z",
+      "seed": "05759fbc"
+    },
+    {
+      "id": "counter-rolls",
+      "at": "2026-12-02T21:11:01.271Z",
+      "seed": "05759fbc"
+    }
+  ]
+}

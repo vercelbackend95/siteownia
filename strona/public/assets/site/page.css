@@ -1,0 +1,306 @@
+/* Siteownia page CSS: only what the references call page CSS (inside a visual, --p-h, the app frame),
+   plus the cross-document view transition for the language switch. */
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+.nav__lang { font-weight: 500; }
+
+/* ---------------------------------------------------------------- hero: the object over its poster */
+.hero--product .hero__stage > img.is-cutout { padding: 0; }
+main > .hero--product { overflow-x: clip; }
+.hero__stage > canvas.hero3d {
+  position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; display: block;
+  opacity: 0; pointer-events: none; touch-action: pan-y;
+}
+.hero__stage.is-3d > canvas.hero3d { pointer-events: auto; }
+@media (max-width: 639px) { .hero--product .hero__stage:has(> img.is-cutout) { min-height: 300px; } }
+
+/* ---------------------------------------------------------------- app frame (sections-library: app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: none; }
+}
+
+/* the list pane: the visitor's own name, four trades, the language */
+.pv-list { display: grid; align-content: start; gap: 20px; padding: 20px 22px 32px; height: 100%; font: 400 14px/1.4 var(--ui-font); color: var(--u-ink); background: var(--u-bg); }
+.pv-list__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--u-line); }
+.pv-list__head .ui-meta { font-family: var(--ui-mono); font-size: 12px; color: var(--u-muted); }
+.pv-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--u-muted); }
+.pv-list fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pv-list legend { padding: 0; }
+.pv-field input {
+  width: 100%; height: 40px; padding: 0 12px; border-radius: var(--u-r2); border: 1px solid var(--u-border);
+  background: var(--u-fill); color: var(--u-ink); font: inherit; font-size: 15px;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.pv-field input::placeholder { color: var(--u-muted); opacity: 1; }
+.pv-field input:hover { border-color: var(--u-line-2); }
+.pv-field input:focus-visible { outline: none; background: var(--u-bg); border-color: var(--p-ink); box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-ink) 18%, transparent); }
+.pv-trades { display: grid; gap: 2px; }
+.pv-trade {
+  position: relative; display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 12px; align-items: center;
+  padding: 9px 12px; border-radius: var(--u-r2); cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+.pv-trade:hover { background: var(--u-fill); }
+.pv-trade:has(input:checked) { background: var(--u-fill-2); }
+.pv-trade:has(input:focus-visible) { outline: 2px solid var(--p-ink); outline-offset: 1px; }
+.pv-trade input { position: absolute; opacity: 0; pointer-events: none; }
+.pv-trade__dot { grid-row: 1 / span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c) 18%, transparent); transform: scale(.7); transition: transform var(--dur) var(--ease); }
+.pv-trade:has(input:checked) .pv-trade__dot { transform: scale(1); }
+.pv-trade__t { font-weight: 500; }
+.pv-trade__s { grid-column: 2; font-size: 13px; color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--u-fill-2); isolation: isolate; }
+.pv-seg__opt { position: relative; z-index: 1; display: grid; place-items: center; height: 34px; border-radius: 999px; cursor: pointer; font-weight: 500; color: var(--u-muted); transition: color var(--dur) var(--ease); }
+.pv-seg__opt:has(input:checked) { color: var(--u-ink); }
+.pv-seg__opt:has(input:focus-visible) { outline: 2px solid var(--p-ink); outline-offset: 1px; }
+.pv-seg__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.pv-seg__thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--u-bg); box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 2px 8px -2px rgb(0 0 0 / .12); }
+.pv-seg__thumb { transition: transform 420ms cubic-bezier(.16, 1, .3, 1); }
+.pv-seg:has(.pv-seg__opt:nth-child(2) input:checked) .pv-seg__thumb { transform: translateX(100%); }
+@media (prefers-reduced-motion: reduce) { .pv-seg__thumb { transition: none; } }
+@media (max-width: 1023px) {
+  .pv-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding-bottom: 20px; }
+  .pv-list__head { grid-column: 1 / -1; }
+  .pv-trades { grid-row: span 2; grid-template-columns: 1fr 1fr; }
+  .pv-trade__s { display: none; }
+}
+@media (max-width: 639px) {
+  .pv-list { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .pv-list__head, .pv-field, .pv-list .pv-label { display: none; }
+  .pv-trades { grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pv-trade { padding: 6px 10px; }
+  .pv-seg__opt { height: 30px; }
+}
+
+/* the open pane: the client's website in its browser window */
+.pv-site { --s-ink: #16324f; --s-accent: #2f78c4; height: 100%; display: flex; flex-direction: column; background: #fff; color: var(--s-ink); font-family: var(--ui-font); }
+.pv-bar { flex: none; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; background: var(--u-fill); border-bottom: 1px solid var(--u-line); }
+.pv-bar__dots { display: flex; gap: 6px; }
+.pv-bar__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--u-fill-3); }
+.pv-bar__url { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; max-width: 380px; height: 26px; padding: 0 10px; margin-inline: auto; border-radius: 6px; background: var(--u-bg); color: var(--u-muted); font: 400 12px/1 var(--ui-mono); white-space: nowrap; overflow: hidden; }
+.pv-bar__url svg { flex: none; width: 11px; height: 11px; }
+.pv-page { flex: 1 1 auto; display: flex; flex-direction: column; gap: 22px; padding: 16px 26px 30px; }
+.pv-head { display: flex; align-items: center; gap: 22px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in oklab, var(--s-ink) 10%, transparent); font-size: 13px; }
+.pv-logo { display: inline-flex; align-items: center; gap: 9px; font: 600 15px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
+.pv-logo i { width: 18px; height: 18px; border-radius: 5px; background: var(--s-accent); transition: background-color 400ms var(--ease); }
+.pv-nav { display: flex; gap: 18px; margin-left: auto; color: color-mix(in oklab, var(--s-ink) 70%, #fff); }
+.pv-call { padding: 7px 12px; border-radius: 6px; background: var(--s-ink); color: #fff; font-weight: 500; white-space: nowrap; transition: background-color 400ms var(--ease); }
+.pv-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.pv-hero__text { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.pv-h { margin: 0; font: 500 clamp(24px, 2.2vw, 32px)/1.08 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.pv-p { margin: 0; font-size: 14px; line-height: 1.5; color: color-mix(in oklab, var(--s-ink) 78%, #fff); }
+.pv-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pv-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 7px; border: 1px solid color-mix(in oklab, var(--s-ink) 18%, transparent); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.pv-btn svg { width: 14px; height: 14px; }
+.pv-btn--main { background: var(--s-accent); border-color: var(--s-accent); color: #fff; transition: background-color 400ms var(--ease), border-color 400ms var(--ease); }
+.pv-photo { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3.3; background: color-mix(in oklab, var(--s-ink) 8%, #fff); }
+.pv-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pv-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pv-services li { display: grid; gap: 14px; padding: 14px; border-radius: 9px; background: color-mix(in oklab, var(--s-accent) 8%, #fff); font-size: 13px; font-weight: 500; transition: background-color 400ms var(--ease); }
+/* the numbers in the trade's colour darkened toward its ink: 4.5:1 or more on the tile for every trade */
+.pv-services b { font: 400 11px/1 var(--ui-mono); color: color-mix(in oklab, var(--s-accent) 55%, var(--s-ink)); transition: color 400ms var(--ease); }
+.pv-page [data-pv-swap] { display: inline-block; }
+@media (max-width: 1279px) { .pv-nav { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .pv-page { gap: 16px; } }
+@media (max-width: 639px) {
+  .pv-bar { height: 34px; }
+  .pv-bar__dots { display: none; }
+  .pv-page { gap: 16px; padding: 12px 16px 24px; }
+  .pv-head { gap: 12px; }
+  .pv-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pv-photo { aspect-ratio: 16 / 9; }
+  .pv-services { gap: 6px; }
+  .pv-services li { padding: 10px; gap: 8px; font-size: 12px; }
+}
+.app__pane--open > .loop-pause { --bg: var(--u-bg); --ink: var(--u-ink); }
+.loop-pause .i-play { display: none; }
+.loop-pause[aria-pressed="true"] .i-play { display: inline; }
+.loop-pause[aria-pressed="true"] .i-pause { display: none; }
+
+/* ---------------------------------------------------------------- #process: the windows on the lit ground */
+/* live, the stage is one screen that sticks: the section column's flex-grow (system.css) would stretch it
+   to the section's two screens, and a stage as tall as its section never sticks */
+main > #process.is-live > .mo-pc__grid { flex: none; }
+#process .mo-pc__visual--lit > .ui { width: min(100%, 420px); }
+#process .mo-pc__visual--lit > .ui-notify { width: min(100%, 400px); }
+/* a tablet's rest rows: a wider window crop and tighter rules, so the three steps fit one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #process:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; height: clamp(200px, 20svh, 262px); }
+  /* a window taller than its crop shows its top (its title and first rows) and runs off the foot, never cut mid-line at the top */
+  #process:not(.is-live) .mo-pc__visual--lit:has(> .ui-calendar, > .ui-checks) { align-items: flex-start; padding-bottom: 0; }
+  #process:not(.is-live) .mo-pc__steps { gap: var(--s-5); }
+  #process:not(.is-live) .mo-pc__step { padding-top: var(--s-5); }
+}
+.pv-note-mark { display: grid; place-items: center; background: var(--p-ink); color: var(--p-bg); }
+.pv-note-mark .mark { --mark-size: 14px; color: var(--p-bg); }
+
+/* ---------------------------------------------------------------- #found: the four panels */
+#found .panel { --p-h: 336px; }
+@media (max-width: 1279px) { #found .panel { --p-h: 264px; } }
+@media (max-width: 639px) { #found .panel { --p-h: 120px; } #found .card--open > .panel { margin-top: var(--s-4); } #found .grid:has(> .card--open) { row-gap: var(--s-5); } }
+/* a tablet's rows run down to each screen's foot too (the kit does it from 1024), so no screen ends in empty ground */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #found.g2 > .wrap > .grid:last-child,
+  main > #found.g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
+}
+.ui-chat__brand { display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.ui-chat__brand img, .ui-chat__brand svg { width: 18px; height: 18px; }
+
+/* a Maps listing, drawn as the kit draws a window */
+.pv-maps { overflow: hidden; font: 400 13px/1.4 var(--ui-font); color: var(--u-ink); background: var(--u-bg); }
+.pv-maps__map { position: relative; height: 104px; background: color-mix(in oklab, var(--u-ink) 4%, #eef0ea); }
+.pv-maps__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv-maps__water { fill: #cfe0ec; }
+.pv-maps__road { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+.pv-maps__lane { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .8; }
+.pv-maps__pin { position: absolute; left: 50%; top: 48%; width: 22px; height: 22px; margin: -22px 0 0 -11px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c); box-shadow: 0 4px 10px -2px rgb(0 0 0 / .35); }
+.pv-maps__pin::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+.pv-maps__body { display: grid; gap: 3px; padding: 14px 16px 18px; }
+.pv-maps__name { margin: 0; font: 500 17px/1.2 var(--ui-font); }
+.pv-maps__cat { margin: 0; color: var(--u-muted); }
+.pv-maps__open { margin: 0; color: var(--u-muted); }
+.pv-maps__open b { font-weight: 500; color: #1e7a46; }
+.pv-maps__acts { display: flex; gap: 8px; margin: 10px 0 6px; }
+.pv-maps__act { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--u-border); font-weight: 500; font-size: 12px; color: #1a5fb4; }
+.pv-maps__act.is-main { background: #1a5fb4; border-color: #1a5fb4; color: #fff; }
+.pv-maps__rows { display: grid; gap: 0; margin: 4px 0 0; }
+.pv-maps__rows > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--u-line); }
+.pv-maps__rows dt { color: var(--u-muted); }
+.pv-maps__rows dd { margin: 0; }
+
+/* ---------------------------------------------------------------- #own: the dark band */
+.own__panel { --p-h: 100%; height: 100%; min-height: 470px; }
+.own__panel > .dg { position: absolute; inset: 0; }
+.own__figures { margin-top: var(--s-8); }
+/* counter-rolls: the window is as tall as a digit's text box (Funnel's ascent and descent come to about
+   1.23em), so no neighbouring digit's box reaches into it; the digits keep the figure's size */
+.own__figures .mo-cr__col { font-size: 1.25em; }
+.own__figures .mo-cr__strip span { font-size: .8em; height: 1.25em; line-height: 1.25; }
+/* a little more space between a figure and its unit (7 days, 15 min), set as a typesetter would */
+.own__figures .mo-cr__col + .mo-cr__ch { margin-left: .08em; }
+@media (max-width: 1023px) { .own__panel { min-height: 340px; margin-top: var(--s-6); } }
+/* a tablet keeps the four figures in one row, as the desktop does */
+@media (min-width: 640px) and (max-width: 1023px) { .own__figures > .span-3 { grid-column: auto / span 3; } }
+@media (max-width: 639px) { .own__figures { row-gap: var(--s-5); } .own__figures > .span-3 { grid-column: span 6; } }
+
+/* ---------------------------------------------------------------- #call: the head across, the written quote and the form under it */
+.call__body { margin-top: var(--s-8); align-items: stretch; }
+.call__card { padding: var(--s-6); background: var(--p-bg); }
+.call__card .form { row-gap: var(--s-5); }
+.call__card .form > .btn-row { grid-column: 1 / -1; }
+@media (max-width: 1023px) { .call__body { margin-top: var(--s-6); } }
+/* a tablet keeps the pair side by side (the quote on six columns, the form on six, its fields one under another) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .call__body > .call__quote { grid-column: 1 / span 6; }
+  .call__body > .call__card { grid-column: 7 / span 6; }
+  .call__card .form { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  /* the quote page fits its half: its note stays inside the panel, never cut by its edge */
+  .call__quote { container-type: inline-size; }
+  .call__quote .ui-doc { width: calc(100cqi - 56px); padding-right: 40px; }
+  .call__quote .ui-doc__note { width: 168px; }
+}
+@media (max-width: 639px) { .call__card { padding: var(--s-5); margin-top: var(--s-4); } }
+
+/* ---------------------------------------------------------------- the close: the name from line to line */
+.closing__cta.close--word { container-type: inline-size; }
+/* a little more line than the kit's .86, so the word's text box stays inside its clip at this size */
+.closing .close__word { font-size: 23cqi; line-height: .93; }
+
+/* ---------------------------------------------------------------- section counts where stacking makes them taller */
+/* the plans stay three across from 720px (one screen); under it they stack on two */
+@media (min-width: 640px) and (max-width: 719px) { #prices { --h: 2; } }
+@media (min-width: 720px) and (max-width: 1023px) {
+  .plans > .card--plan { grid-column: auto / span 4; --c-pad: 20px; }
+  .plans .card--plan .btn { width: 100%; padding-inline: var(--s-3); }
+}
+/* at 768 the three plans need the line their price already says (one-off, a month) less, and tighter lists */
+@media (min-width: 720px) and (max-width: 799px) {
+  .plans .plan__who { display: none; }
+  .plans .checks { gap: var(--s-2); }
+}
+#process, #own, #prices, #call, #faq { --hm: 2; }
+@media (max-width: 639px) {
+  /* the pinned section stands as two phone screens, like its --hm says (its moment keeps one at least) */
+  main > #process[data-moment="pinned-chapters"]:not(.is-live) { min-height: calc(var(--hm) * 100vh); min-height: calc(var(--hm) * 100lvh); }
+  .plans { row-gap: var(--s-4); }
+  .plans .card--plan { gap: var(--s-2); }
+  .plans .checks { gap: var(--s-2); }
+  .plans .plan__who { display: none; }
+}
+
+/* ---------------------------------------------------------------- cards: body text in the ink (7:1 on the stone ground) */
+.card { --c-text: var(--ink); }
+
+/* ---------------------------------------------------------------- plans: the marks each plan names, and the lift every linked card has */
+.plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.plan__icons { display: inline-flex; gap: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .plans .card--plan { transition: transform var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease); }
+  html:not([data-motion="off"]) .plans .card--plan:hover { transform: translateY(var(--m-lift)); box-shadow: 0 14px 32px -18px rgb(48 10 14 / .35); transition-duration: 180ms; }
+  html:not([data-motion="off"]) .plans .card--plan:not(.is-featured):hover { border-color: color-mix(in oklab, var(--ink) 16%, transparent); }
+}
+
+/* ---------------------------------------------------------------- call: the written quote beside the form, as tall as it */
+.call__quote { --p-h: 300px; border-radius: var(--p-r); }
+@media (max-width: 639px) { .call__quote { --p-h: 220px; } }
+
+/* ---------------------------------------------------------------- questions: the head across like the call's, the answers two by two */
+.faq__head { margin-bottom: var(--s-7); }
+@media (max-width: 1023px) { .faq__head { margin-bottom: var(--s-6); row-gap: var(--s-4); } }
+@media (min-width: 720px) {
+  /* two columns on the grid: the second starts on the split line; a row's two answers share its rule */
+  .faq--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .faq--cols > .faq__item { padding-block: var(--s-4); }
+  .faq--cols > .faq__item:nth-child(-n + 2) { padding-top: 0; }
+}
+@media (max-width: 639px) { .faq > .faq__item:first-child { padding-top: 0; } }
+/* the payment marks under their answer, from its left line to its right */
+.faq__marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-3); }
+.faq__marks > .ic-tile { width: auto; }
+.faq .faq__item > p.faq__marks { max-width: none; }
+
+/* ---------------------------------------------------------------- own: the rows stack where the column is narrow */
+@media (max-width: 1279px) {
+  .own__top .rows > li { grid-template-columns: minmax(0, 1fr); }
+  .own__top .rows__value { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; max-width: none; }
+}
+
+/* ---------------------------------------------------------------- a phone: what each part shows at 390 */
+@media (max-width: 639px) {
+  /* the client's page in the preview shows down to its first lines; what the pane's foot would cut is left out */
+  .pv-btns, .pv-photo, .pv-services { display: none; }
+  /* the found panels are short: the rows they would cut are left out */
+  #found .pv-maps__acts, #found .ui-chat__body > .ui-msg--me:last-child { display: none; }
+  /* square windows, each whole in its frame, so the steps fill their two screens */
+  #process:not(.is-live) .mo-pc__visual--lit { aspect-ratio: 1 / 1; }
+  /* the hub on a taller panel, the written quote too: the two-screen sections end a screen's air above the next */
+  .own__top .own__panel { min-height: 500px; }
+  .call__quote { --p-h: 520px; }
+  /* the answers a little further apart and the payment marks two by two, so the questions fill their two screens */
+  .faq > .faq__item { padding-block: var(--s-6); }
+  .faq__marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the close stays one screen with its links (the button on it keeps the action bar away): the section
+     links are the menu's, so the phone leaves their columns to it; the legal line runs across the column,
+     the name at the margin and the language link at the right edge */
+  .closing__links .footer__col { display: none; }
+  .footer__legal > span:first-child { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  /* no hover on a phone: the close's button steps without a transition */
+  .closing__cta .btn { transition: none; }
+  /* the found panels are short: their windows show the head and the first row, not an input or chart cut in half */
+  #found .ui-chat__input, #found .ui-stat__chart { display: none; }
+}

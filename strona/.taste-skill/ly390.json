@@ -1,0 +1,126 @@
+[
+ {
+  "vw": 390,
+  "vh": 844,
+  "L": 24,
+  "R": 366,
+  "nav": 56,
+  "screen": 844,
+  "hero": {
+   "height": 844,
+   "h1": {
+    "size": 39.2,
+    "leading": 1.02,
+    "lines": 3,
+    "x": 24,
+    "y": 96,
+    "w": 342,
+    "h": 120
+   },
+   "lead": {
+    "size": 17.0054,
+    "lineHeight": 25.5081,
+    "lines": 3,
+    "x": 24,
+    "y": 232,
+    "w": 342,
+    "h": 77
+   },
+   "buttons": {
+    "n": 2,
+    "h": 44,
+    "first": {
+     "x": 24,
+     "y": 332,
+     "w": 342,
+     "h": 44
+    }
+   },
+   "visual": {
+    "x": 24,
+    "y": 464,
+    "w": 342,
+    "h": 356
+   }
+  },
+  "sections": [
+   {
+    "where": "section.hero.hero--product section.hero.hero--product \"Websites for small firms in Bour\"",
+    "top": 0,
+    "height": 844,
+    "content": 724,
+    "frame": 0
+   },
+   {
+    "where": "#preview section.section \"Your website, in English and Pol\"",
+    "top": 844,
+    "height": 844,
+    "content": 635,
+    "frame": 844
+   },
+   {
+    "where": "#process section.section \"How your site gets builtA 15-min\"",
+    "top": 1688,
+    "height": 1688,
+    "content": 1189,
+    "frame": 1688
+   },
+   {
+    "where": "#found section.section.g2 \"Found on Google, Maps and in AI \"",
+    "top": 3376,
+    "height": 1688,
+    "content": 1450,
+    "frame": 3376
+   },
+   {
+    "where": "#own section.section.ground-inverse \"Your domain, your listing, your \"",
+    "top": 5064,
+    "height": 1688,
+    "content": 989,
+    "frame": 5064
+   },
+   {
+    "where": "#prices section.section \"Prices. Final, with no VAT added\"",
+    "top": 6752,
+    "height": 1635,
+    "content": 1430,
+    "frame": 6752
+   },
+   {
+    "where": "#call section.section.ground-surface \"A call first, in English or Poli\"",
+    "top": 8387,
+    "height": 1688,
+    "content": 1258,
+    "frame": 8387
+   },
+   {
+    "where": "#faq section.section \"QuestionsWhat owners ask before \"",
+    "top": 10075,
+    "height": 1688,
+    "content": 956,
+    "frame": 10075
+   }
+  ],
+  "findings": [
+   {
+    "rule": "neighbour-ground",
+    "where": "#prices section.section \"Prices. Final, with no VAT added\"",
+    "detail": "framed, 53px of #call section.section.ground-surface \"A call first, in English or Poli\"'s ground shows"
+   },
+   {
+    "rule": "hero-lines",
+    "where": "section.hero h1",
+    "detail": "the check fills the h1 to 39 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most"
+   }
+  ],
+  "size": "390x844",
+  "overflowX": false,
+  "stress": {
+   "hero": "product",
+   "maxChars": 40,
+   "chars": 39,
+   "lines": 3,
+   "height": 844
+  }
+ }
+]

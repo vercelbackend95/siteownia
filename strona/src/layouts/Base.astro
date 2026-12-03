@@ -1,0 +1,97 @@
+---
+import { COPY, type Locale } from '../data/copy';
+import { PRICES } from '../data/pricing';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = COPY[locale];
+const site = 'https://siteownia.co.uk';
+const url = site + c.path;
+
+// Structured data (strategia/05: ProfessionalService + Service/Offer in GBP, no AggregateRating).
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': site + '/#studio',
+  name: 'Siteownia Web Design',
+  url,
+  description: c.description,
+  areaServed: ['Bournemouth', 'Poole', 'Christchurch', 'Dorset', 'Southampton', 'United Kingdom'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Bournemouth', addressCountry: 'GB' },
+  knowsLanguage: ['en-GB', 'pl'],
+  priceRange: `£${PRICES.payMonthly}–£${PRICES.website}`,
+  makesOffer: [
+    { '@type': 'Offer', name: locale === 'pl' ? 'Strona internetowa' : 'Website', price: PRICES.website, priceCurrency: 'GBP' },
+    { '@type': 'Offer', name: locale === 'pl' ? 'Abonament' : 'Pay monthly website', price: PRICES.payMonthly, priceCurrency: 'GBP',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICES.payMonthly, priceCurrency: 'GBP', unitCode: 'MON' } },
+    { '@type': 'Offer', name: locale === 'pl' ? 'Wizytówka Google' : 'Google Business Profile setup', price: PRICES.googleListing, priceCurrency: 'GBP' },
+  ],
+};
+const moments = ['pinned-chapters', 'counter-rolls'];
+const fragments = ['search', 'chat', 'stat', 'notify', 'calendar', 'checklist', 'toggles', 'doc'];
+---
+<!doctype html>
+<html lang={c.lang} data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{c.title}</title>
+<meta name="description" content={c.description}>
+<link rel="canonical" href={url}>
+<link rel="alternate" hreflang="pl" href={site + '/'}>
+<link rel="alternate" hreflang="en-GB" href={site + '/en/'}>
+<link rel="alternate" hreflang="x-default" href={site + '/'}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={c.title}>
+<meta property="og:description" content={c.ogDescription}>
+<meta property="og:image" content={`${site}/share-${locale}.jpg`}>
+<meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_GB'}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e2e2e2">
+<!-- the page is a technical service: what Siteownia ships is software (websites), and the brief asks for
+     three.js and scroll work, which the skill allows only on its software kind (plan line 1) -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style is:inline>
+:root {
+  --p-bg: #e2e2e2; --p-surface: #d6d6d6; --p-ink: #7d0c14; --p-muted: #7a4a4e;
+  --p-accent: #7d0c14; --p-accent-ink: #e2e2e2; --p-action: #7d0c14; --p-action-ink: #e2e2e2;
+  --p-inv-bg: #7d0c14; --p-inv-surface: #862323; --p-inv-ink: #e2e2e2; --p-inv-muted: #d0b3af;
+  --p-inv-accent: #e2e2e2; --p-inv-accent-ink: #7d0c14; --p-inv-action: #e2e2e2; --p-inv-action-ink: #7d0c14;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+{fragments.map((f) => <link rel="stylesheet" href={`/assets/ui/${f}/fragment.css`} />)}
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/assets/site/page.css">
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+{moments.map((m) => <link rel="modulepreload" href={`/assets/moments/${m}/moment.js`} />)}
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+</head>
+<body>
+<slot />
+<script is:inline type="module" src="/assets/system.js"></script>
+<script is:inline type="module" src="/assets/motion/motion.js"></script>
+<script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+</body>
+</html>

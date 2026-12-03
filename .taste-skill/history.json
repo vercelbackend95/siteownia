@@ -1,0 +1,27 @@
+{
+  "palettes": [
+    "blush-aubergine",
+    "blush-aubergine"
+  ],
+  "types": [
+    "newsreader",
+    "newsreader"
+  ],
+  "dealt": [
+    "newsreader",
+    "instrument-serif",
+    "host"
+  ],
+  "moments": [
+    {
+      "id": "photo-chapters",
+      "at": "2026-12-03T16:36:26.843Z",
+      "seed": "37524e08"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-03T16:36:26.843Z",
+      "seed": "37524e08"
+    }
+  ]
+}
