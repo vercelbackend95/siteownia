@@ -12,3 +12,6 @@ strona/shots/
 .taste-skill/gate/
 strona/.impeccable/hook.cache.json
 .impeccable/hook.cache.json
+
+# platform binary, the impeccable launcher downloads it on first run
+.claude/skills/impeccable/scripts/bin/
