@@ -1,10 +1,10 @@
 // /panel/ in the browser: loads /panel/api/dane (enquiries, clients, settings) and /panel/api/sprawdz (live checks),
 // draws every section and sends changes back. No framework: plain DOM, one render per section.
-import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY } from '../data/panel';
+import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT } from '../data/panel';
 import { PRICES, planPrice, type PlanId } from '../data/pricing';
 
 type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
-type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string };
+type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string };
 type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
 type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
 type Setting = { group: string; label: string; on: boolean; todo: string };
@@ -39,6 +39,9 @@ const isActive = (e: Enquiry) => (ACTIVE as readonly string[]).includes(e.status
 const isDue = (e: Enquiry) => isActive(e) && (!e.next || +new Date(e.next) <= +endOfToday());
 const isLate = (e: Enquiry) => isActive(e) && !!e.next && +new Date(e.next) < +startOfToday();
 const visible = (e: Enquiry) => !(HIDDEN as readonly string[]).includes(e.status);
+/** Siteownia's own enquiries (the ones Bartek answers); the rest came from clients' websites. */
+const own = (e: Enquiry) => !e.client || e.client === OWN_CLIENT;
+const clientName = (id: string) => state.clients.find((c) => c.id === id)?.name || 'klient';
 
 // ---------- helpers ----------
 let toastTimer = 0;
@@ -80,6 +83,7 @@ function enquiryCard(e: Enquiry) {
   ].filter(Boolean).join(' · ');
   return `<article class="pn-enq${isLate(e) ? ' is-late' : ''}" data-id="${esc(e.id)}">
     <div class="pn-enq-top"><h3>${esc(who(e))}</h3>${statusTag(e)}</div>
+    ${own(e) ? '' : `<div><span class="pn-tag pn-client-tag">ze strony: ${esc(clientName(e.client))}</span></div>`}
     <div class="pn-meta">${contactLink(e)}<span>${esc(what(e))}</span></div>
     <div class="pn-meta"><span>przyszło ${esc(fmtDate(e.date, true))}</span>${e.next ? `<span>kontakt: ${esc(fmtDate(e.next))}</span>` : ''}</div>
     ${e.message ? `<p class="pn-msg">${esc(e.message)}</p>` : ''}
@@ -100,7 +104,7 @@ function enquiryCard(e: Enquiry) {
 
 // ---------- renders ----------
 function renderKpis() {
-  const vis = state.enquiries.filter(visible);
+  const vis = state.enquiries.filter(visible).filter(own);
   const due = vis.filter(isDue);
   const late = due.filter(isLate);
   $('[data-k-today]').textContent = String(due.length);
@@ -127,7 +131,7 @@ function renderKpis() {
 }
 
 function renderToday() {
-  const due = state.enquiries.filter(visible).filter(isDue)
+  const due = state.enquiries.filter(visible).filter(own).filter(isDue)
     .sort((a, b) => +new Date(a.next || a.date) - +new Date(b.next || b.date));
   $('[data-today]').innerHTML = due.length ? due.map(enquiryCard).join('') : `<p class="pn-empty">Dziś nikt nie czeka na odpowiedź.</p>`;
 }
@@ -138,7 +142,7 @@ function renderList() {
     .filter((e) => (f === 'wszystkie' ? visible(e) : f === 'aktywne' ? isActive(e) : e.status === f))
     .sort((a, b) => +new Date(b.date) - +new Date(a.date));
   $('[data-list]').innerHTML = rows.length ? rows.map((e) => `<details class="pn-row" data-row="${esc(e.id)}">
-      <summary><span class="pn-date">${esc(fmtDate(e.date, true))}</span><span class="pn-who">${esc(who(e))}</span><span class="pn-what">${esc(what(e))}</span><span class="pn-src">${esc(e.source || '')}</span>${statusTag(e)}</summary>
+      <summary><span class="pn-date">${esc(fmtDate(e.date, true))}</span><span class="pn-who">${own(e) ? '' : `<span class="pn-tag pn-client-tag">${esc(clientName(e.client))}</span> `}${esc(who(e))}</span><span class="pn-what">${esc(what(e))}</span><span class="pn-src">${esc(e.source || '')}</span>${statusTag(e)}</summary>
       ${enquiryCard(e)}
     </details>`).join('') : `<p class="pn-empty">Brak zapytań w tym widoku.</p>`;
 }
@@ -152,10 +156,13 @@ function renderClients() {
   const rows = list.map((c) => {
     const p = state.clientProbes.get(c.id);
     const dot = !c.site ? '' : !p ? 'sprawdzam' : p.ok ? 'is-ok' : 'is-bad';
+    const leads = state.enquiries.filter((e) => e.client === c.id && visible(e));
+    const recent = leads.filter((e) => +new Date(e.date) >= Date.now() - 30 * 864e5).length;
+    const waiting = leads.filter(isActive).length;
     const siteTxt = !c.site ? 'bez strony' : state.source === 'sample' ? 'przykład, nie sprawdzam' : !p ? 'sprawdzam…' : p.ok ? `działa · ${p.ms} ms` : `NIE DZIAŁA (${p.status || p.error})`;
     return `<div class="pn-cl">
       <span class="pn-dot ${dot === 'sprawdzam' ? '' : dot}" title="${esc(siteTxt)}"></span>
-      <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div></div>
+      <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div><div class="pn-muted">zapytania ze strony: ${recent} w 30 dni${waiting ? `, ${waiting} czeka na odpowiedź` : ''}${c.notifyEmail ? '' : ' · brak e-maila do zapytań'}</div></div>
       <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div></div>
       <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}</div>
       <button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button>
@@ -329,7 +336,7 @@ function openClient(c?: Client) {
   form.reset();
   $('[data-cd-err]').hidden = true;
   $('[data-cd-title]').textContent = c ? 'Edytuj klienta' : 'Dodaj klienta';
-  const v = c || { id: '', name: '', person: '', contact: '', site: '', plan: 'Wzrost', withWebsite: true, monthly: 0, oneOff: 0, since: dayStr(new Date()), status: 'Wdrożenie', gbp: '', notes: '' };
+  const v = c || { id: '', name: '', person: '', contact: '', site: '', plan: 'Wzrost', withWebsite: true, monthly: 0, oneOff: 0, since: dayStr(new Date()), status: 'Wdrożenie', gbp: '', notes: '', notifyEmail: '' };
   for (const [k, val] of Object.entries(v)) {
     const el = form.elements.namedItem(k) as HTMLInputElement | null;
     if (!el) continue;
@@ -337,8 +344,30 @@ function openClient(c?: Client) {
     else el.value = String(val ?? '');
   }
   if (!c) fillPrices(); else priceHint();
-  dialog.showModal();
+  const embed = $('[data-embed]');
+  embed.hidden = !c?.id;
+  if (c?.id) $('[data-embed-code]').textContent = embedCode(c.id);
+  if (!dialog.open) dialog.showModal();
 }
+
+/** The form a client's website pastes in: posts to the shared backend with the client's id. */
+function embedCode(id: string) {
+  const o = location.origin;
+  return `<form data-siteownia="${id}" method="post" action="${o}/api/k/lead">
+  <label>Name <input name="name" autocomplete="name"></label>
+  <label>Phone or email <input name="contact" required></label>
+  <label>What do you need? <textarea name="message" rows="4"></textarea></label>
+  <button type="submit">Send enquiry</button>
+  <p data-siteownia-status role="status"></p>
+</form>
+<script src="${o}/k/form.js" defer></script>`;
+}
+
+document.addEventListener('click', async (ev) => {
+  const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-embed]');
+  if (!b) return;
+  await navigator.clipboard.writeText($('[data-embed-code]').textContent || '').then(() => toast('Kod skopiowany.'), () => toast('Zaznacz kod i skopiuj ręcznie.'));
+});
 
 form.addEventListener('submit', async (ev) => {
   const submitter = (ev as SubmitEvent).submitter as HTMLButtonElement | null;
@@ -355,10 +384,16 @@ form.addEventListener('submit', async (ev) => {
   const client: Client = { ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0 };
   const i = state.clients.findIndex((c) => c.id === client.id);
   if (i >= 0) state.clients[i] = client; else state.clients.push(client);
-  dialog.close();
   renderKpis();
   renderClients();
-  toast(r.saved ? 'Klient zapisany w arkuszu.' : 'Dodany tylko na podglądzie (przykładowe dane).');
+  if (!body.id) {
+    // A new client: stay open on the edit view, so the form code is right there to copy.
+    openClient(client);
+    toast(r.saved ? 'Klient zapisany. Skopiuj kod formularza na jego stronę.' : 'Dodany tylko na podglądzie (przykładowe dane).');
+  } else {
+    dialog.close();
+    toast(r.saved ? 'Klient zapisany w arkuszu.' : 'Zmienione tylko na podglądzie (przykładowe dane).');
+  }
 });
 
 refresh();

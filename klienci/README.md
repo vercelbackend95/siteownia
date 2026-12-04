@@ -1,0 +1,29 @@
+# Strony klientów: podłączenie do wspólnego systemu zapytań
+
+Każda strona klienta wysyła formularz do jednego backendu na stronie Siteowni (`/api/k/lead`). Zapytanie trafia do tego samego arkusza co moje, z id klienta w kolumnie „Klient”, widać je w panelu `/panel/`, a klient dostaje maila. Na stronie klienta nie ma żadnego serwera, kluczy ani zmiennych: tylko wklejony kod.
+
+## Nowy klient w 3 krokach
+
+1. **Panel → Klienci → Dodaj klienta.** Wpisz firmę, adres strony (dokładnie ten, pod którym będzie działać, np. `https://tjplumbing.co.uk`), plan (kwoty podchodzą z cennika) i **e-mail, na który idą zapytania z jego strony**. Status „Wdrożenie” albo „Aktywny” (przy „Wstrzymany” i „Odszedł” formularz przestaje przyjmować zapytania).
+2. Po zapisaniu okno pokazuje **kod formularza**. Kliknij „Kopiuj kod” i wklej go na stronie klienta (styl formularza dowolny, to zwykły HTML).
+3. Na gotowej stronie wyślij jedno testowe zapytanie. Powinno się pojawić w panelu przy kliencie, a na e-mail klienta powinien przyjść mail.
+
+## Co obsługuje kod
+
+- Pola: `name`, `contact` (telefon albo e-mail, wymagane), `message`, opcjonalnie `service`, `town` albo `postcode` i do 8 własnych pól o dowolnych nazwach (np. `Job type`): wszystko trafia do zapytania.
+- Ochrona przed botami: ukryte pole i minimalny czas wypełnienia (dodaje je skrypt).
+- Bez JavaScriptu formularz też działa (prosta strona „Thank you”).
+- Własny tekst podziękowania: atrybut `data-thanks="…"` na `<form>`; zdarzenie `siteownia:sent` po wysłaniu (np. do pomiaru konwersji).
+- Zapytania przyjmowane są tylko z adresu strony wpisanego w panelu (z `www` albo bez). Przy zmianie domeny klienta zmień „Adres strony” w panelu.
+
+## Maile
+
+- Do klienta: „New enquiry from your website” z danymi i stroną, z której przyszło. Odpowiedź na maila idzie prosto do osoby, która pisała (gdy podała e-mail).
+- Do osoby z formularza (gdy podała e-mail): potwierdzenie podpisane nazwą firmy klienta, odpowiedź trafia do klienta.
+- Oba wychodzą przez Amazon SES z adresu Siteowni (nazwa nadawcy = nazwa klienta), więc działają po uruchomieniu SES (system-zapytan/README.md, krok 2). Do tego czasu zapytania są w arkuszu i panelu.
+
+## Prywatność
+
+Polityka prywatności na stronie klienta musi mówić, że formularz obsługuje Siteownia (podmiot przetwarzający) z użyciem Google (arkusz) i Amazon Web Services (maile). Umowa powierzenia jest w warunkach (`/warunki/`).
+
+Kod: `strona/src/pages/api/k/lead.ts`, `strona/public/k/form.js`, `strona/src/lib/client-config.ts`, teksty maili `strona/src/data/klienci.ts`.

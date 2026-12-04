@@ -75,6 +75,7 @@ export function settings(): Setting[] {
     { group: 'Zapytania', label: 'Potwierdzenie dla klienta', on: aws && has('LEAD_MAIL_FROM') && getSecret('LEAD_SENDS_CONFIRMATION') !== '0', todo: 'Działa razem z SES; LEAD_SENDS_CONFIRMATION=0 je wyłącza.' },
     { group: 'Zapytania', label: 'SMS po nieodebranym', on: aws && has('LEAD_SMS_FROM') && (getSecret('LEAD_INTERNAL_KEY') || '').length >= 24, todo: 'README, krok 3 (po zakupie numeru UK).' },
     { group: 'Zapytania', label: 'Prośby o opinię', on: aws && !!ENQUIRY.reviewUrl && (getSecret('LEAD_INTERNAL_KEY') || '').length >= 24, todo: 'Link do opinii w data/zapytania.ts (reviewUrl) + LEAD_INTERNAL_KEY.' },
+    { group: 'Klienci', label: 'Formularze na stronach klientów', on: has('LEAD_WEBHOOK_URL'), todo: 'Działają po podłączeniu arkusza; maile do klientów po włączeniu SES.' },
     { group: 'Strona', label: 'Strona widoczna w Google', on: BUSINESS.indexable, todo: 'Po D0: indexable: true w data/business.ts.' },
     { group: 'Strona', label: empty.length ? `Dane firmy (puste: ${empty.length})` : 'Dane firmy', on: !empty.length, todo: empty.length ? 'Uzupełnij w data/business.ts: ' + empty.join(', ') : '' },
   ];

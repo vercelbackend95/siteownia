@@ -9,6 +9,8 @@
  *  - poEdycji: gdy zmienisz status na „Zakończone”, prosi klienta o opinię Google (strona wysyła maila przez SES).
  *  - panel (strona /panel/): czyta zapytania i klientów, zmienia status, termin i notatki, dodaje klientów
  *    (akcje panel-list, panel-update, panel-client; ten sam klucz SHEET_KEY).
+ *  - formularze na stronach klientów (/api/k/lead): akcja client-config podaje dane klienta, a zapytanie
+ *    trafia tu z jego id w kolumnie „Klient”. Poranny raport obejmuje tylko moje zapytania.
  *
  * Jeden arkusz dla wszystkich klientów Siteowni: każde zapytanie ma kolumnę „Klient” (siteownia = moje własne),
  * a zakładka „Klienci” to rejestr klientów. Później te same dane przejdą do bazy (DynamoDB) bez zmian w panelu.
@@ -24,7 +26,7 @@ var KOLUMNY = ['Data', 'Status', 'Następny kontakt', 'Imię', 'Kontakt', 'Typ k
 var STATUSY = ['Nowe', 'Oddzwonić', 'Oferta wysłana', 'Wygrane', 'W realizacji', 'Zakończone', 'Przegrane', 'Spam', 'Test'];
 var KLIENCI = 'Klienci';
 var KOLUMNY_KLIENTOW = ['Id', 'Firma', 'Osoba', 'Kontakt', 'Strona', 'Plan', 'Ze stroną', 'Miesięcznie £', 'Jednorazowo £',
-  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono'];
+  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań'];
 var MOJ_KLIENT = 'siteownia';
 var AKTYWNE = ['Nowe', 'Oddzwonić', 'Oferta wysłana'];
 var POTRZEBY = { website: 'strona', gbp: 'wizytówka Google', enquiries: 'system zapytań', checkup: 'bezpłatna diagnoza', other: 'inne' };
@@ -77,6 +79,7 @@ function doPost(e) {
     if (lead.action === 'panel-list') return odpowiedz_(panelLista_());
     if (lead.action === 'panel-update') return odpowiedz_(panelZmiana_(lead));
     if (lead.action === 'panel-client') return odpowiedz_(panelKlient_(lead.client || {}));
+    if (lead.action === 'client-config') return odpowiedz_(konfiguracjaKlienta_(lead.id));
     var sh = arkusz_();
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
@@ -176,6 +179,9 @@ function codziennyRaport() {
   koniecDnia.setHours(23, 59, 59, 999);
   var lista = [];
   dane.forEach(function (r) {
+    // Raport jest mój: zapytania ze stron klientów trafiają do klientów, nie do mnie.
+    var klient = r[kol_('Klient') - 1];
+    if (klient && klient !== MOJ_KLIENT) return;
     var status = r[kol_('Status') - 1];
     var termin = r[kol_('Następny kontakt') - 1];
     if (AKTYWNE.indexOf(status) < 0) return;
@@ -258,6 +264,7 @@ function panelLista_() {
         plan: tekst_(g('Plan')), withWebsite: g('Ze stroną') === true || g('Ze stroną') === 'tak', monthly: Number(g('Miesięcznie £')) || 0,
         oneOff: Number(g('Jednorazowo £')) || 0, since: g('Od') instanceof Date ? Utilities.formatDate(g('Od'), 'Europe/London', 'yyyy-MM-dd') : tekst_(g('Od')),
         status: tekst_(g('Status')), gbp: tekst_(g('Wizytówka Google')), notes: tekst_(g('Notatki')),
+        notifyEmail: tekst_(g('E-mail do zapytań')),
       });
     });
   }
@@ -288,6 +295,19 @@ function panelZmiana_(z) {
   return wynik;
 }
 
+/** Dane klienta dla wspólnego formularza (/api/k/lead): nazwa, strona, status, gdzie wysłać zapytanie. */
+function konfiguracjaKlienta_(id) {
+  var sh = klienci_();
+  if (!id || sh.getLastRow() < 2) return { ok: false, error: 'not_found' };
+  var dane = sh.getRange(2, 1, sh.getLastRow() - 1, KOLUMNY_KLIENTOW.length).getValues();
+  for (var i = 0; i < dane.length; i++) {
+    var r = dane[i];
+    var g = function (k) { return tekst_(r[KOLUMNY_KLIENTOW.indexOf(k)]); };
+    if (g('Id') === id) return { ok: true, client: { id: id, name: g('Firma'), site: g('Strona'), status: g('Status'), notifyEmail: g('E-mail do zapytań') } };
+  }
+  return { ok: false, error: 'not_found' };
+}
+
 /** Dodanie (bez id) albo zmiana klienta w zakładce „Klienci”. */
 function panelKlient_(k) {
   var sh = klienci_();
@@ -301,6 +321,7 @@ function panelKlient_(k) {
     'Id': id, 'Firma': k.name || '', 'Osoba': k.person || '', 'Kontakt': k.contact || '', 'Strona': k.site || '', 'Plan': k.plan || '',
     'Ze stroną': k.withWebsite ? 'tak' : 'nie', 'Miesięcznie £': Number(k.monthly) || 0, 'Jednorazowo £': Number(k.oneOff) || 0,
     'Od': k.since || '', 'Status': k.status || '', 'Wizytówka Google': k.gbp || '', 'Notatki': k.notes || '', 'Zmieniono': new Date(),
+    'E-mail do zapytań': k.notifyEmail || '',
   };
   var wartosci = KOLUMNY_KLIENTOW.map(function (c) {
     var v = w[c];

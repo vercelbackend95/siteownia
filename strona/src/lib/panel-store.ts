@@ -13,6 +13,8 @@ export type Enquiry = {
 export type Client = {
   id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean;
   monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string;
+  /** Where enquiries from the client's website go (the shared form, /api/k/lead). */
+  notifyEmail: string;
 };
 
 export type StoreData = { source: 'sheet' | 'sample' | 'error'; error?: string; enquiries: Enquiry[]; clients: Client[] };
@@ -75,11 +77,12 @@ function sample(): { enquiries: Enquiry[]; clients: Client[] } {
       { ...base, id: 's2', date: day(-1, 13), status: 'Oddzwonić', next: day(-1), name: '', contact: '+447700900123', contactKind: 'telefon', source: 'missed-call', notes: 'SMS wysłany' },
       { ...base, id: 's3', date: day(-4, 16), status: 'Oferta wysłana', next: day(2), name: 'Anna (przykład)', contact: '07700 900456', contactKind: 'telefon', need: 'wizytówka Google', business: 'Clean & Co', town: 'Bournemouth', lang: 'pl', source: 'gbp' },
       { ...base, id: 's4', date: day(-12, 10), status: 'Wygrane', next: '', name: 'Mark (przykład)', contact: 'mark@example.com', contactKind: 'e-mail', need: 'strona', business: 'MR Electrical', town: 'Christchurch', source: 'pricing' },
+      { ...base, id: 's6', client: 'c1', date: day(-2, 18), status: 'Nowe', next: day(-1), name: 'Dave (przykład)', contact: '07700 900789', contactKind: 'telefon', need: 'Fuse board', town: 'BH23', message: 'Need a quote for a new consumer unit.', source: 'web /' },
       { ...base, id: 's5', date: day(-30, 11), status: 'Zakończone', next: '', name: 'Kasia (przykład)', contact: 'kasia@example.com', contactKind: 'e-mail', need: 'strona', business: 'Kasia Beauty', source: 'home', lang: 'pl', review: 'wysłana' },
     ],
     clients: [
-      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '' },
-      { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?' },
+      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '', notifyEmail: 'mark@example.com' },
+      { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?', notifyEmail: '' },
     ],
   };
 }

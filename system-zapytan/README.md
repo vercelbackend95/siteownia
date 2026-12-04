@@ -92,6 +92,8 @@ Jeden arkusz służy wszystkim klientom: każde zapytanie ma kolumnę **Klient**
 3. Po wklejeniu nowego `Code.gs`: uruchom raz `instaluj` (dochodzi zakładka „Klienci”, kolumna „Klient” i status *Test*), potem Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja.
 4. Redeploy i wejdź na `https://siteownia.vercel.app/panel/`.
 
+Formularze na stronach klientów (wspólny backend `/api/k/lead`, kod do wklejenia z panelu): [klienci/README.md](../klienci/README.md). Poranny raport obejmuje tylko Twoje zapytania; zapytania klientów idą do nich mailem i są w panelu.
+
 Bez arkusza (`LEAD_WEBHOOK_URL`) panel pokazuje przykładowe dane z wyraźnym paskiem i niczego nie zapisuje. Lokalnie (`npm run dev`) bez `PANEL_PASSWORD` otwiera się bez logowania.
 
 ## Statusy w arkuszu

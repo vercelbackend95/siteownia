@@ -64,7 +64,8 @@ async function awsPost(c: AwsCreds, service: string, url: string, headers: Recor
   }
 }
 
-export type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string };
+// fromName: another display name on the same verified address (emails sent for a client: "TJ Plumbing").
+export type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; fromName?: string };
 
 /** Sends one email through SES v2. Needs LEAD_MAIL_FROM (a verified address or an address on a verified domain). */
 export async function sendMail(m: Mail): Promise<boolean> {
@@ -74,7 +75,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
   const body: Record<string, { Data: string; Charset: string }> = { Text: { Data: m.text, Charset: 'UTF-8' } };
   if (m.html) body.Html = { Data: m.html, Charset: 'UTF-8' };
   return awsPost(c, 'ses', `https://email.${c.region}.amazonaws.com/v2/email/outbound-emails`, { 'content-type': 'application/json' }, {
-    FromEmailAddress: from,
+    FromEmailAddress: m.fromName ? `"${m.fromName.replace(/["\\<>\r\n]/g, '')}" <${(from.match(/<([^>]+)>/) || [, from])[1]!.trim()}>` : from,
     Destination: { ToAddresses: [m.to] },
     ...(m.replyTo ? { ReplyToAddresses: [m.replyTo] } : {}),
     Content: { Simple: { Subject: { Data: m.subject, Charset: 'UTF-8' }, Body: body } },

@@ -143,6 +143,13 @@
 .pn-settings small{grid-column:2;color:var(--ink2);font-size:13.5px;line-height:1.45}
 .pn-settings .pn-grp{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:500}
 
+/* Embed code in the client dialog */
+.pn-embed{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--paper2)}
+.pn-embed-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn-embed pre{margin:0;max-height:220px;overflow:auto;background:var(--ink);color:var(--on-dark);border-radius:10px;padding:12px;font-size:12px;line-height:1.5}
+.pn-embed code{background:none;box-shadow:none;padding:0;font-size:12px;color:inherit}
+.pn-client-tag{background:var(--ink);color:var(--paper)}
+
 /* Client dialog */
 .pn-dialog{border:0;border-radius:20px;padding:0;width:min(100% - 24px,640px);max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 .pn-dialog::backdrop{background:rgba(0,0,0,.55)}
