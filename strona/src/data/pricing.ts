@@ -1,17 +1,48 @@
-// One source of truth for every price on the site (strategia/05-strona-studia-wymagania.md):
-// the EN page, the PL page, the pricing cards, the FAQ and the JSON-LD Offer all read from here.
-// Proposed launch prices from strategia/01-model-biznesu.md, not yet signed off (decision 5).
-export const PRICES = {
-  website: 695,          // Strona Start, one-off
-  payMonthlyStart: 99,   // pay monthly, setup
-  payMonthly: 59,        // pay monthly, per month
-  payMonthlyMin: 6,      // months
-  googleListing: 129,    // Wizytówka Google UK, one-off
-  care: 39,              // Opieka, per month
-  bilingual: 195,        // PL/EN version add-on
-  codeAfterPayments: 12, // pay monthly: code transfers after this many payments
+// One source of truth for every price: the page (PL and EN), the JSON-LD Offer, llms.txt and the <title>.
+// Never type a price into copy: read it from here.
+
+// Price stage: 'intro' now. 'regular' when Bartek decides (plan: after 5 clients on a plan and 5 Google reviews).
+export const PRICE_STAGE: 'intro' | 'regular' = 'intro';
+
+const STAGES = {
+  intro: {
+    website: 495,        // website, one-off
+    googleListing: 99,   // Google Business Profile only, no website (every website includes it)
+    setup: 49,           // setup fee on plans with a website
+    plans: { start: 29, growth: 69, pro: 129 }, // monthly WITHOUT a website
+  },
+  regular: {
+    website: 695, googleListing: 99, setup: 99,
+    plans: { start: 39, growth: 99, pro: 159 },
+  },
 } as const;
 
-export const firstSixMonths = PRICES.payMonthlyStart + PRICES.payMonthlyMin * PRICES.payMonthly; // £453
+export const PRICES = {
+  ...STAGES[PRICE_STAGE],
+  withWebsiteExtra: 20,       // plan with a website = plan without a website + 20 (intro: £49 / £89 / £149)
+  proAiMinutes: 100,          // AI assistant minutes a month on Pro
+  minMonthsWithWebsite: 6,
+  noticeDaysWithoutWebsite: 30,
+  codeAfterPayments: 12,      // after 12 payments the site belongs to the client and the plan drops by withWebsiteExtra
+  addons: {
+    extraPage: 75, businessEmail: 79, gbpRecovery: 149, citations: 99,
+    reviewCards: 49, quoteForm: 149, payments: 49, booking: 99, softwareLink: 149,
+  },
+} as const;
+
+export type PlanId = keyof typeof PRICES.plans;
+export type AddonId = keyof typeof PRICES.addons;
+
+export const PLAN_IDS: PlanId[] = ['start', 'growth', 'pro'];
+export const ADDON_IDS: AddonId[] = ['extraPage', 'businessEmail', 'gbpRecovery', 'citations', 'reviewCards', 'quoteForm', 'payments', 'booking', 'softwareLink'];
+
+/** Monthly price of a plan, with or without a website. */
+export const planPrice = (id: PlanId, withWebsite: boolean) =>
+  PRICES.plans[id] + (withWebsite ? PRICES.withWebsiteExtra : 0);
+
+/** The lowest monthly price with a website ("from £49/month"). */
+export const fromMonthly = planPrice('start', true);
+
+export const isIntro = (PRICE_STAGE as string) === 'intro';
 
 export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;

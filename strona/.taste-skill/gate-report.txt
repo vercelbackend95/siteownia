@@ -1,0 +1,187 @@
+gate: checking strona/dist/client/en/index.html (service); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 60 FAIL open
+  FAIL no-visual        section#quick "Tell me what you need. I'll reply within"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#problems "What's going wrong?"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#add-ons "Add what you need"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#process "From first message to monthly report"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#who-its-for "Made for trades and small local firms"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#terms "No catches, in plain English"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual        section#about "You talk to me, not a salesperson"  [1440, 390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only        section#story "One job, from a missed call to a new rev"  [1440, 390]
+       the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL text-only        section#prices "One monthly price for your site, Google "  [1440, 390]
+       the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL text-only        section#faq "Questions people ask me"  [1440, 390]
+       the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL text-only        section#contact "Start with a free check-up"  [1440, 390]
+       the closing section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL copy-headings    h2#pb-h "What's going wrong?"  [1440]
+       "What's going wrong?" names no product, part, place or section (21 headings like it; at most one brand line per page) (and 20 more like it: "The call you can't take", "A text goes out on its o", "The enquiry lands", "A r
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL off-grid         section#problems > div.wrap > div.sec-head > p.eyebrow "01 THE PROBLEM"  [1440, 390]
+       left edge at 111.5px, 16.5px off a common edge of its section at 128px (9 elements, like span:nth-of-type(2)); 11 more in this section off the grid too (span.mono at 92px, span:nth-of-type(2) at 136px, span.mono at 84px,
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL off-grid         section#process > div.wrap > div.sec-head > p.lead "Five steps. You spend about 15 minutes  [1440]
+       left edge at 840.5px, 7.5px off a common edge of its section at 848px (3 elements, like p.n)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL section-tile     section#problems "What's going wrong?"  [1440]
+       the section is 1099px tall (1.22 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2627px) shows 120px of it and 700px of the next section, its heading "Website, Google and enquir
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile     section#how-it-works "Website, Google and enquiries in one pla"  [1440]
+       the section is 981px tall (1.09 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 3727px) shows none of it and 819px of the next section, its heading "One job, from a missed call 
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-tile     section#story "One job, from a missed call to a new rev"  [1440]
+       the section is 1937px tall (2.15 screens at 1440x900), not one screen or two: the screen 2 screens on from its top (scroll 5608px) shows 57px of it and 763px of the next section, its heading "One monthly price for your s
+       fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  FAIL section-height (screen-short, screen-height) section#process "06Working with meFrom first message to m"  [1440]
+       the section is 519px tall (0.6 screens), 381px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height (screen-short, screen-height) section#about "11About meYou talk to me, not a salesper"  [1440, 390]
+       the section is 537px tall (0.6 screens), 363px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height (screen-short, screen-height) section#add-ons "05Add-onsAdd what you needNo basket. Tic"  [1440]
+       the section is 573px tall (0.6 screens), 327px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 12 more like it: "Siteownia.Siteownia Web ", "01The problemWhat's goin", 
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   footer.ft "Siteownia.Siteownia Web DesignBournemout"  [1440]
+       the section starts at 14046px, 354px above the screen grid (16 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height (screen-height) section#prices "04PricesOne monthly price for your site,"  [1440, 390]
+       the section starts at 5745px, 345px below the screen grid (6 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height (screen-short, screen-height) section#who-its-for "07Who it's forMade for trades and small "  [1440, 390]
+       the section starts at 8440px, 340px below the screen grid (9 x 900px): sections start on whole screens (and 11 more like it: "08ExamplesExample sites,", "13Free check-upStart wit", "10No catchesNo catches, ") (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height (screen-short, screen-height) section#quick "Tell me what you need. I'll reply within"  [1440]
+       the section's content does not fit it: its lowest content ends 800px below its top, past 755px (the section less 72px of bottom padding) (SR-2)
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL one-section      h2#who-h "Made for trades and small local firms"  [1440]
+       the screen at scroll 7921px (the top of section 8) shows 381px of section 9 and the heading of section 9 whole and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      footer.ft > div.wrap > p.ft-word "Siteownia."  [1440]
+       the screen at scroll 13500px (stride 15) shows 354px of section 16 and the heading of section 16 whole and the content of 2 sections, over 24px each beside section 15: a screen shows one section (another may peek 8px, 24
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      h2#pc-h "From first message to monthly report"  [1440]
+       the screen at scroll 7348px (the top of section 7) shows 327px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section (neighbour) section#quick > div.wrap > div.ql "Tell me what you need. I'll reply within"  [1440, 390]
+       a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL one-heading      h2#ql-h "Tell me what you need. I'll reply within"  [1440]
+       headings of two sections show whole on one screen at 21 of 275 scroll positions (7.6%; at scroll 300, 350, 400, 450px), here with "from £49/month": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  header.hdr "Skip to contentSiteowniaHow it worksPric"  [1440]
+       a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  footer.ft "Siteownia.Siteownia Web DesignBournemout"  [1440]
+       a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#top > div.wrap "Web design · Bournemouth · UK-wideWebsit"  [1440]
+       the hero's .wrap holds 1 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.story-steps > ol > li.step:nth-of-type(1) > p.step-t "10:14"  [1440]
+       18 text blocks start on a left line at x 776, 696px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "The call you can't take", "A customer rings about a leakin
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  h2#ql-h "Tell me what you need. I'll reply within"  [1440]
+       6 text blocks start on a left line at x 120, 40px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "New websiteLive 7 days after you", "2Where should I reply?",
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL split-pair       section#problems > div.wrap > div.pb-grid "01I don't have a websiteI build your sit"  [1440]
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL scroll-reveal    div.wrap > div.hero-grid > div.hero-side > figure.shot "IN PERSON · BCP YOUR ENQUIRIES EXA  [390]
+       starts "opacity" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on div.hc-s:nth-of-type(2)
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  FAIL off-grid         section#story > div.wrap > div.sec-head > p.eyebrow "03 HOW IT WORKS IN PRACTICE"  [390]
+       left edge at 55.5px, 12.5px off a common edge of its section at 68px (18 elements)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL edge-left        #top p.price-note "+ £49 to start · or £495 one-off"  [1440]
+       starts at x 321.8; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #story ol "10:14The call you can't takeA cu"  [1440, 390]
+       starts at x 776; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #who-its-for h3.h3 "Another small business?"  [1440]
+       starts at x 974.7; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #who-its-for p "Message me. I'll check whether I"  [1440]
+       starts at x 974.7; the lines are 80 and the column starts
+       fix: start it on the .wrap left line
+  FAIL screen-height    #problems section.sec "01The problemWhat's going wrong?"  [1440]
+       1099px, 1.22 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #how-it-works section.sec.tight "02What you getWebsite, Google an"  [1440, 390]
+       981px, 1.09 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-height    #story section.sec.dark "03How it works in practiceOne jo"  [1440, 390]
+       1937px, 2.15 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL neighbour        #prices section.sec "04PricesOne monthly price for yo"  [1440]
+       framed, 56px of #add-ons section.sec.tight "05Add-onsAdd what you needNo bas" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #add-ons section.sec.tight "05Add-onsAdd what you needNo bas"  [1440, 390]
+       framed, 71px of #prices section.sec "04PricesOne monthly price for yo" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #process section.sec.tight "06Working with meFrom first mess"  [1440, 390]
+       framed, 48px of #prices section.sec "04PricesOne monthly price for yo" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #who-its-for section.sec.tight "07Who it's forMade for trades an"  [1440]
+       framed, 19px of #examples section.sec.tight "08ExamplesExample sites, one per" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL screen-short (screen-height) #examples section.sec.tight "08ExamplesExample sites, one per"  [1440]
+       758px tall; one screen under the nav is 900px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL neighbour        #examples section.sec.tight "08ExamplesExample sites, one per"  [1440]
+       framed, 12px of #compare section.sec.dark "09Your own enquiriesYour own enq" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL screen-height    #compare section.sec.dark "09Your own enquiriesYour own enq"  [1440]
+       1011px, 1.12 screens; a section is exactly one or two (--h)
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  FAIL screen-short (screen-height) #terms section.sec "10No catchesNo catches, in plain"  [1440]
+       740px tall; one screen under the nav is 900px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL neighbour        #terms section.sec "10No catchesNo catches, in plain"  [1440]
+       framed, 99px of #about section.sec.tight "11About meYou talk to me, not a " shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #about section.sec.tight "11About meYou talk to me, not a "  [1440, 390]
+       framed, 128px of #faq section.sec.tight "12FAQQuestions people ask meCan'" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL screen-short (screen-height) #faq section.sec.tight "12FAQQuestions people ask meCan'"  [1440]
+       880px tall; one screen under the nav is 900px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL neighbour-ground #faq section.sec.tight "12FAQQuestions people ask meCan'"  [1440]
+       framed, 20px of #contact section.sec.on-accent "13Free check-upStart with a free"'s ground shows
+       fix: end the ground with the section
+  FAIL screen-short (screen-height) #contact section.sec.on-accent "13Free check-upStart with a free"  [1440]
+       818px tall; one screen under the nav is 900px
+       fix: make the section one full screen (--h: 1, layout-v4.md section 2)
+  FAIL neighbour        #contact section.sec.on-accent "13Free check-upStart with a free"  [1440, 390]
+       framed, 82px of the footer shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL neighbour        #problems section.sec "01The problemWhat's going wrong?"  [390]
+       framed, 104px of #how-it-works section.sec.tight "02What you getWebsite, Google an" shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL hero-fold        #top section.hero "Web design · Bournemouth · UK-wi"  [390]
+       ends at y 1331, past the fold (844): 1.58 screens tall
+       fix: the hero fills the first screen alone, its button inside it
+  WAIVED scroll-reveal section#story "03 HOW IT WORKS IN PRACTICE One job, fro": the phone screen in the story swaps to match the step being read (the step list and the screen are one control: a click on a step does the same). The first screen shows at load, nothing is hidden until scrolled, and all six screens' text is in the HTML
+  WAIVED scroll-reveal section#quick "Tell me what you need. I'll reply within": the colour step is the button's own hover (rule 5): at 390 the checker's jump scroll lands the Send button under its resting mouse cursor; nothing on the button is tied to an IntersectionObserver (the only observer near it hides the phone contact bar while the form is on screen)
+  39 WARN (not blocking), first: scroll-reveal h2#cmp-h "Your own enquiries, instead of; pinned div.wrap > div.story > div.story-phone >; copy-headings div.wrap > div.pillars > article.pil:nth; copy-buttons div.wrap > div.hdr-in > nav.lang > a:nth; copy-actions header.hdr > div.wrap > div.hdr-in > a.b
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 60 (rounds used up)

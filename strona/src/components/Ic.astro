@@ -1,0 +1,6 @@
+---
+// A 24px line icon. `d` is one path string (several sub-paths are fine).
+interface Props { d: string; class?: string }
+const { d, class: cls } = Astro.props;
+---
+<svg class:list={['ic', cls]} viewBox="0 0 24 24" aria-hidden="true"><path d={d}></path></svg>

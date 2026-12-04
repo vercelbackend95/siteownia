@@ -1,0 +1,4 @@
+[
+  { "check": "scroll-reveal", "target": "section#story \"03 HOW IT WORKS", "reason": "the phone screen in the story swaps to match the step being read (the step list and the screen are one control: a click on a step does the same). The first screen shows at load, nothing is hidden until scrolled, and all six screens' text is in the HTML" },
+  { "check": "scroll-reveal", "target": "section#quick \"Tell me what you need. I'll reply within\"", "reason": "the colour step is the button's own hover (rule 5): at 390 the checker's jump scroll lands the Send button under its resting mouse cursor; nothing on the button is tied to an IntersectionObserver (the only observer near it hides the phone contact bar while the form is on screen)" }
+]

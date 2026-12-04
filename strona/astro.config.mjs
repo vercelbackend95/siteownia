@@ -1,11 +1,28 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
-// Static output: PL at /, EN at /en/ (strategia/03-seo.md). No auto-redirects between languages.
+// Static pages (PL at /, EN at /en/), one on-demand route: /api/lead. No automatic redirects between languages.
 export default defineConfig({
   site: 'https://siteownia.co.uk',
   output: 'static',
+  adapter: vercel({ webAnalytics: { enabled: false } }),
   trailingSlash: 'ignore',
-  build: { format: 'directory', inlineStylesheets: 'never' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  env: {
+    schema: {
+      // Where each enquiry is POSTed as JSON (Make, n8n, Zapier or similar). Unset: leads are only logged.
+      LEAD_WEBHOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // '1' only if that webhook emails the visitor a confirmation; the page then says so.
+      LEAD_SENDS_CONFIRMATION: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/'),
+      i18n: { defaultLocale: 'pl', locales: { pl: 'pl-GB', en: 'en-GB' } },
+    }),
+  ],
 });

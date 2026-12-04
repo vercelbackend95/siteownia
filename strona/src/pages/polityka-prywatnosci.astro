@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Privacy from '../components/Privacy.astro';
+import { BUSINESS } from '../data/business';
+---
+<Base lang="pl" title={`Polityka prywatności | ${BUSINESS.name}`} description="Jakie dane zbieram przez formularz, po co, jak długo je przechowuję i jakie masz prawa (UK GDPR)." path={BUSINESS.pages.privacy.pl} pair={BUSINESS.pages.privacy} ogLocale="pl_PL">
+  <Privacy lang="pl" />
+</Base>

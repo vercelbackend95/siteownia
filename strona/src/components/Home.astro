@@ -1,0 +1,632 @@
+---
+// The homepage, in English (/en/) or Polish (/). Every word comes from content.ts, every price from pricing.ts,
+// every contact detail from business.ts: an empty field hides its element.
+import Ic from './Ic.astro';
+import { I } from '../data/icons';
+import { CONTENT, NEED_ICONS } from '../data/content';
+import { BUSINESS, type Lang } from '../data/business';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, gbp, isIntro, type PlanId } from '../data/pricing';
+import { EXAMPLES, EXAMPLE_LABEL } from '../data/examples';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = CONTENT[lang];
+const B = BUSINESS;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const privacy = B.pages.privacy[lang];
+
+// The chat channel: Polish pages lead with Messenger when it is set (brief 5.19), English with WhatsApp.
+const chat = isPl && B.messenger
+  ? { href: B.messenger, label: 'Messenger', text: c.hero.chatMs, ev: 'messenger_click' }
+  : B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.hero.chatWa, ev: 'whatsapp_click' } : null;
+const channels = [
+  B.whatsapp && { href: B.whatsapp, text: c.contact.whatsapp, icon: I.chat, ev: 'whatsapp_click' },
+  isPl && B.messenger && { href: B.messenger, text: c.contact.messenger, icon: I.chatDots, ev: 'messenger_click' },
+  B.email && { href: 'mailto:' + B.email, text: c.contact.email, icon: I.mail, ev: 'email_click' },
+  B.calcom && { href: B.calcom, text: c.contact.cal, icon: I.cal, ev: 'cal_open' },
+].filter(Boolean) as { href: string; text: string; icon: string; ev: string }[];
+
+const num = (n: number) => String(n).padStart(2, '0');
+const digits = (n: number) => String(n).padStart(3, ' ').split('');
+const recommended: PlanId = 'growth';
+const planLabel = (id: PlanId) => c.prices.plans[id].name;
+const yesNo = (v: string) => (v === 'y' ? 'yes' : v === 'n' ? 'no' : 'txt');
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const updated = fmtDate(new Date());
+
+const compareNames = ['Checkatrade', 'Bark', 'Yell'];
+const compareKeys = ['checkatrade', 'bark', 'yell'] as const;
+const sources = compareKeys
+  .map((k, i) => ({ name: compareNames[i], ...B.compareSources[k] }))
+  .filter((s) => s.url && s.checked);
+
+const whoIcons = [I.wrench, I.tapDrop, I.bricks, I.bolt, I.roof];
+const stepIcons = [I.missed, I.chatDots, I.inbox];
+
+// Text for the client script: messages and labels it swaps in.
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, planLabel(id)])),
+  menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+---
+<header class="hdr" data-hdr>
+<div class="wrap">
+<div class="hdr-in">
+<a class="skip" href="#main">{c.skip}</a>
+<a class="logo" href="#top" aria-label={`${B.shortName}, ${isPl ? 'początek strony' : 'back to top'}`}><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<nav class="nav" aria-label={c.navLabel} data-nav><span class="nav-pill" aria-hidden="true"></span>{c.nav.map((n) => <a href={'#' + n.id} data-spy={n.id}>{n.t}</a>)}</nav>
+<nav class="lang" aria-label={c.langLabel}><a href={B.pages.home.pl} lang="pl" hreflang="pl" aria-current={isPl ? 'page' : undefined}>PL</a><a href={B.pages.home.en} lang="en" hreflang="en" aria-current={isPl ? undefined : 'page'}>EN</a></nav>
+<a class="btn btn-primary" href="#quick"><span>{c.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
+</div>
+</div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
+<div class="mnav-top">
+<a class="logo" href="#top" data-menu-close><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
+</div>
+<nav class="mnav-l" aria-label={c.navLabel}>
+{c.nav.map((n, i) => <a href={'#' + n.id} data-spy={n.id} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
+<a href={B.pages.home[other]} lang={other} hreflang={other} style={`--i: ${c.nav.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
+</nav>
+<div class="mnav-f">
+<a class="btn btn-primary" href="#quick" data-menu-close><span>{c.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p>{c.menuFoot}</p>
+</div>
+</div>
+
+<main id="main">
+<section class="hero" id="top" data-enter>
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="pre"><span class="dot" aria-hidden="true"></span>{c.hero.pre}</p>
+<h1 class="h1">{c.hero.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === c.hero.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < c.hero.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{c.hero.answer}</p>
+<div class="price">
+<p class="price-big">{c.hero.priceBig}<small>{c.hero.per}</small></p>
+<p class="price-note">{c.hero.priceNote}{isIntro ? c.hero.introNote : ''}</p>
+</div>
+<div class="cta-row">
+<a class="btn btn-primary" href="#quick"><span>{c.hero.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<ul class="trust">{c.hero.trust.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+</div>
+<div class="hero-side">
+<figure class="shot" data-shot>
+<div class="shot-in"><picture>
+<source type="image/avif" srcset="/img/electrician-640.avif 640w, /img/electrician-980.avif 980w" sizes="(max-width: 1100px) 100vw, 980px">
+<source type="image/webp" srcset="/img/electrician-640.webp 640w, /img/electrician-980.webp 980w" sizes="(max-width: 1100px) 100vw, 980px">
+<img src="/img/electrician-980.webp" alt={c.hero.alt} width="980" height="780" decoding="async">
+</picture></div>
+<p class="loc"><Ic d={I.pin} /><span>{c.hero.loc} · <span class="loc-l">{c.hero.locLong}</span><span class="loc-s">{c.hero.locShort}</span></span></p>
+<div class="hc" aria-hidden="true" data-hc>
+<div class="hc-top"><span class="live"><i></i>{c.hero.card.top}</span><span>{c.hero.card.example}</span></div>
+<div class="hc-stage">
+{c.hero.card.states.map((s, i) => (
+  <div class:list={['hc-s', { 'is-on': i === 0 }]}><span class="hc-i"><Ic d={stepIcons[i]} /></span><div><p class="hc-t">{s.t}</p><p class="hc-p">{s.p}</p></div><span class="hc-x">{s.x}</span></div>
+))}
+</div>
+<div class="hc-bar"><i class="is-on"></i><i></i><i></i></div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ql-sec" id="quick" aria-labelledby="ql-h">
+<div class="wrap">
+<div class="ql">
+<div class="ql-head">
+<h2 class="ql-title" id="ql-h">{c.quick.title} <span>{c.quick.accent}</span></h2>
+<p class="ql-tag">{c.quick.tag}</p>
+</div>
+<form class="ql-form" action="/api/lead" method="post" novalidate data-form="quick">
+<fieldset class="tiles"><legend class="ql-step"><span>1</span>{c.quick.step1}</legend>
+{c.needs.map((o, i) => (
+  <label class="tile"><input type="radio" name="need" value={o.key} checked={i === 0}><span class="tile-in"><span class="tile-ic"><Ic d={NEED_ICONS[o.key]} /></span><span class="tile-t">{o.label}</span><span class="tile-h">{o.hint}</span><span class="tile-ck" aria-hidden="true"><Ic d={I.check} /></span></span></label>
+))}
+</fieldset>
+<div>
+<p class="ql-step"><span>2</span>{c.quick.step2}</p>
+<div class="ql-row">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="qerr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="qerr" maxlength="120"></label>
+<button class="btn btn-primary" type="submit"><span>{c.quick.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+</div>
+</div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="quick"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="qerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<div class="ql-foot">
+<p class="consent">{c.form.consentQuick} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<div>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+<a class="go lnk" href="#contact">{c.form.okMore}<Ic d={I.arrow} /></a>
+</div>
+</div>
+<div class="facts">
+<div class="ruler" aria-hidden="true"></div>
+<ul class="facts-row">{c.facts.map((f, i) => <li class="fact"><span class="mono">{num(i + 1)}</span>{f}</li>)}</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" id="problems" aria-labelledby="pb-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{c.problems.eyebrow}</p>
+<h2 class="h2" id="pb-h">{c.problems.h2}</h2>
+<p class="lead">{c.problems.lead}</p>
+</div>
+<div class="pb-grid" data-problems>
+<ol class="pb-list">
+{c.problems.items.map((p, i) => (
+  <li class:list={['pb', { 'is-active': i === 0 }]}>
+  <h3><button class="pb-btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'} data-pb={i}><span class="mono">{num(i + 1)}</span><span>{p.t}</span><span class="ar2" aria-hidden="true"><Ic d={I.arrow} /></span></button></h3>
+  <div class="pb-inline"><p>{p.a}</p><div class="pa-f"><span class="badge"><i></i>{p.plan}</span><a class="go" href="#prices" data-hl={p.hl}>{p.link}<Ic d={I.arrow} /></a></div></div>
+  </li>
+))}
+</ol>
+<div class="pb-panel" aria-live="polite">
+{c.problems.items.map((p, i) => (
+  <div class:list={['pa', { 'is-on': i === 0 }]}>
+  <p class="pa-num" aria-hidden="true">{num(i + 1)}</p>
+  <p class="pa-k">{c.problems.what}</p>
+  <p class="h3">{p.t}</p>
+  <p class="a">{p.a}</p>
+  <div class="pa-f"><span class="badge"><i></i>{p.plan}</span><a class="go" href="#prices" data-hl={p.hl}>{p.link}<Ic d={I.arrow} /></a></div>
+  </div>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="how-it-works" aria-labelledby="pil-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{c.pillars.eyebrow}</p>
+<h2 class="h2" id="pil-h">{c.pillars.h2}</h2>
+<p class="lead">{c.pillars.lead}</p>
+</div>
+<div class="pillars">
+<article class="pil">
+<div class="vis" aria-hidden="true"><div class="mini"><span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span><span class="m5"></span><span class="m6"></span><span class="m7"></span></div><span class="vtag"><i></i>{c.pillars.vtag}</span></div>
+<p class="pil-k">{c.pillars.items[0].k}</p>
+<h3 class="h3">{c.pillars.items[0].h}</h3>
+<p>{c.pillars.items[0].p}</p>
+<ul class="ticks">{c.pillars.items[0].ticks.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+</article>
+<article class="pil">
+<div class="vis" aria-hidden="true"><div class="gbp"><div class="gbp-map"><span class="gbp-pin"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.4" style="fill: var(--paper)"></circle></svg></span></div><div class="gbp-b"><span class="gbp-n">{c.pillars.gbpName}</span><span class="stars">{[0, 1, 2, 3, 4].map(() => <svg class="ic" viewBox="0 0 24 24"><path d={I.star}></path></svg>)}</span><span class="gbp-m">{c.pillars.gbpMeta}</span><span class="gbp-a">{c.pillars.gbpBtns.map((b) => <span>{b}</span>)}</span></div></div></div>
+<p class="pil-k">{c.pillars.items[1].k}</p>
+<h3 class="h3">{c.pillars.items[1].h}</h3>
+<p>{c.pillars.items[1].p}</p>
+<ul class="ticks">{c.pillars.items[1].ticks.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+</article>
+<article class="pil">
+<div class="vis flow" aria-hidden="true">
+<svg viewBox="0 0 320 224" preserveAspectRatio="none"><path class="ln" d="M70 50C130 50 130 112 190 112"></path><path class="ln" d="M70 112L190 112"></path><path class="ln" d="M70 174C130 174 130 112 190 112"></path><path class="ln" d="M190 112L282 112"></path><path class="pl" pathLength="100" d="M70 50C130 50 130 112 190 112"></path><path class="pl" pathLength="100" d="M70 112L190 112"></path><path class="pl" pathLength="100" d="M70 174C130 174 130 112 190 112"></path><path class="pl" pathLength="100" d="M190 112L282 112"></path></svg>
+<span class="node" style="left: 21.9%; top: 22.3%">{c.pillars.flow[0]}</span>
+<span class="node" style="left: 21.9%; top: 50%">{c.pillars.flow[1]}</span>
+<span class="node" style="left: 21.9%; top: 77.7%">{c.pillars.flow[2]}</span>
+<span class="node hub" style="left: 59.4%; top: 50%"><Ic d={I.inbox} />{c.pillars.flow[3]}</span>
+<span class="node you" style="left: 88.1%; top: 50%">{c.pillars.flow[4]}</span>
+</div>
+<p class="pil-k">{c.pillars.items[2].k}</p>
+<h3 class="h3">{c.pillars.items[2].h}</h3>
+<p>{c.pillars.items[2].p}</p>
+<ul class="ticks">{c.pillars.items[2].ticks.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="story" aria-labelledby="story-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{c.story.eyebrow}</p>
+<h2 class="h2" id="story-h">{c.story.h2}</h2>
+<div class="lead"><p class="tag"><i></i>{c.story.tag}</p><p>{c.story.lead}</p></div>
+</div>
+<div class="story" data-story>
+<div class="story-phone">
+<div class="phone-stick">
+<div class="phone" aria-hidden="true">
+<span class="island"></span>
+<div class="screen">
+<div class="scr is-on">
+<p class="lock-d">{c.story.ui.day}</p>
+<p class="clock">10:14</p>
+<div class="ntf"><span class="ntf-i miss"><Ic d={I.phone} /></span><div><p class="ntf-h">{c.story.ui.missed}</p><p class="ntf-p">{c.story.ui.missedP}</p></div></div>
+<div class="ntf dim"><span class="ntf-i"><Ic d={I.wrench} /></span><div><p class="ntf-h">{c.story.ui.job}</p><p class="ntf-p">{c.story.ui.jobP}</p></div></div>
+</div>
+<div class="scr">
+<div class="app"><span>{c.story.ui.messages}</span><span>10:15</span></div>
+<p class="meta c">{c.story.ui.toMissed}</p>
+<div class="bub" lang="en"><span>{c.story.ui.sms1}</span><span class="lnkchip">{c.story.ui.sms1Btn}</span></div>
+<p class="meta r">{c.story.ui.auto}</p>
+</div>
+<div class="scr">
+<div class="app"><span>{c.story.ui.enquiries}</span><span>10:20</span></div>
+<div class="enq">
+<div class="enq-top"><span class="st new">{c.story.ui.isNew}</span><span class="meta">{c.story.ui.via}</span></div>
+<p class="enq-n">Sarah</p>
+<div class="kv"><span>{c.story.ui.kJob}</span><span>{c.story.ui.vJob}</span></div>
+<div class="kv"><span>{c.story.ui.kArea}</span><span>Poole</span></div>
+<div class="thumb"><Ic d={I.tap} /><i class="drip"></i></div>
+<div class="enq-a"><span>{c.story.ui.callBack}</span><span>{c.story.ui.reply}</span></div>
+</div>
+</div>
+<div class="scr">
+<div class="app"><span>{c.story.ui.reminder}</span><span>16:30</span></div>
+<div class="ntf"><span class="ntf-i acc"><Ic d={I.bell} /></span><div><p class="ntf-h">{c.story.ui.callSarah}</p><p class="ntf-p">{c.story.ui.callSarahP}</p></div></div>
+<div class="rows">
+<div class="row"><span>{c.story.ui.row1}</span><span class="st">{c.story.ui.quoteSent}</span></div>
+<div class="row"><span>{c.story.ui.row2}</span><span class="meta">{c.story.ui.in2}</span></div>
+<div class="row"><span>{c.story.ui.row3}</span><span class="st new">{c.story.ui.isNew}</span></div>
+</div>
+</div>
+<div class="scr">
+<div class="app"><span>{c.story.ui.messages}</span><span>{c.story.ui.thu}</span></div>
+<div class="bub" lang="en"><span>{c.story.ui.sms2}</span><span class="lnkchip">{c.story.ui.sms2Btn}</span></div>
+<p class="meta r">{c.story.ui.autoAfter}</p>
+<div class="ntf dim"><span class="ntf-i"><Ic d={I.clock} /></span><div><p class="ntf-h">{c.story.ui.sched}</p><p class="ntf-p">{c.story.ui.schedP}</p></div></div>
+</div>
+<div class="scr">
+<div class="app"><span>{c.story.ui.gProfile}</span><span>{c.story.ui.mon}</span></div>
+<div class="enq">
+<div class="enq-top"><span class="st new">{c.story.ui.newReview}</span><span class="meta">{c.story.ui.maps}</span></div>
+<span class="stars big">{[0, 1, 2, 3, 4].map(() => <svg class="ic" viewBox="0 0 24 24"><path d={I.star}></path></svg>)}</span>
+<p class="enq-n">Sarah</p>
+</div>
+<div class="rep">
+<p class="rep-h">{c.story.ui.report}</p>
+<div class="bar"><span>{c.story.ui.bars[0]}</span><i class="a" style="--w: .86"></i></div>
+<div class="bar"><span>{c.story.ui.bars[1]}</span><i style="--w: .58"></i></div>
+<div class="bar"><span>{c.story.ui.bars[2]}</span><i style="--w: .4"></i></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="story-steps">
+<span class="rail" aria-hidden="true"><i></i></span>
+<ol>
+{c.story.steps.map((st, i) => (
+  <li class:list={['step', { 'is-on': i === 0 }]} data-step={i}>
+  <span class="step-dot" aria-hidden="true"></span>
+  <p class="step-t">{st.time}</p>
+  <h3 class="step-h"><button class="step-b" type="button" aria-current={i === 0 ? 'step' : undefined}>{st.title}</button></h3>
+  <p class="step-p">{st.text}</p>
+  </li>
+))}
+</ol>
+</div>
+</div>
+<div class="story-end">
+<p class="story-q">{c.story.endQ} <span>{c.story.endA}</span></p>
+<a class="btn btn-primary" href="#prices" data-hl="growth"><span>{c.story.endBtn}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+</div>
+</div>
+</section>
+
+<section class="sec" id="prices" aria-labelledby="pr-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{c.prices.eyebrow}</p>
+<h2 class="h2" id="pr-h">{c.prices.h2}</h2>
+<p class="lead">{c.prices.lead}</p>
+</div>
+<div class="pr-top">
+{isIntro && <p class="intro"><span class="tag2">{c.prices.introTag}</span>{c.prices.introLine}</p>}
+<div class="seg" role="group" aria-label={c.prices.segLabel} data-seg><span class="seg-th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-mode="with">{c.prices.segA}</button><button type="button" aria-pressed="false" data-mode="without">{c.prices.segB}</button></div>
+</div>
+<p class="always"><b>{c.prices.alwaysLabel}</b>{c.prices.always.map((x) => <span><Ic d={I.check} />{x}</span>)}</p>
+<div class="plans">
+{PLAN_IDS.map((id) => {
+  const p = c.prices.plans[id];
+  const withSite = planPrice(id, true);
+  return (
+  <article class:list={['plan', { 'plan--rec': id === recommended }]} id={'plan-' + id} data-plan={id} data-with={withSite} data-without={planPrice(id, false)}>
+  <div class="plan-top"><h3 class="h3">{p.name}</h3>{id === recommended && <span class="rec">{c.prices.rec}</span>}</div>
+  <p class="plan-q">“{p.q}”</p>
+  <p class="amt"><span class="cur" aria-hidden="true">£</span><span class="digs" aria-hidden="true">{digits(withSite).map((d) => (
+    <span class:list={['roll', { 'is-blank': d === ' ' }]}><span class="roll-c" style={`--d: ${d === ' ' ? 0 : d}`}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span class:list={{ on: String(n) === d }}>{n}</span>)}</span></span>
+  ))}</span><span class="per" aria-hidden="true">{c.prices.per}</span><span class="sr" data-sr-price>{gbp(withSite)} {c.prices.perSr}</span></p>
+  <p class="plan-sub" data-sub>{c.prices.subWith}</p>
+  <ul class="ticks">{p.f.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+  <a class="btn btn-primary" href="#contact" data-choose={id}><span>{c.prices.choose} {p.name}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+  </article>
+  );
+})}
+</div>
+<p class="fine">{c.prices.fine}</p>
+<a class="go lnk pr-more" href={B.pages.pricing[lang]}>{isPl ? 'Pełny cennik: kalkulator, porównanie planów i dodatki' : 'Full pricing: estimate, plan comparison and add-ons'}<Ic d={I.arrow} /></a>
+<div class="once">
+<h3 class="h3">{c.prices.onceH}</h3>
+<ul>{c.prices.once.map((o) => <li><b>{o.b}</b><span>{o.s}</span>{o.x}</li>)}</ul>
+</div>
+<details class="ptd">
+<summary class="tbtn"><Ic d={I.plus} />{c.prices.tableBtn}</summary>
+<div class="pt"><div class="pt-in" role="table" aria-label={c.prices.tableBtn}>
+<div class="pt-r pt-h" role="row"><div role="columnheader">{c.prices.tableH}</div>{PLAN_IDS.map((id) => <div class="pt-c" role="columnheader">{planLabel(id)}</div>)}</div>
+{c.prices.table.map((r) => (
+  <div class="pt-r" role="row">
+  <div role="rowheader">{r[0]}</div>
+  {r.slice(1).map((v) => {
+    const k = yesNo(v);
+    return <div class="pt-c" role="cell">{k === 'yes' ? <Fragment><Ic d={I.check} /><span class="sr">{c.prices.yes}</span></Fragment> : k === 'no' ? <Fragment><span class="dash" aria-hidden="true"></span><span class="sr">{c.prices.no}</span></Fragment> : <span class="mono">{v}</span>}</div>;
+  })}
+  </div>
+))}
+</div></div>
+</details>
+</div>
+</section>
+
+<section class="sec tight" id="add-ons" aria-labelledby="ad-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{c.addons.eyebrow}</p>
+<h2 class="h2" id="ad-h">{c.addons.h2}</h2>
+<p class="lead">{c.addons.lead}</p>
+</div>
+<ul class="adds">
+{ADDON_IDS.map((id) => <li class="add"><span class="add-n">{c.addons.items[id].n}</span><span class="add-p">{gbp(PRICES.addons[id])}</span>{c.addons.items[id].x && <span class="add-x">{c.addons.items[id].x}</span>}</li>)}
+</ul>
+</div>
+</section>
+
+<section class="sec tight" id="process" aria-labelledby="pc-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">06</span>{c.process.eyebrow}</p>
+<h2 class="h2" id="pc-h">{c.process.h2}</h2>
+<p class="lead">{c.process.lead}</p>
+</div>
+<ol class="proc">{c.process.steps.map((s, i) => <li><p class="n">{c.process.step} {i + 1}</p><h3 class="h3">{s.h}</h3><p>{s.p}</p></li>)}</ol>
+</div>
+</section>
+
+<section class="sec tight" id="who-its-for" aria-labelledby="who-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">07</span>{c.who.eyebrow}</p>
+<h2 class="h2" id="who-h">{c.who.h2}</h2>
+<p class="lead">{c.who.lead}</p>
+</div>
+<div class="who">
+{c.who.cards.map((w, i) => <article class="wc"><span class="wc-i"><Ic d={whoIcons[i]} /></span><h3 class="h3">{w.h}</h3><p>{w.p}</p></article>)}
+<a class="wc more" href="#quick"><span class="wc-i"><Ic d={I.chat} /></span><h3 class="h3">{c.who.more.h}</h3><p>{c.who.more.p}</p><span class="go">{c.who.more.go}<Ic d={I.arrow} /></span></a>
+</div>
+{c.who.polish && <p class="who-pl"><Ic d={I.chatDots} /><b>{c.who.polish.h}</b>{c.who.polish.p}</p>}
+</div>
+</section>
+
+<section class="sec tight" id="examples" aria-labelledby="ex-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">08</span>{c.examples.eyebrow}</p>
+<h2 class="h2" id="ex-h">{c.examples.h2}</h2>
+<p class="lead">{c.examples.lead}</p>
+</div>
+<div class="exs">
+{EXAMPLES.map((e) => e.status === 'live' && e.url ? (
+  <a class="ex" href={e.url} rel="noopener">
+  {e.image ? <div class="ex-img"><img src={e.image} alt="" width="640" height="400" loading="lazy" decoding="async"></div> : null}
+  <div class="ex-b"><p class="ex-chip"><i></i>{EXAMPLE_LABEL.live[lang]}</p><h3 class="h3">{e.title[lang]}</h3><p>{e.line[lang]}</p>{e.pageSpeed && <p class="ex-ps">{c.examples.speed}: {e.pageSpeed}</p>}<span class="go">{c.examples.view}<Ic d={I.arrow} /></span></div>
+  </a>
+) : (
+  <article class="ex">
+  <div class="bp" aria-hidden="true"><span class="hz"></span>
+  <svg viewBox="0 0 320 200" preserveAspectRatio="none"><rect class="d" pathLength="1" x="2" y="2" width="316" height="196" rx="8"></rect><path class="d" pathLength="1" d="M2 30h316"></path><path class="d" pathLength="1" d="M20 62h170"></path><path class="d" pathLength="1" d="M20 84h120"></path><rect class="d a" pathLength="1" x="20" y="106" width="96" height="26" rx="6"></rect><rect class="d" pathLength="1" x="210" y="52" width="92" height="80" rx="6"></rect><path class="d" pathLength="1" d="M20 160h84M118 160h84M216 160h84"></path><path class="d" pathLength="1" d="M20 178h60M118 178h60M216 178h60"></path></svg>
+  </div>
+  <div class="ex-b"><p class="ex-chip"><i></i>{EXAMPLE_LABEL.placeholder[lang]}</p><h3 class="h3">{e.title[lang]}</h3><p>{e.line[lang]}</p></div>
+  </article>
+))}
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="compare" aria-labelledby="cmp-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">09</span>{c.compare.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text" id="cmp-h">{c.compare.h2.slice(0, c.compare.strong[0]).join(' ')} <strong>{c.compare.h2.slice(c.compare.strong[0], c.compare.strong[1]).join(' ')}</strong> {c.compare.h2.slice(c.compare.strong[1]).join(' ')}</h2>
+<p class="lead cmp-lead">{c.compare.lead}</p>
+<div class="cmp-wrap">
+<div class="cmp" role="table" aria-label={c.compare.label}>
+<div class="cmp-r cmp-h" role="row"><div role="columnheader"><span class="sr">{c.compare.q}</span></div><div class="me" role="columnheader">{B.shortName}</div>{compareNames.map((n) => <div role="columnheader">{n}</div>)}</div>
+{c.compare.rows.map((r) => <div class="cmp-r" role="row"><div class="q" role="rowheader">{r.q}</div><div class="me" role="cell">{r.a}</div><div role="cell">{r.b}</div><div role="cell">{r.c}</div><div role="cell">{r.d}</div></div>)}
+</div>
+</div>
+<p class="cmp-note">{c.compare.note}{sources.length > 0 && <Fragment> {sources.map((s, i) => <Fragment>{i > 0 && ' · '}<a class="lnk" href={s.url} rel="nofollow noopener">{s.name}</a> ({c.compare.checked} {s.checked})</Fragment>)}</Fragment>}</p>
+</div>
+</section>
+
+<section class="sec" id="terms" aria-labelledby="tm-h">
+<div class="wrap">
+<div class="terms">
+<div class="terms-l">
+<p class="eyebrow"><span class="n">10</span>{c.terms.eyebrow}</p>
+<h2 class="h2" id="tm-h">{c.terms.h2}</h2>
+<p class="lead">{c.terms.lead}</p>
+</div>
+<ol>{c.terms.items.map((x) => <li><span class="ck"><Ic d={I.check} /></span>{x}</li>)}</ol>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="about" aria-labelledby="ab-h">
+<div class="wrap">
+<div class="about">
+<div class="about-t">
+<p class="eyebrow"><span class="n">11</span>{c.about.eyebrow}</p>
+<h2 class="h2" id="ab-h">{c.about.h2}</h2>
+<p class="lead">{c.about.lead}</p>
+<ul class="about-f">
+<li><Ic d={I.pin} />{c.about.facts[0]}</li>
+<li><Ic d={I.chat} />{c.about.facts[1]}</li>
+<li><Ic d={I.cal} />{c.about.facts[2]}</li>
+</ul>
+</div>
+<div class="about-c">
+{B.photo ? (
+  <figure class="about-ph"><img src={B.photo} alt={c.about.photoAlt} width="880" height="1100" loading="lazy" decoding="async"></figure>
+) : (
+  <div class="cards" aria-hidden="true">
+  <span class="bc-back"></span>
+  <div class="bcard">
+  <div class="bc-top"><p class="bc-n">{B.firstName}</p><svg class="mk" viewBox="0 0 30 30"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg></div>
+  <div class="bc-r"><p><b>{B.name}</b><br>{c.about.cardPlace}<br>{c.about.cardLangs}</p><p>{c.about.cardReply}<br><b>{c.about.cardHours}</b></p></div>
+  </div>
+  </div>
+)}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">12</span>{c.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{c.faq.h2}</h2>
+<p class="lead">{c.faq.lead}</p>
+<a class="go lnk" href="#contact">{c.faq.ask}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{c.faq.items.map((f) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec on-accent" id="contact" aria-labelledby="ct-h">
+<div class="wrap">
+<div class="ct">
+<div class="ct-l">
+<p class="eyebrow"><span class="n">13</span>{c.contact.eyebrow}</p>
+<h2 class="h2" id="ct-h">{c.contact.h2}</h2>
+<p class="lead">{c.contact.lead}</p>
+<ul class="ch">
+{channels.map((ch) => <li><a href={ch.href} rel="noopener" data-ev={ch.ev}><Ic d={ch.icon} />{ch.text}<Ic d={I.arrow} class="ar3" /></a></li>)}
+<li><span class="row2"><Ic d={I.clock} />{c.contact.reply}</span></li>
+</ul>
+</div>
+<div class="ct-f">
+<div class="card-f">
+<form action="/api/lead" method="post" novalidate data-form="full">
+<div class="banner" role="status" hidden data-banner><span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span><p><b data-banner-title></b>{c.contact.bannerP}</p></div>
+<div class="s1" data-s1>
+<div class="qf-head"><p class="qf-title">{c.contact.title}</p><p class="qf-tag">{c.contact.tag}</p></div>
+<p class="plan-chip" hidden data-chip><i></i><span></span></p>
+<fieldset class="tiles lt"><legend class="grp-l">{c.contact.legend}</legend>
+{c.needs.map((o) => (
+  <label class="tile"><input type="radio" name="need" value={o.key} checked={o.key === 'checkup'}><span class="tile-in"><span class="tile-ic"><Ic d={NEED_ICONS[o.key]} /></span><span class="tile-t">{o.label}</span><span class="tile-ck" aria-hidden="true"><Ic d={I.check} /></span></span></label>
+))}
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="ferr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="ferr" maxlength="120"></label>
+</div>
+</div>
+<details class="s2d" data-s2>
+<summary class="disc"><Ic d={I.plus} />{c.contact.disc} <span class="opt">{c.contact.opt}</span></summary>
+<div class="s2">
+<div class="fields">
+<label class="fld"><span>{c.contact.business}</span><input name="business" autocomplete="organization" maxlength="120"></label>
+<label class="fld"><span>{c.contact.town}</span><input name="town" autocomplete="address-level2" maxlength="80"></label>
+<label class="fld"><span>{c.contact.site} <span class="opt">{c.contact.siteOpt}</span></span><input name="site" inputmode="url" autocomplete="url" maxlength="200"></label>
+<label class="fld"><span>{c.contact.heard}</span><select name="heard">{c.contact.heardOpts.map((o, i) => <option value={i === 0 ? '' : o}>{o}</option>)}</select></label>
+</div>
+<fieldset class="checks-f" style="border:0;margin:0;padding:0;min-width:0"><legend class="grp">{c.contact.plansLbl}</legend><div class="checks">{PLAN_IDS.map((id) => <label class="chk"><input type="checkbox" name="plans" value={id}><span><i class="box" aria-hidden="true"><Ic d={I.check} /></i>{planLabel(id)}</span></label>)}</div></fieldset>
+<fieldset class="checks-f" style="border:0;margin:0;padding:0;min-width:0"><legend class="grp">{c.contact.addonsLbl}</legend><div class="checks">{ADDON_IDS.map((id) => <label class="chk"><input type="checkbox" name="addons" value={id}><span><i class="box" aria-hidden="true"><Ic d={I.check} /></i>{c.addons.items[id].n}</span></label>)}</div></fieldset>
+<label class="fld"><span>{c.contact.message}</span><textarea name="message" maxlength="2000"></textarea></label>
+</div>
+</details>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="contact"><input type="hidden" name="step" value="full"><input type="hidden" name="id" value=""><input type="hidden" name="ts" value=""><input type="hidden" name="mode" value="with">
+<p class="err" id="ferr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<div class="qf-foot">
+<button class="btn btn-primary" type="submit"><span data-btn-label>{c.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+</div>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="full">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.contact.ok2P}</p>
+<p data-ok-email hidden>{c.form.okEmail}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{c.footer.desc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{isPl && B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#quick">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={B.pages.pricing[lang]}>{isPl ? 'Cennik' : 'Pricing'}</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.home[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span lang="en">{B.name} is a trading name of {B.fullName}.</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.photo}: <a class="lnk" href="https://commons.wikimedia.org/wiki/File:Electrician_-_Flickr_-_garryknight.jpg" rel="noopener">Garry Knight</a>, <a class="lnk" href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, {c.footer.cropped}</p>
+<p>{c.footer.updated}: {updated}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#quick">{c.getInTouch}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script>
+import { init } from '../scripts/site';
+init();
+</script>

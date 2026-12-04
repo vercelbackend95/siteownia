@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS } from '../data/business';
+---
+<Base lang="en" title={`Page not found | ${BUSINESS.name}`} description="This page doesn't exist." path="/404/">
+  <main class="doc" id="main">
+    <div class="wrap">
+      <h1>This page doesn't exist</h1>
+      <p lang="pl">Ta strona nie istnieje.</p>
+      <p style="margin-top:28px"><a class="lnk" href={BUSINESS.pages.home.en}>Go to the homepage</a> · <a class="lnk" href={BUSINESS.pages.home.pl} lang="pl" hreflang="pl">Strona główna po polsku</a></p>
+    </div>
+  </main>
+</Base>

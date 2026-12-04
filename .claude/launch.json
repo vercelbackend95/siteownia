@@ -4,8 +4,42 @@
     {
       "name": "siteownia-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "strona", "run", "dev", "--", "--port", "4321"],
+      "runtimeArgs": [
+        "--prefix",
+        "strona",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4321"
+      ],
       "port": 4321
+    },
+    {
+      "name": "siteownia-dev-4410",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "strona",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4410"
+      ],
+      "port": 4410
+    },
+    {
+      "name": "siteownia-built",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4420",
+        "--directory",
+        "strona/dist/client"
+      ],
+      "port": 4420
     }
   ]
 }

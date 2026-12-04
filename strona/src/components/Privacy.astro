@@ -1,0 +1,81 @@
+---
+// Privacy policy (UK GDPR), in English (/en/privacy/) or Polish (/polityka-prywatnosci/). Facts come from
+// business.ts, so the controller's name, email and ICO number appear only once they are filled in.
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const B = BUSINESS;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const home = B.pages.home[lang];
+const updated = new Date().toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const who = B.fullName
+  ? (isPl ? `${B.fullName}, jednoosobowa działalność (sole trader) prowadzona pod nazwą ${B.name}, ${B.locality}, ${B.region}.` : `${B.fullName}, a sole trader trading as ${B.name}, ${B.locality}, ${B.region}.`)
+  : (isPl ? `${B.firstName}, jednoosobowa działalność (sole trader) prowadzona pod nazwą ${B.name}, ${B.locality}, ${B.region}.` : `${B.firstName}, a sole trader trading as ${B.name}, ${B.locality}, ${B.region}.`);
+const reach = B.email
+  ? (isPl ? `Napisz na ${B.email}.` : `Email me at ${B.email}.`)
+  : (isPl ? 'Napisz przez formularz na stronie głównej.' : 'Send me a message through the form on the homepage.');
+---
+<header class="hdr is-solid" style="position:relative">
+<div class="wrap">
+<div class="hdr-in">
+<a class="logo" href={home}><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<nav class="lang" style="margin-left:auto" aria-label={isPl ? 'Język' : 'Language'}><a href={B.pages.privacy.pl} lang="pl" hreflang="pl" aria-current={isPl ? 'page' : undefined}>PL</a><a href={B.pages.privacy.en} lang="en" hreflang="en" aria-current={isPl ? undefined : 'page'}>EN</a></nav>
+</div>
+</div>
+</header>
+<main class="doc" id="main">
+<div class="wrap">
+{isPl ? (
+<Fragment>
+<h1>Polityka prywatności</h1>
+<p class="upd">Ostatnia aktualizacja: {updated}</p>
+<h2>Kto odpowiada za Twoje dane</h2>
+<p>Administratorem danych jest {who} {reach}</p>
+{B.ico && <p>Numer rejestracji w ICO: {B.ico}.</p>}
+<h2>Jakie dane zbieram</h2>
+<ul>
+<li>To, co wpiszesz w formularzu: imię, telefon albo e-mail, a jeśli zechcesz także nazwę firmy i branżę, miasto, adres obecnej strony, skąd o mnie wiesz, wybrane plany i dodatki oraz treść wiadomości.</li>
+<li>Statystyki odwiedzin z Vercel Web Analytics: zbiorcze liczby odsłon, bez plików cookie i bez profilu konkretnej osoby.</li>
+<li>Dane techniczne w logach serwera (np. adres IP), które hosting przechowuje krótko ze względów bezpieczeństwa.</li>
+</ul>
+<h2>Po co i na jakiej podstawie</h2>
+<p>Używam Twoich danych tylko po to, żeby odpowiedzieć na zapytanie i przygotować wycenę albo diagnozę. Podstawą jest podjęcie działań na Twoją prośbę przed zawarciem umowy (art. 6 ust. 1 lit. b UK GDPR), a dla statystyk odwiedzin mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f). Nie wysyłam newslettera i nie sprzedaję danych.</p>
+<h2>Kto ma do nich dostęp</h2>
+<p>Ja oraz dostawcy, z których korzystam, żeby strona i skrzynka zapytań działały: Vercel (hosting strony) i narzędzia, przez które trafiają do mnie zapytania. Część z nich może przetwarzać dane poza UK, na podstawie zabezpieczeń wymaganych przez UK GDPR.</p>
+<h2>Jak długo</h2>
+<p>Zapytania przechowuję 12 miesięcy od ostatniego kontaktu, potem je usuwam. Jeśli zostaniesz klientem, dane z umowy i faktur przechowuję tak długo, jak wymagają tego przepisy podatkowe w UK.</p>
+<h2>Twoje prawa</h2>
+<p>Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie, ograniczenie przetwarzania lub przeniesienie, a także wnieść sprzeciw. {reach} Masz też prawo złożyć skargę do brytyjskiego urzędu ochrony danych: <a class="lnk" href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>
+<h2>Pliki cookie</h2>
+<p>Ta strona nie używa plików cookie do śledzenia ani reklam, więc nie pokazuje banera zgody.</p>
+</Fragment>
+) : (
+<Fragment>
+<h1>Privacy policy</h1>
+<p class="upd">Last updated: {updated}</p>
+<h2>Who looks after your data</h2>
+<p>The data controller is {who} {reach}</p>
+{B.ico && <p>ICO registration number: {B.ico}.</p>}
+<h2>What I collect</h2>
+<ul>
+<li>What you type into the form: your name, your phone number or email and, if you choose, your business and trade, town, current website, how you heard about me, the plans and add-ons you tick and your message.</li>
+<li>Visit statistics from Vercel Web Analytics: page views counted in total, with no cookies and no profile of any one person.</li>
+<li>Technical data in server logs, such as IP addresses, which the hosting keeps for a short time for security.</li>
+</ul>
+<h2>Why, and on what basis</h2>
+<p>I use your details only to reply to your enquiry and prepare a quote or a check-up. The lawful basis is taking steps at your request before a contract (UK GDPR Article 6(1)(b)), and for visit statistics my legitimate interest (Article 6(1)(f)). I don't send newsletters and I never sell data.</p>
+<h2>Who can see it</h2>
+<p>Me, and the providers I use to run the site and receive enquiries: Vercel (hosting) and the tools that deliver enquiries to me. Some of them may process data outside the UK, under the safeguards UK GDPR requires.</p>
+<h2>How long I keep it</h2>
+<p>I keep enquiries for 12 months from our last contact, then delete them. If you become a client, I keep contract and invoice records for as long as UK tax law requires.</p>
+<h2>Your rights</h2>
+<p>You can ask to see your data, correct it, delete it, restrict or object to how it's used, or take a copy with you. {reach} You can also complain to the Information Commissioner's Office: <a class="lnk" href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>
+<h2>Cookies</h2>
+<p>This site uses no tracking or advertising cookies, so there is no consent banner.</p>
+</Fragment>
+)}
+<p style="margin-top:40px"><a class="go lnk" href={home}>{isPl ? 'Wróć na stronę główną' : 'Back to the homepage'}</a> · <a class="lnk" href={B.pages.privacy[other]} lang={other} hreflang={other}>{isPl ? 'English version' : 'Wersja polska'}</a></p>
+</div>
+</main>

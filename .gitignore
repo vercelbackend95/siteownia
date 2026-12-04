@@ -3,3 +3,10 @@ dist/
 .astro/
 .vercel/
 .env*
+
+# headless Chrome profiles from the design checks
+.taste-skill/chrome-*/
+strona/.taste-skill/chrome-*/
+# screenshots from checks
+strona/shots/
+.taste-skill/gate/

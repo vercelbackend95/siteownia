@@ -1,4 +1,12 @@
 ---
-import Page from '../components/Page.astro';
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { CONTENT } from '../data/content';
+import { BUSINESS } from '../data/business';
+import { homeSchema } from '../data/schema';
+
+const c = CONTENT.pl;
 ---
-<Page locale="pl" />
+<Base lang="pl" title={c.meta.title} description={c.meta.description} path={BUSINESS.pages.home.pl} pair={BUSINESS.pages.home} ogImage="/og-pl.jpg" ogLocale={c.meta.ogLocale} moments={['word-highlight']} schema={homeSchema('pl')}>
+  <Home lang="pl" />
+</Base>

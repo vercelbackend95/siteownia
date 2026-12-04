@@ -1,0 +1,70 @@
+// Business facts in one place. An empty field hides its element on the site: never put a made-up or
+// placeholder number, address or surname here. `npm run build` prints every empty field (see emptyFields()).
+
+export const BUSINESS = {
+  name: 'Siteownia Web Design',
+  shortName: 'Siteownia',
+  firstName: 'Bartek',
+  fullName: '',            // [Imię Nazwisko] for "a trading name of …", the Person schema and the privacy policy
+  email: '',               // e.g. on the domain, once it exists
+  phone: '',               // shown in the footer as plain text only, never as a button
+  whatsapp: '',            // full wa.me link, e.g. https://wa.me/447000000000
+  messenger: '',           // full m.me link (shown on the Polish page)
+  calcom: '',              // Cal.com booking link for the 15-minute call
+  ico: '',                 // ICO registration number
+  photo: '',               // path in /public, e.g. /img/bartek.jpg: the about section shows it when set
+  domain: 'siteownia.co.uk',
+  siteUrl: 'https://siteownia.co.uk',
+  // Until D0 (domain and number bought) the site runs on a Vercel preview only, with noindex.
+  indexable: false,
+  locality: 'Bournemouth',
+  region: 'Dorset',
+  country: 'GB',
+  meetIn: ['Bournemouth', 'Christchurch', 'Poole'],
+  areaServed: ['Bournemouth', 'Christchurch', 'Poole', 'Dorset', 'Southampton', 'New Forest', 'United Kingdom'],
+  profiles: {
+    google: '',            // Google Business Profile link
+    facebook: '',
+    linkedin: '',
+    instagram: '',
+  },
+  // The comparison table (brief 5.12, CAP code): a link to each provider's own page and the date it was checked.
+  // Until both are set, the table describes each model in words only, with no numbers and no source line.
+  compareSources: {
+    checkatrade: { url: '', checked: '' },
+    bark: { url: '', checked: '' },
+    yell: { url: '', checked: '' },
+  },
+  // Pages that exist. Add a page here when it is built, and the links follow.
+  pages: {
+    home: { pl: '/', en: '/en/' },
+    pricing: { pl: '/cennik/', en: '/en/pricing/' },
+    privacy: { pl: '/polityka-prywatnosci/', en: '/en/privacy/' },
+  },
+} as const;
+
+export type Lang = 'pl' | 'en';
+
+export const profileLinks = () =>
+  Object.entries(BUSINESS.profiles).filter(([, url]) => !!url).map(([key, url]) => ({ key, url: url as string }));
+
+/** Empty fields that hide something on the site. Fill these before D0. */
+export function emptyFields(): string[] {
+  const out: string[] = [];
+  const check = (key: string, value: unknown) => { if (value === '' || value === undefined || value === null) out.push(key); };
+  for (const key of ['fullName', 'email', 'phone', 'whatsapp', 'messenger', 'calcom', 'ico', 'photo'] as const) check(key, BUSINESS[key]);
+  for (const [key, value] of Object.entries(BUSINESS.profiles)) check('profiles.' + key, value);
+  for (const [key, src] of Object.entries(BUSINESS.compareSources)) { check(`compareSources.${key}.url`, src.url); check(`compareSources.${key}.checked`, src.checked); }
+  return out;
+}
+
+let warned = false;
+/** Prints the empty fields once per build. Called from the layout, which runs at build time. */
+export function warnEmptyFields() {
+  if (warned) return;
+  warned = true;
+  const empty = emptyFields();
+  if (!empty.length) return;
+  console.warn('\n[business.ts] Empty fields, hidden on the site until filled in before D0:\n  - ' + empty.join('\n  - ') + '\n');
+  if (!BUSINESS.indexable) console.warn('[business.ts] indexable is false: every page carries noindex (Vercel preview only).\n');
+}

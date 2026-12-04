@@ -1,0 +1,54 @@
+// llms.txt: a plain summary for AI assistants, generated from pricing.ts and business.ts so it never drifts.
+import type { APIRoute } from 'astro';
+import { BUSINESS } from '../data/business';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro } from '../data/pricing';
+import { CONTENT } from '../data/content';
+
+export const GET: APIRoute = () => {
+  const B = BUSINESS;
+  const c = CONTENT.en;
+  const site = B.siteUrl;
+  const plans = PLAN_IDS.map((id) =>
+    `- ${c.prices.plans[id].name}: ${gbp(planPrice(id, true))}/month with a website (+ ${gbp(PRICES.setup)} setup, ${PRICES.minMonthsWithWebsite}-month minimum), or ${gbp(planPrice(id, false))}/month for an existing site (${PRICES.noticeDaysWithoutWebsite} days' notice). ${c.prices.plans[id].f.join('; ')}.`);
+  const addons = ADDON_IDS.map((id) => `- ${c.addons.items[id].n}: ${gbp(PRICES.addons[id])}${c.addons.items[id].x ? ` (${c.addons.items[id].x})` : ''}`);
+  const contact = [
+    B.email && `- Email: ${B.email}`,
+    B.whatsapp && `- WhatsApp: ${B.whatsapp}`,
+    B.calcom && `- Book a 15-minute call: ${B.calcom}`,
+    `- Enquiry form: ${site}${B.pages.home.en}#contact`,
+  ].filter(Boolean);
+  const text = [
+    `# ${B.name}`,
+    '',
+    `> Websites, Google Business Profiles and enquiry systems for UK tradespeople and small businesses. Run by ${B.firstName}, a web designer in ${B.locality}, ${B.region}, working alone as a sole trader. Help in English or Polish; client websites are in English. From ${gbp(fromMonthly)} a month or ${gbp(PRICES.website)} one-off. Not VAT registered.${isIntro ? ' Current prices are intro prices.' : ''}`,
+    '',
+    '## Pages',
+    `- [Homepage (English)](${site}${B.pages.home.en})`,
+    `- [Strona główna (Polski)](${site}${B.pages.home.pl})`,
+    `- [Pricing: every plan, one-off price and add-on](${site}${B.pages.pricing.en})`,
+    `- [Cennik (Polski)](${site}${B.pages.pricing.pl})`,
+    `- [Privacy policy](${site}${B.pages.privacy.en})`,
+    '',
+    '## Monthly plans',
+    ...plans,
+    `- After ${PRICES.codeAfterPayments} payments the website belongs to the client and the plan drops by ${gbp(PRICES.withWebsiteExtra)} a month.`,
+    '',
+    '## One-off prices',
+    `- Website, one-off: ${gbp(PRICES.website)} (Google Business Profile included)`,
+    `- Google Business Profile only: ${gbp(PRICES.googleListing)}`,
+    '- Moving an existing site from Wix, WordPress or Yell: the price of a new site',
+    '',
+    '## Add-ons',
+    ...addons,
+    '',
+    '## Area',
+    `- In person: ${B.meetIn.join(', ')} (by appointment)`,
+    '- Online: anywhere in the UK',
+    '',
+    '## Contact',
+    ...contact,
+    '- Replies within 24 hours',
+    '',
+  ].join('\n');
+  return new Response(text, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+};

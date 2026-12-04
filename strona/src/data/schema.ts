@@ -1,0 +1,100 @@
+// Structured data for the homepage (brief: ProfessionalService, Offers, WebSite, Person when the full name is set).
+// No AggregateRating, no reviews: there are none yet. Only filled business.ts fields are emitted.
+
+import { BUSINESS, profileLinks, type Lang } from './business';
+import { PRICES, PLAN_IDS, planPrice } from './pricing';
+import { CONTENT } from './content';
+
+export function homeSchema(lang: Lang) {
+  const B = BUSINESS;
+  const c = CONTENT[lang];
+  const site = B.siteUrl;
+  const url = site + B.pages.home[lang];
+
+  const monthly = (price: number) => ({
+    '@type': 'UnitPriceSpecification', price, priceCurrency: 'GBP', unitText: lang === 'pl' ? 'miesięcznie' : 'per month',
+  });
+  const offers = [
+    ...PLAN_IDS.map((id) => ({
+      '@type': 'Offer',
+      name: `${c.prices.plans[id].name} · ${lang === 'pl' ? 'plan ze stroną' : 'plan with a website'}`,
+      price: planPrice(id, true), priceCurrency: 'GBP', priceSpecification: monthly(planPrice(id, true)),
+    })),
+    ...PLAN_IDS.map((id) => ({
+      '@type': 'Offer',
+      name: `${c.prices.plans[id].name} · ${lang === 'pl' ? 'plan bez strony' : 'plan without a website'}`,
+      price: planPrice(id, false), priceCurrency: 'GBP', priceSpecification: monthly(planPrice(id, false)),
+    })),
+    { '@type': 'Offer', name: c.prices.once[0].s, price: PRICES.website, priceCurrency: 'GBP' },
+    { '@type': 'Offer', name: c.prices.once[1].s, price: PRICES.googleListing, priceCurrency: 'GBP' },
+  ];
+
+  const business: Record<string, unknown> = {
+    '@type': 'ProfessionalService',
+    '@id': site + '/#business',
+    name: B.name,
+    url,
+    description: c.meta.description,
+    address: { '@type': 'PostalAddress', addressLocality: B.locality, addressRegion: B.region, addressCountry: B.country },
+    areaServed: B.areaServed.map((name) => ({ '@type': name === 'United Kingdom' ? 'Country' : 'Place', name })),
+    priceRange: `£${PRICES.plans.start}–£${PRICES.website}`,
+    knowsLanguage: ['en-GB', 'pl'],
+    makesOffer: offers,
+  };
+  if (B.email) business.email = B.email;
+  if (B.phone) business.telephone = B.phone;
+  const sameAs = profileLinks().map((p) => p.url);
+  if (sameAs.length) business.sameAs = sameAs;
+  if (B.fullName) business.founder = { '@id': site + '/#person' };
+
+  const graph: Record<string, unknown>[] = [
+    business,
+    { '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: B.name, inLanguage: ['pl-GB', 'en-GB'], publisher: { '@id': site + '/#business' } },
+  ];
+  if (B.fullName) {
+    graph.push({ '@type': 'Person', '@id': site + '/#person', name: B.fullName, jobTitle: 'Web designer', worksFor: { '@id': site + '/#business' }, knowsLanguage: ['pl', 'en-GB'] });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** The pricing page: the business (by @id), one Service per plan with its two Offers, the one-off Offers and a BreadcrumbList. */
+export function pricingSchema(lang: Lang, title: string, crumbs: { home: string; here: string }) {
+  const B = BUSINESS;
+  const c = CONTENT[lang];
+  const site = B.siteUrl;
+  const url = site + B.pages.pricing[lang];
+  const per = lang === 'pl' ? 'miesięcznie' : 'per month';
+  const offer = (name: string, price: number, monthly: boolean) => ({
+    '@type': 'Offer', name, price, priceCurrency: 'GBP', url,
+    ...(monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'GBP', unitText: per } } : {}),
+  });
+  const services = PLAN_IDS.map((id) => ({
+    '@type': 'Service',
+    name: `${B.shortName} ${c.prices.plans[id].name}`,
+    description: c.prices.plans[id].f.join('; '),
+    provider: { '@id': site + '/#business' },
+    areaServed: { '@type': 'Country', name: 'United Kingdom' },
+    offers: [
+      offer(`${c.prices.plans[id].name} · ${lang === 'pl' ? 'plan ze stroną' : 'plan with a website'}`, planPrice(id, true), true),
+      offer(`${c.prices.plans[id].name} · ${lang === 'pl' ? 'plan bez strony' : 'plan without a website'}`, planPrice(id, false), true),
+    ],
+  }));
+  const once = {
+    '@type': 'Service',
+    name: c.prices.once[0].s,
+    provider: { '@id': site + '/#business' },
+    offers: [offer(c.prices.once[0].s, PRICES.website, false), offer(c.prices.once[1].s, PRICES.googleListing, false)],
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: title, inLanguage: lang === 'pl' ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: crumbs.home, item: site + B.pages.home[lang] },
+        { '@type': 'ListItem', position: 2, name: crumbs.here, item: url },
+      ] },
+      ...services,
+      once,
+    ],
+  };
+}
