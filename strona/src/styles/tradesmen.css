@@ -239,6 +239,38 @@
 .tm-fine{margin-top:22px;font-size:13.5px;color:var(--ink2);max-width:90ch}
 #plans .go{margin-top:8px}
 
+/* Break-even sum */
+.tm-calc{margin-top:clamp(28px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.tm-calc-l{display:flex;flex-direction:column;gap:26px;padding:clamp(24px,3vw,40px)}
+.tm-calc-h{font-size:clamp(1.4rem,2.2vw,2rem);font-weight:720;letter-spacing:-.03em;line-height:1.1;max-width:20ch}
+.tm-calc-in{display:grid;grid-template-columns:1fr auto;gap:14px 12px;align-items:baseline}
+.tm-calc-lb{font-size:15px;color:var(--ink2);font-weight:560}
+.tm-calc-v{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:760;letter-spacing:-.04em}
+.tm-calc-in input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--p),var(--paper2) var(--p));cursor:pointer;margin:6px 0}
+.tm-calc-in input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink),0 6px 14px -6px rgba(0,0,0,.5);transition:transform .2s var(--ease)}
+.tm-calc-in input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.tm-calc-in input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.tm-calc-in input:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.tm-seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--paper2);align-self:flex-start}
+.tm-seg button{border:0;background:none;font:inherit;font-size:14.5px;font-weight:620;padding:9px 16px;border-radius:10px;color:var(--ink2);cursor:pointer;transition:background-color .25s,color .25s}
+.tm-seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tm-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tm-calc-r{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,40px);background:var(--ink);color:var(--on-dark)}
+.tm-calc-n{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tm-calc-n b{font-size:clamp(4.4rem,8vw,6.4rem);font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--accent)}
+.tm-calc-n span{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:640}
+.tm-calc-e{font-size:12.5px;color:var(--on-dark2);letter-spacing:.02em}
+.tm-calc-y{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:16px;margin-top:auto;border-top:1px solid var(--rule-dark)}
+.tm-calc-y p:first-child{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.tm-calc-y .mono{font-size:11px;color:var(--on-dark2)}
+.tm-calc-yv{font-size:1.5rem;font-weight:740;letter-spacing:-.03em}
+.tm-calc-note{font-size:13px;color:var(--on-dark2)}
+
+/* Reveals (only when the script runs and motion is allowed) */
+.tm-rv [data-rv]{transition:opacity .9s var(--expo),transform 1.1s var(--expo)}
+.tm-rv [data-rv]:not(.is-in){opacity:0;transform:translateY(36px)}
+.tm-ph{transition:transform .6s var(--expo)}
+
 /* ---------- How it works (ink): steps on a line ---------- */
 .tm-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
 .tm-steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--rule-dark)}
@@ -249,18 +281,8 @@
 .tm-steps h3{font-size:1.25rem;font-weight:680;letter-spacing:-.014em}
 .tm-steps p{color:var(--on-dark2);font-size:15.5px}
 
-/* ---------- Contact (ink, white form card) ---------- */
-.tm-ct{border-top:1px solid var(--rule-dark)}
-.tm-ct+.ft,main:has(.tm-ct)+.ft{border-top:1px solid var(--rule-dark)}
-.tm-ct .ct-l .lead{color:var(--on-dark2)}
+/* ---------- Contact: shared .ct-dark in site.css ---------- */
 .tm-ct-h{font-size:clamp(2.4rem,4.4vw,4rem)}
-.tm-ct .ch{border-top-color:var(--on-dark)}
-.tm-ct .ch li{border-bottom-color:var(--rule-dark)}
-.tm-ct .ch .ic{color:var(--accent)}
-.tm-ct .ch a{color:var(--on-dark)}
-.tm-ct .card-f{color:var(--ink)}
-.tm-ct .card-f .btn-primary{--b-bg:var(--accent);--b-fg:var(--ink);--b-fill:var(--ink)}
-.so .tm-ct .card-f :focus-visible{outline-color:var(--ink)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){
@@ -270,7 +292,7 @@
 .tm-plan.is-rec{transform:none}
 .tm-get{grid-template-columns:1fr 1fr}
 .tm-get li:last-child{grid-column:1/-1}
-.tm-flow-g,.tm-pg{grid-template-columns:1fr}
+.tm-flow-g,.tm-pg,.tm-calc{grid-template-columns:1fr}
 .tm-br{position:relative;top:0}
 }
 @media (max-width:700px){

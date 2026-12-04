@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import TradePage from '../../components/TradePage.astro';
+import { ELECTRICIANS } from '../../data/trades';
+import { BUSINESS } from '../../data/business';
+import { tradeSchema } from '../../data/trades-schema';
+
+const d = ELECTRICIANS;
+---
+<Base lang="en" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.electricians.en} ogImage="/og-en.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'electricians', { name: 'Websites for electricians', type: 'Electrician website design with Google Business Profile setup', audience: 'Electricians and electrical contractors' })}>
+  <TradePage d={d} page="electricians" source="electricians" />
+</Base>

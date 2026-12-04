@@ -619,6 +619,18 @@ a.ex{text-decoration:none;transition:transform .35s var(--ease)}
 /* Contact on hi-vis */
 .on-accent{background:var(--accent);color:var(--ink)}
 .on-accent .btn-primary{--b-fill:var(--paper)}
+/* Contact sections sit on ink with a white form card (lime as a full background was too loud, Bartek 4.12) */
+.ct-dark{border-top:1px solid var(--rule-dark)}
+.so .ct-dark .lead{color:var(--on-dark2)}
+.so .ct-dark .wa{color:var(--on-dark)}
+.ct-dark .ch{border-top-color:var(--on-dark)}
+.ct-dark .ch li{border-bottom-color:var(--rule-dark)}
+.ct-dark .ch .ic{color:var(--accent)}
+.ct-dark .ch a{color:var(--on-dark)}
+.ct-dark .card-f{color:var(--ink)}
+.so .ct-dark .card-f .btn-primary{--b-bg:var(--accent);--b-fg:var(--ink);--b-fill:var(--ink)}
+.so .ct-dark .card-f :focus-visible{outline-color:var(--ink)}
+main:has(.ct-dark:last-child)+.ft{border-top:1px solid var(--rule-dark)}
 .ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;align-items:start}
 .ct-l{grid-column:1/span 5;display:flex;flex-direction:column;gap:28px}
 .ct-l .lead{color:var(--ink)}

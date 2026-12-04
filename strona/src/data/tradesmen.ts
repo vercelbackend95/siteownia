@@ -173,6 +173,20 @@ export const TM = {
       { t: 'Friday', h: 'A review, asked for you', p: 'After the job a polite review request goes out by itself, so your Google rating keeps growing.', k: 'review', a: 'Leave a review', b: 'Came the same week and sorted it fast.' },
     ],
   },
+  // Break-even sum under the plans: the first year (setup + 12 monthly payments, from pricing.ts) divided by the profit
+  // the visitor types in. Plain arithmetic, labelled as such, never a promise of results.
+  calc: {
+    h3: 'How many jobs pay for the first year?',
+    label: 'Your average profit per job',
+    plan: 'Plan',
+    year: 'First year on',
+    yearNote: 'setup fee + 12 monthly payments',
+    jobs: ['job a year', 'jobs a year'] as string[],
+    every: 'about one every',
+    months: ['month', 'months'] as string[],
+    note: 'Simple arithmetic with your own number, not a promise of work.',
+    value: 150,
+  },
   pagesUi: { browser: 'yourbusiness.co.uk', label: 'Page preview' },
 
   // Footer links by page key, in order; the other trade pages go in before 'about'. Pages missing in a language are skipped.
@@ -183,6 +197,7 @@ export const TM = {
   tradeLinks: {
     tradesmen: 'Web design for tradesmen',
     plumbers: 'Websites for plumbers',
+    electricians: 'Websites for electricians',
     construction: 'Construction website design',
   } as TradeLinks,
   footerDesc: 'Websites, Google Business Profiles and enquiry systems for UK trades and small businesses.',

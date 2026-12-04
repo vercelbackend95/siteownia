@@ -188,6 +188,18 @@ export const FACHOWCY: TradeCopy = {
       { t: 'Piątek', h: 'Prośba o opinię wychodzi sama', p: 'Po zleceniu klient dostaje uprzejmą prośbę o opinię, więc Twoja ocena w Google rośnie.', k: 'review', a: 'Leave a review', b: 'Came the same week and sorted it fast.' },
     ],
   },
+  calc: {
+    h3: 'Ile zleceń pokrywa pierwszy rok?',
+    label: 'Twój średni zysk z jednego zlecenia',
+    plan: 'Plan',
+    year: 'Pierwszy rok w planie',
+    yearNote: 'opłata startowa + 12 opłat miesięcznych',
+    jobs: ['zlecenie w roku', 'zlecenia w roku', 'zleceń w roku'] as string[],
+    every: 'mniej więcej jedno co',
+    months: ['miesiąc', 'miesiące', 'miesięcy'] as string[],
+    note: 'Prosty rachunek z Twoją liczbą, nie obietnica zleceń.',
+    value: 150,
+  },
   pagesUi: { browser: 'twojafirma.co.uk', label: 'Podgląd podstrony' },
 
   links: {
@@ -354,6 +366,7 @@ export const BUDOWLANKA: TradeCopy = {
     s: [{ ic: 'bricks', t: 'Extensions' }, { ic: 'roof', t: 'Lofts' }, { ic: 'wrench', t: 'Renovations' }],
     toastV: 'Wycena rozbudowy · Christchurch',
   },
+  calc: { ...FACHOWCY.calc, value: 1500 },
   strip: ['Rozbudowy', 'Poddasza', 'Remonty', 'Nowe domy', 'Prace ziemne', 'Dachy', 'Kuchnie'],
   flow: {
     ...FACHOWCY.flow,

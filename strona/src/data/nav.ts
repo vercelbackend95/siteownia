@@ -23,6 +23,7 @@ const SERVICES: [PageKey, Label][] = [
 const TRADES: [PageKey, Label][] = [
   ['tradesmen', { en: { t: 'Tradesmen', d: 'Web design for trades' } }],
   ['plumbers', { en: { t: 'Plumbers', d: 'Websites for plumbers' } }],
+  ['electricians', { en: { t: 'Electricians', d: 'Websites for electricians' } }],
   ['construction', { en: { t: 'Construction', d: 'Builders and construction firms' } }],
   ['tradesmenPl', { pl: { t: 'Fachowcy', d: 'Elektrycy, dekarze, malarze i złote rączki' } }],
   ['plumbersPl', { pl: { t: 'Hydraulicy', d: 'Awarie, bojlery i łazienki na pierwszym ekranie' } }],

@@ -1,6 +1,7 @@
 // Words for the per-trade English pages, in the same shape as tradesmen.ts (TradeCopy), rendered by TradePage.astro.
 // /en/website-for-plumbers/: "website for plumbers" 390 + "plumbing website design" 260 (strategia/03).
 // /en/construction-website-design/: "web design for construction companies" 390, "construction website design" 390 + 210.
+// /en/website-for-electricians/: "website for electricians" 210 + "electrician website design" 170 (strategia/03).
 // Prices from pricing.ts, never typed. First person singular. No in-person meetings. Market numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import { TM, type TradeCopy } from './tradesmen';
@@ -163,6 +164,7 @@ export const CONSTRUCTION: TradeCopy = {
     s: [{ ic: 'bricks', t: 'Extensions' }, { ic: 'roof', t: 'Lofts' }, { ic: 'wrench', t: 'Renovations' }],
     toastV: 'Rear extension quote · Christchurch',
   },
+  calc: { ...TM.calc, value: 1500 },
   strip: ['Extensions', 'Loft conversions', 'Renovations', 'New builds', 'Groundwork', 'Roofing', 'Kitchens'],
   flow: {
     ...TM.flow,
@@ -177,4 +179,84 @@ export const CONSTRUCTION: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. builder, Southampton' },
+};
+
+export const ELECTRICIANS: TradeCopy = {
+  ...TM,
+  meta: {
+    title: `Websites for Electricians, from ${P.from}/month | Siteownia`,
+    description: `Electrician website design for UK electricians: a fast site for phones, your Google Business Profile and a form that catches enquiries while you're on a job. ${P.website} one-off or from ${P.from} a month.`,
+    ogLocale: 'en_GB',
+  },
+  crumbs: { home: 'Home', here: 'Websites for electricians' },
+  hero: {
+    ...TM.hero,
+    pre: 'Electrician website design · UK',
+    h1: ['Websites', 'for', 'electricians'],
+    mark: 2,
+    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for electricians across the UK, set up the Google Business Profile behind “electrician near me” searches, and make sure an enquiry still reaches you when you're in a loft. ${P.website} one-off or from ${P.from} a month.`,
+    stat: {
+      n: '38%',
+      t: 'of electricians on Google Maps have no working website',
+      rows: [{ k: 'Electricians', v: '38%' }, { k: 'All trades', v: '35%' }],
+      ...CENSUS,
+    },
+  },
+  leads: {
+    ...TM.leads,
+    before: 'Most people ring two or three electricians and book whoever gets back first.',
+    strong: 'A site and Google profile that answer for you',
+    after: 'keep the job yours while you finish the one you are on.',
+  },
+  get: {
+    ...TM.get,
+    h2: 'An electrician website that brings in calls and enquiries',
+    items: [
+      { k: 'site', h: 'Your work and registrations up front', p: 'Fault finding, rewires, EICRs and EV chargers on the first screen, with the areas you cover and the schemes you belong to. Fast on a phone.' },
+      { k: 'google', h: 'Found for “electrician near me”', p: 'Your Google Business Profile set up and verified, with the right categories, services and service area, plus a review link and QR code.' },
+      { k: 'enq', h: 'Enquiries with a photo of the fuse board', p: 'A form that replies for you and asks for a photo, so you can price before you call. On the Growth plan, every caller you miss gets a text with a link.' },
+    ],
+  },
+  trades: {
+    eyebrow: 'Pages',
+    h2: 'A page for every kind of job you want more of',
+    lead: 'People search for the job, not for “electrician”. Each service gets its own page, so Google can match you to the search.',
+    items: [
+      { k: 'eicr', ic: 'check', h: 'EICRs for landlords', p: 'Landlords in England need a report at least every five years. A page for them, with what you check and how fast you send it.' },
+      { k: 'evChargers', ic: 'bolt', h: 'EV chargers', p: 'Home charger installs, with the makes you fit, what a survey covers and a form that asks about the driveway and fuse board.' },
+      { k: 'rewires', ic: 'wrench', h: 'Rewires and consumer units', p: 'Finished jobs with photos, how long a rewire takes and what it means for the people living there.' },
+      { k: 'areas', ic: 'pin', h: 'Towns you cover', p: 'The towns you work in, written for people there, not copied page after page.' },
+    ],
+  },
+  faq: {
+    ...TM.faq,
+    h2: 'Questions electricians ask me',
+    items: [
+      { q: 'How much does a website for an electrician cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'Can you show my NICEIC or NAPIT registration?', a: "Yes. The scheme you belong to goes on the site with a link to check you on its register. I only add registrations and qualifications you actually hold." },
+      { q: 'Do I need separate pages for EICRs and EV chargers?', a: 'If you want more of that work, yes. A landlord looking for an EICR and a driver looking for a charger search differently, and one page for each lets Google match you to both.' },
+      { q: 'I miss calls when I am on a job. What happens to them?', a: "Your site takes enquiries in writing and replies straight away, so people don't move on to the next electrician. On the Growth plan, every call you miss gets a text with a link to tell you what they need." },
+      { q: 'How quickly will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
+    ],
+  },
+  mock: {
+    ...TM.mock,
+    ic: 'bolt',
+    h: 'Electrician in Southampton, EICRs this week',
+    p: 'Fault finding, rewires and EV chargers. Free quotes within a day.',
+    s: [{ ic: 'check', t: 'EICRs' }, { ic: 'bolt', t: 'EV chargers' }, { ic: 'wrench', t: 'Rewires' }],
+    area: 'Covering Southampton & Eastleigh',
+    toastV: 'EICR for a rental · Southampton',
+  },
+  strip: ['Fault finding', 'Rewires', 'Consumer units', 'EICRs for landlords', 'EV chargers', 'Lighting', 'Smoke alarms', 'Outdoor sockets'],
+  flow: {
+    ...TM.flow,
+    steps: [
+      { t: '09:10', h: "A call you can't take", p: "You're in a loft running cable. The customer's sockets keep tripping and they want someone this week.", k: 'call', a: 'Missed call', b: '07700 900789' },
+      { t: '09:11', h: 'They get a text straight away', p: 'A text with a link goes out on its own, so they describe the problem instead of ringing the next electrician.', k: 'sms', a: "Sorry I missed your call. Tell me what's tripping here and I'll call you back between jobs.", b: 'Describe the problem' },
+      { t: '09:24', h: 'The enquiry lands with a photo', p: 'What happens, the address and a photo of the fuse board arrive in one inbox and on your phone.', k: 'enq', a: 'New enquiry', b: 'RCD trips when the kettle goes on. Photo of the fuse board attached.' },
+      { t: 'Friday', h: 'A review, asked for you', p: 'After the job a polite review request goes out by itself, so your Google rating keeps growing.', k: 'review', a: 'Leave a review', b: 'Found the fault in twenty minutes and explained everything.' },
+    ],
+  },
+  contact: { ...TM.contact, tradePh: 'e.g. electrician, Southampton' },
 };

@@ -39,6 +39,20 @@ const M = TM.mock;
 const F = TM.flow;
 const pageSlug = (k: string) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const stars = [0, 1, 2, 3, 4];
+// Break-even sum (#plans): first year = setup + 12 monthly payments with a website; rendered here, updated by the script.
+const C = TM.calc;
+const plural = (n: number, f: string[]) => {
+  if (f.length < 3) return n === 1 ? f[0] : f[1];
+  const t = n % 10, h = n % 100;
+  return n === 1 ? f[0] : t >= 2 && t <= 4 && (h < 12 || h > 14) ? f[1] : f[2];
+};
+const yearCost = (id: (typeof PLAN_IDS)[number]) => PRICES.setup + 12 * planPrice(id, true);
+const calcMax = C.value >= 1000 ? 15000 : 1500;
+const calcMin = C.value >= 1000 ? 250 : 25;
+const calcStep = C.value >= 1000 ? 250 : 5;
+const jobs0 = Math.ceil(yearCost('growth') / C.value);
+const every0 = Math.max(1, Math.round(12 / jobs0));
+const calcData = JSON.stringify({ setup: PRICES.setup, plans: Object.fromEntries(PLAN_IDS.map((id) => [id, planPrice(id, true)])), names: Object.fromEntries(PLAN_IDS.map((id) => [id, c.prices.plans[id].name])), jobs: C.jobs, months: C.months, every: C.every });
 
 const t = {
   errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
@@ -124,8 +138,8 @@ const siteLinks = [
 <p class="eyebrow"><span class="n">01</span>{TM.leads.eyebrow}</p>
 </div>
 <h2 class="big mo-wh__text tm-big" id="own-h">{TM.leads.before} <strong>{TM.leads.strong}</strong> {TM.leads.after}</h2>
-<ol class="tm-promise">{TM.leads.items.map((x, i) => <li><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
-<div class="tm-cmp">
+<ol class="tm-promise" data-rv>{TM.leads.items.map((x, i) => <li><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
+<div class="tm-cmp" data-rv>
 <h3 class="tm-cmp-h">{TM.compare.h3}</h3>
 <table>
 <thead><tr><td></td>{TM.compare.cols.map((col, i) => <th scope="col" class:list={{ me: i === 1 }}>{col}</th>)}</tr></thead>
@@ -137,12 +151,12 @@ const siteLinks = [
 
 <section class="sec tm-flow" id="flow" aria-labelledby="fl-h" data-tm-flow>
 <div class="wrap">
-<div class="sec-head">
+<div class="sec-head" data-rv>
 <p class="eyebrow"><span class="n">02</span>{F.eyebrow}</p>
 <h2 class="h2" id="fl-h">{F.h2}</h2>
 <p class="lead">{F.lead}</p>
 </div>
-<div class="tm-flow-g">
+<div class="tm-flow-g" data-rv>
 <div class="tm-fl-steps" role="tablist" aria-label={F.eyebrow}>
 {F.steps.map((st, i) => (
   <button type="button" role="tab" id={`fl-t${i}`} aria-controls={`fl-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class:list={['tm-fl-b', { 'is-on': i === 0 }]} data-i={i}>
@@ -177,12 +191,12 @@ const siteLinks = [
 
 <section class="sec tm-getsec" id="get" aria-labelledby="get-h">
 <div class="wrap">
-<div class="sec-head">
+<div class="sec-head" data-rv>
 <p class="eyebrow"><span class="n">03</span>{TM.get.eyebrow}</p>
 <h2 class="h2" id="get-h">{TM.get.h2}</h2>
 <p class="lead">{TM.get.lead}</p>
 </div>
-<ul class="tm-get">
+<ul class="tm-get" data-rv>
 {TM.get.items.map((it, i) => (
   <li class:list={['tm-card', 'v-' + it.k]}>
   <div class="tm-vis" aria-hidden="true">
@@ -201,12 +215,12 @@ const siteLinks = [
 
 <section class="sec tight tm-pages" id="trades" aria-labelledby="tr-h" data-tm-pages>
 <div class="wrap">
-<div class="sec-head">
+<div class="sec-head" data-rv>
 <p class="eyebrow"><span class="n">04</span>{TM.trades.eyebrow}</p>
 <h2 class="h2" id="tr-h">{TM.trades.h2}</h2>
 <p class="lead">{TM.trades.lead}</p>
 </div>
-<div class="tm-pg">
+<div class="tm-pg" data-rv>
 <ul class="tm-trades">
 {TM.trades.items.map((it, i) => (
   <li class:list={['tm-tr', { 'is-on': i === 0 }]} data-i={i} tabindex="0">
@@ -237,12 +251,12 @@ const siteLinks = [
 
 <section class="sec" id="plans" aria-labelledby="pl-h">
 <div class="wrap">
-<div class="sec-head">
+<div class="sec-head" data-rv>
 <p class="eyebrow"><span class="n">05</span>{TM.plans.eyebrow}</p>
 <h2 class="h2" id="pl-h">{TM.plans.h2}</h2>
 <p class="lead">{TM.plans.lead}</p>
 </div>
-<div class="tm-plans">
+<div class="tm-plans" data-rv>
 {PLAN_IDS.map((id) => (
   <article class:list={['tm-plan', { 'is-rec': id === 'growth' }]}>
   <p class="tm-plan-top"><span class="tm-plan-n">{c.prices.plans[id].name}</span>{id === 'growth' && <span class="mono tm-rec">{TM.plans.rec}</span>}</p>
@@ -257,6 +271,20 @@ const siteLinks = [
 <p class="tm-q">{TM.plans.once.p}</p>
 </article>
 </div>
+<div class="tm-calc" data-rv data-tm-calc data-calc={calcData}>
+<div class="tm-calc-l">
+<h3 class="tm-calc-h">{C.h3}</h3>
+<label class="tm-calc-in"><span class="tm-calc-lb">{C.label}</span><output class="tm-calc-v" data-calc-v>{gbp(C.value)}</output>
+<input type="range" min={calcMin} max={calcMax} step={calcStep} value={C.value} data-calc-r style={`--p: ${((C.value - calcMin) / (calcMax - calcMin)) * 100}%`}></label>
+<div class="tm-seg" role="group" aria-label={C.plan}>{PLAN_IDS.map((id) => <button type="button" aria-pressed={id === 'growth' ? 'true' : 'false'} data-plan={id}>{c.prices.plans[id].name}</button>)}</div>
+</div>
+<div class="tm-calc-r" aria-live="polite">
+<p class="tm-calc-n"><b data-calc-n>{jobs0}</b><span data-calc-u>{plural(jobs0, C.jobs)}</span></p>
+<p class="tm-calc-e mono" data-calc-e hidden={jobs0 > 12 || jobs0 < 2}>{C.every} {every0} {plural(every0, C.months)}</p>
+<div class="tm-calc-y"><p><span>{C.year} <b data-calc-p>{c.prices.plans.growth.name}</b></span><span class="mono">{C.yearNote}</span></p><p class="tm-calc-yv" data-calc-y>{gbp(yearCost('growth'))}</p></div>
+<p class="tm-calc-note">{C.note}</p>
+</div>
+</div>
 <p class="tm-fine">{c.prices.fine}</p>
 <a class="go lnk" href={B.pages.pricing[lang]}>{TM.plans.more}<Ic d={I.arrow} /></a>
 </div>
@@ -264,11 +292,11 @@ const siteLinks = [
 
 <section class="sec dark" id="how" aria-labelledby="how-h">
 <div class="wrap">
-<div class="sec-head">
+<div class="sec-head" data-rv>
 <p class="eyebrow"><span class="n">06</span>{TM.steps.eyebrow}</p>
 <h2 class="h2" id="how-h">{TM.steps.h2}</h2>
 </div>
-<ol class="tm-steps">{TM.steps.items.map((s, i) => <li><span class="tm-st-dot" aria-hidden="true"></span><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+<ol class="tm-steps" data-rv>{TM.steps.items.map((s, i) => <li><span class="tm-st-dot" aria-hidden="true"></span><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
 </div>
 </section>
 
@@ -293,7 +321,7 @@ const siteLinks = [
 </div>
 </section>
 
-<section class="sec dark tm-ct" id="contact" aria-labelledby="ct-h">
+<section class="sec dark ct-dark tm-ct" id="contact" aria-labelledby="ct-h">
 <div class="wrap">
 <div class="ct">
 <div class="ct-l">
@@ -366,68 +394,7 @@ const siteLinks = [
 <script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
 <script>
 import { init } from '../scripts/site';
+import { trades } from '../scripts/trades';
 init();
-
-// Missed-call scenario: tabs that play on their own while in view, pause on hover or focus, and stop for good once
-// a visitor picks a step. Reduced motion: no autoplay, tabs only.
-const flow = document.querySelector<HTMLElement>('[data-tm-flow]');
-if (flow) {
-  const tabs = Array.from(flow.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const panels = Array.from(flow.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEP = 4200;
-  let cur = 0, timer = 0, picked = false, inView = false, paused = false;
-  const show = (n: number, focus = false) => {
-    cur = (n + tabs.length) % tabs.length;
-    tabs.forEach((t, i) => {
-      const on = i === cur;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      t.classList.remove('is-run');
-    });
-    // The phone keeps the earlier messages above the newest one, like a real thread.
-    panels.forEach((p, i) => { p.hidden = i > cur; p.classList.toggle('is-on', i === cur); });
-    if (focus) tabs[cur].focus();
-    plan();
-  };
-  const plan = () => {
-    clearTimeout(timer);
-    if (still || picked || !inView || paused) return;
-    void tabs[cur].offsetWidth;
-    tabs[cur].classList.add('is-run');
-    timer = window.setTimeout(() => show(cur + 1), STEP);
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { picked = true; flow.classList.add('is-picked'); show(i); });
-    t.addEventListener('keydown', (e) => {
-      const k = e.key;
-      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); picked = true; show(cur + 1, true); }
-      if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); picked = true; show(cur - 1, true); }
-    });
-  });
-  flow.addEventListener('pointerenter', () => { paused = true; tabs[cur].classList.remove('is-run'); clearTimeout(timer); });
-  flow.addEventListener('pointerleave', () => { paused = false; plan(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) plan(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(flow);
-  }
-}
-
-// Page preview: hovering, focusing or tapping a page type shows its first screen in the browser frame.
-const pages = document.querySelector<HTMLElement>('[data-tm-pages]');
-if (pages) {
-  const items = Array.from(pages.querySelectorAll<HTMLElement>('.tm-tr'));
-  const views = Array.from(pages.querySelectorAll<HTMLElement>('.tm-br-pg'));
-  const urlEl = pages.querySelector<HTMLElement>('[data-tm-url]');
-  const pick = (i: number) => {
-    items.forEach((el, j) => el.classList.toggle('is-on', j === i));
-    views.forEach((el, j) => el.classList.toggle('is-on', j === i));
-    if (urlEl) urlEl.textContent = views[i]?.dataset.slug ?? '';
-  };
-  items.forEach((el, i) => {
-    el.addEventListener('pointerenter', () => pick(i));
-    el.addEventListener('focus', () => pick(i));
-    el.addEventListener('click', () => pick(i));
-  });
-}
+trades();
 </script>

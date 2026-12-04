@@ -51,6 +51,7 @@ export const BUSINESS = {
     // English only, one search each, no Polish pair.
     tradesmen: { en: '/en/web-design-for-tradesmen/' },
     plumbers: { en: '/en/website-for-plumbers/' },
+    electricians: { en: '/en/website-for-electricians/' },
     construction: { en: '/en/construction-website-design/' },
     // Polish only, written for Polish firms in the UK, not translations of the English trade pages (no hreflang).
     tradesmenPl: { pl: '/strony-dla-fachowcow/' },
