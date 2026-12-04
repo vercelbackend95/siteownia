@@ -1,0 +1,263 @@
+---
+// /o-mnie/ and /en/about/ (a page pair): who runs Siteownia, why, how he works, the name, his story (once written),
+// FAQ and a short form. Words from about.ts, prices from pricing.ts (through about.ts), contact details from
+// business.ts. Kind: service. Moment: word-highlight (#why). Everything else is the shared Siteownia blocks from
+// site.css (hero, kickers, buttons, business card, FAQ, form, footer) plus a few rules in about.css.
+// Without the photo (business.ts `photo` empty) the hero shows the business card, never a grey avatar.
+import '../styles/about.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { AB_COPY } from '../data/about';
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const c = CONTENT[lang];
+const A = AB_COPY[lang];
+const B = BUSINESS;
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const chat = isPl
+  ? (B.messenger ? { href: B.messenger, label: 'Messenger', text: c.contact.messenger, ev: 'messenger_click' } : null)
+  : (B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null);
+
+const howIc: Record<string, string> = {
+  one: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  write: I.chat,
+  lang: I.globe,
+  report: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+};
+const hasStory = A.story.paras.length > 0;
+// Section numbers follow the sections that render.
+let n = 0;
+const next = () => num(++n);
+
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const siteLinks = [
+  { href: home, t: A.crumbs.home },
+  { href: B.pages.pricing[lang], t: A.links.pricing },
+  { href: B.pages.payMonthly[lang], t: A.links.payMonthly },
+  { href: B.pages.gbp[lang], t: A.links.gbp },
+  isPl ? { href: B.pages.webDesign.pl, t: A.links.webDesign } : { href: B.pages.webDesignBournemouth.en, t: A.links.webDesign },
+  { href: privacy, t: c.footer.privacy },
+];
+---
+<SiteHeader lang={lang} page="about" cta={{ href: '#contact', t: A.cta }} />
+
+<main id="main" class="ab">
+
+<section class="hero ab-hero" id="top" data-enter aria-labelledby="ab-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="ab-hero-top">
+<nav class="crumbs" aria-label={A.crumbLabel}><ol><li><a class="draw" href={home}>{A.crumbs.home}</a></li><li aria-current="page">{A.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{A.hero.pre}</p>
+<h1 class="h1" id="ab-h1">{A.hero.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === A.hero.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < A.hero.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{A.hero.answer}</p>
+</div>
+<div class="ab-hero-f">
+<div class="cta-row">
+<a class="btn btn-primary" href="#contact" data-mag><span>{A.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href={B.pages.pricing[lang]} data-mag><span>{A.hero.cta2}</span></a>
+</div>
+</div>
+</div>
+
+<div class="hero-side ab-side">
+{B.photo ? (
+  <figure class="about-ph ab-ph"><img src={B.photo} alt={c.about.photoAlt} width="880" height="1100" decoding="async" fetchpriority="high"></figure>
+) : (
+  <div class="cards ab-card" aria-hidden="true">
+  <span class="bc-back"></span>
+  <div class="bcard">
+  <div class="bc-top"><p class="bc-n">{B.firstName}</p><svg class="mk" viewBox="0 0 30 30"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg></div>
+  <div class="bc-r"><p><b>{B.name}</b><br>{c.about.cardPlace}<br>{c.about.cardLangs}</p><p>{c.about.cardReply}<br><b>{c.about.cardHours}</b></p></div>
+  </div>
+  </div>
+)}
+<ul class="about-f ab-facts">
+<li><Ic d={I.pin} />{A.hero.facts[0]}</li>
+<li><Ic d={I.chat} />{A.hero.facts[1]}</li>
+<li><Ic d={I.globe} />{A.hero.facts[2]}</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="why" aria-labelledby="why-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">{next()}</span>{A.why.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text ab-big" id="why-h">{A.why.before} <strong>{A.why.strong}</strong>{A.why.after && ' ' + A.why.after}</h2>
+<ol class="ab-promise">{A.why.items.map((x, i) => <li><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
+</div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">{next()}</span>{A.how.eyebrow}</p>
+<h2 class="h2" id="how-h">{A.how.h2}</h2>
+<p class="lead">{A.how.lead}</p>
+</div>
+<ul class="ab-how">
+{A.how.items.map((it, i) => (
+  <li class="ab-hc">
+  <span class="ab-hc-top"><span class="ab-hc-i"><Ic d={howIc[it.k]} /></span><span class="mono">{num(i + 1)}</span></span>
+  <h3 class="ab-hc-h">{it.h}</h3>
+  <p>{it.p}</p>
+  </li>
+))}
+</ul>
+</div>
+</section>
+
+<section class="sec tight" id="name" aria-labelledby="name-h">
+<div class="wrap">
+<div class="ab-name">
+<div class="ab-name-t">
+<p class="eyebrow"><span class="n">{next()}</span>{A.name.eyebrow}</p>
+<h2 class="h2" id="name-h">{A.name.h2}</h2>
+<p class="lead">{A.name.lead}</p>
+</div>
+<div class="ab-word" aria-hidden="true">
+<p class="ab-w"><span class="ab-w-a">{A.name.a}</span><span class="ab-w-b">{A.name.b}</span></p>
+<div class="ab-w-k">
+<p class="mono"><i class="a"></i>{A.name.a} · {A.name.aK}</p>
+<p class="mono"><i class="b"></i>-{A.name.b} · {A.name.bK}</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+{hasStory && (
+<section class="sec tight" id="story" aria-labelledby="story-h">
+<div class="wrap">
+<div class="ab-story">
+<div class="ab-story-l">
+<p class="eyebrow"><span class="n">{next()}</span>{A.story.eyebrow}</p>
+<h2 class="h2" id="story-h">{A.story.h2}</h2>
+</div>
+<div class="ab-story-t">{A.story.paras.map((p) => <p>{p}</p>)}</div>
+</div>
+</div>
+</section>
+)}
+
+<section class="sec tight" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">{next()}</span>{A.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{A.faq.h2}</h2>
+<p class="lead">{A.faq.lead}</p>
+<a class="go lnk" href="#contact">{A.faq.ask}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{A.faq.items.map((f) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec on-accent" id="contact" aria-labelledby="ct-h">
+<div class="wrap">
+<div class="ct">
+<div class="ct-l">
+<p class="eyebrow"><span class="n">{next()}</span>{A.contact.eyebrow}</p>
+<h2 class="h2" id="ct-h">{A.contact.h2}</h2>
+<p class="lead">{A.contact.lead}</p>
+<ul class="ch">
+{A.contact.ticks.map((x) => <li><span class="row2"><Ic d={I.check} />{x}</span></li>)}
+{chat && <li><a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}<Ic d={I.arrow} class="ar3" /></a></li>}
+</ul>
+</div>
+<div class="ct-f card-f">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{A.contact.title}</p><p class="qf-tag">{A.contact.reply}</p></div>
+<fieldset class="opts"><legend>{A.contact.legend}</legend>
+<div>{A.contact.needs.map((o, i) => <label class="opt"><input type="radio" name="need" value={o.v} checked={i === 0}><span>{o.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="aberr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="aberr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{A.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={A.contact.tradePh} maxlength="120"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="about"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="aberr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary" type="submit"><span>{A.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{A.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#contact">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul>
+{siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
+<li><a class="draw" href={B.pages.about[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
+</ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `${B.name} to nazwa handlowa ${B.fullName}.` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#contact">{A.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script>
+import { init } from '../scripts/site';
+init();
+</script>

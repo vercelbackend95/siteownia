@@ -33,6 +33,8 @@ export const GET: APIRoute = () => {
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
     `- [Wizytówka Google (Polski)](${site}${B.pages.gbp.pl})`,
     `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile](${site}${B.pages.webDesign.pl})`,
+    `- [About: ${B.firstName}, the one person behind ${B.name}, why the studio exists and how the work is done](${site}${B.pages.about.en})`,
+    `- [O mnie (Polski)](${site}${B.pages.about.pl})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',

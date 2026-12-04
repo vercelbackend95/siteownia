@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import About from '../../components/About.astro';
+import { AB_COPY } from '../../data/about';
+import { BUSINESS } from '../../data/business';
+import { aboutSchema } from '../../data/schema';
+
+const A = AB_COPY.en;
+---
+<Base lang="en" title={A.meta.title} description={A.meta.description} path={BUSINESS.pages.about.en} pair={BUSINESS.pages.about} ogImage="/og-en.jpg" ogLocale={A.meta.ogLocale} moments={['word-highlight']} schema={aboutSchema('en')}>
+  <About lang="en" />
+</Base>

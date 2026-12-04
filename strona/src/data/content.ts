@@ -278,6 +278,7 @@ const en = {
     facts: ['Based in Bournemouth', 'Help in English or Polish', 'Working online across the UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'English · Polski', cardReply: 'Replies within', cardHours: '24 hours',
     photoAlt: 'Bartek, the web designer behind Siteownia',
+    more: 'More about me',
   },
   faq: {
     eyebrow: 'FAQ', h2: 'Questions people ask me',
@@ -566,6 +567,7 @@ const pl: Content = {
     facts: ['Mieszkam i pracuję w Bournemouth', 'Po polsku i po angielsku', 'Zdalnie w całej UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'Polski · English', cardReply: 'Odpowiadam w ciągu', cardHours: '24 godzin',
     photoAlt: 'Bartek, który projektuje strony w Siteowni',
+    more: 'Więcej o mnie',
   },
   faq: {
     eyebrow: 'Pytania', h2: 'Pytania, które ludzie mi zadają',

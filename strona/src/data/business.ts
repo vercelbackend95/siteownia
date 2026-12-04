@@ -45,6 +45,7 @@ export const BUSINESS = {
     gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
+    about: { pl: '/o-mnie/', en: '/en/about/' },
   },
 } as const;
 

@@ -8,6 +8,7 @@ import { PM_COPY } from './pay-monthly';
 import { WB } from './bournemouth';
 import { GB_COPY } from './gbp';
 import { WD } from './tworzenie';
+import { AB_COPY } from './about';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -246,6 +247,40 @@ export function webDesignSchema() {
       {
         '@type': 'FAQPage',
         mainEntity: WD.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** /o-mnie/ and /en/about/: an AboutPage about the business, its breadcrumb, the Person behind it (the full name once
+ *  business.ts has it, the first name until then) and the page's FAQ. Words from about.ts. */
+export function aboutSchema(lang: Lang) {
+  const B = BUSINESS;
+  const A = AB_COPY[lang];
+  const site = B.siteUrl;
+  const url = site + B.pages.about[lang];
+  const person: Record<string, unknown> = {
+    '@type': 'Person', '@id': site + '/#person', name: B.fullName || B.firstName, givenName: B.firstName,
+    jobTitle: 'Web designer', worksFor: { '@id': site + '/#business' }, knowsLanguage: ['pl', 'en-GB'],
+    homeLocation: { '@type': 'Place', name: `${B.locality}, ${B.region}`, address: { '@type': 'PostalAddress', addressLocality: B.locality, addressRegion: B.region, addressCountry: B.country } },
+    url,
+  };
+  if (B.photo) person.image = site + B.photo;
+  const sameAs = [B.profiles.linkedin].filter(Boolean);
+  if (sameAs.length) person.sameAs = sameAs;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'AboutPage', '@id': url + '#page', url, name: A.meta.title, description: A.meta.description, inLanguage: lang === 'pl' ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' }, mainEntity: { '@id': site + '/#person' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: A.crumbs.home, item: site + B.pages.home[lang] },
+        { '@type': 'ListItem', position: 2, name: A.crumbs.here, item: url },
+      ] },
+      person,
+      { '@type': 'ProfessionalService', '@id': site + '/#business', name: B.name, url: site + B.pages.home[lang], founder: { '@id': site + '/#person' } },
+      {
+        '@type': 'FAQPage',
+        mainEntity: A.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     ],
   };

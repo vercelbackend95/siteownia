@@ -1,0 +1,79 @@
+/* /o-mnie/ and /en/about/: only what the shared blocks in site.css do not already cover. The hero, kickers, buttons,
+   business card, FAQ, form and footer are site.css. Palette: lime is a fill or a mark on light grounds, never text. */
+
+/* Hero: copy left, the business card (or photo) and three facts right */
+.ab-hero .hero-copy{gap:28px}
+.ab-hero-top{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.ab-hero .h1{font-size:clamp(2.6rem,5vw,4.8rem);max-width:12ch}
+.ab-hero-f{display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:1px solid var(--rule)}
+.ab-side{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(36px,4vw,56px);padding:8px 22px 8px 0}
+.ab-card{width:min(500px,100%)}
+.ab-card .bcard{transition:transform .8s var(--expo),box-shadow .8s var(--expo)}
+.ab-card .bc-back{transition:transform .8s var(--expo)}
+@media (hover:hover){
+.ab-card:hover .bcard{transform:translate(-4px,-6px) rotate(-1.2deg);box-shadow:0 60px 90px -50px rgba(0,0,0,.9)}
+.ab-card:hover .bc-back{transform:translate(4px,4px)}
+}
+.ab-ph{width:min(440px,100%)}
+.ab-facts{width:min(500px,100%)}
+.ab-facts li:first-child{border-top:1px solid var(--rule)}
+.m-enter .ab-side{animation:fadeUp 1s var(--expo) .35s both}
+
+/* Why: the word-highlight statement and its five promises */
+.ab-big{max-width:24ch}
+.ab-promise{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule-dark)}
+.ab-promise li{display:flex;flex-direction:column;gap:12px;padding-top:20px;font-size:16px;color:var(--on-dark2);line-height:1.5}
+.ab-promise .mono{font-size:12px;color:var(--accent)}
+
+/* How I work: four cards */
+.ab-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ab-hc{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,28px);border-radius:20px;background:var(--paper2);min-height:300px;transition:transform .45s var(--ease),background-color .3s}
+@media (hover:hover){.ab-hc:hover{transform:translateY(-2px);background:var(--paper3)}}
+.ab-hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:28px}
+.ab-hc-top .mono{font-size:12px;letter-spacing:.06em;color:var(--ink2)}
+.ab-hc-i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--accent)}
+.ab-hc-i .ic{width:22px;height:22px}
+.ab-hc-h{font-size:clamp(1.15rem,1.4vw,1.3rem);font-weight:680;letter-spacing:-.018em;line-height:1.2}
+.ab-hc p{color:var(--ink2);font-size:15.5px}
+
+/* The name: Site + ownia */
+.ab-name{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:center;padding:clamp(28px,4vw,56px);border-radius:28px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ab-name-t{grid-column:1/span 5;display:flex;flex-direction:column;gap:22px}
+.ab-word{grid-column:7/span 6;display:flex;flex-direction:column;gap:22px}
+.ab-w{font-size:clamp(3.4rem,8vw,7.6rem);font-weight:800;letter-spacing:-.06em;line-height:.9;white-space:nowrap}
+.ab-w-a{position:relative;z-index:0}
+.ab-w-a::before{content:"";position:absolute;left:-.04em;right:.02em;bottom:.04em;height:.3em;border-radius:99px;background:var(--accent);z-index:-1;transform-origin:left center}
+.ab-w-b{color:var(--ink2)}
+.ab-w-k{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
+.ab-w-k p{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.04em;color:var(--ink2)}
+.ab-w-k i{width:12px;height:12px;border-radius:4px;flex:none}
+.ab-w-k i.a{background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ab-w-k i.b{background:var(--ink2)}
+@supports (animation-timeline:view()){
+.ab-w-a::before{animation:abMark linear both;animation-timeline:view();animation-range:entry 30% cover 45%}
+}
+@keyframes abMark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* My story (renders only once about.ts has paragraphs) */
+.ab-story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px}
+.ab-story-l{grid-column:1/span 5;display:flex;flex-direction:column;gap:22px}
+.ab-story-t{grid-column:7/span 6;display:flex;flex-direction:column;gap:18px;font-size:clamp(1.05rem,1.25vw,1.18rem);line-height:1.6;color:var(--ink2)}
+.ab-story-t p:first-child{color:var(--ink);font-weight:560}
+
+@media (max-width:1100px){
+.ab-side{align-items:flex-start;padding-right:22px}
+.ab-promise{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-how{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-hc{min-height:240px}
+.ab-name-t,.ab-word,.ab-story-l,.ab-story-t{grid-column:1/-1}
+}
+@media (max-width:640px){
+.ab-promise,.ab-how{grid-template-columns:1fr}
+.ab-hc{min-height:0}
+.ab-hc-top{padding-bottom:12px}
+.ab-w{font-size:clamp(3rem,17vw,4.6rem)}
+}
+@media (prefers-reduced-motion:reduce){
+.ab-w-a::before{animation:none;transform:scaleX(1)}
+.ab-card .bcard,.ab-card .bc-back,.ab-hc{transition:none}
+}
