@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bournemouth from '../../components/Bournemouth.astro';
+import { WB } from '../../data/bournemouth';
+import { BUSINESS } from '../../data/business';
+import { bournemouthSchema } from '../../data/schema';
+---
+<Base lang="en" title={WB.meta.title} description={WB.meta.description} path={BUSINESS.pages.webDesignBournemouth.en} ogImage="/og-en.jpg" ogLocale={WB.meta.ogLocale} schema={bournemouthSchema()}>
+  <Bournemouth />
+</Base>

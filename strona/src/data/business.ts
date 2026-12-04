@@ -40,6 +40,8 @@ export const BUSINESS = {
     pricing: { pl: '/cennik/', en: '/en/pricing/' },
     privacy: { pl: '/polityka-prywatnosci/', en: '/en/privacy/' },
     payMonthly: { pl: '/strona-w-abonamencie/', en: '/en/pay-monthly-website/' },
+    // English only: a local page for the Bournemouth search, no Polish pair.
+    webDesignBournemouth: { en: '/en/web-design-bournemouth/' },
   },
 } as const;
 

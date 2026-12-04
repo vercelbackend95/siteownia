@@ -11,6 +11,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  // three.js (the Bournemouth hero map, ~130 KB gzipped) is one lazy chunk loaded after the page paints.
+  vite: { build: { chunkSizeWarningLimit: 600 } },
   env: {
     schema: {
       // Where each enquiry is POSTed as JSON (Make, n8n, Zapier or similar). Unset: leads are only logged.

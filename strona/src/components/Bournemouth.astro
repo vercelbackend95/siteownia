@@ -1,0 +1,313 @@
+---
+// /en/web-design-bournemouth/: the local landing page (English only). Words from bournemouth.ts, prices from pricing.ts,
+// contact details from business.ts. Motion lives in scripts/bournemouth.ts (GSAP, ScrollTrigger, SplitText) and the
+// hero map in scripts/bay.ts (three.js, loaded after the text). Without either, every section is complete and readable.
+import '../styles/bournemouth.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { WB } from '../data/bournemouth';
+import { BUSINESS } from '../data/business';
+
+const lang = 'en' as const;
+const c = CONTENT.en;
+const B = BUSINESS;
+const home = B.pages.home.en;
+const privacy = B.pages.privacy.en;
+const links = { pricing: B.pages.pricing.en, payMonthly: B.pages.payMonthly.en } as const;
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const num = (n: number) => String(n).padStart(2, '0');
+const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.hero.chatWa, ev: 'whatsapp_click' } : null;
+const check = I.check;
+
+// The statement: every word its own span (the scroll lights them up); the marked phrases get the lime mark.
+// Consecutive marked words share one mark, so a phrase reads as one highlight.
+const words = WB.local.text.split(' ');
+const marked = new Set<number>();
+for (const phrase of WB.local.marks) {
+  const p = phrase.split(' ');
+  for (let i = 0; i <= words.length - p.length; i++) {
+    if (p.every((w, k) => words[i + k] === w)) { p.forEach((_, k) => marked.add(i + k)); break; }
+  }
+}
+const groups: { m: boolean; w: string[] }[] = [];
+words.forEach((w, i) => {
+  const m = marked.has(i);
+  const last = groups[groups.length - 1];
+  if (last && last.m && m) last.w.push(w);
+  else groups.push({ m, w: [w] });
+});
+
+// An odometer digit, as on the pay monthly page: a 0–9 column the script rolls up; without it, the real digit.
+const digits = (n: number) => String(n).split('');
+const col = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// The local search demo: what the script needs.
+const S = WB.search;
+const searchData = { trades: S.trades, towns: S.towns, ui: S.ui };
+
+// Strings the shared form script reads (#so-text), as on the pay monthly page.
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const D = WB.included.demo;
+---
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('wb-js');setTimeout(function(){document.documentElement.classList.add('wb-safe')},2500)}</script>
+<div class="wb-prog" aria-hidden="true" data-wb-prog></div>
+
+<SiteHeader lang={lang} page="webDesignBournemouth" cta={{ href: '#check', t: WB.cta }} />
+
+<main id="main" class="wb" data-wb>
+
+<section class="wb-hero dark" id="top" aria-labelledby="wb-h1" data-wb-hero>
+<div class="wb-map" aria-hidden="true" data-wb-map>
+<canvas class="wb-canvas" data-wb-canvas></canvas>
+<div class="wb-towns">{Object.entries(WB.hero.towns).map(([k, name]) => <span class:list={['wb-town', { 'is-home': k === 'bournemouth' }]} data-town={k}><i></i><b>{name}</b></span>)}</div>
+</div>
+<div class="wb-shade" aria-hidden="true"></div>
+<div class="wrap wb-hero-in">
+<div class="wb-hero-copy">
+<nav class="crumbs wb-fade" aria-label={WB.crumbLabel}><ol><li><a class="draw" href={home}>{WB.crumbs.home}</a></li><li aria-current="page">{WB.crumbs.here}</li></ol></nav>
+<p class="pre wb-fade"><span class="dot" aria-hidden="true"></span>{WB.hero.pre}</p>
+<h1 class="wb-h1" id="wb-h1" data-wb-h1>{WB.hero.h1a} <span class="wb-hl" data-wb-hl>{WB.hero.h1b}</span> {WB.hero.h1c}</h1>
+<p class="lead wb-fade wb-hero-lead">{WB.hero.lead}</p>
+<div class="wb-cta wb-fade">
+<a class="btn btn-primary" href="#check" data-mag><span>{WB.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href="#prices" data-mag><span>{WB.hero.cta2}</span></a>
+</div>
+</div>
+<dl class="wb-facts">{WB.hero.facts.map((f) => <div class="wb-fact wb-fade"><dt class="mono">{f.s}</dt><dd>{f.b}</dd></div>)}</dl>
+</div>
+</section>
+
+<div class="wb-mq" aria-hidden="true">
+<div class="wb-mq-in" data-wb-mq>
+{[0, 1].map(() => <div class="wb-mq-set">{WB.marquee.map((m) => <><span>{m}</span><i></i></>)}</div>)}
+</div>
+</div>
+
+<section class="wb-sec" id="search" aria-labelledby="wb-search-h" data-wb-search>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{S.eyebrow}</p>
+<h2 class="h2" id="wb-search-h" data-wb-split>{S.h2}</h2>
+<p class="lead">{S.lead}</p>
+</div>
+<div class="wb-search-g">
+<div class="wb-ctrl">
+<fieldset class="opts"><legend>{S.tradeLegend}</legend>
+<div>{S.trades.map((x, i) => <label class="opt"><input type="radio" name="wb-trade" value={x} checked={i === 0} data-s-trade><span>{x}</span></label>)}</div>
+</fieldset>
+<fieldset class="opts"><legend>{S.townLegend}</legend>
+<div>{S.towns.map((x, i) => <label class="opt"><input type="radio" name="wb-town" value={x} checked={i === 0} data-s-town><span>{x}</span></label>)}</div>
+</fieldset>
+<div class="seg wb-seg" role="group" aria-label={S.segLabel} data-s-seg>
+<span class="seg-th" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-s-state="bare">{S.segA}</button>
+<button type="button" aria-pressed="false" data-s-state="full">{S.segB}</button>
+</div>
+<p class="wb-note">{S.note}</p>
+</div>
+
+<div class="wb-phone-stage">
+<div class="wb-phone" data-s-phone aria-hidden="true">
+<div class="wb-phone-island"></div>
+<div class="wb-q"><Ic d={I.search} /><span data-s-q>{S.trades[0].toLowerCase()} {S.ui.near} {S.towns[0].toLowerCase()}</span><i class="wb-caret"></i></div>
+<div class="wb-mini">
+<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><path class="sea" d="M0 104 C 50 98, 90 84, 140 80 S 230 88, 320 70 L320 150 L0 150Z"></path><path class="rd" d="M0 40 L120 58 L200 30 L320 44"></path><path class="rd" d="M70 0 L120 58 L150 104"></path><path class="rd" d="M220 0 L200 30 L250 90"></path></svg>
+<span class="wb-pin p1" data-s-pin></span><span class="wb-pin p2" data-s-pin></span><span class="wb-pin you" data-s-pin data-s-you-pin><Ic d={check} /></span><span class="wb-pin p3" data-s-pin></span>
+</div>
+<p class="mono wb-res-k">{S.ui.results}</p>
+<ul class="wb-res" data-s-list>
+<li class="wb-row sk"><b></b><i></i><i class="s"></i></li>
+<li class="wb-row you" data-s-you>
+<p class="wb-row-h"><span class="wb-you-dot"></span>{S.ui.you}</p>
+<p class="mono wb-row-m"><span data-s-trade-lbl>{S.trades[0]}</span> · <span data-s-town-lbl>{S.towns[0]}</span></p>
+<p class="wb-row-x" data-s-meta>{S.ui.bare}</p>
+<div class="wb-row-b" data-s-btns>{S.ui.btnsFull.map((b, i) => <span class:list={{ k: i === 0, off: i !== 1 }} data-s-btn>{b}</span>)}</div>
+<div class="wb-thumbs" data-s-thumbs><i></i><i></i><i></i><i></i></div>
+</li>
+<li class="wb-row sk"><b></b><i></i><i class="s"></i></li>
+</ul>
+<div class="wb-alert" data-s-alert><span class="ic-w"><Ic d={I.chat} /></span><span><b>{S.ui.alert}</b><span class="mono">{S.ui.alertP}</span></span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wb-sec wb-inc" id="included" aria-labelledby="wb-inc-h" data-wb-inc>
+<div class="wb-inc-pin" data-wb-pin>
+<div class="wrap wb-inc-head">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{WB.included.eyebrow}</p>
+<h2 class="h2" id="wb-inc-h" data-wb-split>{WB.included.h2}</h2>
+<p class="lead">{WB.included.lead}</p>
+</div>
+<p class="mono wb-count" aria-hidden="true"><span data-wb-count>01</span> / {num(WB.included.items.length)}</p>
+</div>
+<div class="wb-track-w">
+<ol class="wb-track" data-wb-track>
+{WB.included.items.map((it, i) => (
+<li class:list={['wb-panel', `wb-panel-${i}`]} data-wb-panel>
+<div class="wb-panel-t">
+<p class="mono wb-panel-k"><span>{num(i + 1)}</span>{it.k}</p>
+<h3>{it.h}</h3>
+<p>{it.p}</p>
+{'f' in it && <p class="mono wb-panel-f">{it.f}</p>}
+</div>
+<div class="wb-panel-v" aria-hidden="true">
+{i === 0 && <div class="wb-site"><div class="wb-site-bar"><i></i><i></i><i></i><span></span></div><div class="wb-site-in"><p data-build>{D.site.h}</p><i data-build></i><i data-build></i><div class="wb-site-row" data-build><b></b><b></b><b></b></div><span data-build>{D.site.btn}</span></div></div>}
+{i === 1 && <div class="wb-gbp"><div class="wb-gbp-map"><span class="wb-gbp-pin"><Ic d={check} /></span></div><div class="wb-gbp-b"><p class="n">{D.gbp.name}</p><p class="mono m">{D.gbp.meta}</p><div>{D.gbp.btns.map((b, k) => <span class:list={{ k: k === 0 }}>{b}</span>)}</div></div></div>}
+{i === 2 && <div class="wb-chat"><p class="in" data-bub>{D.form.in}</p><p class="out" data-bub>{D.form.out}</p><p class="mono auto" data-bub>{D.form.auto}</p></div>}
+{i === 3 && <div class="wb-rep"><p class="mono">{D.report.k}</p>{D.report.bars.map((b, k) => <div><span>{b}</span><i data-bar class={`w${k}`}></i></div>)}</div>}
+</div>
+</li>
+))}
+</ol>
+</div>
+<div class="wrap wb-rail" aria-hidden="true"><i data-wb-rail></i></div>
+</div>
+</section>
+
+<section class="wb-sec dark wb-local" id="local" aria-labelledby="wb-local-h" data-wb-local>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{WB.local.eyebrow}</p>
+<h2 class="h2" id="wb-local-h" data-wb-split>{WB.local.h2}</h2>
+</div>
+<p class="wb-say" data-wb-say>{groups.map((g, gi) => <>{g.m
+  ? <span class="m">{g.w.map((w, k) => <><span class="w">{w}</span>{k < g.w.length - 1 ? ' ' : ''}</>)}</span>
+  : <span class="w">{g.w[0]}</span>}{gi < groups.length - 1 ? ' ' : ''}</>)}</p>
+<dl class="wb-lf">{WB.local.facts.map((f) => <div data-rv><dt class="mono">{f.s}</dt><dd>{f.b}</dd></div>)}</dl>
+</div>
+</section>
+
+<section class="wb-sec wb-prices" id="prices" aria-labelledby="wb-prices-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{WB.prices.eyebrow}</p>
+<h2 class="h2" id="wb-prices-h" data-wb-split>{WB.prices.h2}</h2>
+<p class="lead">{WB.prices.lead}</p>
+</div>
+<div class="wb-pc">
+{WB.prices.cards.map((p, i) => {
+  const to = 'to' in p ? links[p.to] : '';
+  return (
+  <article class:list={['wb-card', { 'is-rec': i === 1 }]} data-rv data-spot>
+  <p class="mono wb-card-k">{p.k}</p>
+  <p class="wb-amt"><span class="sr">{'pre' in p ? WB.prices.sr.from + ' ' : ''}£{p.n}{p.per ? ' ' + WB.prices.sr.per : ''}</span>{'pre' in p && <span class="pre-w" aria-hidden="true">{p.pre}</span>}<span class="cur" aria-hidden="true">£</span>{digits(p.n).map((d) => <span class="odo" aria-hidden="true" style={`--d: ${d}`} data-odo={d}><span>{col.map((n) => <b>{n}</b>)}</span></span>)}{p.per && <span class="per" aria-hidden="true">{p.per}</span>}</p>
+  <p class="wb-card-p">{p.p}</p>
+  {to && 'link' in p && <a class="go lnk wb-card-go" href={to}>{p.link}<Ic d={I.arrow} /></a>}
+  </article>);
+})}
+</div>
+</div>
+</section>
+
+<section class="wb-sec dark" id="process" aria-labelledby="wb-proc-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{WB.process.eyebrow}</p>
+<h2 class="h2" id="wb-proc-h" data-wb-split>{WB.process.h2}</h2>
+<p class="lead">{WB.process.lead}</p>
+</div>
+<div class="wb-tl" data-tl>
+<div class="wb-tl-line" aria-hidden="true"><i data-tl-line></i></div>
+<ol>{WB.process.steps.map((s) => <li class="wb-step" data-step><span class="dot" aria-hidden="true"></span><p class="mono">{s.d}</p><h3>{s.h}</h3><p class="sb">{s.p}</p></li>)}</ol>
+</div>
+</div>
+</section>
+
+<section class="wb-sec" id="faq" aria-labelledby="wb-faq-h">
+<div class="wrap wb-faq-g">
+<div class="wb-faq-l">
+<p class="eyebrow"><span class="n">06</span>{WB.faq.eyebrow}</p>
+<h2 class="h2" id="wb-faq-h" data-wb-split>{WB.faq.h2}</h2>
+<p class="lead">{WB.faq.lead}</p>
+<a class="btn btn-line" href="#check"><span>{WB.faq.ask}</span></a>
+</div>
+<div class="wb-faq">
+{WB.faq.items.map((f) => <details><summary>{f.q}<span class="pl" aria-hidden="true"><Ic d={I.plus} /></span></summary><p>{f.a}</p></details>)}
+</div>
+</div>
+</section>
+
+<section class="wb-sec dark" id="check" aria-labelledby="wb-check-h">
+<div class="wrap wb-check-g">
+<div class="wb-check-l">
+<p class="eyebrow"><span class="n">07</span>{WB.contact.eyebrow}</p>
+<h2 class="wb-h2xl" id="wb-check-h" data-wb-split>{WB.contact.h2}</h2>
+<p class="lead">{WB.contact.lead}</p>
+<ul class="mono wb-ticks">{WB.contact.ticks.map((x) => <li><Ic d={check} />{x}</li>)}</ul>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<div class="wb-form" id="contact" data-rv>
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{c.contact.title}</p><p class="qf-tag">{WB.contact.reply}</p></div>
+<fieldset class="opts"><legend>{WB.contact.legend}</legend>
+<div>{WB.contact.needs.map((n, i) => <label class="opt"><input type="radio" name="need" value={n.v} checked={i === 0}><span>{n.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="wberr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="wberr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{WB.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={WB.contact.tradePh} maxlength="120"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="bournemouth"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="wberr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary wb-send" type="submit"><span>{WB.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{WB.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#check">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{WB.crumbs.home}</a></li><li><a class="draw" href={links.pricing}>{WB.pricingLink}</a></li><li><a class="draw" href={links.payMonthly}>{WB.payMonthlyLink}</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.home.pl} lang="pl" hreflang="pl">{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{B.name} is a trading name of {B.fullName}.</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#check">{WB.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="wb-data" set:html={JSON.stringify(searchData)}></script>
+<script>
+import { init } from '../scripts/site';
+import { initBournemouth } from '../scripts/bournemouth';
+init();
+initBournemouth();
+</script>

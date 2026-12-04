@@ -29,6 +29,7 @@ export const GET: APIRoute = () => {
     `- [Cennik (Polski)](${site}${B.pages.pricing.pl})`,
     `- [Pay monthly website: what ${gbp(fromMonthly)} a month covers, month by month](${site}${B.pages.payMonthly.en})`,
     `- [Strona w abonamencie (Polski)](${site}${B.pages.payMonthly.pl})`,
+    `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',

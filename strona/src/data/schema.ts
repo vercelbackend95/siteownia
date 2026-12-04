@@ -5,6 +5,7 @@ import { BUSINESS, profileLinks, type Lang } from './business';
 import { PRICES, PLAN_IDS, planPrice } from './pricing';
 import { CONTENT } from './content';
 import { PM_COPY } from './pay-monthly';
+import { WB } from './bournemouth';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -135,6 +136,43 @@ export function payMonthlySchema(lang: Lang) {
       {
         '@type': 'FAQPage',
         mainEntity: PM.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** /en/web-design-bournemouth/: the page, its breadcrumb, a web design Service for the local area with its Offers,
+ *  and the page's FAQ. Prices from pricing.ts, words from bournemouth.ts. */
+export function bournemouthSchema() {
+  const B = BUSINESS;
+  const site = B.siteUrl;
+  const url = site + B.pages.webDesignBournemouth.en;
+  const from = planPrice('start', true);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: WB.meta.title, inLanguage: 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: WB.crumbs.home, item: site + B.pages.home.en },
+        { '@type': 'ListItem', position: 2, name: WB.crumbs.here, item: url },
+      ] },
+      {
+        '@type': 'Service',
+        name: 'Web design in Bournemouth',
+        serviceType: 'Website design, Google Business Profile setup and enquiry forms',
+        description: WB.meta.description,
+        provider: { '@id': site + '/#business' },
+        areaServed: B.areaServed.map((name) => ({ '@type': name === 'United Kingdom' ? 'Country' : 'Place', name })),
+        offers: [
+          { '@type': 'Offer', name: 'Website, one-off', price: PRICES.website, priceCurrency: 'GBP', url },
+          { '@type': 'Offer', name: 'Pay monthly website (Start plan)', price: from, priceCurrency: 'GBP', url,
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: from, priceCurrency: 'GBP', unitText: 'per month' } },
+          { '@type': 'Offer', name: 'Google Business Profile only', price: PRICES.googleListing, priceCurrency: 'GBP', url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: WB.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     ],
   };
