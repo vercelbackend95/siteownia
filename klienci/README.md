@@ -29,6 +29,31 @@ Ten sam skrypt liczy na stronie klienta wyświetlenia oraz kliknięcia w `tel:`,
 - **Follow-up po wycenie**: status „Quote sent” bez terminu sam ustawia kontakt za 3 dni, więc wycena wraca na listę.
 - **Opinie**: status „Job done” wysyła klientowi klienta prośbę o opinię z linkiem z pola „Link do opinii Google” (nazwa firmy klienta, odpowiedź trafia do klienta), a po 5 dniach jedno przypomnienie. Każdy zakończony klient dostaje to samo, bez nagród i bez filtrowania (DMCC). Wymaga SES.
 
+## Płatności (Stripe, Direct Debit)
+
+Klient płaci poleceniem zapłaty (Bacs Direct Debit), a jeśli woli, kartą. Kwoty biorą się z jego wiersza w panelu („Miesięcznie £”, „Jednorazowo £”, wypełniane z `pricing.ts`). Opłata jednorazowa (start, strona, wizytówka) wchodzi do pierwszej płatności.
+
+**Na co dzień:** panel → klient → **Kopiuj link do płatności** → wyślij klientowi. Link nie wygasa. Klient widzi plan i kwoty, klika „Set up Direct Debit” i podaje numer konta w Stripe. Dalej wszystko dzieje się samo:
+
+- stan płatności przy kliencie w panelu: *Mandat w toku* → *Opłacone* (pierwsza płatność zwykle po 3 dniach roboczych), liczba opłat i data ostatniej; każda płatność jest w zakładce „Płatności” w arkuszu;
+- nieudana płatność: stan *Zaległa*, karta na górze „Dziś” i mail do Ciebie; Stripe ponawia sam, a gdy klient anulował polecenie, wysyłasz mu ten sam link jeszcze raz;
+- po 12. opłacie planu ze stroną strona przechodzi na klienta: abonament w Stripe i w arkuszu spada o £20 bez Twojego udziału, a Ty dostajesz maila, żeby dać znać klientowi;
+- koniec współpracy: **Zakończ abonament** w oknie klienta. Klient płaci jeszcze za bieżący okres, potem stan zmienia się na *Anulowane*.
+
+Zmiana kwoty u klienta, który już płaci, to na razie zmiana w Stripe (Subscriptions → Update), a potem w panelu.
+
+**Uruchomienie (raz):**
+
+1. Konto Stripe dla Siteowni (sole trader, UK), na razie w trybie testowym (Test mode).
+2. Settings → Payment methods: włącz **Bacs Direct Debit** (w trybie live Stripe może poprosić o dodatkowe dane firmy) i kartę.
+3. Developers → API keys: klucz tajny (`sk_test_…`) → Vercel jako `STRIPE_SECRET_KEY` (sensitive).
+4. Developers → Webhooks → Add endpoint: `https://<adres strony>/api/stripe/webhook`, zdarzenia: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`. Signing secret (`whsec_…`) → Vercel jako `STRIPE_WEBHOOK_SECRET`.
+5. Nowy `Code.gs` w Apps Script (dochodzą kolumny płatności w „Klienci” i zakładka „Płatności”): wklej, uruchom raz `instaluj`, nowa wersja wdrożenia. Redeploy na Vercelu.
+6. Test: link do płatności klienta testowego, w Stripe sort code `10-88-00`, konto `00012345` (płatność przechodzi) albo `22222227` (brak środków, sprawdza alert). W trybie testowym strona płatności ma żółty pasek „Test mode”.
+7. Na żywo: te same kroki w Live mode (nowy klucz `sk_live_…` i nowy webhook z nowym `whsec_…`).
+
+Stripe wysyła klientowi potwierdzenie polecenia zapłaty i mail przed każdą płatnością (wymóg Bacs). W regulaminie (`/warunki/`) są już minimum 6 miesięcy i 12 opłat; na stronie płatności klient widzi to samo przed podaniem danych.
+
 ## Maile
 
 - Do klienta: „New enquiry from your website” z danymi i stroną, z której przyszło. Odpowiedź na maila idzie prosto do osoby, która pisała (gdy podała e-mail).

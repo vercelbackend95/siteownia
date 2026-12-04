@@ -32,7 +32,12 @@ var KOLUMNY = ['Data', 'Status', 'Następny kontakt', 'Imię', 'Kontakt', 'Typ k
 var STATUSY = ['Nowe', 'Oddzwonić', 'Oferta wysłana', 'Wygrane', 'W realizacji', 'Zakończone', 'Przegrane', 'Spam', 'Test'];
 var KLIENCI = 'Klienci';
 var KOLUMNY_KLIENTOW = ['Id', 'Firma', 'Osoba', 'Kontakt', 'Strona', 'Plan', 'Ze stroną', 'Miesięcznie £', 'Jednorazowo £',
-  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań', 'Język', 'Link do opinii', 'Link do skrzynki'];
+  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań', 'Język', 'Link do opinii', 'Link do skrzynki',
+  'Płatność', 'Opłaty', 'Ostatnia opłata', 'Stripe klient', 'Stripe subskrypcja'];
+// Kolumny płatności zapisuje tylko webhook Stripe (/api/stripe/webhook); zapis klienta z panelu ich nie rusza.
+var KOLUMNY_PLATNOSCI = ['Płatność', 'Opłaty', 'Ostatnia opłata', 'Stripe klient', 'Stripe subskrypcja'];
+var PLATNOSCI = 'Płatności';
+var KOLUMNY_PLATNOSCI_LOG = ['Data', 'Klient', 'Rodzaj', 'Kwota £', 'Id w Stripe', 'Uwagi'];
 var ZDARZENIA = 'Zdarzenia';
 var KOLUMNY_ZDARZEN = ['Dzień', 'Klient', 'Typ', 'Liczba'];
 var MOJ_KLIENT = 'siteownia';
@@ -97,6 +102,8 @@ function doPost(e) {
     if (lead.action === 'inbox-list') return odpowiedz_(skrzynka_(lead.client));
     if (lead.action === 'report-data') return odpowiedz_(daneRaportu_(lead.client, lead.from, lead.to));
     if (lead.action === 'send-mail') return odpowiedz_(wyslijMail_(lead));
+    if (lead.action === 'billing-client') return odpowiedz_(klientPelny_(lead.client));
+    if (lead.action === 'billing-update') return odpowiedz_(platnosc_(lead));
     var sh = arkusz_();
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
@@ -332,6 +339,22 @@ function skrzynka_(klient) {
 function iso_(v) { return v instanceof Date ? v.toISOString() : (v ? String(v) : ''); }
 function tekst_(v) { return String(v === undefined || v === null ? '' : v).replace(/^'/, ''); }
 
+/** Wiersz zakładki „Klienci” jako obiekt dla panelu. */
+function klientZWiersza_(r) {
+  var g = function (k) { return r[KOLUMNY_KLIENTOW.indexOf(k)]; };
+  var dzien = function (v) { return v instanceof Date ? Utilities.formatDate(v, 'Europe/London', 'yyyy-MM-dd') : tekst_(v); };
+  return {
+    id: tekst_(g('Id')), name: tekst_(g('Firma')), person: tekst_(g('Osoba')), contact: tekst_(g('Kontakt')), site: tekst_(g('Strona')),
+    plan: tekst_(g('Plan')), withWebsite: g('Ze stroną') === true || g('Ze stroną') === 'tak', monthly: Number(g('Miesięcznie £')) || 0,
+    oneOff: Number(g('Jednorazowo £')) || 0, since: g('Od') instanceof Date ? Utilities.formatDate(g('Od'), 'Europe/London', 'yyyy-MM-dd') : tekst_(g('Od')),
+    status: tekst_(g('Status')), gbp: tekst_(g('Wizytówka Google')), notes: tekst_(g('Notatki')),
+    notifyEmail: tekst_(g('E-mail do zapytań')), lang: tekst_(g('Język')) || 'en',
+    reviewUrl: tekst_(g('Link do opinii')), inboxLink: tekst_(g('Link do skrzynki')),
+    billing: tekst_(g('Płatność')), payments: Number(g('Opłaty')) || 0, lastPaid: dzien(g('Ostatnia opłata')),
+    stripeCustomer: tekst_(g('Stripe klient')), stripeSubscription: tekst_(g('Stripe subskrypcja')),
+  };
+}
+
 /** Wszystkie zapytania i klienci jako JSON dla panelu. */
 function panelLista_() {
   var sh = arkusz_();
@@ -354,16 +377,7 @@ function panelLista_() {
   var klienci = [];
   if (kl.getLastRow() >= 2) {
     kl.getRange(2, 1, kl.getLastRow() - 1, KOLUMNY_KLIENTOW.length).getValues().forEach(function (r) {
-      var g = function (k) { return r[KOLUMNY_KLIENTOW.indexOf(k)]; };
-      if (!g('Id') && !g('Firma')) return;
-      klienci.push({
-        id: tekst_(g('Id')), name: tekst_(g('Firma')), person: tekst_(g('Osoba')), contact: tekst_(g('Kontakt')), site: tekst_(g('Strona')),
-        plan: tekst_(g('Plan')), withWebsite: g('Ze stroną') === true || g('Ze stroną') === 'tak', monthly: Number(g('Miesięcznie £')) || 0,
-        oneOff: Number(g('Jednorazowo £')) || 0, since: g('Od') instanceof Date ? Utilities.formatDate(g('Od'), 'Europe/London', 'yyyy-MM-dd') : tekst_(g('Od')),
-        status: tekst_(g('Status')), gbp: tekst_(g('Wizytówka Google')), notes: tekst_(g('Notatki')),
-        notifyEmail: tekst_(g('E-mail do zapytań')), lang: tekst_(g('Język')) || 'en',
-        reviewUrl: tekst_(g('Link do opinii')), inboxLink: tekst_(g('Link do skrzynki')),
-      });
+      if (r[0] || r[1]) klienci.push(klientZWiersza_(r));
     });
   }
   return { ok: true, enquiries: zapytania, clients: klienci, monitoring: monitoringLista_() };
@@ -552,6 +566,9 @@ function panelKlient_(k) {
     'E-mail do zapytań': k.notifyEmail || '', 'Język': k.lang === 'pl' ? 'pl' : 'en',
     'Link do opinii': k.reviewUrl || '', 'Link do skrzynki': k.inboxLink || '',
   };
+  // Płatności zostają takie, jak zapisał je Stripe.
+  var stare = wiersz ? sh.getRange(wiersz, 1, 1, KOLUMNY_KLIENTOW.length).getValues()[0] : [];
+  KOLUMNY_PLATNOSCI.forEach(function (c) { w[c] = wiersz ? stare[KOLUMNY_KLIENTOW.indexOf(c)] : ''; });
   var wartosci = KOLUMNY_KLIENTOW.map(function (c) {
     var v = w[c];
     return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
@@ -559,6 +576,53 @@ function panelKlient_(k) {
   if (wiersz) sh.getRange(wiersz, 1, 1, wartosci.length).setValues([wartosci]);
   else sh.appendRow(wartosci);
   return { ok: true, id: id };
+}
+
+/* ---------- Płatności (Stripe) ---------- */
+
+function wierszKlienta_(sh, id) {
+  if (!id || sh.getLastRow() < 2) return 0;
+  var ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+  for (var i = 0; i < ids.length; i++) if (tekst_(ids[i][0]) === id) return i + 2;
+  return 0;
+}
+
+/** Jeden klient ze wszystkimi kolumnami (strona płatności, webhook Stripe). */
+function klientPelny_(id) {
+  var sh = klienci_();
+  var w = wierszKlienta_(sh, id);
+  if (!w) return { ok: false, error: 'not_found' };
+  return { ok: true, client: klientZWiersza_(sh.getRange(w, 1, 1, KOLUMNY_KLIENTOW.length).getValues()[0]) };
+}
+
+/** Zapis z webhooka Stripe: stan płatności, id w Stripe, jedna płatność w zakładce „Płatności” (każde id tylko raz),
+ *  po przejęciu strony: „Ze stroną” = nie i nowa kwota. Odpowiada liczbą opłat abonamentu klienta. */
+function platnosc_(z) {
+  var sh = klienci_();
+  var w = wierszKlienta_(sh, z.client);
+  if (!w) return { ok: false, error: 'not_found' };
+  var kol = function (n) { return KOLUMNY_KLIENTOW.indexOf(n) + 1; };
+  var log = zakladka_(PLATNOSCI, KOLUMNY_PLATNOSCI_LOG);
+  var wpisy = log.getLastRow() >= 2 ? log.getRange(2, 1, log.getLastRow() - 1, KOLUMNY_PLATNOSCI_LOG.length).getValues() : [];
+  var powtorka = false;
+  if (z.payment && z.payment.id) {
+    powtorka = wpisy.some(function (r) { return tekst_(r[4]) === z.payment.id; });
+    if (!powtorka) {
+      var wpis = [new Date(), z.client, z.payment.kind || '', Number(z.payment.amount) || 0, z.payment.id, String(z.payment.note || '').slice(0, 300)];
+      log.appendRow(wpis);
+      wpisy.push(wpis);
+      if (z.payment.kind === 'opłata' || z.payment.kind === 'jednorazowa') sh.getRange(w, kol('Ostatnia opłata')).setValue(new Date());
+    }
+  }
+  var oplaty = wpisy.filter(function (r) { return tekst_(r[1]) === z.client && r[2] === 'opłata'; }).length;
+  sh.getRange(w, kol('Opłaty')).setValue(oplaty);
+  if (z.status && !(powtorka && z.payment)) sh.getRange(w, kol('Płatność')).setValue(String(z.status).slice(0, 60));
+  if (z.customer) sh.getRange(w, kol('Stripe klient')).setValue(String(z.customer));
+  if (z.subscription) sh.getRange(w, kol('Stripe subskrypcja')).setValue(String(z.subscription));
+  if (z.withWebsite === false) sh.getRange(w, kol('Ze stroną')).setValue('nie');
+  if (typeof z.monthly === 'number') sh.getRange(w, kol('Miesięcznie £')).setValue(z.monthly);
+  sh.getRange(w, kol('Zmieniono')).setValue(new Date());
+  return { ok: true, payments: oplaty, duplicate: powtorka };
 }
 
 /** Uruchom raz: nagłówki, lista statusów, wyzwalacze (raport o 7:00 i reakcja na zmianę statusu). */

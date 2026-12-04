@@ -1,10 +1,11 @@
 // /panel/ in the browser: loads /panel/api/dane (enquiries, clients, settings) and /panel/api/sprawdz (live checks),
 // draws every section and sends changes back. No framework: plain DOM, one render per section.
-import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT } from '../data/panel';
+import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT, BILLING } from '../data/panel';
 import { PRICES, planPrice, type PlanId } from '../data/pricing';
 
 type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
-type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string; reviewUrl?: string; inboxLink?: string };
+type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string; reviewUrl?: string; inboxLink?: string;
+  billing?: string; payments?: number; lastPaid?: string; stripeSubscription?: string; stripeCustomer?: string; payLink?: string };
 type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
 type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
 type Monitored = { key: string; label: string; url: string; ok: boolean; status: number; ms: number; note: string; checked: string; since: string; uptime: number | null };
@@ -22,6 +23,8 @@ const state = {
   monitoring: [] as Monitored[],
   clientProbes: new Map<string, Probe>(),
   filter: 'aktywne',
+  /** '' = Stripe not connected, 'test' or 'live'. */
+  stripe: '',
 };
 
 // ---------- dates ----------
@@ -104,6 +107,15 @@ function enquiryCard(e: Enquiry) {
   </article>`;
 }
 
+// ---------- payments ----------
+const billed = (c: Client) => c.monthly > 0 || c.oneOff > 0;
+const payLate = (c: Client) => c.billing === BILLING.failed && c.status !== 'Odszedł';
+function payText(c: Client) {
+  if (!billed(c)) return '';
+  const n = c.payments ? ` · ${c.payments} ${c.payments === 1 ? 'opłata' : [2, 3, 4].includes(c.payments % 10) && ![12, 13, 14].includes(c.payments % 100) ? 'opłaty' : 'opłat'}${c.withWebsite && c.monthly > 0 ? ` z ${PRICES.codeAfterPayments} do przejęcia strony` : ''}` : '';
+  return `płatność: ${c.billing || 'nie ustawiona'}${n}`;
+}
+
 // ---------- renders ----------
 function renderKpis() {
   const vis = state.enquiries.filter(visible).filter(own);
@@ -135,7 +147,8 @@ function renderKpis() {
 function renderToday() {
   const due = state.enquiries.filter(visible).filter(own).filter(isDue)
     .sort((a, b) => +new Date(a.next || a.date) - +new Date(b.next || b.date));
-  $('[data-today]').innerHTML = due.length ? due.map(enquiryCard).join('') : `<p class="pn-empty">Dziś nikt nie czeka na odpowiedź.</p>`;
+  const late = state.clients.filter(payLate).map((c) => `<article class="pn-card is-late"><h3>Płatność nie przeszła: ${esc(c.name)}</h3><p class="pn-muted">Stripe spróbuje jeszcze raz sam. Jeśli polecenie zapłaty anulowano, wyślij klientowi link do płatności.</p><div class="pn-act"><button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Otwórz klienta</button></div></article>`).join('');
+  $('[data-today]').innerHTML = late + (due.length ? due.map(enquiryCard).join('') : late ? '' : `<p class="pn-empty">Dziś nikt nie czeka na odpowiedź.</p>`);
 }
 
 function renderList() {
@@ -154,7 +167,7 @@ function renderClients() {
   const active = state.clients.filter((c) => c.status === 'Aktywny');
   const byPlan = new Map<string, number>();
   for (const c of active) byPlan.set(c.plan, (byPlan.get(c.plan) || 0) + 1);
-  const sum = `<div class="pn-sum"><span>Aktywni: <b>${active.length}</b></span><span>W abonamencie: <b>${active.filter((c) => c.monthly > 0).length}</b></span>${[...byPlan].map(([p, n]) => `<span>${esc(p)}: <b>${n}</b></span>`).join('')}<span>Brakuje do celu: <b>${gbp(Math.max(0, GOAL_MONTHLY - active.reduce((s, c) => s + c.monthly, 0)))}</b>/mies.</span></div>`;
+  const sum = `<div class="pn-sum"><span>Aktywni: <b>${active.length}</b></span><span>W abonamencie: <b>${active.filter((c) => c.monthly > 0).length}</b></span>${[...byPlan].map(([p, n]) => `<span>${esc(p)}: <b>${n}</b></span>`).join('')}${state.clients.some(payLate) ? `<span class="is-warn">Zaległe płatności: <b>${state.clients.filter(payLate).length}</b></span>` : ''}<span>Brakuje do celu: <b>${gbp(Math.max(0, GOAL_MONTHLY - active.reduce((s, c) => s + c.monthly, 0)))}</b>/mies.</span></div>`;
   const rows = list.map((c) => {
     const p = state.clientProbes.get(c.id);
     const dot = !c.site ? '' : !p ? 'sprawdzam' : p.ok ? 'is-ok' : 'is-bad';
@@ -169,7 +182,7 @@ function renderClients() {
       <span class="pn-dot ${dot === 'sprawdzam' ? '' : dot}" title="${esc(siteTxt)}"></span>
       <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div><div class="pn-muted">zapytania ze strony: ${recent} w 30 dni${waiting ? `, ${waiting} czeka na odpowiedź` : ''}${c.notifyEmail ? '' : ' · brak e-maila do zapytań'}</div></div>
       <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div>${monTxt ? `<div class="pn-muted">${esc(monTxt)}</div>` : ''}</div>
-      <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}</div>
+      <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}${billed(c) ? `<div class="pn-muted${payLate(c) ? ' is-warn' : ''}">${esc(payText(c))}</div>` : ''}</div>
       <div class="pn-act"><a class="pn-chip pn-chip-link" href="/panel/raport/?klient=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Raport</a><button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button></div>
     </div>`;
   }).join('');
@@ -210,6 +223,7 @@ async function loadData() {
   state.clients = d.clients || [];
   state.settings = d.settings || [];
   state.monitoring = d.monitoring || [];
+  state.stripe = d.stripe || '';
   const b = $('[data-source]');
   b.hidden = d.source === 'sheet';
   b.classList.toggle('is-err', d.source === 'error');
@@ -372,6 +386,13 @@ function openClient(c?: Client) {
   const hasInbox = !!c?.inboxLink;
   $('[data-inbox-row]').hidden = !hasInbox;
   $('[data-inbox-text]').hidden = !hasInbox;
+  const pay = !!c?.payLink && !!c && billed(c);
+  $('[data-pay-row]').hidden = !pay;
+  const pt = $('[data-pay-text]');
+  pt.hidden = !pay;
+  if (pay && c) pt.textContent = `${payText(c)}${c.lastPaid ? ` · ostatnia ${fmtDate(c.lastPaid)}` : ''}. Wyślij klientowi link: widzi kwoty z tego formularza i ustawia polecenie zapłaty w Stripe. Zmieniasz kwoty? Najpierw zapisz.${state.stripe ? (state.stripe === 'test' ? ' Stripe w trybie testowym.' : '') : ' Stripe nie jest jeszcze podłączony (STRIPE_SECRET_KEY), więc link pokaże „jeszcze nie działa”.'}`;
+  $('[data-launch-pay]').hidden = !(c && c.monthly > 0 && c.stripeCustomer && !c.stripeSubscription);
+  $('[data-cancel-pay]').hidden = !(c?.stripeSubscription && [BILLING.pending, BILLING.paid, BILLING.failed].includes(c.billing as never));
   if (!dialog.open) dialog.showModal();
 }
 
@@ -396,6 +417,35 @@ document.addEventListener('click', async (ev) => {
     await navigator.clipboard.writeText(link).then(() => toast('Link do skrzynki skopiowany.'), () => toast(link));
     return;
   }
+  if ((ev.target as HTMLElement).closest('[data-copy-pay]')) {
+    const id = (form.elements.namedItem('id') as HTMLInputElement).value;
+    const link = state.clients.find((c) => c.id === id)?.payLink || '';
+    await navigator.clipboard.writeText(link).then(() => toast('Link do płatności skopiowany.'), () => toast(link));
+    return;
+  }
+  const launch = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-launch-pay]');
+  if (launch) {
+    const id = (form.elements.namedItem('id') as HTMLInputElement).value;
+    const c = state.clients.find((x) => x.id === id);
+    if (!c || !window.confirm(`Uruchomić abonament ${c.name}: ${gbp(c.monthly)}/mies. z zapisanego polecenia zapłaty? Pierwsza płatność zejdzie za ok. 3 dni robocze. Rób to w dniu publikacji strony.`)) return;
+    launch.disabled = true;
+    const r = await api('platnosc', { id, action: 'start' }).catch((err) => ({ ok: false, error: String(err) }));
+    launch.disabled = false;
+    if (r.ok) { c.stripeSubscription = r.subscription; c.billing = BILLING.pending; renderClients(); openClient(c); }
+    toast(r.ok ? 'Abonament uruchomiony. Stan zmieni się po pierwszej płatności.' : 'Nie udało się: ' + (r.error || 'błąd'));
+    return;
+  }
+  const cancel = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-cancel-pay]');
+  if (cancel) {
+    const id = (form.elements.namedItem('id') as HTMLInputElement).value;
+    const c = state.clients.find((x) => x.id === id);
+    if (!c || !window.confirm(`Zakończyć abonament ${c.name} w Stripe? Klient zapłaci jeszcze za bieżący okres, potem płatności ustaną.`)) return;
+    cancel.disabled = true;
+    const r = await api('platnosc', { id, action: 'cancel' }).catch((err) => ({ ok: false, error: String(err) }));
+    cancel.disabled = false;
+    toast(r.ok ? 'Abonament kończy się z końcem opłaconego okresu. Stan zmieni się po chwili.' : 'Nie udało się: ' + (r.error || 'błąd'));
+    return;
+  }
   const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-embed]');
   if (!b) return;
   await navigator.clipboard.writeText($('[data-embed-code]').textContent || '').then(() => toast('Kod skopiowany.'), () => toast('Zaznacz kod i skopiuj ręcznie.'));
@@ -414,7 +464,7 @@ form.addEventListener('submit', async (ev) => {
   save.disabled = false;
   if (!r.ok) { const e = $('[data-cd-err]'); e.hidden = false; e.textContent = 'Nie zapisano: ' + (r.error || 'błąd'); return; }
   const prevC = state.clients.find((c) => c.id === (r.id || String(body.id)));
-  const client: Client = { ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0, inboxLink: r.inboxLink || prevC?.inboxLink || '' };
+  const client: Client = { ...prevC, ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0, inboxLink: r.inboxLink || prevC?.inboxLink || '', payLink: r.payLink || prevC?.payLink || '' };
   const i = state.clients.findIndex((c) => c.id === client.id);
   if (i >= 0) state.clients[i] = client; else state.clients.push(client);
   renderKpis();

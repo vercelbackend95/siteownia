@@ -41,6 +41,10 @@ export default defineConfig({
       PANEL_VERCEL_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Hourly monitoring (vercel.json crons → /api/cron/monitor): Vercel sends it as a Bearer token. Unset = cron refused.
       CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Stripe (klienci/README.md, „Płatności”): the secret API key and the webhook signing secret. Unset = payment
+      // links show "not ready yet" and /api/stripe/webhook refuses everything.
+      STRIPE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      STRIPE_WEBHOOK_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [

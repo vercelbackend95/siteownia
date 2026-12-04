@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { loggedIn, sameOrigin, json } from '../../../lib/panel-auth';
 import { saveClient, type Client } from '../../../lib/panel-store';
 import { CLIENT_PLANS, CLIENT_STATUSES } from '../../../data/panel';
-import { inboxLink } from '../../../lib/client-link';
+import { inboxLink, payLink } from '../../../lib/client-link';
 
 export const prerender = false;
 
@@ -39,9 +39,10 @@ export const POST: APIRoute = async ({ cookies, request }) => {
   // A new client gets its id first (from the sheet), then the inbox link built from it.
   let r = await saveClient(client);
   if (r.ok && r.id) {
-    const link = inboxLink(origin, r.id);
-    if (link && r.saved) r = { ...(await saveClient({ ...client, id: r.id, inboxLink: link })), id: r.id };
-    return json(r.ok ? 200 : 502, { ...r, inboxLink: link });
+    const id = r.id;
+    const link = inboxLink(origin, id);
+    if (link && r.saved) r = { ...(await saveClient({ ...client, id, inboxLink: link })), id };
+    return json(r.ok ? 200 : 502, { ...r, inboxLink: link, payLink: payLink(origin, id) });
   }
   return json(r.ok ? 200 : 502, r);
 };

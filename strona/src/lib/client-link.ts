@@ -23,3 +23,23 @@ export function inboxOk(clientId: string, token: string): boolean {
   const b = Buffer.from(token);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+// The client's payment link (/k/platnosc/?k=<id>&t=<token>): opens a page with the plan and a button that starts
+// Stripe Checkout (Direct Debit). Same idea as the inbox link, a different key, so one link never opens the other.
+export function payToken(clientId: string): string {
+  if (secret().length < 12) return '';
+  return createHmac('sha256', 'siteownia-pay|' + secret()).update(clientId).digest('base64url').slice(0, 32);
+}
+
+export function payLink(origin: string, clientId: string): string {
+  const t = payToken(clientId);
+  return t ? `${origin}/k/platnosc/?k=${encodeURIComponent(clientId)}&t=${t}` : '';
+}
+
+export function payOk(clientId: string, token: string): boolean {
+  const want = payToken(clientId);
+  if (!want || !token) return false;
+  const a = Buffer.from(want);
+  const b = Buffer.from(token);
+  return a.length === b.length && timingSafeEqual(a, b);
+}

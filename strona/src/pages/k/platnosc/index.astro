@@ -1,0 +1,112 @@
+---
+// /k/platnosc/?k=<client id>&t=<token>: the client's payment page. Shows what they pay (from their row in the sheet)
+// and one button that starts Stripe Checkout with Bacs Direct Debit. The link never expires: each click makes a new
+// Checkout session. Bartek copies it from the panel (client → "Kopiuj link do płatności"). Never indexed.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import { noStore } from '../../../lib/panel-auth';
+import { payOk } from '../../../lib/client-link';
+import { loadClient } from '../../../lib/panel-store';
+import { canStart, planLines, waitsForLaunch } from '../../../lib/billing';
+import { stripeReady, stripeTest } from '../../../lib/stripe';
+import { PRICES } from '../../../data/pricing';
+import { BILLING } from '../../../data/panel';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+
+const q = Astro.url.searchParams;
+const k = q.get('k') || '';
+const t = q.get('t') || '';
+const valid = payOk(k, t);
+const data = valid ? await loadClient(k) : null;
+const c = data?.client;
+const pl = c?.lang === 'pl';
+const done = q.get('ok') === '1';
+const failed = q.get('blad') === '1';
+const billing = c?.billing || '';
+const paying = !!c && !canStart(c) && (c.monthly > 0 || c.oneOff > 0);
+const gbp = (n: number) => `£${Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`;
+const lines = c ? planLines(c, pl) : null;
+
+const L = pl ? {
+  title: 'Płatność', bad: 'Ten link nie działa. Poproś Bartka o nowy.', err: 'Nie udało się wczytać danych. Spróbuj za chwilę.',
+  lead: 'Ustaw polecenie zapłaty (Direct Debit) za swój plan. Zajmie to 2 minuty: potrzebujesz numeru konta i sort code.',
+  monthly: 'co miesiąc', first: 'jednorazowo, z pierwszą płatnością', once: 'jednorazowo', fromLaunch: 'co miesiąc, od publikacji strony', now: 'teraz, przy zamówieniu',
+  min: `Plan ze stroną: minimum ${PRICES.minMonthsWithWebsite} miesięcy, potem rezygnujesz kiedy chcesz. Po ${PRICES.codeAfterPayments} opłatach strona jest Twoja, a abonament spada o ${gbp(PRICES.withWebsiteExtra)}.`,
+  notice: `Plan bez strony: ${PRICES.noticeDaysWithoutWebsite} dni wypowiedzenia.`,
+  how: 'Płatność obsługuje Stripe. Twoje dane bankowe trafiają tylko do Stripe, nie do mnie. Pierwsza płatność zejdzie zwykle po 3 dniach roboczych, a przed każdą dostaniesz e-mail. Polecenie zapłaty chroni Direct Debit Guarantee.',
+  go: 'Ustaw polecenie zapłaty', card: 'Na następnym ekranie możesz też wybrać kartę.',
+  ok: 'Dziękuję! Polecenie zapłaty jest ustawione. Stripe wyśle Ci potwierdzenie e-mailem.',
+  already: 'Płatności za Twój plan są już ustawione.', status: 'Stan', late: 'Ostatnia płatność nie przeszła. Kliknij niżej, żeby podać dane jeszcze raz.',
+  none: 'Na razie nie ma tu nic do zapłaty. Bartek da znać, kiedy to się zmieni.', notReady: 'Płatności online jeszcze nie działają. Bartek da znać, kiedy ruszą.',
+  fail: 'Nie udało się otworzyć płatności. Spróbuj jeszcze raz za chwilę.', test: 'Tryb testowy: żadne pieniądze nie zejdą z konta.',
+} : {
+  title: 'Payment', bad: 'This link does not work. Ask Bartek for a new one.', err: 'Could not load your details. Please try again in a minute.',
+  lead: 'Set up a Direct Debit for your plan. It takes 2 minutes: you need your account number and sort code.',
+  monthly: 'a month', first: 'one-off, with the first payment', once: 'one-off', fromLaunch: 'a month, from the day your website goes live', now: 'now, with your order',
+  min: `Plan with a website: ${PRICES.minMonthsWithWebsite} months minimum, then cancel any time. After ${PRICES.codeAfterPayments} payments the website is yours and the plan drops by ${gbp(PRICES.withWebsiteExtra)}.`,
+  notice: `Plan without a website: ${PRICES.noticeDaysWithoutWebsite} days' notice.`,
+  how: 'Payments are handled by Stripe. Your bank details go to Stripe only, never to me. The first payment usually leaves your account after 3 working days, and you get an email before every payment. Your Direct Debit is protected by the Direct Debit Guarantee.',
+  go: 'Set up Direct Debit', card: 'You can also pick a card on the next screen.',
+  ok: 'Thank you! Your Direct Debit is set up. Stripe will email you a confirmation.',
+  already: 'Payments for your plan are already set up.', status: 'Status', late: 'Your last payment did not go through. Use the button below to enter your details again.',
+  none: 'There is nothing to pay here yet. Bartek will let you know when that changes.', notReady: 'Online payments are not switched on yet. Bartek will let you know.',
+  fail: 'Could not open the payment page. Please try again in a minute.', test: 'Test mode: no money will leave your account.',
+};
+const STATUS_EN: Record<string, string> = { [BILLING.mandate]: 'Direct Debit set up', [BILLING.pending]: 'Direct Debit being set up', [BILLING.paid]: 'Paid', [BILLING.failed]: 'Payment failed', [BILLING.cancelled]: 'Cancelled' };
+const statusWord = pl ? billing : STATUS_EN[billing] || billing.replace(BILLING.ending, 'Ends');
+const retry = billing === BILLING.failed;
+const later = !!c && waitsForLaunch(c);
+const showButton = !!c && !done && stripeReady() && (canStart(c) || retry);
+---
+<!doctype html>
+<html lang={pl ? 'pl-GB' : 'en-GB'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>{c ? `${L.title} · ${c.name}` : L.title}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="so pn">
+<header class="pn-top"><div class="pn-top-in"><span class="pn-brand"><span class="pn-mark" aria-hidden="true"></span>{c?.name || 'Siteownia'} <span>{L.title}</span></span></div></header>
+<main class="pn-main pn-pay">
+  {!valid ? <p class="pn-banner is-err">{L.bad}</p>
+  : !data?.ok || !c ? <p class="pn-banner is-err">{L.err}</p>
+  : (
+    <>
+    {stripeReady() && stripeTest() && <p class="pn-banner">{L.test}</p>}
+    {done && <p class="pn-banner">{L.ok}</p>}
+    {failed && <p class="pn-banner is-err">{L.fail}</p>}
+    {retry && !done && <p class="pn-banner is-err">{L.late}</p>}
+    <section class="pn-pay-card">
+      <span class="pre"><span class="dot" aria-hidden="true"></span>{c.name}</span>
+      {c.monthly > 0 || c.oneOff > 0 ? (
+        <ul class="pn-pay-lines">
+          {c.monthly > 0 && <li><span>{lines!.monthlyName}</span><b>{gbp(c.monthly)} <small>{later ? L.fromLaunch : L.monthly}</small></b></li>}
+          {c.oneOff > 0 && <li><span>{lines!.oneOffName}</span><b>{gbp(c.oneOff)} <small>{later ? L.now : c.monthly > 0 ? L.first : L.once}</small></b></li>}
+        </ul>
+      ) : <p class="pn-muted">{L.none}</p>}
+      {c.monthly > 0 && <p class="pn-muted">{c.withWebsite ? L.min : L.notice}</p>}
+      {paying && !retry && !done && <p><b>{L.already}</b> <span class="pn-muted">{L.status}: {statusWord}</span></p>}
+      {(c.monthly > 0 || c.oneOff > 0) && !stripeReady() && <p class="pn-muted">{L.notReady}</p>}
+      {showButton && (
+        <form method="post" action="/k/platnosc/start" class="pn-pay-go">
+          <input type="hidden" name="k" value={k}><input type="hidden" name="t" value={t}>
+          <p class="pn-muted">{L.lead}</p>
+          <button class="btn btn-primary" type="submit"><span>{L.go}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <p class="pn-muted">{L.card}</p>
+        </form>
+      )}
+      <p class="pn-muted pn-pay-how">{L.how}</p>
+      {data.sample && <p class="pn-muted">{pl ? '(przykładowe dane)' : '(sample data)'}</p>}
+    </section>
+    </>
+  )}
+</main>
+</body>
+</html>

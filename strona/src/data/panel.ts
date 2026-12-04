@@ -16,6 +16,16 @@ export const HIDDEN = ['Spam', 'Test'] as const;
 export const CLIENT_PLANS = ['Start', 'Wzrost', 'Pro', 'Strona jednorazowo', 'Wizytówka', 'Inne'] as const;
 export const CLIENT_STATUSES = ['Aktywny', 'Wdrożenie', 'Wstrzymany', 'Odszedł'] as const;
 
+/** Payment status of a client, as /api/stripe/webhook writes it ("Płatność" in the sheet). Empty = payments not set up. */
+export const BILLING = {
+  mandate: 'Polecenie zapłaty', // mandate saved, no payment yet: the plan starts on publication ("Uruchom abonament")
+  pending: 'Mandat w toku',  // Checkout done, the Direct Debit mandate and first payment are on their way (~3 working days)
+  paid: 'Opłacone',          // the last payment went through
+  failed: 'Zaległa',         // a payment failed: Stripe retries, I get an email
+  ending: 'Kończy się',      // cancelled at the end of the paid period
+  cancelled: 'Anulowane',
+} as const;
+
 /** The client id of Siteownia's own enquiries. Every record carries a client id, so one store serves every client. */
 export const OWN_CLIENT = 'siteownia';
 

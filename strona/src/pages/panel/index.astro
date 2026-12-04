@@ -128,6 +128,8 @@ const locked = !devOpen() && !passwordSet();
         <div class="pn-embed-top"><b>Formularz na stronę klienta</b><button class="pn-chip" type="button" data-copy-embed>Kopiuj kod</button></div>
         <pre><code data-embed-code></code></pre>
         <div class="pn-embed-top" data-inbox-row hidden><b>Skrzynka zapytań klienta</b><button class="pn-chip" type="button" data-copy-inbox>Kopiuj link</button></div>
+        <div class="pn-embed-top" data-pay-row hidden><b>Płatność (Direct Debit)</b><span class="pn-act"><button class="pn-chip" type="button" data-copy-pay>Kopiuj link do płatności</button><button class="pn-chip pn-chip--ink" type="button" data-launch-pay hidden>Uruchom abonament</button><button class="pn-chip" type="button" data-cancel-pay hidden>Zakończ abonament</button></span></div>
+        <p class="pn-muted" data-pay-text hidden></p>
         <p class="pn-muted" data-inbox-text hidden>Wyślij klientowi ten link (np. na WhatsApp), żeby dodał go do ekranu telefonu: widzi swoje zapytania, zmienia statusy, a rano dostaje listę, do kogo się odezwać (Wzrost i Pro).</p>
         <p class="pn-muted">Wklej na stronie klienta. Zapytania trafią do arkusza z jego id, do panelu i na e-mail powyżej. Strona musi działać pod adresem wpisanym w „Adres strony”.</p>
       </div>

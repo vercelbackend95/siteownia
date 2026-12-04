@@ -12,8 +12,10 @@ export const GET: APIRoute = () => {
     'Disallow: /api/',
     'Disallow: /panel/',
     'Disallow: /k/skrzynka/',
+    'Disallow: /k/platnosc/',
     '',
-    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /panel/', 'Disallow: /k/skrzynka/', '']),
+    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /panel/', 'Disallow: /k/skrzynka/',
+    'Disallow: /k/platnosc/', '']),
     `Sitemap: ${BUSINESS.siteUrl}/sitemap-index.xml`,
     '',
   ];

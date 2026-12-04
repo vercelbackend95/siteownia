@@ -96,6 +96,8 @@ Jeden arkusz służy wszystkim klientom: każde zapytanie ma kolumnę **Klient**
 
 **Raport miesięczny** (Vercel Cron 1. dnia miesiąca → `/api/cron/report`, ten sam `CRON_SECRET`): liczby z zakładek „Zapytania”, „Zdarzenia” (wyświetlenia i kliknięcia ze stron klientów) i „Awarie”, opis w [klienci/README.md](../klienci/README.md). Maile przez SES, a bez SES z Twojego Gmaila przez arkusz (akcja `send-mail`).
 
+**Płatności klientów** (Stripe, Bacs Direct Debit): link do płatności przy każdym kliencie, stan płatności w panelu, webhook `/api/stripe/webhook` zapisuje wszystko w kolumnach płatności zakładki „Klienci” i w zakładce „Płatności”. Uruchomienie: [klienci/README.md](../klienci/README.md), „Płatności”.
+
 Formularze na stronach klientów (wspólny backend `/api/k/lead`, kod do wklejenia z panelu): [klienci/README.md](../klienci/README.md). Poranny raport obejmuje tylko Twoje zapytania; zapytania klientów idą do nich mailem i są w panelu.
 
 Bez arkusza (`LEAD_WEBHOOK_URL`) panel pokazuje przykładowe dane z wyraźnym paskiem i niczego nie zapisuje. Lokalnie (`npm run dev`) bez `PANEL_PASSWORD` otwiera się bez logowania.

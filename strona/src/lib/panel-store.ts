@@ -21,6 +21,8 @@ export type Client = {
   reviewUrl?: string;
   /** The client's inbox link (/k/skrzynka/), set by the panel when the client is saved. */
   inboxLink?: string;
+  /** Payments (Stripe), written only by /api/stripe/webhook: status (BILLING in data/panel.ts), ids, paid count. */
+  billing?: string; stripeCustomer?: string; stripeSubscription?: string; payments?: number; lastPaid?: string;
 };
 
 /** One monitored thing (a page, a client's site, a client's form, the weekly form test), as the sheet keeps it. */
@@ -92,6 +94,39 @@ export async function saveClient(client: Partial<Client>): Promise<{ ok: boolean
   }
 }
 
+/** One client with everything the sheet keeps, for the payment page and the Stripe webhook. */
+export async function loadClient(id: string): Promise<{ ok: boolean; sample?: boolean; client?: Client; error?: string }> {
+  if (!hook()) {
+    const c = sample().clients.find((x) => x.id === id) || { ...sample().clients[0], id };
+    return { ok: true, sample: true, client: c };
+  }
+  try {
+    const a = await call({ action: 'billing-client', client: id });
+    return { ok: true, client: a.client as Client };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+export type BillingChange = {
+  client: string; status?: string; customer?: string; subscription?: string;
+  /** One payment, logged once per id (Stripe repeats webhooks): kind 'opłata' counts towards the 12 payments. */
+  payment?: { id: string; kind: 'opłata' | 'jednorazowa' | 'nieudana'; amount: number; note?: string };
+  /** After the 12th payment of a plan with a website: the website is the client's, the plan drops. */
+  withWebsite?: boolean; monthly?: number;
+};
+
+/** Writes what Stripe reported. Answers how many plan payments the client has made and whether this one was new. */
+export async function updateBilling(change: BillingChange): Promise<{ ok: boolean; saved: boolean; payments?: number; duplicate?: boolean; error?: string }> {
+  if (!hook()) return { ok: true, saved: false };
+  try {
+    const a = await call({ action: 'billing-update', ...change });
+    return { ok: true, saved: true, payments: Number(a.payments) || 0, duplicate: a.duplicate === true };
+  } catch (err) {
+    return { ok: false, saved: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 // Sample data: shows what the panel looks like before the sheet is connected. Never written anywhere.
 function sample(): { enquiries: Enquiry[]; clients: Client[] } {
   const day = (d: number, h = 9) => { const t = new Date(); t.setDate(t.getDate() + d); t.setHours(h, 0, 0, 0); return t.toISOString(); };
@@ -106,7 +141,7 @@ function sample(): { enquiries: Enquiry[]; clients: Client[] } {
       { ...base, id: 's5', date: day(-30, 11), status: 'Zakończone', next: '', name: 'Kasia (przykład)', contact: 'kasia@example.com', contactKind: 'e-mail', need: 'strona', business: 'Kasia Beauty', source: 'home', lang: 'pl', review: 'wysłana' },
     ],
     clients: [
-      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '', notifyEmail: 'mark@example.com', lang: 'en' },
+      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '', notifyEmail: 'mark@example.com', lang: 'en', billing: 'Opłacone', payments: 3, lastPaid: day(-10).slice(0, 10) },
       { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?', notifyEmail: '', lang: 'pl' },
     ],
   };
