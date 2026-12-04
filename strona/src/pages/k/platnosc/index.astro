@@ -8,7 +8,7 @@ import '../../../styles/panel.css';
 import { noStore } from '../../../lib/panel-auth';
 import { payOk } from '../../../lib/client-link';
 import { loadClient } from '../../../lib/panel-store';
-import { canStart, planLines, waitsForLaunch } from '../../../lib/billing';
+import { canStart, planLines, waitsForLaunch, dueNow } from '../../../lib/billing';
 import { stripeReady, stripeTest } from '../../../lib/stripe';
 import { PRICES } from '../../../data/pricing';
 import { BILLING } from '../../../data/panel';
@@ -42,6 +42,8 @@ const L = pl ? {
   already: 'Płatności za Twój plan są już ustawione.', status: 'Stan', late: 'Ostatnia płatność nie przeszła. Kliknij niżej, żeby podać dane jeszcze raz.',
   none: 'Na razie nie ma tu nic do zapłaty. Bartek da znać, kiedy to się zmieni.', notReady: 'Płatności online jeszcze nie działają. Bartek da znać, kiedy ruszą.',
   fail: 'Nie udało się otworzyć płatności. Spróbuj jeszcze raz za chwilę.', test: 'Tryb testowy: żadne pieniądze nie zejdą z konta.',
+  half1: (t: string) => `pierwsza połowa z ${t}, przed startem, bezzwrotna`, half2: (t: string) => `druga połowa z ${t}, przed publikacją`,
+  halfNote: 'Pierwsza połowa jest bezzwrotna, bo za nią zaczynam pracę. Zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy (warunki, punkt 5).',
 } : {
   title: 'Payment', bad: 'This link does not work. Ask Bartek for a new one.', err: 'Could not load your details. Please try again in a minute.',
   lead: 'Set up a Direct Debit for your plan. It takes 2 minutes: you need your account number and sort code.',
@@ -54,11 +56,14 @@ const L = pl ? {
   already: 'Payments for your plan are already set up.', status: 'Status', late: 'Your last payment did not go through. Use the button below to enter your details again.',
   none: 'There is nothing to pay here yet. Bartek will let you know when that changes.', notReady: 'Online payments are not switched on yet. Bartek will let you know.',
   fail: 'Could not open the payment page. Please try again in a minute.', test: 'Test mode: no money will leave your account.',
+  half1: (t: string) => `first half of ${t}, before I start, non-refundable`, half2: (t: string) => `second half of ${t}, before it goes live`,
+  halfNote: 'The first half is non-refundable, as work on your site starts straight away. I only refund it if I fail to deliver the site through my own fault (terms, clause 5).',
 };
 const STATUS_EN: Record<string, string> = { [BILLING.mandate]: 'Direct Debit set up', [BILLING.pending]: 'Direct Debit being set up', [BILLING.paid]: 'Paid', [BILLING.failed]: 'Payment failed', [BILLING.cancelled]: 'Cancelled' };
 const statusWord = pl ? billing : STATUS_EN[billing] || billing.replace(BILLING.ending, 'Ends');
 const retry = billing === BILLING.failed;
 const later = !!c && waitsForLaunch(c);
+const due = c ? dueNow(c) : null;
 const showButton = !!c && !done && stripeReady() && (canStart(c) || retry);
 ---
 <!doctype html>
@@ -88,10 +93,13 @@ const showButton = !!c && !done && stripeReady() && (canStart(c) || retry);
       {c.monthly > 0 || c.oneOff > 0 ? (
         <ul class="pn-pay-lines">
           {c.monthly > 0 && <li><span>{lines!.monthlyName}</span><b>{gbp(c.monthly)} <small>{later ? L.fromLaunch : L.monthly}</small></b></li>}
-          {c.oneOff > 0 && <li><span>{lines!.oneOffName}</span><b>{gbp(c.oneOff)} <small>{later ? L.now : c.monthly > 0 ? L.first : L.once}</small></b></li>}
+          {c.oneOff > 0 && (due?.part
+            ? <li><span>{lines!.oneOffName} ({due.part}/2)</span><b>{gbp(due.amount)} <small>{due.part === 1 ? L.half1(gbp(due.total)) : L.half2(gbp(due.total))}</small></b></li>
+            : <li><span>{lines!.oneOffName}</span><b>{gbp(c.oneOff)} <small>{later ? L.now : c.monthly > 0 ? L.first : L.once}</small></b></li>)}
         </ul>
       ) : <p class="pn-muted">{L.none}</p>}
       {c.monthly > 0 && <p class="pn-muted">{c.withWebsite ? L.min : L.notice}</p>}
+      {due?.part === 1 && <p class="pn-muted">{L.halfNote}</p>}
       {paying && !retry && !done && <p><b>{L.already}</b> <span class="pn-muted">{L.status}: {statusWord}</span></p>}
       {(c.monthly > 0 || c.oneOff > 0) && !stripeReady() && <p class="pn-muted">{L.notReady}</p>}
       {showButton && (

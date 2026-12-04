@@ -33,6 +33,8 @@ Ten sam skrypt liczy na stronie klienta wyświetlenia oraz kliknięcia w `tel:`,
 
 Klient płaci poleceniem zapłaty (Bacs Direct Debit), a jeśli woli, kartą. Kwoty biorą się z jego wiersza w panelu („Miesięcznie £”, „Jednorazowo £”, wypełniane z `pricing.ts`). Opłata jednorazowa (start, strona, wizytówka) wchodzi do pierwszej płatności.
 
+**Strona jednorazowa (plan „Strona jednorazowo”, bez abonamentu) jest płatna w dwóch połowach** (`/warunki/`, punkt 5). Ten sam link pobiera najpierw połowę kwoty „Jednorazowo £” (bezzwrotną, stan *Połowa opłacona*), a gdy wyślesz go jeszcze raz przed publikacją, drugą połowę (stan *Opłacone*). Nieudana druga połowa zostawia stan *Połowa opłacona* i przychodzi mail.
+
 **Na co dzień:** panel → klient → **Kopiuj link do płatności** → wyślij klientowi. Link nie wygasa. Klient widzi plan i kwoty, klika „Set up Direct Debit” i podaje numer konta w Stripe. Dalej wszystko dzieje się samo:
 
 - stan płatności przy kliencie w panelu: *Mandat w toku* → *Opłacone* (pierwsza płatność zwykle po 3 dniach roboczych), liczba opłat i data ostatniej; każda płatność jest w zakładce „Płatności” w arkuszu;

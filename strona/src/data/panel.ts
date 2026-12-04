@@ -21,6 +21,7 @@ export const BILLING = {
   mandate: 'Polecenie zapłaty', // mandate saved, no payment yet: the plan starts on publication ("Uruchom abonament")
   pending: 'Mandat w toku',  // Checkout done, the Direct Debit mandate and first payment are on their way (~3 working days)
   paid: 'Opłacone',          // the last payment went through
+  half: 'Połowa opłacona',   // one-off website: the first (non-refundable) half is paid, the second is due before publication
   failed: 'Zaległa',         // a payment failed: Stripe retries, I get an email
   ending: 'Kończy się',      // cancelled at the end of the paid period
   cancelled: 'Anulowane',

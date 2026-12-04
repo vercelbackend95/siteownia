@@ -27,6 +27,19 @@ export function planLines(c: Client, pl: boolean) {
   return { monthlyName, oneOffName };
 }
 
+/** Terms (/warunki/, clause 5): a one-off website is paid in two halves, the first before I start (non-refundable),
+ *  the second before publication. The same payment link takes the first half, then, once it is paid, the second. */
+export const splitsInHalf = (c: Client) => !(c.monthly > 0) && c.plan === 'Strona jednorazowo' && c.oneOff > 0;
+
+/** What the payment link takes now: the whole one-off amount, or for a one-off website the half that is due. */
+export function dueNow(c: Client): { amount: number; part: 0 | 1 | 2; total: number } {
+  if (!splitsInHalf(c)) return { amount: c.oneOff, part: 0, total: c.oneOff };
+  const first = Math.round((c.oneOff / 2) * 100) / 100;
+  return c.billing === BILLING.half
+    ? { amount: Math.round((c.oneOff - first) * 100) / 100, part: 2, total: c.oneOff }
+    : { amount: first, part: 1, total: c.oneOff };
+}
+
 /** A billable client: has an amount and is not already paying through Stripe. */
 export function canStart(c: Client): boolean {
   return (c.monthly > 0 || c.oneOff > 0) && ![BILLING.mandate, BILLING.pending, BILLING.paid, BILLING.failed].includes((c.billing || '') as never);
@@ -49,8 +62,10 @@ export async function startCheckout(c: Client, origin: string): Promise<string> 
   const sub = c.monthly > 0 && !later;
   const items: Record<string, unknown>[] = [];
   if (sub) items.push({ quantity: 1, price_data: { currency: 'gbp', unit_amount: pence(c.monthly), recurring: { interval: 'month' }, product_data: { name: monthlyName } } });
-  if (c.oneOff > 0) items.push({ quantity: 1, price_data: { currency: 'gbp', unit_amount: pence(c.oneOff), product_data: { name: oneOffName } } });
-  const meta = { client: c.id };
+  const due = dueNow(c);
+  const itemName = due.part ? `${oneOffName} (${due.part}/2)` : oneOffName;
+  if (due.amount > 0) items.push({ quantity: 1, price_data: { currency: 'gbp', unit_amount: pence(due.amount), product_data: { name: itemName } } });
+  const meta: Record<string, string> = due.part ? { client: c.id, part: String(due.part) } : { client: c.id };
   // Setup fee now and the mandate saved for the plan (or only the mandate when there is no setup fee).
   const mode = sub ? 'subscription' : items.length ? 'payment' : 'setup';
   // Setup mode does not create a customer, and the saved mandate must belong to one.
@@ -66,7 +81,7 @@ export async function startCheckout(c: Client, origin: string): Promise<string> 
     client_reference_id: c.id,
     metadata: meta,
     ...(mode === 'subscription' ? { subscription_data: { metadata: meta, description: c.name } }
-      : mode === 'payment' ? { payment_intent_data: { metadata: meta, description: `${oneOffName}: ${c.name}`, ...(later ? { setup_future_usage: 'off_session' } : {}) } }
+      : mode === 'payment' ? { payment_intent_data: { metadata: meta, description: `${itemName}: ${c.name}`, ...(later ? { setup_future_usage: 'off_session' } : {}) } }
       : { setup_intent_data: { metadata: meta, description: c.name } }),
     ...(c.stripeCustomer ? { customer: c.stripeCustomer } : { customer_email: email(c.contact) || email(c.notifyEmail) || undefined, ...(mode === 'payment' ? { customer_creation: 'always' } : {}) }),
     locale: pl ? 'pl' : 'en-GB',
@@ -117,6 +132,10 @@ function clientOf(o: StripeObject): string {
     || o?.lines?.data?.[0]?.metadata?.client || '',
   );
 }
+/** Which half of a one-off website a Checkout session paid (0 when it is not split). */
+const partOf = (o: StripeObject) => Number(o?.metadata?.part) || 0;
+/** Status after a one-off payment went through: the first half leaves the second one due. */
+const paidStatus = (o: StripeObject) => (partOf(o) === 1 ? BILLING.half : BILLING.paid);
 const subscriptionOf = (inv: StripeObject) => String(inv?.parent?.subscription_details?.subscription || inv?.subscription || '');
 
 /** After the 12th plan payment of a plan with a website: the website is the client's, the plan drops by £20. */
@@ -147,20 +166,21 @@ export async function handleEvent(ev: StripeObject): Promise<string> {
       const paidNow = o.payment_status === 'paid';
       await updateBilling({
         client, customer: String(o.customer || ''), subscription: String(o.subscription || ''),
-        status: o.mode === 'setup' ? BILLING.mandate : o.mode === 'payment' && paidNow ? BILLING.paid : BILLING.pending,
+        status: o.mode === 'setup' ? BILLING.mandate : o.mode === 'payment' && paidNow ? paidStatus(o) : BILLING.pending,
         ...(o.mode === 'payment' && paidNow ? { payment: { id: String(o.id), kind: 'jednorazowa', amount: (o.amount_total || 0) / 100 } } : {}),
       });
-      await ownerMail(`Płatności ustawione: ${await name()}`, `${await name()} przeszedł przez płatność (${o.mode === 'subscription' ? 'abonament' : o.mode === 'setup' ? 'samo polecenie zapłaty' : 'jednorazowo'}, ${gbp(o.amount_total || 0)} na start). ${paidNow ? 'Opłacone.' : 'Polecenie zapłaty w toku: pierwsza płatność zwykle po 3 dniach roboczych.'}${o.mode !== 'subscription' && (await loadClient(client)).client?.monthly ? '\n\nAbonament ruszy, gdy w panelu klikniesz „Uruchom abonament” (po publikacji strony).' : ''}\n\nPanel: /panel/`);
+      await ownerMail(`Płatności ustawione: ${await name()}`, `${await name()} przeszedł przez płatność (${o.mode === 'subscription' ? 'abonament' : o.mode === 'setup' ? 'samo polecenie zapłaty' : partOf(o) ? `strona jednorazowo, ${partOf(o)}. połowa` : 'jednorazowo'}, ${gbp(o.amount_total || 0)} na start). ${paidNow ? 'Opłacone.' : 'Polecenie zapłaty w toku: pierwsza płatność zwykle po 3 dniach roboczych.'}${o.mode !== 'subscription' && (await loadClient(client)).client?.monthly ? '\n\nAbonament ruszy, gdy w panelu klikniesz „Uruchom abonament” (po publikacji strony).' : ''}${partOf(o) === 1 ? '\n\nTo pierwsza (bezzwrotna) połowa za stronę. Przed publikacją wyślij klientowi ten sam link do płatności: pobierze drugą połowę.' : ''}\n\nPanel: /panel/`);
       return 'checkout ok';
     }
     case 'checkout.session.async_payment_succeeded': {
       if (o.mode !== 'payment') return 'subskrypcję liczy invoice.paid';
-      await updateBilling({ client, status: BILLING.paid, payment: { id: String(o.id), kind: 'jednorazowa', amount: (o.amount_total || 0) / 100 } });
+      await updateBilling({ client, status: paidStatus(o), payment: { id: String(o.id), kind: 'jednorazowa', amount: (o.amount_total || 0) / 100 } });
       return 'jednorazowa ok';
     }
     case 'checkout.session.async_payment_failed': {
-      await updateBilling({ client, status: BILLING.failed, payment: { id: `${o.id}:fail`, kind: 'nieudana', amount: (o.amount_total || 0) / 100 } });
-      await ownerMail(`Płatność nie przeszła: ${await name()}`, `Pierwsza płatność ${await name()} (${gbp(o.amount_total || 0)}) nie przeszła. Wyślij klientowi link do płatności jeszcze raz (panel → klient → Kopiuj link do płatności).`);
+      // The second half failing keeps "Połowa opłacona", so the same link asks for the second half again.
+      await updateBilling({ client, status: partOf(o) === 2 ? BILLING.half : BILLING.failed, payment: { id: `${o.id}:fail`, kind: 'nieudana', amount: (o.amount_total || 0) / 100 } });
+      await ownerMail(`Płatność nie przeszła: ${await name()}`, `${partOf(o) === 2 ? 'Druga połowa za stronę' : 'Pierwsza płatność'} ${await name()} (${gbp(o.amount_total || 0)}) nie przeszła. Wyślij klientowi link do płatności jeszcze raz (panel → klient → Kopiuj link do płatności).`);
       return 'jednorazowa nieudana';
     }
     case 'invoice.paid': {

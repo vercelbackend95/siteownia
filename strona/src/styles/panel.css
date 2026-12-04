@@ -189,3 +189,15 @@
 .pn-pay-how{font-size:13px}
 @media (max-width:520px){.pn-pay-card{padding:20px}.pn-pay-lines li{flex-direction:column;gap:2px}}
 .pn-card.is-late{box-shadow:inset 0 0 0 1.5px var(--err)}
+
+/* Ready answers (section "Odpowiedzi") */
+.pn-ans-search{max-width:520px;margin:0 0 22px}
+.pn-ans{display:grid;gap:30px}
+.pn-ans-group{display:grid;gap:12px}
+.pn-ans-group h3{margin:0;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.pn-ans-item{background:var(--paper);border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--field)}
+.pn-ans-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.pn-ans-top h4{margin:0;font-size:16px;font-weight:650;line-height:1.35;display:flex;gap:10px;align-items:baseline}
+.pn-ans-top h4 .pn-num{color:var(--ink2);font-size:13px;min-width:1.6em}
+.pn-ans-item p{margin:10px 0 0;font-size:15px;line-height:1.55;max-width:75ch}
+.pn-ans-item[hidden],.pn-ans-group[hidden]{display:none}

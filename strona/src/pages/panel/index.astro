@@ -9,6 +9,7 @@ import '../../styles/panel.css';
 import { loggedIn, devOpen, passwordSet, noStore } from '../../lib/panel-auth';
 import { GOAL_MONTHLY, STATUSES, CLIENT_PLANS, CLIENT_STATUSES } from '../../data/panel';
 import { BUSINESS } from '../../data/business';
+import { ANSWERS, ANSWER_GROUPS } from '../../data/answers';
 
 export const prerender = false;
 
@@ -51,7 +52,7 @@ const locked = !devOpen() && !passwordSet();
     <div class="pn-top-in">
       <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Siteownia <span>panel</span></a>
       <nav class="pn-nav" aria-label="Sekcje panelu">
-        <a href="#dzis">Dziś</a><a href="#zapytania">Zapytania</a><a href="#klienci">Klienci</a><a href="#strona">Strona</a><a href="#ustawienia">Ustawienia</a>
+        <a href="#dzis">Dziś</a><a href="#zapytania">Zapytania</a><a href="#klienci">Klienci</a><a href="#strona">Strona</a><a href="#odpowiedzi">Odpowiedzi</a><a href="#ustawienia">Ustawienia</a>
       </nav>
       <div class="pn-top-act">
         <span class="pn-stamp" data-stamp>ładuję…</span>
@@ -115,8 +116,32 @@ const locked = !devOpen() && !passwordSet();
       </div>
     </section>
 
+    <section class="pn-sec" id="odpowiedzi" aria-labelledby="h-odp" data-answers>
+      <div class="pn-head pn-head--act">
+        <div><span class="eyebrow"><span class="n">05</span>Odpowiedzi</span><h2 id="h-odp">Gotowe odpowiedzi dla klientów</h2></div>
+        <div class="seg" role="group" aria-label="Język odpowiedzi" data-ans-seg><span class="seg-th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-lang="pl">PL</button><button type="button" aria-pressed="false" data-lang="en">EN</button></div>
+      </div>
+      <label class="pn-field pn-ans-search"><span>Szukaj (np. domena, Direct Debit, opinie)</span><input type="search" data-ans-q autocomplete="off"></label>
+      <div class="pn-ans" data-ans-list>
+        {ANSWER_GROUPS.map((g) => (
+          <div class="pn-ans-group" data-ans-group>
+            <h3>{g}</h3>
+            {ANSWERS.filter((a) => a.group === g).map((a) => (
+              <article class="pn-ans-item" data-ans data-search={`${a.q} ${a.pl} ${a.en}`.toLowerCase()} data-has-pl={a.pl ? '1' : undefined} data-has-en={a.en ? '1' : undefined}>
+                <div class="pn-ans-top"><h4><span class="pn-num">{a.n}</span>{a.q}</h4><button class="pn-chip" type="button" data-ans-copy>Kopiuj</button></div>
+                {a.pl && <p lang="pl" data-l="pl">{a.pl}</p>}
+                {a.en && <p lang="en-GB" data-l="en" hidden>{a.en}</p>}
+              </article>
+            ))}
+          </div>
+        ))}
+        <p class="pn-empty" data-ans-none hidden>Nic nie pasuje. Spróbuj innego słowa.</p>
+      </div>
+      <p class="pn-muted">Tekst odpowiedzi: <code>strona/src/data/odpowiedzi.md</code>. Przy zmianie cen albo warunków popraw go tam.</p>
+    </section>
+
     <section class="pn-sec" id="ustawienia" aria-labelledby="h-ust">
-      <div class="pn-head"><span class="eyebrow"><span class="n">05</span>Ustawienia</span><h2 id="h-ust">Co już działa</h2></div>
+      <div class="pn-head"><span class="eyebrow"><span class="n">06</span>Ustawienia</span><h2 id="h-ust">Co już działa</h2></div>
       <ul class="pn-settings" data-settings></ul>
     </section>
   </main>

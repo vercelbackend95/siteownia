@@ -113,7 +113,11 @@ const payLate = (c: Client) => c.billing === BILLING.failed && c.status !== 'Ods
 function payText(c: Client) {
   if (!billed(c)) return '';
   const n = c.payments ? ` · ${c.payments} ${c.payments === 1 ? 'opłata' : [2, 3, 4].includes(c.payments % 10) && ![12, 13, 14].includes(c.payments % 100) ? 'opłaty' : 'opłat'}${c.withWebsite && c.monthly > 0 ? ` z ${PRICES.codeAfterPayments} do przejęcia strony` : ''}` : '';
-  return `płatność: ${c.billing || 'nie ustawiona'}${n}`;
+  const half = c.monthly > 0 || c.plan !== 'Strona jednorazowo' || !(c.oneOff > 0) ? ''
+    : c.billing === BILLING.half ? ` · wyślij ten sam link przed publikacją: pobierze drugą połowę (£${Math.round((c.oneOff - Math.round(c.oneOff * 50) / 100) * 100) / 100})`
+    : c.billing === BILLING.paid ? ' · obie połowy opłacone'
+    : ` · link pobierze najpierw połowę (£${Math.round(c.oneOff * 50) / 100}, bezzwrotną)`;
+  return `płatność: ${c.billing || 'nie ustawiona'}${n}${half}`;
 }
 
 // ---------- renders ----------
@@ -482,3 +486,46 @@ form.addEventListener('submit', async (ev) => {
 refresh();
 // Every 5 minutes while the tab is open and visible.
 setInterval(() => { if (document.visibilityState === 'visible' && !dialog.open) refresh(); }, 5 * 60 * 1000);
+
+// ---------- ready answers (section "Odpowiedzi", rendered on the server from data/odpowiedzi.md) ----------
+{
+  const box = document.querySelector<HTMLElement>('[data-answers]');
+  if (box) {
+    let lang: 'pl' | 'en' = localStorage.getItem('pn-ans-lang') === 'en' ? 'en' : 'pl';
+    const seg = box.querySelector<HTMLElement>('[data-ans-seg]')!;
+    const q = box.querySelector<HTMLInputElement>('[data-ans-q]')!;
+    const items = [...box.querySelectorAll<HTMLElement>('[data-ans]')];
+    const groups = [...box.querySelectorAll<HTMLElement>('[data-ans-group]')];
+    const none = box.querySelector<HTMLElement>('[data-ans-none]')!;
+    const draw = () => {
+      seg.classList.toggle('is-b', lang === 'en');
+      seg.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const it of items) {
+        const has = it.dataset[lang === 'pl' ? 'hasPl' : 'hasEn'] === '1';
+        const match = words.every((w) => (it.dataset.search || '').includes(w));
+        it.hidden = !has || !match;
+        it.querySelectorAll<HTMLElement>('[data-l]').forEach((p) => { p.hidden = p.dataset.l !== lang; });
+        if (!it.hidden) shown++;
+      }
+      groups.forEach((g) => { g.hidden = !g.querySelector('[data-ans]:not([hidden])'); });
+      none.hidden = shown > 0;
+    };
+    seg.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-lang]');
+      if (!b) return;
+      lang = b.dataset.lang === 'en' ? 'en' : 'pl';
+      localStorage.setItem('pn-ans-lang', lang);
+      draw();
+    });
+    q.addEventListener('input', draw);
+    box.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-ans-copy]');
+      if (!b) return;
+      const text = b.closest('[data-ans]')?.querySelector<HTMLElement>(`[data-l="${lang}"]`)?.textContent || '';
+      navigator.clipboard.writeText(text).then(() => toast('Skopiowane. Uzupełnij to, co w nawiasach.'), () => toast('Nie udało się skopiować. Zaznacz tekst ręcznie.'));
+    });
+    draw();
+  }
+}

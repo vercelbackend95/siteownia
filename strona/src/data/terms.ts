@@ -78,7 +78,7 @@ const pl = {
       { id: 'platnosci', h: 'Ceny i płatności', p: [
         'Ceny w cenniku są końcowe. Nie jestem płatnikiem VAT, więc niczego do nich nie doliczam.',
       ], list: [
-        `Strona jednorazowa (${P.website}): połowa przed startem, druga połowa przed publikacją.`,
+        `Strona jednorazowa (${P.website}): połowa przed startem, druga połowa przed publikacją. Pierwsza połowa jest bezzwrotna, bo za nią zaczynam pracę nad stroną. Zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy.`,
         `Plan ze stroną: opłata na start (${P.setup}) przy zamówieniu, a opłaty miesięczne poleceniem zapłaty od dnia publikacji strony.`,
         'Plan bez strony: opłaty miesięczne poleceniem zapłaty od początku współpracy.',
         'Jeśli płatność nie przejdzie, piszę do Ciebie. Gdy zaległość trwa dłużej niż 14 dni, mogę wstrzymać zmiany i prace w planie do czasu zapłaty. Strony nie wyłączam bez wcześniejszego uprzedzenia.',
@@ -206,7 +206,7 @@ const en: TermsCopy = {
       { id: 'payments', h: 'Prices and payments', p: [
         "Prices on the pricing page are final. I'm not VAT registered, so nothing is added on top.",
       ], list: [
-        `One-off website (${P.website}): half before I start, half before it goes live.`,
+        `One-off website (${P.website}): half before I start, half before it goes live. The first half is non-refundable, as it pays for work on your site that starts straight away. I only refund it if I fail to deliver the site through my own fault.`,
         `Plan with a website: the ${P.setup} setup fee when you order, then monthly payments by Direct Debit from the day the site goes live.`,
         'Plan without a website: monthly payments by Direct Debit from the start.',
         "If a payment fails, I'll get in touch. If it's still unpaid after 14 days, I may pause changes and plan work until it's settled. I never take your site down without warning you first.",
