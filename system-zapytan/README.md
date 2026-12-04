@@ -92,6 +92,8 @@ Jeden arkusz służy wszystkim klientom: każde zapytanie ma kolumnę **Klient**
 3. Po wklejeniu nowego `Code.gs`: uruchom raz `instaluj` (dochodzi zakładka „Klienci”, kolumna „Klient” i status *Test*), potem Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja.
 4. Redeploy i wejdź na `https://siteownia.vercel.app/panel/`.
 
+**Monitoring co godzinę** (Vercel Cron, `strona/vercel.json` → `/api/cron/monitor`): każda podstrona, strona każdego aktywnego klienta i to, czy jego formularz może przyjmować zapytania; w poniedziałki o 7:00 (UTC) dodatkowo prawdziwe testowe zapytanie przez formularz Siteowni. Wyniki trzyma zakładka „Monitoring” (stan, dostępność z 7 dni), zmiany zapisuje zakładka „Awarie”, a mail przychodzi z arkusza na Twój Gmail, gdy coś nie działa 2 sprawdzenia z rzędu (test formularza: od razu) i gdy wraca. Działa bez AWS. Uruchomienie: na Vercelu zmienna `CRON_SECRET` (losowy ciąg, min. 16 znaków), nowy `Code.gs` + `instaluj` + nowa wersja wdrożenia, redeploy. Sprawdź potem w Vercel → Settings → Cron Jobs, że zadanie jest na liście.
+
 Formularze na stronach klientów (wspólny backend `/api/k/lead`, kod do wklejenia z panelu): [klienci/README.md](../klienci/README.md). Poranny raport obejmuje tylko Twoje zapytania; zapytania klientów idą do nich mailem i są w panelu.
 
 Bez arkusza (`LEAD_WEBHOOK_URL`) panel pokazuje przykładowe dane z wyraźnym paskiem i niczego nie zapisuje. Lokalnie (`npm run dev`) bez `PANEL_PASSWORD` otwiera się bez logowania.

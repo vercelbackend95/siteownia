@@ -35,6 +35,8 @@ export default defineConfig({
       // Vercel token for the deployment list.
       PANEL_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
       PANEL_VERCEL_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Hourly monitoring (vercel.json crons → /api/cron/monitor): Vercel sends it as a Bearer token. Unset = cron refused.
+      CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [

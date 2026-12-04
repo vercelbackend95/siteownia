@@ -108,7 +108,10 @@ const locked = !devOpen() && !passwordSet();
       <p class="pn-test" data-test-result hidden></p>
       <div class="pn-cols">
         <div class="pn-card"><h3>Podstrony</h3><ul class="pn-probes" data-probes><li class="pn-empty">Sprawdzam…</li></ul></div>
-        <div class="pn-card"><h3>Wdrożenia (Vercel)</h3><ul class="pn-deploys" data-deploys><li class="pn-empty">Sprawdzam…</li></ul></div>
+        <div class="pn-stack">
+          <div class="pn-card"><h3>Monitoring automatyczny</h3><ul class="pn-deploys" data-monitor><li class="pn-empty">Ładuję…</li></ul></div>
+          <div class="pn-card"><h3>Wdrożenia (Vercel)</h3><ul class="pn-deploys" data-deploys><li class="pn-empty">Sprawdzam…</li></ul></div>
+        </div>
       </div>
     </section>
 

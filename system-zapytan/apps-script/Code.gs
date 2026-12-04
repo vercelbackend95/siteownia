@@ -11,6 +11,8 @@
  *    (akcje panel-list, panel-update, panel-client; ten sam klucz SHEET_KEY).
  *  - formularze na stronach klientów (/api/k/lead): akcja client-config podaje dane klienta, a zapytanie
  *    trafia tu z jego id w kolumnie „Klient”. Poranny raport obejmuje tylko moje zapytania.
+ *  - monitoring (/api/cron/monitor co godzinę): zakładka „Monitoring” trzyma stan każdej strony i formularza,
+ *    „Awarie” to dziennik zmian; mail do Ciebie, gdy coś przestaje działać (2 błędy z rzędu) i gdy wraca.
  *
  * Jeden arkusz dla wszystkich klientów Siteowni: każde zapytanie ma kolumnę „Klient” (siteownia = moje własne),
  * a zakładka „Klienci” to rejestr klientów. Później te same dane przejdą do bazy (DynamoDB) bez zmian w panelu.
@@ -28,6 +30,10 @@ var KLIENCI = 'Klienci';
 var KOLUMNY_KLIENTOW = ['Id', 'Firma', 'Osoba', 'Kontakt', 'Strona', 'Plan', 'Ze stroną', 'Miesięcznie £', 'Jednorazowo £',
   'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań'];
 var MOJ_KLIENT = 'siteownia';
+var MONITORING = 'Monitoring';
+var KOLUMNY_MONITORINGU = ['Klucz', 'Nazwa', 'Adres', 'Stan', 'Kod', 'Czas ms', 'Uwagi', 'Sprawdzono', 'Stan od',
+  'Błędy z rzędu', 'Sprawdzeń 7 dni', 'OK 7 dni', 'Licznik od', 'Alert wysłany'];
+var AWARIE = 'Awarie';
 var AKTYWNE = ['Nowe', 'Oddzwonić', 'Oferta wysłana'];
 var POTRZEBY = { website: 'strona', gbp: 'wizytówka Google', enquiries: 'system zapytań', checkup: 'bezpłatna diagnoza', other: 'inne' };
 var PRZERWA_SMS_GODZ = 12;
@@ -80,6 +86,7 @@ function doPost(e) {
     if (lead.action === 'panel-update') return odpowiedz_(panelZmiana_(lead));
     if (lead.action === 'panel-client') return odpowiedz_(panelKlient_(lead.client || {}));
     if (lead.action === 'client-config') return odpowiedz_(konfiguracjaKlienta_(lead.id));
+    if (lead.action === 'monitor-save') return odpowiedz_(zapiszMonitoring_(lead.results || []));
     var sh = arkusz_();
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
@@ -268,7 +275,7 @@ function panelLista_() {
       });
     });
   }
-  return { ok: true, enquiries: zapytania, clients: klienci };
+  return { ok: true, enquiries: zapytania, clients: klienci, monitoring: monitoringLista_() };
 }
 
 /** Zmiana jednego zapytania z panelu: status, następny kontakt (rrrr-mm-dd), notatka. */
@@ -293,6 +300,65 @@ function panelZmiana_(z) {
     if (z.status === 'Zakończone' && bylo !== 'Zakończone') wynik.review = poprosOOpinie_(sh, wiersz);
   }
   return wynik;
+}
+
+/* ---------- Monitoring ---------- */
+
+function monitoring_() { return zakladka_(MONITORING, KOLUMNY_MONITORINGU); }
+function km_(nazwa) { return KOLUMNY_MONITORINGU.indexOf(nazwa); }
+
+/** Wyniki jednego sprawdzenia: aktualizuje stan, liczniki tygodnia, dziennik awarii i wysyła mail przy zmianie. */
+function zapiszMonitoring_(wyniki) {
+  var sh = monitoring_();
+  var teraz = new Date();
+  var dane = sh.getLastRow() >= 2 ? sh.getRange(2, 1, sh.getLastRow() - 1, KOLUMNY_MONITORINGU.length).getValues() : [];
+  var indeks = {};
+  dane.forEach(function (r, i) { indeks[r[0]] = i; });
+  var padly = [], wrocily = [];
+  wyniki.forEach(function (w) {
+    var i = indeks[w.key];
+    var r = i === undefined ? KOLUMNY_MONITORINGU.map(function () { return ''; }) : dane[i];
+    var stan = w.ok ? 'OK' : 'BŁĄD';
+    if (r[km_('Stan')] !== stan) r[km_('Stan od')] = teraz;
+    var od = r[km_('Licznik od')];
+    if (!(od instanceof Date) || teraz - od > 7 * 864e5) { r[km_('Licznik od')] = teraz; r[km_('Sprawdzeń 7 dni')] = 0; r[km_('OK 7 dni')] = 0; }
+    r[km_('Sprawdzeń 7 dni')] = Number(r[km_('Sprawdzeń 7 dni')] || 0) + 1;
+    if (w.ok) r[km_('OK 7 dni')] = Number(r[km_('OK 7 dni')] || 0) + 1;
+    r[km_('Błędy z rzędu')] = w.ok ? 0 : Number(r[km_('Błędy z rzędu')] || 0) + 1;
+    r[km_('Klucz')] = w.key; r[km_('Nazwa')] = w.label; r[km_('Adres')] = w.url; r[km_('Stan')] = stan;
+    r[km_('Kod')] = w.status; r[km_('Czas ms')] = w.ms; r[km_('Uwagi')] = String(w.note || '').slice(0, 300); r[km_('Sprawdzono')] = teraz;
+    // Test formularza idzie raz w tygodniu, więc alarmuje od razu; strony po 2 błędach z rzędu.
+    var prog = String(w.key).indexOf('form-test') === 0 ? 1 : 2;
+    if (!w.ok && r[km_('Błędy z rzędu')] >= prog && !r[km_('Alert wysłany')]) { r[km_('Alert wysłany')] = 'tak'; padly.push(w); }
+    if (w.ok && r[km_('Alert wysłany')]) { r[km_('Alert wysłany')] = ''; wrocily.push(w); }
+    if (i === undefined) { dane.push(r); indeks[w.key] = dane.length - 1; } else dane[i] = r;
+  });
+  if (dane.length) sh.getRange(2, 1, dane.length, KOLUMNY_MONITORINGU.length).setValues(dane);
+  if (padly.length || wrocily.length) {
+    var aw = zakladka_(AWARIE, ['Data', 'Zdarzenie', 'Nazwa', 'Adres', 'Uwagi']);
+    padly.forEach(function (w) { aw.appendRow([teraz, 'nie działa', w.label, w.url, w.note || '']); });
+    wrocily.forEach(function (w) { aw.appendRow([teraz, 'znowu działa', w.label, w.url, '']); });
+    var linie = padly.map(function (w) { return 'NIE DZIAŁA: ' + w.label + ' (' + w.url + '): ' + (w.note || 'kod ' + w.status); })
+      .concat(wrocily.map(function (w) { return 'Znowu działa: ' + w.label + ' (' + w.url + ')'; }));
+    var do_ = wlasciwosc_('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
+    MailApp.sendEmail(do_, (padly.length ? 'Awaria: ' + padly[0].label + (padly.length > 1 ? ' i ' + (padly.length - 1) + ' więcej' : '') : 'Znowu działa: ' + wrocily[0].label),
+      linie.join('\n') + '\n\nPanel: ' + wlasciwosc_('SITE_URL') + '/panel/');
+  }
+  return { ok: true, alerts: padly.length + wrocily.length };
+}
+
+function monitoringLista_() {
+  var sh = monitoring_();
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, KOLUMNY_MONITORINGU.length).getValues().map(function (r) {
+    var spr = Number(r[km_('Sprawdzeń 7 dni')]) || 0;
+    return {
+      key: tekst_(r[km_('Klucz')]), label: tekst_(r[km_('Nazwa')]), url: tekst_(r[km_('Adres')]), ok: r[km_('Stan')] === 'OK',
+      status: Number(r[km_('Kod')]) || 0, ms: Number(r[km_('Czas ms')]) || 0, note: tekst_(r[km_('Uwagi')]),
+      checked: iso_(r[km_('Sprawdzono')]), since: iso_(r[km_('Stan od')]),
+      uptime: spr ? Math.round((Number(r[km_('OK 7 dni')]) || 0) / spr * 1000) / 10 : null,
+    };
+  });
 }
 
 /** Dane klienta dla wspólnego formularza (/api/k/lead): nazwa, strona, status, gdzie wysłać zapytanie. */
@@ -335,6 +401,7 @@ function panelKlient_(k) {
 /** Uruchom raz: nagłówki, lista statusów, wyzwalacze (raport o 7:00 i reakcja na zmianę statusu). */
 function instaluj() {
   klienci_();
+  monitoring_();
   var sh = arkusz_();
   var regula = SpreadsheetApp.newDataValidation().requireValueInList(STATUSY, true).build();
   sh.getRange(2, kol_('Status'), 1000, 1).setDataValidation(regula);

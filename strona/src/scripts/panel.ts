@@ -7,6 +7,7 @@ type Enquiry = Record<string, string> & { id: string; status: string; next: stri
 type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string };
 type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
 type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
+type Monitored = { key: string; label: string; url: string; ok: boolean; status: number; ms: number; note: string; checked: string; since: string; uptime: number | null };
 type Setting = { group: string; label: string; on: boolean; todo: string };
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
@@ -18,6 +19,7 @@ const state = {
   enquiries: [] as Enquiry[],
   clients: [] as Client[],
   settings: [] as Setting[],
+  monitoring: [] as Monitored[],
   clientProbes: new Map<string, Probe>(),
   filter: 'aktywne',
 };
@@ -159,11 +161,14 @@ function renderClients() {
     const leads = state.enquiries.filter((e) => e.client === c.id && visible(e));
     const recent = leads.filter((e) => +new Date(e.date) >= Date.now() - 30 * 864e5).length;
     const waiting = leads.filter(isActive).length;
+    const mon = state.monitoring.find((x) => x.key === `site:${c.id}`);
+    const form = state.monitoring.find((x) => x.key === `form:${c.id}`);
+    const monTxt = [mon?.uptime != null ? `dostępność 7 dni ${mon.uptime}%` : '', form ? `formularz: ${form.ok ? form.note : 'NIE DZIAŁA'}` : ''].filter(Boolean).join(' · ');
     const siteTxt = !c.site ? 'bez strony' : state.source === 'sample' ? 'przykład, nie sprawdzam' : !p ? 'sprawdzam…' : p.ok ? `działa · ${p.ms} ms` : `NIE DZIAŁA (${p.status || p.error})`;
     return `<div class="pn-cl">
       <span class="pn-dot ${dot === 'sprawdzam' ? '' : dot}" title="${esc(siteTxt)}"></span>
       <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div><div class="pn-muted">zapytania ze strony: ${recent} w 30 dni${waiting ? `, ${waiting} czeka na odpowiedź` : ''}${c.notifyEmail ? '' : ' · brak e-maila do zapytań'}</div></div>
-      <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div></div>
+      <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div>${monTxt ? `<div class="pn-muted">${esc(monTxt)}</div>` : ''}</div>
       <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}</div>
       <button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button>
     </div>`;
@@ -179,7 +184,23 @@ function renderSettings() {
   </li>`).join('');
 }
 
-function renderAll() { renderKpis(); renderToday(); renderList(); renderClients(); renderSettings(); }
+function renderMonitor() {
+  const el = $('[data-monitor]');
+  const m = state.monitoring;
+  if (!m.length) { el.innerHTML = `<li class="pn-empty">Jeszcze bez danych. Ruszy co godzinę po ustawieniu CRON_SECRET na Vercelu i podłączeniu arkusza; awarie przyjdą mailem.</li>`; return; }
+  const bad = m.filter((x) => !x.ok);
+  const last = m.reduce((a, x) => (x.checked > a ? x.checked : a), '');
+  const test = m.find((x) => x.key === 'form-test');
+  const pages = m.filter((x) => x.key.startsWith('page:') && x.uptime !== null);
+  const minUp = pages.length ? Math.min(...pages.map((x) => x.uptime!)) : null;
+  el.innerHTML = [
+    ...bad.map((x) => `<li><span class="pn-dot is-bad" aria-hidden="true"></span><span class="pn-dmsg"><b>${esc(x.label)}</b>: ${esc(x.note || 'kod ' + x.status)}</span><span class="pn-num">od ${esc(fmtDate(x.since, true))}</span></li>`),
+    `<li><span class="pn-dot ${bad.length ? '' : 'is-ok'}" aria-hidden="true"></span><span class="pn-dmsg">${bad.length ? `Pozostałe ${m.length - bad.length} działa` : `Wszystko działa (${m.length})`}${minUp !== null ? `, dostępność stron w 7 dni: min. ${minUp}%` : ''}</span><span class="pn-num">${esc(fmtDate(last, true))}</span></li>`,
+    test ? `<li><span class="pn-dot ${test.ok ? 'is-ok' : 'is-bad'}" aria-hidden="true"></span><span class="pn-dmsg">Test formularza: ${test.ok ? 'zapytanie przyjęte' : esc(test.note)}</span><span class="pn-num">${esc(fmtDate(test.checked, true))}</span></li>` : '',
+  ].join('');
+}
+
+function renderAll() { renderKpis(); renderToday(); renderList(); renderClients(); renderSettings(); renderMonitor(); }
 
 // ---------- loading ----------
 async function loadData() {
@@ -188,6 +209,7 @@ async function loadData() {
   state.enquiries = d.enquiries || [];
   state.clients = d.clients || [];
   state.settings = d.settings || [];
+  state.monitoring = d.monitoring || [];
   const b = $('[data-source]');
   b.hidden = d.source === 'sheet';
   b.classList.toggle('is-err', d.source === 'error');

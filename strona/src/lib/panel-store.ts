@@ -17,7 +17,10 @@ export type Client = {
   notifyEmail: string;
 };
 
-export type StoreData = { source: 'sheet' | 'sample' | 'error'; error?: string; enquiries: Enquiry[]; clients: Client[] };
+/** One monitored thing (a page, a client's site, a client's form, the weekly form test), as the sheet keeps it. */
+export type Monitored = { key: string; label: string; url: string; ok: boolean; status: number; ms: number; note: string; checked: string; since: string; uptime: number | null };
+
+export type StoreData = { source: 'sheet' | 'sample' | 'error'; error?: string; enquiries: Enquiry[]; clients: Client[]; monitoring: Monitored[] };
 
 const hook = () => getSecret('LEAD_WEBHOOK_URL') || '';
 
@@ -34,12 +37,12 @@ async function call(body: Record<string, unknown>): Promise<Record<string, unkno
 }
 
 export async function loadAll(): Promise<StoreData> {
-  if (!hook()) return { source: 'sample', ...sample() };
+  if (!hook()) return { source: 'sample', ...sample(), monitoring: [] };
   try {
     const a = await call({ action: 'panel-list' });
-    return { source: 'sheet', enquiries: (a.enquiries as Enquiry[]) || [], clients: (a.clients as Client[]) || [] };
+    return { source: 'sheet', enquiries: (a.enquiries as Enquiry[]) || [], clients: (a.clients as Client[]) || [], monitoring: (a.monitoring as Monitored[]) || [] };
   } catch (err) {
-    return { source: 'error', error: err instanceof Error ? err.message : String(err), enquiries: [], clients: [] };
+    return { source: 'error', error: err instanceof Error ? err.message : String(err), enquiries: [], clients: [], monitoring: [] };
   }
 }
 
