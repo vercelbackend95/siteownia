@@ -56,7 +56,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 - [x] `pricing.ts` z przełącznikiem `PRICE_STAGE` (3.12)
 - [~] Dane strukturalne: `ProfessionalService` i `Person` są; `Service` + `Offer` + `BreadcrumbList` na cenniku (4.12); brakuje na kolejnych podstronach
 - [x] Sitemap z i18n, `robots.txt`, `llms.txt` (3.12)
-- [~] Formularz dwuetapowy + `/api/lead` (3.12); brakuje podpięcia webhooka (powiadomienie na telefon, auto-odpowiedź), czeka na etap 4
+- [~] Formularz dwuetapowy + `/api/lead` (3.12); 4.12 (Claude) podpięty system zapytań: arkusz, powiadomienie i potwierdzenie przez Amazon SES; czeka na konfigurację (zob. `system-zapytan/README.md`)
 - [ ] Vercel Web Analytics włączone + zdarzenia (teraz wyłączone w `astro.config.mjs`)
 - [ ] Core Web Vitals na telefonie zmierzone (LCP < 2 s, INP < 200 ms, CLS < 0.1)
 - [ ] WCAG 2.2 AA sprawdzone
@@ -78,7 +78,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 ## Etap 4: Dowody i system zapytań (od D0+2)
 
 - [ ] 3 przykładowe strony (hydraulik, budowlaniec, elektryk) pod `/examples/…` → karty w `src/data/examples.ts` na `live`
-- [ ] System zapytań na sobie (SMS po nieodebranym, potwierdzenie formularza, lista, przypomnienia, prośba o opinię)
+- [~] System zapytań na sobie (SMS po nieodebranym, potwierdzenie formularza, lista, przypomnienia, prośba o opinię) — kod gotowy 4.12 (Claude), na AWS zamiast Twilio: `/api/lead` (arkusz + SES), `/api/missed-call` (SMS przez AWS End User Messaging), `/api/review`, skrypt arkusza `system-zapytan/apps-script/Code.gs`; otwarte (Bartek): arkusz + Apps Script (można już teraz), konto AWS i SES po D0, rejestracja nadawcy SMS „Siteownia”, wybór MacroDroid albo Amazon Connect, link do opinii w `data/zapytania.ts`
 - [ ] 2–3 opisane realizacje
 - [ ] 3–5 opinii Google
 - [ ] 2 filmy na YouTube
@@ -144,3 +144,4 @@ Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 
 - **4.12.2026 (Claude), cd. 8:** `/o-mnie` + `/en/about`: `About.astro` (jeden komponent na oba języki), `styles/about.css`, słowa w `data/about.ts` (PL i EN pisane osobno), schema `aboutSchema()` (AboutPage, BreadcrumbList, Person, FAQPage), `BUSINESS.pages.about`. Bez spotkań na miejscu. Sekcja „Moja historia” renderuje się dopiero po wpisaniu `story.paras`, żeby nie wymyślać życiorysu. Link „Więcej o mnie” w sekcji O mnie na stronie głównej (`about.more` w `content.ts`) i „O mnie”/„About me” w stopkach.
 - **4.12.2026 (Claude), cd. 9:** „Moja historia” na `/o-mnie` i `/en/about` (z Polski, Bournemouth, strony robione wcześniej, Siteownia z zamiłowania do tej pracy, dwa języki, praca w pojedynkę); `fullName` w `business.ts` (Person w schemacie strony głównej i O mnie, stopki, polityka prywatności). Polska stopka: „Firmę Siteownia Web Design prowadzi Bartosz Jasiński (sole trader).” zamiast „nazwa handlowa” z nazwiskiem w mianowniku.
 - **4.12.2026 (Claude), cd. 10:** `/kontakt` + `/en/contact`: `Contact.astro`, `styles/contact.css`, słowa w `data/contact.ts`, schema `contactSchema()`, `BUSINESS.pages.contact`, linki „Kontakt”/„Contact” w stopkach. Bez spotkań na miejscu i bez przycisku „Zadzwoń”.
+- **4.12.2026 (Claude), cd. 12:** system zapytań (etap 4) na AWS zamiast Twilio (decyzja Bartka: Twilio za drogie). `/api/lead` zapisuje do arkusza Google (Apps Script), mailuje Bartkowi i potwierdza klientowi przez Amazon SES; nowe `/api/missed-call` (jeden SMS z linkiem do `/en/contact/`, tylko komórki UK, raz na 12 godz.) i `/api/review` (prośba o opinię po statusie „Zakończone”). Podpis AWS SigV4 bez SDK (`lib/aws.ts`, sprawdzony na wektorach testowych AWS), teksty w `data/zapytania.ts`, zmienne `LEAD_*` w `astro.config.mjs`. Polityka prywatności wymienia AWS, Google i SMS po nieodebranym. Instrukcja i koszty (< £5/mies.): `system-zapytan/README.md`.

@@ -1,8 +1,12 @@
-// POST /api/lead: the only on-demand route. Takes JSON (from the page script) or a plain form POST (no JavaScript).
-// Validates, drops bots quietly (honeypot, too-fast fill), gives each enquiry an id so step 2 joins step 1, and
-// forwards the lead as JSON to LEAD_WEBHOOK_URL. Without that variable the lead is only logged (preview builds).
+// POST /api/lead. Takes JSON (from the page script) or a plain form POST (no JavaScript).
+// Validates, drops bots quietly (honeypot, too-fast fill), gives each enquiry an id so step 2 joins step 1, then
+// (system zapytań, see system-zapytan/README.md): saves the lead to the sheet (LEAD_WEBHOOK_URL), emails Bartek
+// (LEAD_NOTIFY_TO) and emails the visitor a confirmation through Amazon SES. Nothing configured: the lead is only logged.
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
+import { sendMail } from '../../lib/aws';
+import { toSheet, safeName } from '../../lib/enquiries';
+import { MAIL, ownerMail } from '../../data/zapytania';
 import { CONTENT, NEED_KEYS } from '../../data/content';
 import { BUSINESS } from '../../data/business';
 import { PLAN_IDS, ADDON_IDS } from '../../data/pricing';
@@ -99,28 +103,29 @@ export const POST: APIRoute = async ({ request }) => {
     message: clean(raw.message, LIMITS.message, true),
   };
 
-  const hook = getSecret('LEAD_WEBHOOK_URL');
-  let delivered = false;
-  if (hook) {
-    try {
-      const res = await fetch(hook, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(lead),
-        signal: AbortSignal.timeout(8000),
-      });
-      delivered = res.ok;
-      if (!res.ok) console.error(`[lead] webhook answered ${res.status} for ${lead.id}`);
-    } catch (err) {
-      console.error(`[lead] webhook failed for ${lead.id}:`, err instanceof Error ? err.message : err);
-    }
-    if (!delivered) return reply(502, { ok: false, error: 'not_delivered' });
-  } else {
-    console.log('[lead] LEAD_WEBHOOK_URL is not set, so this lead is only logged:', JSON.stringify(lead));
+  // The sheet and Bartek's email run side by side: the lead counts as delivered if either one has it.
+  const notifyTo = getSecret('LEAD_NOTIFY_TO');
+  const owner = ownerMail(lead);
+  const [sheet, notified] = await Promise.all([
+    toSheet(lead),
+    notifyTo
+      ? sendMail({ to: notifyTo, subject: owner.subject, text: owner.text, replyTo: contactKind === 'email' ? contact : undefined })
+      : Promise.resolve(null),
+  ]);
+  if (sheet === null && notified === null) {
+    console.log('[lead] no sheet and no notification set, so this lead is only logged:', JSON.stringify(lead));
+  } else if (!sheet?.ok && !notified) {
+    console.error('[lead] not delivered anywhere:', JSON.stringify(lead));
+    return reply(502, { ok: false, error: 'not_delivered' });
   }
 
-  // "A confirmation is on its way to your email" shows only when the webhook really sends one.
-  const confirm = delivered && contactKind === 'email' && getSecret('LEAD_SENDS_CONFIRMATION') === '1';
+  // The visitor's confirmation: once per enquiry (step 1 or the full form, never the step-2 top-up), email only.
+  // "A confirmation is on its way" shows on the page only when SES really accepted it.
+  let confirm = false;
+  if (contactKind === 'email' && step !== '2' && getSecret('LEAD_SENDS_CONFIRMATION') !== '0') {
+    const t = MAIL[lang];
+    confirm = await sendMail({ to: contact, subject: t.confirmSubject, text: t.confirm(safeName(name)), replyTo: notifyTo || undefined });
+  }
   return reply(200, { ok: true, id: lead.id, confirm }, name);
 };
 

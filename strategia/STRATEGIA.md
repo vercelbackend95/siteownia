@@ -34,7 +34,7 @@ Dlatego cała strategia stoi na jednej zasadzie: **najpierw rzeczy, które zaczy
 
 1. **Pozyskujemy klientów tylko przez SEO i GEO.** Katalogi, profile, opinie, YouTube i odpowiedzi dla dziennikarzy (Featured, Qwoted) to część SEO i GEO, nie osobny kanał sprzedaży.
 2. **Najpierw widoczność, potem zaplecze.** Kolejność każdego tygodnia: to, co przynosi zapytania (strony, wizytówka, profile, filmy, odpowiedzi na zapytania), potem cała reszta.
-3. **Nie budujemy produktów.** Żadnego kreatora stron, własnego CRM, panelu klienta, systemu SMS ani platformy automatyzacji. Używamy gotowych narzędzi (Stripe, Cal.com, Tally, Twilio, n8n lub Make, Google Sheets, Tradify, Jobber). Wewnętrzne zaplecze (szablon Astro, komponenty, checklisty) jest dozwolone, bo przyspiesza dostarczanie.
+3. **Nie budujemy produktów.** Żadnego kreatora stron, własnego CRM, panelu klienta, systemu SMS ani platformy automatyzacji. Używamy gotowych narzędzi (Stripe, Cal.com, Tally, AWS SES i SMS, n8n lub Make, Google Sheets, Tradify, Jobber). Wewnętrzne zaplecze (szablon Astro, komponenty, checklisty) jest dozwolone, bo przyspiesza dostarczanie.
 4. **Maksymalnie 1 dzień w tygodniu na infrastrukturę.** Każda godzina ponad to wymaga odpowiedzi na pytanie: „który klient za to zapłaci w tym miesiącu?”.
 5. **Jakość ponad liczbę stron.** Jedna strona na usługę i intencję, bez kopii z podmienioną nazwą miasta lub branży. Każda nowa strona ma coś, czego nie wygeneruje szablon: dane, cenę, przykład, zdjęcie, film. Szybkie budowanie nie może zamienić się w masową publikację (Google karze ją jako *scaled content abuse*).
 6. **Jawne ceny, bez VAT, w tytule i na stronie.** Jeden cennik w PL i EN, w jednym pliku danych.
@@ -202,7 +202,7 @@ Stan na 3.12: w `strona/` jest wcześniejsza koncepcja strony głównej (Astro, 
 **Cel:** pokazać, że działa, zanim ktoś zapyta. Bez dowodów strona nie zamienia ruchu w rozmowy.
 
 1. [ ] **Trzy przykładowe strony branżowe** (hydraulik, budowlaniec, elektryk) pod `/examples/…`: fikcyjne firmy z wyraźną etykietą, telefony z puli Ofcom dla fikcji, `noindex`. Budujesz je na szablonie, który potem posłuży klientom. Gdy są gotowe, w `src/data/examples.ts` zmieniasz karty zastępcze na stronie głównej na prawdziwe (zrzut, wynik PageSpeed, link).
-2. [ ] **System zapytań na Siteowni**, z gotowych narzędzi (Twilio, n8n lub Make, Google Sheets):
+2. [ ] **System zapytań na Siteowni**, z gotowych narzędzi (AWS: SES i End User Messaging SMS, Google Sheets z Apps Script; Twilio odrzucone 4.12 jako za drogie, zob. `system-zapytan/README.md`):
    - SMS po nieodebranym telefonie na Twoim numerze;
    - automatyczne potwierdzenie formularza;
    - lista zapytań ze statusem;
@@ -421,7 +421,7 @@ Plan z ChatGPT jest solidny jako **lista zasad i katalog możliwości**. Jako **
 | Opłata ICO | £47–£52 |
 | Hosting (Vercel Pro, już opłacony) | £0 dodatkowo |
 | Dowody do weryfikacji wizytówki | £0 (wydruki); wizytówki papierowe opcjonalnie ok. £15 |
-| Twilio (Twój numer i SMS-y w systemie zapytań) | ok. £5–£10/mies. (szacunek, sprawdzić) |
+| AWS (maile SES i SMS-y w systemie zapytań) | poniżej £5/mies. (szacunek, sprawdzić w kalkulatorze AWS) |
 | Pomiar AI (Porter Metrics) | ok. £45 za 3 mies. |
 | Program do faktur | £0–£15/mies. |
 | Ubezpieczenie PI | od ok. £91/rok, po pierwszym kliencie |

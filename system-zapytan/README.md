@@ -1,0 +1,84 @@
+# System zapytań Siteowni
+
+Etap 4 strategii: każde zapytanie zapisane, potwierdzone i z przypomnieniem. Działa na AWS (maile i SMS-y), arkuszu Google (lista) i stronie na Vercelu. Bez Twilio i bez abonamentów.
+
+## Jak to działa
+
+| Zdarzenie | Co się dzieje | Gdzie w kodzie |
+|---|---|---|
+| Ktoś wysyła formularz | wiersz w arkuszu „Zapytania” (status *Nowe*, następny kontakt jutro), mail do Ciebie z danymi, mail z potwierdzeniem do klienta (gdy podał e-mail) | `strona/src/pages/api/lead.ts` |
+| Krok 2 formularza | ten sam wiersz uzupełniony szczegółami, mail „Uzupełnienie zapytania” | jw. |
+| Nieodebrany telefon | jeden SMS do dzwoniącego z linkiem do `/en/contact/` (raz na 12 godz. na numer), wiersz *Oddzwonić* | `strona/src/pages/api/missed-call.ts` |
+| Codziennie o 7:00 | mail z listą osób, do których trzeba się dziś odezwać (statusy *Nowe*, *Oddzwonić*, *Oferta wysłana* z terminem dziś lub wcześniej) | `apps-script/Code.gs` → `codziennyRaport` |
+| Status → *Zakończone* | klient dostaje jednego maila z prośbą o opinię Google | `Code.gs` → `poEdycji` → `strona/src/pages/api/review.ts` |
+
+Teksty maili i SMS-a: `strona/src/data/zapytania.ts`. Podpis AWS (SigV4) bez SDK: `strona/src/lib/aws.ts`.
+
+Każda część działa osobno. Bez zmiennych środowiskowych strona zachowuje się jak dotąd: zapytanie trafia tylko do logów Vercela.
+
+## Koszty (szacunek przy ~50 zapytaniach i ~30 nieodebranych miesięcznie)
+
+| Usługa | Cena | Miesięcznie |
+|---|---|---|
+| Amazon SES (maile) | $0,10 za 1000 | ~£0,01 |
+| AWS End User Messaging SMS, nadawca „Siteownia” | ok. 3–5 p za SMS do UK (sprawdź w kalkulatorze AWS) | ~£1–1,50 |
+| Arkusz Google + Apps Script | 0 | £0 |
+| Vercel | już opłacony | £0 |
+| Wykrywanie nieodebranych: MacroDroid na Androidzie / Amazon Connect | 0 / numer + minuty | £0 / kilka £ |
+
+## Uruchomienie krok po kroku
+
+Kolejność: najpierw arkusz (działa od razu, bez domeny), potem AWS (po D0, bo SES potrzebuje domeny).
+
+### 1. Arkusz zapytań (możesz zrobić już teraz)
+
+1. Nowy arkusz Google, np. „Siteownia: zapytania”. Rozszerzenia → Apps Script → wklej `apps-script/Code.gs` → zapisz.
+2. Ustawienia projektu (koło zębate) → Właściwości skryptu:
+   - `SHEET_KEY`: losowy ciąg, min. 32 znaki (np. z menedżera haseł),
+   - `SITE_URL`: `https://siteownia.co.uk` (do D0: `https://siteownia.vercel.app`),
+   - `INTERNAL_KEY`: drugi losowy ciąg, min. 32 znaki (ten sam co `LEAD_INTERNAL_KEY` niżej),
+   - `OWNER_EMAIL`: Twój mail na raporty (puste = Twój Gmail).
+3. W edytorze wybierz funkcję `instaluj` → Uruchom → zgódź się na uprawnienia. Powstaje zakładka „Zapytania” z listą statusów i dwa wyzwalacze.
+4. Wdróż → Nowe wdrożenie → typ „Aplikacja internetowa”: wykonuj jako **ja**, dostęp: **każdy**. Skopiuj adres `…/exec`.
+5. Na Vercelu (Settings → Environment Variables, Production): `LEAD_WEBHOOK_URL` = `https://script.google.com/macros/s/…/exec?key=<SHEET_KEY>`.
+
+Po zmianie `Code.gs` trzeba zrobić Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja (adres zostaje ten sam).
+
+### 2. AWS: konto i maile (po kupnie domeny)
+
+1. Konto AWS (karta płatnicza; nowe konto ma do $200 kredytów Free Tier). Region: **eu-west-2 (Londyn)**. Włącz MFA na koncie root i ustaw alert budżetu, np. $5.
+2. SES → Identities → Create identity → Domain `siteownia.co.uk`, Easy DKIM. Dodaj 3 rekordy CNAME u rejestratora (oraz SPF/DMARC z etapu 0).
+3. SES → Account dashboard → Request production access (opis: maile transakcyjne, potwierdzenia zapytań z formularza, ~100 miesięcznie). Do czasu zgody SES wysyła tylko na zweryfikowane adresy, więc potwierdzenia do klientów nie dojdą.
+4. IAM → Users → nowy użytkownik `siteownia-strona` bez dostępu do konsoli → polityka z `aws-iam-policy.json` → Security credentials → Create access key (typ „Application running outside AWS”).
+5. Vercel, Production:
+   - `LEAD_AWS_REGION` = `eu-west-2`
+   - `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET` = klucze z punktu 4 (nigdzie indziej ich nie zapisuj)
+   - `LEAD_MAIL_FROM` = np. `Bartek z Siteowni <bartek@siteownia.co.uk>`
+   - `LEAD_NOTIFY_TO` = Twoja skrzynka na powiadomienia
+   - `LEAD_INTERNAL_KEY` = ten sam ciąg co `INTERNAL_KEY` w arkuszu
+6. Link do opinii: w wizytówce Google „Poproś o opinie” → skopiuj link → `ENQUIRY.reviewUrl` w `strona/src/data/zapytania.ts`.
+7. Redeploy. Test: formularz na stronie ze swoim mailem → potwierdzenie, powiadomienie, wiersz w arkuszu.
+
+Potwierdzenie dla klienta można wyłączyć: `LEAD_SENDS_CONFIRMATION` = `0`.
+
+### 3. SMS po nieodebranym telefonie (po zakupie numeru UK)
+
+**Wysyłka (AWS End User Messaging SMS):** konsola → SMS → Configurations → Sender IDs → zarejestruj „Siteownia” dla kraju GB (formularz rejestracji UK) i wyjdź z trybu sandbox SMS (Request production access). Wtedy na Vercelu `LEAD_SMS_FROM` = `Siteownia`. Nadawca tekstowy jest jednokierunkowy: na SMS nie da się odpisać, dlatego w treści jest link do formularza.
+
+**Wykrywanie nieodebranego połączenia** (AWS sam nie widzi połączeń na zwykłej karcie SIM). Dwie drogi:
+
+- **A. Android + MacroDroid (zalecane na start, £0).** Makro: wyzwalacz „Połączenie nieodebrane” (dowolny numer) → akcja „Żądanie HTTP”: POST `https://siteownia.co.uk/api/missed-call`, nagłówek `x-siteownia-key: <LEAD_INTERNAL_KEY>`, treść JSON `{"from":"{call_number}"}`. Działa na numerze z Twojej karty SIM. Na iPhonie się nie da (iOS nie pozwala aplikacjom reagować na połączenia).
+- **B. Amazon Connect (kiedy chcesz osobny numer firmowy).** Numer UK w Connect → przepływ: „Transfer to phone number” na Twoją komórkę z limitem czasu → przy braku odpowiedzi blok „Invoke AWS Lambda function” z małą funkcją, która robi ten sam POST na `/api/missed-call` z `from` = numer dzwoniącego. Płacisz za numer i minuty po obu stronach (przychodzące + przekierowanie na komórkę), więc wyjdzie kilka funtów miesięcznie.
+
+SMS idzie tylko na brytyjskie komórki (+447…), co chroni przed nadużyciami („SMS pumping”). Treść jest transakcyjna (PECR), bez marketingu.
+
+## Statusy w arkuszu
+
+*Nowe* → *Oddzwonić* → *Oferta wysłana* → *Wygrane* → *W realizacji* → *Zakończone* (prośba o opinię) albo *Przegrane* / *Spam*. Kolumna „Następny kontakt” steruje porannym raportem: po rozmowie przesuń datę albo zmień status.
+
+## Zgodność
+
+- Polityka prywatności wymienia AWS i Google oraz SMS po nieodebranym (`strona/src/components/Privacy.astro`).
+- Prośba o opinię idzie do każdego zakończonego klienta, jednym mailem, bez nagrody i bez filtrowania zadowolonych (DMCC).
+- Zapytania w arkuszu usuwaj po 12 miesiącach od ostatniego kontaktu (tak mówi polityka prywatności).
+- Formularz uruchamiamy po opłacie ICO (etap 0).

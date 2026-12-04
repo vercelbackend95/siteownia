@@ -16,6 +16,7 @@ Jednoosobowe studio stron internetowych z Bournemouth, prowadzone przez Bartka j
 |---|---|
 | `strategia/` | obowiązujące dokumenty: `STRATEGIA.md` (nadrzędny), `01` model biznesu, `02` konkurencja, `03` SEO, `04` GEO, `07` nazwa marki, `08` polskie frazy, `09` oferta i ceny, `10` budowa strony głównej |
 | `strona/` | kod strony (Astro, Vercel Pro). Obecnie **wcześniejsza koncepcja** z 2–3 grudnia ze starą ofertą; przebudowa według `strategia/10-strona-glowna.md`. Folder `shots/` to zrzuty tej koncepcji, a `.taste-skill/` to pliki stanu skilla projektowego |
+| `system-zapytan/` | system zapytań (etap 4): instrukcja uruchomienia, skrypt arkusza Google, polityka IAM dla AWS. Kod po stronie strony w `strona/src/pages/api/` |
 | `research/` | raport z researchu i notatki źródłowe z 1–3 grudnia 2026. Opisują stan badań i nie są aktualizowane; decyzje są w `strategia/` |
 | `archiwum/` | rzeczy nieaktualne, zachowane dla historii: plik startowy, wymagania strony i plan 90 dni z 2.12, plan z ChatGPT, analiza nisz |
 

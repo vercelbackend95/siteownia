@@ -3,7 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// Static pages (PL at /, EN at /en/), one on-demand route: /api/lead. No automatic redirects between languages.
+// Static pages (PL at /, EN at /en/), on-demand routes only under /api/ (lead, missed-call, review). No automatic redirects between languages.
 export default defineConfig({
   site: 'https://siteownia.co.uk',
   output: 'static',
@@ -15,10 +15,22 @@ export default defineConfig({
   vite: { build: { chunkSizeWarningLimit: 600 } },
   env: {
     schema: {
-      // Where each enquiry is POSTed as JSON (Make, n8n, Zapier or similar). Unset: leads are only logged.
+      // System zapytań (system-zapytan/README.md). Every one is optional: unset parts simply do nothing.
+      // The lead sheet: the Apps Script web app URL each enquiry is POSTed to as JSON.
       LEAD_WEBHOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
-      // '1' only if that webhook emails the visitor a confirmation; the page then says so.
+      // '0' turns the visitor's confirmation email off; otherwise it goes out whenever SES is set up.
       LEAD_SENDS_CONFIRMATION: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // AWS (SES email, End User Messaging SMS). Not AWS_*: Vercel reserves those names.
+      LEAD_AWS_REGION: envField.string({ context: 'server', access: 'secret', optional: true }),
+      LEAD_AWS_KEY_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      LEAD_AWS_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Sender of every email (an address on the SES-verified domain) and where Bartek's notifications go.
+      LEAD_MAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      LEAD_NOTIFY_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // SMS sender: the registered sender ID (e.g. Siteownia) or an AWS phone number in E.164.
+      LEAD_SMS_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Shared key for /api/missed-call and /api/review (at least 24 characters).
+      LEAD_INTERNAL_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [
