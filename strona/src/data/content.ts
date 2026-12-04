@@ -65,7 +65,7 @@ const en = {
     chatMs: 'or message me on Messenger',
     trust: ['I reply within 24 hours', 'No 12-month contract', 'Your domain and site are yours'],
     alt: 'An electrician in a white hard hat and hi-vis vest wiring a junction box from a lift platform',
-    loc: 'In person', locLong: 'Bournemouth, Poole, Christchurch', locShort: 'BCP',
+    loc: 'Bournemouth', locLong: 'working online across the UK', locShort: 'UK-wide',
     card: {
       top: 'Your enquiries', example: 'Example',
       states: [
@@ -104,7 +104,7 @@ const en = {
     okEmail: 'A confirmation is on its way to your email.',
     okMore: 'Add details (optional)',
   },
-  facts: ['Meet in person across BCP', 'Help in English or Polish', 'Live 7 days after your content', 'Clear prices, no VAT'],
+  facts: ['Based in Bournemouth, working UK-wide', 'Help in English or Polish', 'Live 7 days after your content', 'Clear prices, no VAT'],
   problems: {
     eyebrow: 'The problem', h2: "What's going wrong?",
     lead: "Pick the one that sounds like you. You'll see what I do about it and which plan covers it.",
@@ -220,7 +220,7 @@ const en = {
     eyebrow: 'Working with me', h2: 'From first message to monthly report',
     lead: 'Five steps. You spend about 15 minutes on a brief; I do the rest.', step: 'STEP',
     steps: [
-      { h: 'Get in touch', p: 'Send the form, book a 15-minute call or meet me in Bournemouth, Christchurch or Poole.' },
+      { h: 'Get in touch', p: 'Send the form or book a 15-minute call.' },
       { h: 'A short brief', p: 'About 15 minutes online, plus a few photos from your phone.' },
       { h: 'Your site in 7 days', p: 'Ready 7 days after I get your content, with 2 rounds of changes.' },
       { h: 'Launch', p: 'Site live, Google profile set up, forms working and, on Growth, the enquiry system switched on.' },
@@ -274,7 +274,7 @@ const en = {
   about: {
     eyebrow: 'About me', h2: 'You talk to me, not a salesperson',
     lead: 'I build the site, set up Google and answer the messages myself. When you get in touch, the person who replies is the person doing the work.',
-    facts: ['Based in Bournemouth', 'Help in English or Polish', 'In person across BCP by appointment, online across the UK'],
+    facts: ['Based in Bournemouth', 'Help in English or Polish', 'Working online across the UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'English · Polski', cardReply: 'Replies within', cardHours: '24 hours',
     photoAlt: 'Bartek, the web designer behind Siteownia',
   },
@@ -289,7 +289,6 @@ const en = {
       { q: 'I already have a website. What then?', a: `Take a plan without a website, from ${P.start} a month, and I work on Google and enquiries around your current site. If the site itself is holding you back, I can move it from Wix, WordPress or Yell for the price of a new site.` },
       { q: 'How much work is this for me?', a: 'About 15 minutes for a short online brief, then some photos from your phone and a yes on the draft. Your site is live 7 days after I get your content, with 2 rounds of changes.' },
       { q: 'How is this different from Checkatrade or Bark?', a: "There, you pay for a place in someone else's marketplace, often next to other firms. Here, enquiries come straight to you through your own site and Google profile, and the reviews stay yours." },
-      { q: 'Can we meet in person?', a: 'Yes. I meet clients across Bournemouth, Christchurch and Poole by appointment. Anywhere else in the UK, I work with you online.' },
       { q: 'Why do you prefer messages to phone calls?', a: 'So no enquiry gets lost. Everything is written down, you get an automatic confirmation straight away and a personal reply within 24 hours.' },
       { q: 'Do I pay VAT?', a: "No. I'm not VAT registered, so the price you see is the price you pay." },
     ],
@@ -310,7 +309,7 @@ const en = {
   },
   footer: {
     desc: 'Websites, Google Business Profiles and enquiry systems for UK trades and small businesses.',
-    areaH: 'Area', area: 'In person in Bournemouth, Christchurch and Poole. Also Dorset, Southampton and the New Forest, and online across the UK.',
+    areaH: 'Area', area: 'Based in Bournemouth. Clients across Dorset, Southampton and the New Forest, and online across the UK.',
     contactH: 'Contact', siteH: 'This site', privacy: 'Privacy policy', send: 'Send an enquiry', phone: 'Phone',
     ico: 'ICO registration', photo: 'Photograph', cropped: 'cropped', updated: 'Last updated',
   },
@@ -355,7 +354,7 @@ const pl: Content = {
     chatMs: 'albo napisz na Messengerze',
     trust: ['Odpowiadam w ciągu 24 godzin', 'Bez umowy na 12 miesięcy', 'Domena i strona należą do Ciebie'],
     alt: 'Elektryk w białym kasku i kamizelce odblaskowej podłącza puszkę elektryczną z podnośnika',
-    loc: 'Na miejscu', locLong: 'Bournemouth, Poole, Christchurch', locShort: 'BCP',
+    loc: 'Bournemouth', locLong: 'zdalnie w całej UK', locShort: 'cała UK',
     card: {
       top: 'Twoje zapytania', example: 'Przykład',
       states: [
@@ -394,7 +393,7 @@ const pl: Content = {
     okEmail: 'Potwierdzenie wysłałem na Twój e-mail.',
     okMore: 'Dopisz szczegóły (opcjonalnie)',
   },
-  facts: ['Spotkania na miejscu w Bournemouth, Christchurch i Poole', 'Obsługa po polsku i po angielsku', 'Strona gotowa 7 dni od otrzymania treści', 'Jawne ceny, bez VAT'],
+  facts: ['Bournemouth, zdalnie w całej UK', 'Obsługa po polsku i po angielsku', 'Strona gotowa 7 dni od otrzymania treści', 'Jawne ceny, bez VAT'],
   problems: {
     eyebrow: 'Problem', h2: 'Z czym przychodzisz?',
     lead: 'Wybierz to, co brzmi znajomo. Zobaczysz, co z tym robię i który plan to obejmuje.',
@@ -510,7 +509,7 @@ const pl: Content = {
     eyebrow: 'Współpraca', h2: 'Od pierwszej wiadomości do raportu co miesiąc',
     lead: 'Pięć kroków. Ty poświęcasz około 15 minut na brief, resztę robię ja.', step: 'KROK',
     steps: [
-      { h: 'Zapytanie', p: 'Formularz, 15 minut rozmowy albo spotkanie w Bournemouth, Christchurch lub Poole.' },
+      { h: 'Zapytanie', p: 'Formularz albo 15 minut rozmowy.' },
       { h: 'Krótki brief', p: 'Około 15 minut online i kilka zdjęć z telefonu.' },
       { h: 'Strona w 7 dni', p: 'Gotowa 7 dni od otrzymania treści, z 2 rundami poprawek.' },
       { h: 'Publikacja', p: 'Strona w sieci, wizytówka Google gotowa, formularze działają, a we Wzroście włączony system zapytań.' },
@@ -563,7 +562,7 @@ const pl: Content = {
   about: {
     eyebrow: 'O mnie', h2: 'Rozmawiasz ze mną, nie z handlowcem',
     lead: 'Sam robię stronę, ustawiam Google i odpowiadam na wiadomości. Kiedy piszesz, odpisuje ta sama osoba, która wykonuje pracę.',
-    facts: ['Mieszkam i pracuję w Bournemouth', 'Po polsku i po angielsku', 'Spotkania w BCP po umówieniu, zdalnie cała UK'],
+    facts: ['Mieszkam i pracuję w Bournemouth', 'Po polsku i po angielsku', 'Zdalnie w całej UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'Polski · English', cardReply: 'Odpowiadam w ciągu', cardHours: '24 godzin',
     photoAlt: 'Bartek, który projektuje strony w Siteowni',
   },
@@ -578,7 +577,6 @@ const pl: Content = {
       { q: 'Mam już stronę. Co wtedy?', a: `Wybierasz plan bez strony, od ${P.start} miesięcznie, a ja pracuję nad Google i zapytaniami wokół Twojej obecnej strony. Jeśli to sama strona Cię blokuje, mogę ją przenieść z Wix, WordPressa albo od Yell w cenie nowej strony.` },
       { q: 'Ile pracy wymaga to ode mnie?', a: 'Około 15 minut na krótki brief online, potem kilka zdjęć z telefonu i akceptacja projektu. Strona jest gotowa 7 dni od otrzymania treści, z 2 rundami poprawek.' },
       { q: 'Czym to się różni od Checkatrade albo Bark?', a: 'Tam płacisz za miejsce na cudzym rynku, często obok innych firm. U mnie zapytania przychodzą prosto do Ciebie przez Twoją stronę i wizytówkę, a opinie zostają Twoje.' },
-      { q: 'Czy możemy się spotkać?', a: 'Tak. Spotykam się z klientami w Bournemouth, Christchurch i Poole po umówieniu. Z resztą UK pracuję zdalnie.' },
       { q: 'Czy mówisz po polsku? Dlaczego strona jest po angielsku?', a: 'Tak, całą współpracę możemy prowadzić po polsku. Strona jest po angielsku, bo Twoi klienci to wszyscy w okolicy, a oni szukają usług po angielsku.' },
       { q: 'Czy płacę VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, jest ceną końcową.' },
     ],
@@ -599,7 +597,7 @@ const pl: Content = {
   },
   footer: {
     desc: 'Strony internetowe, wizytówki Google i obsługa zapytań dla fachowców i małych firm w UK.',
-    areaH: 'Obszar', area: 'Na miejscu w Bournemouth, Christchurch i Poole. Także Dorset, Southampton i New Forest, a zdalnie cała UK.',
+    areaH: 'Obszar', area: 'Bournemouth. Klienci w Dorset, Southampton i New Forest, a zdalnie cała UK.',
     contactH: 'Kontakt', siteH: 'Ta strona', privacy: 'Polityka prywatności', send: 'Wyślij zapytanie', phone: 'Telefon',
     ico: 'Rejestracja ICO', photo: 'Zdjęcie', cropped: 'przycięte', updated: 'Ostatnia aktualizacja',
   },

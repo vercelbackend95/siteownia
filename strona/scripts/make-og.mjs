@@ -52,23 +52,23 @@ try {
       @font-face{font-family:M;src:url(${fonts.m}) format('woff2');font-weight:100 900}
       @font-face{font-family:M;src:url(${fonts.mExt}) format('woff2');font-weight:100 900;unicode-range:U+0100-02BA}
       *{box-sizing:border-box;margin:0}
-      body{width:1200px;height:630px;background:#F5F5EF;font-family:A,sans-serif;color:#11130F;display:grid;grid-template-columns:1fr 470px;gap:28px;padding:28px}
+      body{width:1200px;height:630px;background:#FFFFFF;font-family:A,sans-serif;color:#000000;display:grid;grid-template-columns:1fr 470px;gap:28px;padding:28px}
       .l{display:flex;flex-direction:column;justify-content:space-between;padding:22px 8px 18px 22px}
       .logo{display:flex;align-items:center;gap:12px;font-weight:760;font-size:30px;letter-spacing:-.045em}
-      .pre{align-self:flex-start;font-family:M,monospace;font-size:15px;letter-spacing:.07em;text-transform:uppercase;background:#11130F;color:#F5F5EF;padding:9px 15px;border-radius:999px;display:flex;gap:10px;align-items:center}
-      .pre i{width:9px;height:9px;border-radius:50%;background:#C6FF00}
+      .pre{align-self:flex-start;font-family:M,monospace;font-size:15px;letter-spacing:.07em;text-transform:uppercase;background:#000000;color:#FFFFFF;padding:9px 15px;border-radius:999px;display:flex;gap:10px;align-items:center}
+      .pre i{width:9px;height:9px;border-radius:50%;background:#DFFE02}
       h1{font-size:${p.lang === 'pl' ? 52 : 50}px;line-height:1;letter-spacing:-.042em;font-weight:720}
       .price{display:inline-flex;align-items:baseline;gap:8px;font-size:44px;font-weight:720;letter-spacing:-.04em}
-      .price small{font-size:18px;font-weight:500;letter-spacing:0;color:#4E5348}
-      .r{border-radius:28px;overflow:hidden;position:relative;background:#DFE0D6}
+      .price small{font-size:18px;font-weight:500;letter-spacing:0;color:#4D4D4D}
+      .r{border-radius:28px;overflow:hidden;position:relative;background:#D4D4D4}
       .r img{width:100%;height:100%;object-fit:cover;object-position:58% 28%}
-      .tag{position:absolute;left:18px;bottom:18px;right:18px;background:#11130F;color:#F5F5EF;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
-      .tag b{width:44px;height:44px;border-radius:13px;background:#C6FF00;flex:none}
+      .tag{position:absolute;left:18px;bottom:18px;right:18px;background:#000000;color:#FFFFFF;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+      .tag b{width:44px;height:44px;border-radius:13px;background:#DFFE02;flex:none}
       .tag p{font-weight:680;font-size:19px;letter-spacing:-.01em}
-      .tag span{display:block;font-weight:400;font-size:15px;color:#858B7C}
+      .tag span{display:block;font-weight:400;font-size:15px;color:#8C8C8C}
     </style></head><body>
       <div class="l">
-        <div class="logo"><svg width="38" height="38" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#11130F"/><path d="M1 10h28" stroke="#F5F5EF" stroke-width="2"/><circle cx="20" cy="19.5" r="3.6" fill="#C6FF00"/></svg>Siteownia</div>
+        <div class="logo"><svg width="38" height="38" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#000000"/><path d="M1 10h28" stroke="#FFFFFF" stroke-width="2"/><circle cx="20" cy="19.5" r="3.6" fill="#DFFE02"/></svg>Siteownia</div>
         <p class="pre"><i></i>${pre}</p>
         <h1>${h1}</h1>
         <p class="price">${price.replace(/(\/\S+)$/, '<small>$1</small>')}</p>

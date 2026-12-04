@@ -20,7 +20,6 @@ export const BUSINESS = {
   locality: 'Bournemouth',
   region: 'Dorset',
   country: 'GB',
-  meetIn: ['Bournemouth', 'Christchurch', 'Poole'],
   areaServed: ['Bournemouth', 'Christchurch', 'Poole', 'Dorset', 'Southampton', 'New Forest', 'United Kingdom'],
   profiles: {
     google: '',            // Google Business Profile link

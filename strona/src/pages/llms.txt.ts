@@ -42,7 +42,7 @@ export const GET: APIRoute = () => {
     ...addons,
     '',
     '## Area',
-    `- In person: ${B.meetIn.join(', ')} (by appointment)`,
+    `- Based in: ${B.locality}, ${B.region}`,
     '- Online: anywhere in the UK',
     '',
     '## Contact',
