@@ -1,0 +1,4 @@
+# shell launcher and its data must stay LF
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+.claude/skills/impeccable/scripts/engine-checksums.txt text eol=lf
+.claude/skills/impeccable/scripts/VERSION text eol=lf
