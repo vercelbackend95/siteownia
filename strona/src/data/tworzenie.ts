@@ -99,7 +99,7 @@ export const WD = {
   lang: {
     eyebrow: 'Język',
     h2: 'Rozmawiamy po polsku. Strona mówi po angielsku.',
-    lead: 'Mówisz mi, czym się zajmujesz, po polsku. Ja piszę z tego tekst dla Twoich klientów. Wybierz przykład.',
+    lead: 'Mówisz mi, czym się zajmujesz, po polsku. Ja piszę z tego tekst dla Twoich klientów. Masz też polskich klientów? Podstronę po polsku dodaję w cenie. Wybierz przykład.',
     inK: 'Mówisz po polsku',
     outK: 'Na Twojej stronie',
     pickLabel: 'Przykłady',
@@ -148,7 +148,7 @@ export const WD = {
     items: [
       { q: 'Ile kosztuje strona internetowa w UK?', a: `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie plus ${P.setup} na start, w planie z hostingiem i zmianami. Nie jestem płatnikiem VAT, więc to ceny końcowe.` },
       { q: 'Ile trwa zrobienie strony?', a: 'Strona jest gotowa 7 dni od otrzymania tekstów i zdjęć. Wcześniej jest brief na około 15 minut, a potem 2 rundy poprawek.' },
-      { q: 'Czy strona może być po polsku?', a: 'Strony robię po angielsku, bo Twoich klientów szukają wszyscy w okolicy. Rozmowa, brief i poprawki są po polsku.' },
+      { q: 'Czy strona może być po polsku?', a: 'Główna strona jest po angielsku, bo tak szuka Cię większość klientów w okolicy. Jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku z usługami, obszarem i formularzem. Polacy w UK szukają fachowców także po polsku: „polski hydraulik” ma około 50 wyszukiwań miesięcznie. Rozmowa, brief i poprawki są po polsku.' },
       { q: 'Mam już stronę. Czy można ją przenieść?', a: 'Tak. Przenoszę strony z Wix, WordPressa, Squarespace i od Yell w cenie nowej strony, z przekierowaniami ze starych adresów.' },
       { q: 'Do kogo należy domena i strona?', a: `Do Ciebie. Domena i wizytówka są na Ciebie od pierwszego dnia. Kod strony jest Twój od razu przy zakupie jednorazowym albo po ${P.code} opłatach w abonamencie.` },
       { q: 'Czy gwarantujesz pierwsze miejsce w Google?', a: 'Nie, nikt uczciwy tego nie obieca. Ustawiam wszystko, na co masz wpływ: treść, szybkość, dane strukturalne i wizytówkę.' },

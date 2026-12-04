@@ -390,7 +390,7 @@ To szacunki. Szybka budowa przyspiesza liczbę stron i profili, ale nie indeksac
 | — | Kontakt | ✅ **formularz i wiadomości zamiast telefonu** (druga praca); odpowiedź w 24 godziny (3.12) |
 | — | Przykładowe strony | ✅ na stronie głównej na razie karty zastępcze; same strony fikcyjnych firm powstają później, w etapie 4 (3.12) |
 | — | Wizytówka Google | ✅ w cenie każdej strony; sama wizytówka bez strony £99, bez podwyżki w cenach docelowych (3.12) |
-| 1 | **Polska sekcja na stronie klienta jako wyjątek** dla firm obsługujących Polaków (dentyści, księgowi) | otwarta. „polski dentysta londyn” ma 590 wyszukiwań, a strona tylko po angielsku tego nie złapie. Rekomendacja: standard po angielsku, polska sekcja tylko na wyraźne życzenie, poza pakietami |
+| 1 | **Polska podstrona na stronie klienta** dla polskich firm obsługujących też Polaków | ✅ **tak, w cenie** (4.12, Bartek): główna strona po angielsku, do tego podstrona po polsku z usługami, obszarem i formularzem, bez dopłaty. Piszemy o tym **tylko na polskich stronach Siteowni**, ani słowa w wersji angielskiej. Dane (Porter, 4.12): „polski hydraulik” ok. 50/mies., „polski hydraulik londyn” ok. 30 (CPC ok. $10), „polski elektryk londyn” ok. 10 (CPC ok. $25), „polski dentysta londyn” 590 |
 | 2 | Strona dla polskiej organizacji społecznej | otwarta; wymaga jednej wiadomości, czyli szarej strefy reguły „tylko inbound”. Decyzja do lutego |
 
 ## 12. Co zmieniłem w planie z ChatGPT

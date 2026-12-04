@@ -27,7 +27,7 @@ Dane o popycie: [research/notatki/popyt-uslugi-2026-12-03.md](../research/notatk
 
 | Zasada | Treść |
 |---|---|
-| Języki | **Strony klientów zawsze po angielsku**, bo ich klienci to wszyscy mieszkańcy UK. **Obsługa** (rozmowa, brief, raport, WhatsApp) po polsku albo po angielsku. Strona Siteowni jest dwujęzyczna: PL w `/`, EN w `/en/`. |
+| Języki | **Strony klientów po angielsku**, bo ich klienci to wszyscy mieszkańcy UK. Polskie firmy, które obsługują też Polaków, dostają w cenie podstronę po polsku (decyzja 4.12; mówimy o tym tylko na polskich stronach Siteowni). **Obsługa** (rozmowa, brief, raport, WhatsApp) po polsku albo po angielsku. Strona Siteowni jest dwujęzyczna: PL w `/`, EN w `/en/`. |
 | Zawsze w cenie | SEO od podstaw i wizytówka Google są w **każdym** planie. Nie ma planu „sama strona”. |
 | Własność | domena, wizytówka Google i konto analityki od pierwszego dnia na kliencie; kod strony na własność po 12 opłatach albo od razu przy zakupie jednorazowym |
 | Ceny | ceny końcowe, bez doliczania VAT (nie jestem płatnikiem VAT); jeden cennik PL i EN; ceny startowe bez przekreślonych „starych” cen i bez sztucznej presji |

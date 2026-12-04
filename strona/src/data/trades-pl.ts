@@ -8,7 +8,8 @@
 // - /strony-dla-hydraulikow/ and /strony-dla-fachowcow/: no measurable searches for the site phrases, so these pages
 //   work for AI answers and for links from the other pages. Customers do search in Polish for the trade itself:
 //   "polski hydraulik" ~50, "polski hydraulik londyn" ~30 (CPC ~$10), "polski elektryk londyn" ~10 (CPC ~$25).
-// Prices come from pricing.ts, never typed. First person singular. No in-person meetings. Numbers only with a source.
+// Bartek 4.12: Polish firms get a Polish subpage on their site for free (only on the Polish Siteownia pages, never in
+// English). Prices come from pricing.ts, never typed. First person singular. No in-person meetings. Numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import type { TradeCopy } from './tradesmen';
 import type { BUSINESS } from './business';
@@ -74,7 +75,7 @@ export const FACHOWCY: TradeCopy = {
     h2: 'Strona, Google i zapytania ustawione razem',
     lead: 'Sama strona rzadko przynosi zlecenia. Ustawiam wszystkie trzy rzeczy, żeby klienci z okolicy Cię znaleźli, a każde zapytanie do Ciebie dotarło, także wtedy, gdy jesteś na robocie.',
     items: [
-      { k: 'site', h: 'Strona po angielsku, pod telefon', p: 'Usługi, ceny, obszar i zdjęcia z Twoich robót, z wyraźnym przyciskiem na pierwszym ekranie. Teksty po angielsku piszę ja, na podstawie tego, co mi powiesz po polsku.' },
+      { k: 'site', h: 'Strona po angielsku, pod telefon', p: 'Usługi, ceny, obszar i zdjęcia z Twoich robót, z wyraźnym przyciskiem na pierwszym ekranie. Teksty po angielsku piszę ja, z tego, co mi powiesz po polsku, a podstronę po polsku dla polskich klientów dodaję w cenie.' },
       { k: 'google', h: 'Widoczność w Mapach Google', p: 'Wizytówka Google założona i zweryfikowana, z właściwą kategorią, usługami i obszarem, do tego link i kod QR do opinii.' },
       { k: 'enq', h: 'Żadne zapytanie nie ginie', p: 'Formularz, który odpisuje klientowi za Ciebie i od razu daje Ci znać. W planie Wzrost każdy, kogo nie odbierzesz, dostaje SMS z linkiem.' },
     ],
@@ -120,7 +121,7 @@ export const FACHOWCY: TradeCopy = {
     items: [
       { q: 'Ile kosztuje strona internetowa dla fachowca w UK?', a: PRICE_A },
       { q: 'Słabo mówię po angielsku. Czy to problem?', a: 'Nie. Cała współpraca idzie po polsku: brief, poprawki i raporty. Teksty na stronę piszę po angielsku ja, prostym językiem, jakim mówią Twoi klienci.' },
-      { q: 'Dlaczego strona jest po angielsku, a nie po polsku?', a: 'Bo zlecenia dają Ci wszyscy mieszkańcy okolicy, a większość z nich szuka po angielsku. Strona po angielsku i wizytówka Google pokazują Cię właśnie tym ludziom.' },
+      { q: 'Czy strona będzie też po polsku?', a: 'Tak, jeśli tego chcesz, i w cenie. Główna strona jest po angielsku, bo zlecenia dają Ci wszyscy mieszkańcy okolicy, a większość szuka po angielsku. Do tego dodaję podstronę po polsku z usługami, obszarem i formularzem, dla polskich klientów.' },
       { q: 'Czym to się różni od Checkatrade albo MyBuilder?', a: 'Na portalu płacisz za miejsce obok innych firm albo za zlecenia, które dostaje kilka firm naraz. Tu zapytania przychodzą prosto do Ciebie przez Twoją stronę i wizytówkę, a opinie zostają przy Twojej firmie.' },
       { q: 'Ile mojego czasu to zajmie?', a: 'Około 15 minut na krótki brief online, potem trochę zdjęć z telefonu i akceptacja projektu. Resztę robię ja.' },
       { q: 'Czy moja firma będzie pierwsza w Google?', a: 'Tego nie obiecam i nikt uczciwy tego nie obieca. Ustawiam wszystko, na co Google patrzy przy lokalnych firmach, a efekty pracy i zapytania widzisz co miesiąc w raporcie.' },
@@ -212,6 +213,7 @@ export const HYDRAULICY: TradeCopy = {
     items: [
       { q: 'Ile kosztuje strona internetowa dla hydraulika w UK?', a: PRICE_A },
       { q: 'Nie odbieram, kiedy jestem na robocie. Co z tymi telefonami?', a: 'Strona przyjmuje zgłoszenia na piśmie i od razu odpisuje, więc klient nie dzwoni do następnego hydraulika. W planie Wzrost każdy nieodebrany telefon dostaje SMS z linkiem, w którym klient opisuje, czego potrzebuje.' },
+      { q: 'Czy Polacy w UK szukają hydraulika po polsku?', a: 'Tak. W Google w UK „polski hydraulik” ma około 50 wyszukiwań miesięcznie, a „polski hydraulik londyn” około 30 (dane Google Ads, sprawdzone 4 grudnia 2026). Na pierwszej stronie wyników dla Londynu są głównie ogłoszenia i Facebook. Dlatego do strony po angielsku dodaję w cenie podstronę po polsku.' },
       { q: 'Czy możesz dodać mój numer Gas Safe?', a: 'Tak. Jeśli masz rejestrację Gas Safe, numer i link do jego sprawdzenia trafiają na stronę. Wpisuję tylko rejestracje, które naprawdę masz.' },
       { q: 'Słabo mówię po angielsku. Czy to problem?', a: FACHOWCY.faq.items[1].a },
       { q: 'Checkatrade czy własna strona: co lepsze dla hydraulika?', a: 'To dwie różne rzeczy. Na portalu płacisz za miejsce albo za zlecenia, często dzielone z innymi firmami. Własna strona i wizytówka wysyłają zapytania tylko do Ciebie, a opinie zostają Twoje. Wielu hydraulików przez jakiś czas korzysta z obu.' },
@@ -278,6 +280,7 @@ export const BUDOWLANKA: TradeCopy = {
       { q: 'Co musi mieć strona firmy budowlanej?', a: 'Realizacje ze zdjęciami przed i po, listę usług z osobną podstroną dla każdej, obszar działania, opinie klientów i formularz wyceny, który pyta o rodzaj prac, wielkość i termin. Do tego wizytówka Google i działanie na telefonie, bo tam klient zagląda najpierw.' },
       { q: 'Mam dużo zdjęć z budów w telefonie. Wykorzystasz je?', a: 'Tak. Wyślij je takie, jakie są, a ja wybiorę najlepsze, przytnę je i zadbam, żeby szybko się ładowały. Wystarczy kilka zdań o każdej robocie, po polsku.' },
       { q: 'Słabo mówię po angielsku. Czy to problem?', a: FACHOWCY.faq.items[1].a },
+      { q: 'Czy strona będzie też po polsku?', a: FACHOWCY.faq.items[2].a },
       { q: 'Mam już stronę, która nic nie przynosi. Co wtedy?', a: 'Zaczynam od bezpłatnej diagnozy, żeby zobaczyć, co zatrzymuje klientów. Jeśli problemem jest sama strona, przeniosę ją z Wixa, WordPressa albo Yell w cenie nowej strony.' },
       { q: 'Czy moja firma będzie pierwsza w Google?', a: 'Tego nie obiecam i nikt uczciwy tego nie obieca. Ustawiam wszystko, na co Google patrzy przy lokalnych firmach budowlanych, a efekty pracy i zapytania widzisz co miesiąc w raporcie.' },
     ],

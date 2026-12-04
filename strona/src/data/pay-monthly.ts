@@ -266,6 +266,7 @@ const pl: PmCopy = {
       { q: 'Co, jeśli zrezygnuję?', a: `W planie ze stroną minimum to ${P.min} miesięcy, bez strony ${P.notice} dni wypowiedzenia. Domena, wizytówka Google i statystyki zostają Twoje, cokolwiek zdecydujesz.` },
       { q: 'Mam już stronę. Co wtedy?', a: `Wybierasz plan bez strony, od ${P.startNo} miesięcznie, a ja zajmuję się Google i zapytaniami wokół Twojej obecnej strony. Jeśli to sama strona Cię blokuje, przeniosę ją z Wix, WordPressa albo Yell w cenie nowej strony.` },
       { q: 'Ile pracy to dla mnie?', a: 'Około 15 minut na krótki brief online, potem kilka zdjęć z telefonu i akceptacja projektu. Strona rusza 7 dni od otrzymania treści, z 2 rundami poprawek.' },
+      { q: 'Czy strona może mieć polską wersję?', a: 'Tak. Strona jest po angielsku, dla wszystkich klientów w okolicy, a jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku z usługami, obszarem i formularzem.' },
       { q: 'Czy płacę VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, to cena, którą płacisz.' },
     ],
   },

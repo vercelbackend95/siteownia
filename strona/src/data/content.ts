@@ -515,7 +515,7 @@ const pl: Content = {
       { h: 'Dekarze', p: 'Po burzy wszyscy dzwonią naraz, a nieodebrane telefony trafiają do kogoś innego.' },
     ],
     more: { h: 'Inna mała firma?', p: 'Napisz. Sprawdzę, czy mogę pomóc.', go: 'Napisz do mnie' },
-    polish: { h: 'Polska firma w UK?', p: 'Rozmawiamy po polsku, a strona jest po angielsku, bo Twoi klienci to wszyscy w okolicy.' },
+    polish: { h: 'Polska firma w UK?', p: 'Rozmawiamy po polsku, a strona jest po angielsku, dla wszystkich klientów w okolicy. Jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku.' },
   },
   examples: {
     eyebrow: 'Przykłady', h2: 'Przykładowe strony, po jednej dla branży',
@@ -566,7 +566,7 @@ const pl: Content = {
       { q: 'Mam już stronę. Co wtedy?', a: `Wybierasz plan bez strony, od ${P.start} miesięcznie, a ja pracuję nad Google i zapytaniami wokół Twojej obecnej strony. Jeśli to sama strona Cię blokuje, mogę ją przenieść z Wix, WordPressa albo od Yell w cenie nowej strony.` },
       { q: 'Ile pracy wymaga to ode mnie?', a: 'Około 15 minut na krótki brief online, potem kilka zdjęć z telefonu i akceptacja projektu. Strona jest gotowa 7 dni od otrzymania treści, z 2 rundami poprawek.' },
       { q: 'Czym to się różni od Checkatrade albo Bark?', a: 'Tam płacisz za miejsce na cudzym rynku, często obok innych firm. U mnie zapytania przychodzą prosto do Ciebie przez Twoją stronę i wizytówkę, a opinie zostają Twoje.' },
-      { q: 'Czy mówisz po polsku? Dlaczego strona jest po angielsku?', a: 'Tak, całą współpracę możemy prowadzić po polsku. Strona jest po angielsku, bo Twoi klienci to wszyscy w okolicy, a oni szukają usług po angielsku.' },
+      { q: 'Czy mówisz po polsku? W jakim języku będzie strona?', a: 'Tak, całą współpracę możemy prowadzić po polsku. Strona jest po angielsku, bo tak szuka Cię większość klientów w okolicy. Jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku z usługami, obszarem i formularzem. Polacy w UK szukają fachowców także po polsku: „polski hydraulik” ma około 50 wyszukiwań miesięcznie.' },
       { q: 'Czy płacę VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, jest ceną końcową.' },
     ],
   },

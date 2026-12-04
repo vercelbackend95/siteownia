@@ -227,6 +227,7 @@ const pl: PricingCopy = {
       { q: `Za co jest ${P.setup} na start?`, a: 'Za zbudowanie strony, rejestrację domeny na Ciebie oraz ustawienie wizytówki Google, formularzy i pomiaru. Dotyczy tylko planów ze stroną.' },
       { q: `Co się dzieje po ${P.code} opłatach?`, a: `Kod strony staje się Twój, a plan tanieje o ${P.extra} miesięcznie, bo strona jest spłacona. Plan i praca nad Google i zapytaniami zostają takie same.` },
       { q: 'Abonament czy jednorazowo: co wychodzi taniej?', a: `W pierwszym roku strona jednorazowa za ${P.website} kosztuje mniej niż plan. Plan obejmuje jednak hosting, zmiany co miesiąc, wizytówkę Google i obsługę zapytań, więc porównaj go z tym, ile zapłaciłbyś za to osobno.` },
+      { q: 'Czy podstrona po polsku kosztuje dodatkowo?', a: 'Nie. Jeśli obsługujesz też Polaków, podstronę po polsku z usługami, obszarem i formularzem dodaję w cenie, w każdym planie ze stroną i przy stronie jednorazowej.' },
       { q: 'Czy doliczasz VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, jest ceną końcową.' },
     ],
   },

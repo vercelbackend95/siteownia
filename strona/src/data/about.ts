@@ -55,7 +55,7 @@ const pl = {
     items: [
       { k: 'one', h: 'Ta sama osoba od początku do końca', p: 'Brief, projekt, teksty, wizytówka Google i poprawki to moja praca. Niczego nie tłumaczysz dwa razy.' },
       { k: 'write', h: 'Piszesz, a ja odpisuję w 24 godziny', p: 'Wszystko jest na piśmie, w formularzu albo w wiadomości. Nic nie ginie między telefonami, a Ty masz historię ustaleń.' },
-      { k: 'lang', h: 'Po polsku albo po angielsku', p: 'Rozmawiamy w języku, który wolisz. Strona Twojej firmy jest po angielsku, bo tak szukają Cię klienci w okolicy.' },
+      { k: 'lang', h: 'Po polsku albo po angielsku', p: 'Rozmawiamy w języku, który wolisz. Strona Twojej firmy jest po angielsku, bo tak szukają Cię klienci w okolicy, a jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku.' },
       { k: 'report', h: 'Co miesiąc pokazuję, co zrobiłem', p: 'Prosty raport: skąd przyszły zapytania, co zmieniłem na stronie i w wizytówce, co robię dalej.' },
     ],
   },
@@ -88,7 +88,7 @@ const pl = {
       { q: 'Gdzie jesteś i czy pracujesz z firmami spoza Bournemouth?', a: 'Mieszkam i pracuję w Bournemouth w Dorset. Pracuję zdalnie z firmami w całej UK: brief, projekt i poprawki idą online, więc odległość nie ma znaczenia.' },
       { q: 'Dlaczego wolisz wiadomości od telefonu?', a: 'Żeby żadne zapytanie nie zginęło. Wszystko jest zapisane, od razu dostajesz automatyczne potwierdzenie, a moją odpowiedź w ciągu 24 godzin.' },
       { q: 'Co będzie ze stroną, jeśli przestaniemy współpracować?', a: `Domena, wizytówka Google i analityka są na Ciebie od pierwszego dnia, więc zostają Twoje. Kod strony jest Twój po ${P.code} opłatach albo od razu przy zakupie jednorazowym.` },
-      { q: 'Czy mówisz po polsku? Dlaczego strona jest po angielsku?', a: 'Tak, całą współpracę możemy prowadzić po polsku. Strona jest po angielsku, bo Twoi klienci to wszyscy w okolicy, a oni szukają usług po angielsku.' },
+      { q: 'Czy mówisz po polsku? W jakim języku będzie strona?', a: 'Tak, całą współpracę możemy prowadzić po polsku. Strona jest po angielsku, bo tak szuka Cię większość klientów w okolicy. Jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku z usługami, obszarem i formularzem. Polacy w UK szukają fachowców także po polsku: „polski hydraulik” ma około 50 wyszukiwań miesięcznie.' },
       { q: 'Czy doliczasz VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena z cennika jest ceną końcową.' },
     ],
   },
