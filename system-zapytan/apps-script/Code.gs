@@ -7,6 +7,11 @@
  *    wysłać SMS (nie częściej niż raz na 12 godzin na numer).
  *  - codziennyRaport: rano wysyła Ci maila z listą osób, do których trzeba się odezwać dziś (albo już po terminie).
  *  - poEdycji: gdy zmienisz status na „Zakończone”, prosi klienta o opinię Google (strona wysyła maila przez SES).
+ *  - panel (strona /panel/): czyta zapytania i klientów, zmienia status, termin i notatki, dodaje klientów
+ *    (akcje panel-list, panel-update, panel-client; ten sam klucz SHEET_KEY).
+ *
+ * Jeden arkusz dla wszystkich klientów Siteowni: każde zapytanie ma kolumnę „Klient” (siteownia = moje własne),
+ * a zakładka „Klienci” to rejestr klientów. Później te same dane przejdą do bazy (DynamoDB) bez zmian w panelu.
  *
  * Instalacja: wklej ten plik w Rozszerzenia → Apps Script, uzupełnij USTAWIENIA w Właściwościach skryptu
  * i uruchom raz funkcję `instaluj`. Szczegóły w README.
@@ -15,8 +20,12 @@
 var ARKUSZ = 'Zapytania';
 var KOLUMNY = ['Data', 'Status', 'Następny kontakt', 'Imię', 'Kontakt', 'Typ kontaktu', 'Potrzeba', 'Firma',
   'Miejscowość', 'Obecna strona', 'Skąd wie', 'Plany', 'Dodatki', 'Wiadomość', 'Źródło', 'Język', 'Notatki',
-  'Prośba o opinię', 'Id'];
-var STATUSY = ['Nowe', 'Oddzwonić', 'Oferta wysłana', 'Wygrane', 'W realizacji', 'Zakończone', 'Przegrane', 'Spam'];
+  'Prośba o opinię', 'Id', 'Klient'];
+var STATUSY = ['Nowe', 'Oddzwonić', 'Oferta wysłana', 'Wygrane', 'W realizacji', 'Zakończone', 'Przegrane', 'Spam', 'Test'];
+var KLIENCI = 'Klienci';
+var KOLUMNY_KLIENTOW = ['Id', 'Firma', 'Osoba', 'Kontakt', 'Strona', 'Plan', 'Ze stroną', 'Miesięcznie £', 'Jednorazowo £',
+  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono'];
+var MOJ_KLIENT = 'siteownia';
 var AKTYWNE = ['Nowe', 'Oddzwonić', 'Oferta wysłana'];
 var POTRZEBY = { website: 'strona', gbp: 'wizytówka Google', enquiries: 'system zapytań', checkup: 'bezpłatna diagnoza', other: 'inne' };
 var PRZERWA_SMS_GODZ = 12;
@@ -31,17 +40,23 @@ function wlasciwosc_(nazwa) {
   return PropertiesService.getScriptProperties().getProperty(nazwa) || '';
 }
 
-function arkusz_() {
+function zakladka_(nazwa, kolumny) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(ARKUSZ);
-  if (!sh) sh = ss.insertSheet(ARKUSZ);
+  var sh = ss.getSheetByName(nazwa);
+  if (!sh) sh = ss.insertSheet(nazwa);
   if (sh.getLastRow() === 0) {
-    sh.appendRow(KOLUMNY);
+    sh.appendRow(kolumny);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, KOLUMNY.length).setFontWeight('bold');
+    sh.getRange(1, 1, 1, kolumny.length).setFontWeight('bold');
+  } else if (sh.getLastColumn() < kolumny.length) {
+    // Starszy arkusz bez nowych kolumn (np. „Klient”): dopisz nagłówki na końcu.
+    sh.getRange(1, 1, 1, kolumny.length).setValues([kolumny]).setFontWeight('bold');
   }
   return sh;
 }
+
+function arkusz_() { return zakladka_(ARKUSZ, KOLUMNY); }
+function klienci_() { return zakladka_(KLIENCI, KOLUMNY_KLIENTOW); }
 
 function kol_(nazwa) { return KOLUMNY.indexOf(nazwa) + 1; }
 
@@ -59,13 +74,18 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    if (lead.action === 'panel-list') return odpowiedz_(panelLista_());
+    if (lead.action === 'panel-update') return odpowiedz_(panelZmiana_(lead));
+    if (lead.action === 'panel-client') return odpowiedz_(panelKlient_(lead.client || {}));
     var sh = arkusz_();
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
       var wiersz = znajdzId_(sh, lead.id);
       if (wiersz) { uzupelnij_(sh, wiersz, lead); return odpowiedz_({ ok: true, row: wiersz }); }
     }
-    sh.appendRow(wierszZ_(lead, 'Nowe', jutro_()));
+    // Test formularza z panelu: osobny status, bez terminu, nie trafia do raportu.
+    if (lead.source === 'panel-test') sh.appendRow(wierszZ_(lead, 'Test', ''));
+    else sh.appendRow(wierszZ_(lead, 'Nowe', jutro_()));
     return odpowiedz_({ ok: true, row: sh.getLastRow() });
   } finally {
     lock.releaseLock();
@@ -91,6 +111,7 @@ function wierszZ_(lead, status, nastepny) {
   w['Źródło'] = lead.source || '';
   w['Język'] = lead.lang || '';
   w['Id'] = lead.id || '';
+  w['Klient'] = lead.client || MOJ_KLIENT;
   // Apostrof: arkusz nie zamieni numeru telefonu ani tekstu zaczynającego się od = w formułę.
   return KOLUMNY.map(function (k) {
     var v = w[k] === undefined ? '' : w[k];
@@ -176,14 +197,18 @@ function poEdycji(e) {
   var sh = e.range.getSheet();
   if (sh.getName() !== ARKUSZ || e.range.getColumn() !== kol_('Status') || e.range.getRow() < 2) return;
   if (e.value !== 'Zakończone') return;
-  var wiersz = e.range.getRow();
+  poprosOOpinie_(sh, e.range.getRow());
+}
+
+/** Raz na klienta: mail z prośbą o opinię (przez stronę i SES). Zwraca, co wpisało do kolumny „Prośba o opinię”. */
+function poprosOOpinie_(sh, wiersz) {
   var komorkaOpinii = sh.getRange(wiersz, kol_('Prośba o opinię'));
-  if (komorkaOpinii.getValue()) return;
+  if (komorkaOpinii.getValue()) return String(komorkaOpinii.getValue());
   var r = sh.getRange(wiersz, 1, 1, KOLUMNY.length).getValues()[0];
   var kontakt = String(r[kol_('Kontakt') - 1]).replace(/^'/, '');
   if (r[kol_('Typ kontaktu') - 1] !== 'e-mail') {
     komorkaOpinii.setValue('brak maila: wyślij link do opinii sam');
-    return;
+    return 'brak maila: wyślij link do opinii sam';
   }
   var odp = UrlFetchApp.fetch(wlasciwosc_('SITE_URL') + '/api/review', {
     method: 'post',
@@ -192,13 +217,103 @@ function poEdycji(e) {
     payload: JSON.stringify({ email: kontakt, name: r[kol_('Imię') - 1], lang: r[kol_('Język') - 1] }),
     muteHttpExceptions: true,
   });
-  komorkaOpinii.setValue(odp.getResponseCode() === 200
+  var wynik = odp.getResponseCode() === 200
     ? 'wysłana ' + new Date().toLocaleDateString('pl-PL')
-    : 'błąd ' + odp.getResponseCode() + ': ' + odp.getContentText().slice(0, 80));
+    : 'błąd ' + odp.getResponseCode() + ': ' + odp.getContentText().slice(0, 80);
+  komorkaOpinii.setValue(wynik);
+  return wynik;
+}
+
+/* ---------- Panel (/panel/ na stronie) ---------- */
+
+function iso_(v) { return v instanceof Date ? v.toISOString() : (v ? String(v) : ''); }
+function tekst_(v) { return String(v === undefined || v === null ? '' : v).replace(/^'/, ''); }
+
+/** Wszystkie zapytania i klienci jako JSON dla panelu. */
+function panelLista_() {
+  var sh = arkusz_();
+  var zapytania = [];
+  if (sh.getLastRow() >= 2) {
+    var dane = sh.getRange(2, 1, sh.getLastRow() - 1, KOLUMNY.length).getValues();
+    dane.forEach(function (r, i) {
+      var g = function (k) { return r[kol_(k) - 1]; };
+      zapytania.push({
+        id: tekst_(g('Id')) || 'r' + (i + 2), client: tekst_(g('Klient')) || MOJ_KLIENT,
+        date: iso_(g('Data')), status: tekst_(g('Status')), next: iso_(g('Następny kontakt')),
+        name: tekst_(g('Imię')), contact: tekst_(g('Kontakt')), contactKind: tekst_(g('Typ kontaktu')), need: tekst_(g('Potrzeba')),
+        business: tekst_(g('Firma')), town: tekst_(g('Miejscowość')), site: tekst_(g('Obecna strona')), heard: tekst_(g('Skąd wie')),
+        plans: tekst_(g('Plany')), addons: tekst_(g('Dodatki')), message: tekst_(g('Wiadomość')), source: tekst_(g('Źródło')),
+        lang: tekst_(g('Język')), notes: tekst_(g('Notatki')), review: tekst_(g('Prośba o opinię')),
+      });
+    });
+  }
+  var kl = klienci_();
+  var klienci = [];
+  if (kl.getLastRow() >= 2) {
+    kl.getRange(2, 1, kl.getLastRow() - 1, KOLUMNY_KLIENTOW.length).getValues().forEach(function (r) {
+      var g = function (k) { return r[KOLUMNY_KLIENTOW.indexOf(k)]; };
+      if (!g('Id') && !g('Firma')) return;
+      klienci.push({
+        id: tekst_(g('Id')), name: tekst_(g('Firma')), person: tekst_(g('Osoba')), contact: tekst_(g('Kontakt')), site: tekst_(g('Strona')),
+        plan: tekst_(g('Plan')), withWebsite: g('Ze stroną') === true || g('Ze stroną') === 'tak', monthly: Number(g('Miesięcznie £')) || 0,
+        oneOff: Number(g('Jednorazowo £')) || 0, since: g('Od') instanceof Date ? Utilities.formatDate(g('Od'), 'Europe/London', 'yyyy-MM-dd') : tekst_(g('Od')),
+        status: tekst_(g('Status')), gbp: tekst_(g('Wizytówka Google')), notes: tekst_(g('Notatki')),
+      });
+    });
+  }
+  return { ok: true, enquiries: zapytania, clients: klienci };
+}
+
+/** Zmiana jednego zapytania z panelu: status, następny kontakt (rrrr-mm-dd), notatka. */
+function panelZmiana_(z) {
+  var sh = arkusz_();
+  var wiersz = /^r\d+$/.test(String(z.id)) ? Number(String(z.id).slice(1)) : znajdzId_(sh, z.id);
+  if (!wiersz || wiersz < 2 || wiersz > sh.getLastRow()) return { ok: false, error: 'not_found' };
+  var wynik = { ok: true };
+  if (z.next !== undefined) {
+    var p = String(z.next).split('-');
+    sh.getRange(wiersz, kol_('Następny kontakt')).setValue(z.next ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : '');
+  }
+  if (z.note) {
+    var n = sh.getRange(wiersz, kol_('Notatki'));
+    n.setValue((n.getValue() ? n.getValue() + '\n' : '') + new Date().toLocaleDateString('pl-PL') + ': ' + String(z.note).slice(0, 1000));
+  }
+  if (z.status && STATUSY.indexOf(z.status) >= 0) {
+    var s = sh.getRange(wiersz, kol_('Status'));
+    var bylo = s.getValue();
+    s.setValue(z.status);
+    // Zmiana ze skryptu nie uruchamia wyzwalacza poEdycji, więc prośbę o opinię wysyłamy tutaj.
+    if (z.status === 'Zakończone' && bylo !== 'Zakończone') wynik.review = poprosOOpinie_(sh, wiersz);
+  }
+  return wynik;
+}
+
+/** Dodanie (bez id) albo zmiana klienta w zakładce „Klienci”. */
+function panelKlient_(k) {
+  var sh = klienci_();
+  var id = k.id || Utilities.getUuid();
+  var wiersz = 0;
+  if (k.id && sh.getLastRow() >= 2) {
+    var ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < ids.length; i++) if (ids[i][0] === k.id) { wiersz = i + 2; break; }
+  }
+  var w = {
+    'Id': id, 'Firma': k.name || '', 'Osoba': k.person || '', 'Kontakt': k.contact || '', 'Strona': k.site || '', 'Plan': k.plan || '',
+    'Ze stroną': k.withWebsite ? 'tak' : 'nie', 'Miesięcznie £': Number(k.monthly) || 0, 'Jednorazowo £': Number(k.oneOff) || 0,
+    'Od': k.since || '', 'Status': k.status || '', 'Wizytówka Google': k.gbp || '', 'Notatki': k.notes || '', 'Zmieniono': new Date(),
+  };
+  var wartosci = KOLUMNY_KLIENTOW.map(function (c) {
+    var v = w[c];
+    return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
+  });
+  if (wiersz) sh.getRange(wiersz, 1, 1, wartosci.length).setValues([wartosci]);
+  else sh.appendRow(wartosci);
+  return { ok: true, id: id };
 }
 
 /** Uruchom raz: nagłówki, lista statusów, wyzwalacze (raport o 7:00 i reakcja na zmianę statusu). */
 function instaluj() {
+  klienci_();
   var sh = arkusz_();
   var regula = SpreadsheetApp.newDataValidation().requireValueInList(STATUSY, true).build();
   sh.getRange(2, kol_('Status'), 1000, 1).setDataValidation(regula);

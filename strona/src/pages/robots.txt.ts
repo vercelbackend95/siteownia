@@ -1,4 +1,4 @@
-// robots.txt: everything open to search and AI crawlers (brief), the API closed. Until D0 every page still
+// robots.txt: everything open to search and AI crawlers (brief), the API and the owner's panel closed. Until D0 every page still
 // carries a noindex meta tag (business.ts: indexable), which is what keeps the preview out of the index.
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
@@ -10,8 +10,9 @@ export const GET: APIRoute = () => {
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
+    'Disallow: /panel/',
     '',
-    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', '']),
+    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /panel/', '']),
     `Sitemap: ${BUSINESS.siteUrl}/sitemap-index.xml`,
     '',
   ];

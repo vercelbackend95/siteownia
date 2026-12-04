@@ -1,0 +1,85 @@
+// Where the panel reads and writes its data. Today: the lead sheet through its Apps Script (LEAD_WEBHOOK_URL,
+// actions "panel-list", "panel-update", "panel-client" in Code.gs). Without the sheet: sample data, marked as such.
+// Every record carries a client id (OWN_CLIENT for Siteownia), so moving to a database later replaces only this file.
+import { getSecret } from 'astro:env/server';
+import { OWN_CLIENT } from '../data/panel';
+
+export type Enquiry = {
+  id: string; client: string; date: string; status: string; next: string;
+  name: string; contact: string; contactKind: string; need: string; business: string; town: string; site: string;
+  heard: string; plans: string; addons: string; message: string; source: string; lang: string; notes: string; review: string;
+};
+
+export type Client = {
+  id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean;
+  monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string;
+};
+
+export type StoreData = { source: 'sheet' | 'sample' | 'error'; error?: string; enquiries: Enquiry[]; clients: Client[] };
+
+const hook = () => getSecret('LEAD_WEBHOOK_URL') || '';
+
+async function call(body: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const res = await fetch(hook(), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  });
+  const answer = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok || answer.ok !== true) throw new Error(String(answer.error || `arkusz odpowiedział ${res.status}`));
+  return answer;
+}
+
+export async function loadAll(): Promise<StoreData> {
+  if (!hook()) return { source: 'sample', ...sample() };
+  try {
+    const a = await call({ action: 'panel-list' });
+    return { source: 'sheet', enquiries: (a.enquiries as Enquiry[]) || [], clients: (a.clients as Client[]) || [] };
+  } catch (err) {
+    return { source: 'error', error: err instanceof Error ? err.message : String(err), enquiries: [], clients: [] };
+  }
+}
+
+export type EnquiryChange = { id: string; status?: string; next?: string; note?: string };
+
+/** Changes one enquiry. Status "Zakończone" makes the sheet ask the client for a review, as an edit in the sheet does. */
+export async function updateEnquiry(change: EnquiryChange): Promise<{ ok: boolean; saved: boolean; review?: string; error?: string }> {
+  if (!hook()) return { ok: true, saved: false };
+  try {
+    const a = await call({ action: 'panel-update', ...change });
+    return { ok: true, saved: true, review: a.review ? String(a.review) : undefined };
+  } catch (err) {
+    return { ok: false, saved: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/** Adds a client (no id) or changes one. */
+export async function saveClient(client: Partial<Client>): Promise<{ ok: boolean; saved: boolean; id?: string; error?: string }> {
+  if (!hook()) return { ok: true, saved: false, id: client.id || crypto.randomUUID() };
+  try {
+    const a = await call({ action: 'panel-client', client });
+    return { ok: true, saved: true, id: String(a.id || '') };
+  } catch (err) {
+    return { ok: false, saved: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+// Sample data: shows what the panel looks like before the sheet is connected. Never written anywhere.
+function sample(): { enquiries: Enquiry[]; clients: Client[] } {
+  const day = (d: number, h = 9) => { const t = new Date(); t.setDate(t.getDate() + d); t.setHours(h, 0, 0, 0); return t.toISOString(); };
+  const base = { client: OWN_CLIENT, town: '', site: '', heard: '', plans: '', addons: '', lang: 'en', notes: '', review: '', business: '', message: '', need: '' };
+  return {
+    enquiries: [
+      { ...base, id: 's1', date: day(0, 8), status: 'Nowe', next: day(0), name: 'Tom (przykład)', contact: 'tom@example.com', contactKind: 'e-mail', need: 'strona', business: 'TJ Plumbing', town: 'Poole', heard: 'Google', message: 'Need a website for my plumbing business, how soon can you start?', source: 'home', plans: 'growth' },
+      { ...base, id: 's2', date: day(-1, 13), status: 'Oddzwonić', next: day(-1), name: '', contact: '+447700900123', contactKind: 'telefon', source: 'missed-call', notes: 'SMS wysłany' },
+      { ...base, id: 's3', date: day(-4, 16), status: 'Oferta wysłana', next: day(2), name: 'Anna (przykład)', contact: '07700 900456', contactKind: 'telefon', need: 'wizytówka Google', business: 'Clean & Co', town: 'Bournemouth', lang: 'pl', source: 'gbp' },
+      { ...base, id: 's4', date: day(-12, 10), status: 'Wygrane', next: '', name: 'Mark (przykład)', contact: 'mark@example.com', contactKind: 'e-mail', need: 'strona', business: 'MR Electrical', town: 'Christchurch', source: 'pricing' },
+      { ...base, id: 's5', date: day(-30, 11), status: 'Zakończone', next: '', name: 'Kasia (przykład)', contact: 'kasia@example.com', contactKind: 'e-mail', need: 'strona', business: 'Kasia Beauty', source: 'home', lang: 'pl', review: 'wysłana' },
+    ],
+    clients: [
+      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '' },
+      { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?' },
+    ],
+  };
+}

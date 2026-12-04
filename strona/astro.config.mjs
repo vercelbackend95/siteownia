@@ -3,7 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// Static pages (PL at /, EN at /en/), on-demand routes only under /api/ (lead, missed-call, review). No automatic redirects between languages.
+// Static pages (PL at /, EN at /en/), on-demand routes only under /api/ (lead, missed-call, review) and /panel/ (the owner's panel). No automatic redirects between languages.
 export default defineConfig({
   site: 'https://siteownia.co.uk',
   output: 'static',
@@ -31,11 +31,15 @@ export default defineConfig({
       LEAD_SMS_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Shared key for /api/missed-call and /api/review (at least 24 characters).
       LEAD_INTERNAL_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // The owner's panel (/panel/): its password (min. 12 characters; unset = panel locked) and an optional read-only
+      // Vercel token for the deployment list.
+      PANEL_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
+      PANEL_VERCEL_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/'),
+      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/') && !page.includes('/panel'),
       i18n: { defaultLocale: 'pl', locales: { pl: 'pl-GB', en: 'en-GB' } },
     }),
   ],

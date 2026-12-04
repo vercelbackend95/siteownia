@@ -1,0 +1,366 @@
+// /panel/ in the browser: loads /panel/api/dane (enquiries, clients, settings) and /panel/api/sprawdz (live checks),
+// draws every section and sends changes back. No framework: plain DOM, one render per section.
+import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY } from '../data/panel';
+import { PRICES, planPrice, type PlanId } from '../data/pricing';
+
+type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
+type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string };
+type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
+type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
+type Setting = { group: string; label: string; on: boolean; todo: string };
+
+const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+
+const state = {
+  source: '' as string,
+  enquiries: [] as Enquiry[],
+  clients: [] as Client[],
+  settings: [] as Setting[],
+  clientProbes: new Map<string, Probe>(),
+  filter: 'aktywne',
+};
+
+// ---------- dates ----------
+const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const endOfToday = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d; };
+const parse = (s: string) => (s ? new Date(s) : null);
+const dayStr = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fmtDate = (s: string, time = false) => {
+  const d = parse(s);
+  if (!d || isNaN(+d)) return '';
+  const days = Math.round((+new Date(dayStr(d)) - +new Date(dayStr(new Date()))) / 864e5);
+  const rel = days === 0 ? 'dziś' : days === -1 ? 'wczoraj' : days === 1 ? 'jutro' : '';
+  const base = rel || d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+  return time ? `${base}, ${d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : base;
+};
+const isActive = (e: Enquiry) => (ACTIVE as readonly string[]).includes(e.status);
+const isDue = (e: Enquiry) => isActive(e) && (!e.next || +new Date(e.next) <= +endOfToday());
+const isLate = (e: Enquiry) => isActive(e) && !!e.next && +new Date(e.next) < +startOfToday();
+const visible = (e: Enquiry) => !(HIDDEN as readonly string[]).includes(e.status);
+
+// ---------- helpers ----------
+let toastTimer = 0;
+function toast(msg: string) {
+  const t = $('[data-toast]');
+  t.textContent = msg;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => t.classList.remove('is-on'), 3200);
+}
+
+async function api<T = any>(path: string, body?: unknown): Promise<T> {
+  const res = await fetch('/panel/api/' + path, body === undefined ? { cache: 'no-store' } : {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (res.status === 401) { location.reload(); throw new Error('wylogowano'); }
+  return res.json();
+}
+
+const contactLink = (e: Enquiry) => {
+  const c = String(e.contact || '').replace(/^'/, '');
+  if (!c) return '';
+  const href = e.contactKind === 'e-mail' || c.includes('@') ? `mailto:${c}` : `tel:${c.replace(/[^\d+]/g, '')}`;
+  return `<a class="pn-contact" href="${esc(href)}">${esc(c)}</a>`;
+};
+const who = (e: Enquiry) => e.name || (e.source === 'missed-call' ? 'Nieodebrany telefon' : '(bez imienia)');
+const what = (e: Enquiry) => [e.need, e.business, e.town].filter(Boolean).join(' · ');
+
+function statusTag(e: Enquiry) {
+  if (isLate(e)) return `<span class="pn-tag pn-tag--late">po terminie</span>`;
+  return `<span class="pn-tag${e.status === 'Nowe' ? ' pn-tag--new' : ''}">${esc(e.status)}</span>`;
+}
+
+function enquiryCard(e: Enquiry) {
+  const details = [
+    e.site && `strona: ${esc(e.site)}`, e.heard && `skąd: ${esc(e.heard)}`, e.plans && `plany: ${esc(e.plans)}`,
+    e.addons && `dodatki: ${esc(e.addons)}`, e.source && `źródło: ${esc(e.source)}`, e.lang && esc(String(e.lang).toUpperCase()),
+    e.review && `opinia: ${esc(e.review)}`,
+  ].filter(Boolean).join(' · ');
+  return `<article class="pn-enq${isLate(e) ? ' is-late' : ''}" data-id="${esc(e.id)}">
+    <div class="pn-enq-top"><h3>${esc(who(e))}</h3>${statusTag(e)}</div>
+    <div class="pn-meta">${contactLink(e)}<span>${esc(what(e))}</span></div>
+    <div class="pn-meta"><span>przyszło ${esc(fmtDate(e.date, true))}</span>${e.next ? `<span>kontakt: ${esc(fmtDate(e.next))}</span>` : ''}</div>
+    ${e.message ? `<p class="pn-msg">${esc(e.message)}</p>` : ''}
+    ${e.notes ? `<p class="pn-msg pn-muted">${esc(e.notes)}</p>` : ''}
+    ${details ? `<div class="pn-meta">${details}</div>` : ''}
+    <div class="pn-act">
+      <select class="pn-inline" data-act="status" aria-label="Status">${STATUSES.map((s) => `<option${s === e.status ? ' selected' : ''}>${s}</option>`).join('')}</select>
+      <button class="pn-chip" type="button" data-act="next" data-days="1">jutro</button>
+      <button class="pn-chip" type="button" data-act="next" data-days="3">+3 dni</button>
+      <button class="pn-chip" type="button" data-act="next" data-days="7">+7 dni</button>
+    </div>
+    <div class="pn-act">
+      <input class="pn-inline" type="text" data-note placeholder="Notatka po rozmowie" maxlength="1000" aria-label="Notatka">
+      <button class="pn-chip pn-chip--ink" type="button" data-act="note">Dodaj</button>
+    </div>
+  </article>`;
+}
+
+// ---------- renders ----------
+function renderKpis() {
+  const vis = state.enquiries.filter(visible);
+  const due = vis.filter(isDue);
+  const late = due.filter(isLate);
+  $('[data-k-today]').textContent = String(due.length);
+  const kl = $('[data-k-late]');
+  kl.textContent = late.length ? `${late.length} po terminie` : due.length ? 'wszystko w terminie' : 'nikt nie czeka';
+  kl.classList.toggle('is-warn', !!late.length);
+  const weekAgo = Date.now() - 7 * 864e5;
+  $('[data-k-week]').textContent = String(vis.filter((e) => +new Date(e.date) >= weekAgo).length);
+  const decided = vis.filter((e) => ['Wygrane', 'W realizacji', 'Zakończone', 'Przegrane'].includes(e.status));
+  const won = decided.filter((e) => e.status !== 'Przegrane').length;
+  $('[data-k-won]').textContent = decided.length ? `wygrane ${won} z ${decided.length} rozstrzygniętych` : 'brak rozstrzygniętych';
+
+  const active = state.clients.filter((c) => c.status === 'Aktywny');
+  const mrr = active.reduce((s, c) => s + (Number(c.monthly) || 0), 0);
+  const month = dayStr(new Date()).slice(0, 7);
+  const oneOff = state.clients.filter((c) => c.status !== 'Odszedł' && String(c.since).slice(0, 7) === month).reduce((s, c) => s + (Number(c.oneOff) || 0), 0);
+  const total = mrr + oneOff;
+  $('[data-mrr]').textContent = gbp(total);
+  const pct = Math.min(100, Math.round((total / GOAL_MONTHLY) * 100));
+  const bar = $('[data-goalbar]');
+  bar.style.setProperty('--p', pct + '%');
+  bar.setAttribute('aria-valuenow', String(pct));
+  $('[data-mrr-note]').textContent = `${pct}% celu · abonamenty ${gbp(mrr)} + jednorazowe w tym miesiącu ${gbp(oneOff)}`;
+}
+
+function renderToday() {
+  const due = state.enquiries.filter(visible).filter(isDue)
+    .sort((a, b) => +new Date(a.next || a.date) - +new Date(b.next || b.date));
+  $('[data-today]').innerHTML = due.length ? due.map(enquiryCard).join('') : `<p class="pn-empty">Dziś nikt nie czeka na odpowiedź.</p>`;
+}
+
+function renderList() {
+  const f = state.filter;
+  const rows = state.enquiries
+    .filter((e) => (f === 'wszystkie' ? visible(e) : f === 'aktywne' ? isActive(e) : e.status === f))
+    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
+  $('[data-list]').innerHTML = rows.length ? rows.map((e) => `<details class="pn-row" data-row="${esc(e.id)}">
+      <summary><span class="pn-date">${esc(fmtDate(e.date, true))}</span><span class="pn-who">${esc(who(e))}</span><span class="pn-what">${esc(what(e))}</span><span class="pn-src">${esc(e.source || '')}</span>${statusTag(e)}</summary>
+      ${enquiryCard(e)}
+    </details>`).join('') : `<p class="pn-empty">Brak zapytań w tym widoku.</p>`;
+}
+
+function renderClients() {
+  const list = [...state.clients].sort((a, b) => (a.status === 'Odszedł' ? 1 : 0) - (b.status === 'Odszedł' ? 1 : 0) || b.monthly - a.monthly);
+  const active = state.clients.filter((c) => c.status === 'Aktywny');
+  const byPlan = new Map<string, number>();
+  for (const c of active) byPlan.set(c.plan, (byPlan.get(c.plan) || 0) + 1);
+  const sum = `<div class="pn-sum"><span>Aktywni: <b>${active.length}</b></span><span>W abonamencie: <b>${active.filter((c) => c.monthly > 0).length}</b></span>${[...byPlan].map(([p, n]) => `<span>${esc(p)}: <b>${n}</b></span>`).join('')}<span>Brakuje do celu: <b>${gbp(Math.max(0, GOAL_MONTHLY - active.reduce((s, c) => s + c.monthly, 0)))}</b>/mies.</span></div>`;
+  const rows = list.map((c) => {
+    const p = state.clientProbes.get(c.id);
+    const dot = !c.site ? '' : !p ? 'sprawdzam' : p.ok ? 'is-ok' : 'is-bad';
+    const siteTxt = !c.site ? 'bez strony' : state.source === 'sample' ? 'przykład, nie sprawdzam' : !p ? 'sprawdzam…' : p.ok ? `działa · ${p.ms} ms` : `NIE DZIAŁA (${p.status || p.error})`;
+    return `<div class="pn-cl">
+      <span class="pn-dot ${dot === 'sprawdzam' ? '' : dot}" title="${esc(siteTxt)}"></span>
+      <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div></div>
+      <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div></div>
+      <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}</div>
+      <button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button>
+    </div>`;
+  }).join('');
+  $('[data-clients]').innerHTML = sum + (rows || `<p class="pn-empty">Nie masz jeszcze klientów. Dodaj pierwszego przyciskiem „Dodaj klienta”.</p>`);
+}
+
+function renderSettings() {
+  $('[data-settings]').innerHTML = state.settings.map((s) => `<li>
+    <span class="pn-dot ${s.on ? 'is-ok' : ''}" aria-hidden="true"></span>
+    <div><span class="pn-grp">${esc(s.group)}</span><br><b>${esc(s.label)}</b>: ${s.on ? 'działa' : 'jeszcze nie'}</div>
+    ${!s.on && s.todo ? `<small>${esc(s.todo)}</small>` : ''}
+  </li>`).join('');
+}
+
+function renderAll() { renderKpis(); renderToday(); renderList(); renderClients(); renderSettings(); }
+
+// ---------- loading ----------
+async function loadData() {
+  const d = await api('dane');
+  state.source = d.source;
+  state.enquiries = d.enquiries || [];
+  state.clients = d.clients || [];
+  state.settings = d.settings || [];
+  const b = $('[data-source]');
+  b.hidden = d.source === 'sheet';
+  b.classList.toggle('is-err', d.source === 'error');
+  b.textContent = d.source === 'sample'
+    ? 'Przykładowe dane: arkusz zapytań nie jest jeszcze podłączony (LEAD_WEBHOOK_URL). Zmiany tutaj niczego nie zapisują.'
+    : d.source === 'error' ? `Arkusz nie odpowiada: ${d.error}. Sprawdź wdrożenie Apps Script.` : '';
+  renderAll();
+}
+
+async function loadChecks() {
+  $('[data-k-site-note]').textContent = 'sprawdzam podstrony…';
+  const d = await api('sprawdz');
+  const site: Probe[] = d.site || [];
+  const okCount = site.filter((p) => p.ok).length;
+  $('[data-k-site]').textContent = `${okCount}/${site.length}`;
+  const slow = site.filter((p) => p.ok && p.ms > 2500).length;
+  const note = $('[data-k-site-note]');
+  note.textContent = okCount === site.length ? `wszystko działa${slow ? `, ${slow} wolnych` : ''}` : `${site.length - okCount} nie działa`;
+  note.classList.toggle('is-warn', okCount !== site.length);
+  $('[data-probes]').innerHTML = site.map((p) => `<li>
+    <span class="pn-dot ${p.ok ? 'is-ok' : 'is-bad'}" aria-hidden="true"></span>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} <span class="pn-num">${esc(new URL(p.url).pathname)}</span></a>
+    <span class="pn-num">${p.noindex ? 'noindex' : ''}</span>
+    <span class="pn-num">${p.ok ? `${p.ms} ms` : esc(p.error || 'kod ' + p.status)}</span>
+  </li>`).join('');
+  const deps: Deploy[] = d.deploys?.list || [];
+  const depEl = $('[data-deploys]');
+  if (d.deploys?.source === 'error') depEl.innerHTML = `<li class="pn-empty">${esc(d.deploys.error)}</li>`;
+  else if (!deps.length) depEl.innerHTML = `<li class="pn-empty">Brak danych z Vercela (lokalnie albo bez PANEL_VERCEL_TOKEN).</li>`;
+  else depEl.innerHTML = (d.deploys.source === 'env' ? `<li class="pn-empty">Teraz działa ta wersja. Pełna historia po dodaniu PANEL_VERCEL_TOKEN.</li>` : '') + deps.map((x) => `<li>
+    <span class="pn-dot ${x.state === 'READY' ? 'is-ok' : x.state === 'ERROR' || x.state === 'CANCELED' ? 'is-bad' : ''}" aria-hidden="true"></span>
+    <span class="pn-dmsg" title="${esc(x.message)}">${esc(x.message || x.id)}</span>
+    <span class="pn-num">${esc(x.state === 'READY' ? (x.target === 'production' ? 'produkcja' : x.target) : x.state)}${x.created ? ' · ' + esc(fmtDate(new Date(x.created).toISOString(), true)) : ''}</span>
+  </li>`).join('');
+  state.clientProbes = new Map((d.clients || []).map((p: Probe) => [p.id!, p]));
+  renderClients();
+  return d;
+}
+
+async function refresh() {
+  const btn = $('[data-refresh]');
+  btn.classList.add('is-busy');
+  try {
+    await Promise.all([loadData(), loadChecks()]);
+    $('[data-stamp]').textContent = 'stan z ' + new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  } catch (err) {
+    toast('Nie udało się odświeżyć: ' + (err instanceof Error ? err.message : err));
+  } finally {
+    btn.classList.remove('is-busy');
+  }
+}
+
+// ---------- actions ----------
+async function change(id: string, patch: { status?: string; next?: string; note?: string }) {
+  const e = state.enquiries.find((x) => x.id === id);
+  if (!e) return;
+  const before = { ...e };
+  if (patch.status) e.status = patch.status;
+  if (patch.next !== undefined) e.next = patch.next ? new Date(patch.next + 'T09:00:00').toISOString() : '';
+  if (patch.note) e.notes = (e.notes ? e.notes + '\n' : '') + `${new Date().toLocaleDateString('pl-PL')}: ${patch.note}`;
+  renderAll();
+  const r = await api('zapytanie', { id, ...patch }).catch((err) => ({ ok: false, error: String(err) }));
+  if (!r.ok) { Object.assign(e, before); renderAll(); toast('Nie zapisano: ' + (r.error || 'błąd')); return; }
+  toast(!r.saved ? 'Zmienione tylko na podglądzie (przykładowe dane).' : r.review ? `Zapisane. Opinia: ${r.review}.` : 'Zapisane w arkuszu.');
+}
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target as HTMLElement;
+  const btn = t.closest<HTMLElement>('[data-act]');
+  if (btn && btn.tagName === 'BUTTON') {
+    const card = btn.closest<HTMLElement>('[data-id]')!;
+    const id = card.dataset.id!;
+    if (btn.dataset.act === 'next') {
+      const d = new Date(); d.setDate(d.getDate() + Number(btn.dataset.days));
+      const e = state.enquiries.find((x) => x.id === id);
+      change(id, { next: dayStr(d), ...(e?.status === 'Nowe' ? { status: 'Oddzwonić' } : {}) });
+    } else if (btn.dataset.act === 'note') {
+      const input = $<HTMLInputElement>('[data-note]', card);
+      if (input.value.trim()) change(id, { note: input.value.trim() });
+    }
+  }
+  const edit = t.closest<HTMLElement>('[data-edit-client]');
+  if (edit) openClient(state.clients.find((c) => c.id === edit.dataset.editClient));
+  if (t.closest('[data-add-client]')) openClient();
+  if (t.closest('[data-refresh]')) refresh();
+  if (t.closest('[data-test-form]')) testForm(t.closest('[data-test-form]') as HTMLButtonElement);
+});
+
+document.addEventListener('change', (ev) => {
+  const t = ev.target as HTMLElement;
+  if (t.matches('select[data-act="status"]')) {
+    const id = t.closest<HTMLElement>('[data-id]')!.dataset.id!;
+    change(id, { status: (t as HTMLSelectElement).value });
+  }
+  if (t.matches('[data-filters] input')) { state.filter = (t as HTMLInputElement).value; renderList(); }
+});
+
+document.addEventListener('keydown', (ev) => {
+  const t = ev.target as HTMLElement;
+  if (ev.key === 'Enter' && t.matches('[data-note]')) { ev.preventDefault(); (t.nextElementSibling as HTMLButtonElement)?.click(); }
+});
+
+async function testForm(btn: HTMLButtonElement) {
+  const out = $('[data-test-result]');
+  btn.disabled = true;
+  out.hidden = false;
+  out.className = 'pn-test';
+  out.textContent = 'Wysyłam testowe zapytanie przez prawdziwy formularz…';
+  const r = await api('test-formularza', {}).catch((err) => ({ ok: false, error: String(err), ms: 0 }));
+  btn.disabled = false;
+  out.classList.add(r.ok ? 'is-ok' : 'is-bad');
+  out.textContent = r.ok
+    ? `Formularz działa: zapytanie przyjęte w ${r.ms} ms. W arkuszu ma status „Test”, w panelu go nie widać.`
+    : `Formularz NIE działa: ${r.error || 'kod ' + r.status}. Sprawdź arkusz i zmienne na Vercelu.`;
+}
+
+// ---------- client dialog ----------
+const dialog = $<HTMLDialogElement>('[data-client-dialog]');
+const form = $<HTMLFormElement>('[data-client-form]');
+const PLAN_KEY: Record<string, PlanId> = { Start: 'start', Wzrost: 'growth', Pro: 'pro' };
+
+function priceHint() {
+  const plan = (form.elements.namedItem('plan') as HTMLSelectElement).value;
+  const ww = (form.elements.namedItem('withWebsite') as HTMLInputElement).checked;
+  const hint = $('[data-plan-hint]');
+  if (PLAN_KEY[plan]) hint.textContent = `Cennik: ${plan} ${ww ? 'ze stroną' : 'bez strony'} ${gbp(planPrice(PLAN_KEY[plan], ww))}/mies.${ww ? ` + ${gbp(PRICES.setup)} na start` : ''}.`;
+  else if (plan === 'Strona jednorazowo') hint.textContent = `Cennik: strona ${gbp(PRICES.website)} jednorazowo.`;
+  else if (plan === 'Wizytówka') hint.textContent = `Cennik: wizytówka Google ${gbp(PRICES.googleListing)} jednorazowo.`;
+  else hint.textContent = '';
+  return { plan, ww };
+}
+
+function fillPrices() {
+  const { plan, ww } = priceHint();
+  const set = (n: string, v: number) => { (form.elements.namedItem(n) as HTMLInputElement).value = String(v); };
+  if (PLAN_KEY[plan]) { set('monthly', planPrice(PLAN_KEY[plan], ww)); set('oneOff', ww ? PRICES.setup : 0); }
+  else if (plan === 'Strona jednorazowo') { set('monthly', 0); set('oneOff', PRICES.website); }
+  else if (plan === 'Wizytówka') { set('monthly', 0); set('oneOff', PRICES.googleListing); }
+}
+form.addEventListener('change', (ev) => {
+  const n = (ev.target as HTMLInputElement).name;
+  if (n === 'plan' || n === 'withWebsite') fillPrices();
+});
+
+function openClient(c?: Client) {
+  form.reset();
+  $('[data-cd-err]').hidden = true;
+  $('[data-cd-title]').textContent = c ? 'Edytuj klienta' : 'Dodaj klienta';
+  const v = c || { id: '', name: '', person: '', contact: '', site: '', plan: 'Wzrost', withWebsite: true, monthly: 0, oneOff: 0, since: dayStr(new Date()), status: 'Wdrożenie', gbp: '', notes: '' };
+  for (const [k, val] of Object.entries(v)) {
+    const el = form.elements.namedItem(k) as HTMLInputElement | null;
+    if (!el) continue;
+    if (el.type === 'checkbox') el.checked = !!val;
+    else el.value = String(val ?? '');
+  }
+  if (!c) fillPrices(); else priceHint();
+  dialog.showModal();
+}
+
+form.addEventListener('submit', async (ev) => {
+  const submitter = (ev as SubmitEvent).submitter as HTMLButtonElement | null;
+  if (submitter?.value !== 'save') return;
+  ev.preventDefault();
+  const fd = new FormData(form);
+  const body: Record<string, unknown> = Object.fromEntries(fd.entries());
+  body.withWebsite = (form.elements.namedItem('withWebsite') as HTMLInputElement).checked;
+  const save = $<HTMLButtonElement>('[data-cd-save]');
+  save.disabled = true;
+  const r = await api('klient', body).catch((err) => ({ ok: false, error: String(err) }));
+  save.disabled = false;
+  if (!r.ok) { const e = $('[data-cd-err]'); e.hidden = false; e.textContent = 'Nie zapisano: ' + (r.error || 'błąd'); return; }
+  const client: Client = { ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0 };
+  const i = state.clients.findIndex((c) => c.id === client.id);
+  if (i >= 0) state.clients[i] = client; else state.clients.push(client);
+  dialog.close();
+  renderKpis();
+  renderClients();
+  toast(r.saved ? 'Klient zapisany w arkuszu.' : 'Dodany tylko na podglądzie (przykładowe dane).');
+});
+
+refresh();
+// Every 5 minutes while the tab is open and visible.
+setInterval(() => { if (document.visibilityState === 'visible' && !dialog.open) refresh(); }, 5 * 60 * 1000);

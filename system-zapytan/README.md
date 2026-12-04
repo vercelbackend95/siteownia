@@ -72,9 +72,31 @@ Potwierdzenie dla klienta można wyłączyć: `LEAD_SENDS_CONFIRMATION` = `0`.
 
 SMS idzie tylko na brytyjskie komórki (+447…), co chroni przed nadużyciami („SMS pumping”). Treść jest transakcyjna (PECR), bez marketingu.
 
+## Panel `/panel/` (jeden ekran na cały biznes)
+
+Pod adresem `/panel/` na tej samej stronie (poza Google: `noindex`, `robots.txt`, bez mapy strony). Pokazuje:
+
+- **liczby**: przychód miesięczny względem celu £3000, ile osób czeka dziś na odpowiedź, zapytania z 7 dni, ile podstron działa;
+- **Dziś**: zapytania do odezwania się (po terminie na czerwono), zmiana statusu, termin „jutro / +3 / +7 dni” i notatka jednym kliknięciem; status *Zakończone* wysyła prośbę o opinię jak w arkuszu;
+- **Zapytania**: wszystkie, z filtrem statusu;
+- **Klienci**: rejestr klientów (zakładka „Klienci” w arkuszu), plan i kwoty z cennika (`pricing.ts`), czy ich strony działają; przycisk **Dodaj klienta**;
+- **Strona**: każda podstrona (kod, czas, `noindex`), `robots.txt`, mapa strony, `llms.txt`, API formularza, ostatnie wdrożenia z Vercela i przycisk **Testuj formularz** (prawdziwe zapytanie przez `/api/lead`, w arkuszu ze statusem *Test*, numer z puli Ofcomu, więc nikt nie dostaje SMS-a ani maila poza Tobą);
+- **Ustawienia**: które części systemu już działają i co zrobić z resztą. Panel nigdy nie pokazuje wartości sekretów.
+
+Jeden arkusz służy wszystkim klientom: każde zapytanie ma kolumnę **Klient** (`siteownia` = Twoje). Panel czyta i zapisuje dane tylko przez `strona/src/lib/panel-store.ts`, więc przejście na bazę (DynamoDB) zmieni jeden plik.
+
+**Uruchomienie:**
+
+1. Vercel → Settings → Environment Variables (Production): `PANEL_PASSWORD` = długie hasło (min. 12 znaków, najlepiej 20+ z menedżera haseł). Bez niego panel na Vercelu jest zamknięty.
+2. (opcjonalnie) `PANEL_VERCEL_TOKEN`: Vercel → Account Settings → Tokens → token z zakresem tylko na team `vercelbackend95s-projects`. Bez niego panel pokazuje tylko wersję, która właśnie działa.
+3. Po wklejeniu nowego `Code.gs`: uruchom raz `instaluj` (dochodzi zakładka „Klienci”, kolumna „Klient” i status *Test*), potem Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja.
+4. Redeploy i wejdź na `https://siteownia.vercel.app/panel/`.
+
+Bez arkusza (`LEAD_WEBHOOK_URL`) panel pokazuje przykładowe dane z wyraźnym paskiem i niczego nie zapisuje. Lokalnie (`npm run dev`) bez `PANEL_PASSWORD` otwiera się bez logowania.
+
 ## Statusy w arkuszu
 
-*Nowe* → *Oddzwonić* → *Oferta wysłana* → *Wygrane* → *W realizacji* → *Zakończone* (prośba o opinię) albo *Przegrane* / *Spam*. Kolumna „Następny kontakt” steruje porannym raportem: po rozmowie przesuń datę albo zmień status.
+*Nowe* → *Oddzwonić* → *Oferta wysłana* → *Wygrane* → *W realizacji* → *Zakończone* (prośba o opinię) albo *Przegrane* / *Spam*. *Test* to testy formularza z panelu. Kolumna „Następny kontakt” steruje porannym raportem: po rozmowie przesuń datę albo zmień status.
 
 ## Zgodność
 
