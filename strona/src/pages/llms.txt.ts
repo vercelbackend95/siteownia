@@ -38,6 +38,8 @@ export const GET: APIRoute = () => {
     `- [Contact: the enquiry form, reply within 24 hours](${site}${B.pages.contact.en})`,
     `- [Kontakt (Polski)](${site}${B.pages.contact.pl})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
+    `- [Terms of business: scope, payments, ${PRICES.minMonthsWithWebsite}-month minimum with a website, ${PRICES.noticeDaysWithoutWebsite} days' notice without one, ownership, data processing](${site}${B.pages.terms.en})`,
+    `- [Warunki współpracy (Polski)](${site}${B.pages.terms.pl})`,
     '',
     '## Monthly plans',
     ...plans,

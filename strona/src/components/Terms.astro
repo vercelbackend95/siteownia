@@ -1,0 +1,185 @@
+---
+// /warunki/ and /en/terms/ (a page pair): the terms of business. Words from terms.ts (periods and prices through
+// pricing.ts), contact details from business.ts. Kind: service. Moment: word-highlight (#key). Everything else is the
+// shared Siteownia blocks from site.css (header, hero, kickers, buttons, footer) plus the sheet, the clause index and
+// the clause list in terms.css. No form here: questions go to the contact page.
+import '../styles/terms.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { TERMS_COPY, TERMS_UPDATED } from '../data/terms';
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const c = CONTENT[lang];
+const T = TERMS_COPY[lang];
+const B = BUSINESS;
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const contact = B.pages.contact[lang];
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const updated = new Date(TERMS_UPDATED + 'T12:00:00Z');
+const chat = isPl
+  ? (B.messenger ? { href: B.messenger, label: 'Messenger', ev: 'messenger_click' } : null)
+  : (B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', ev: 'whatsapp_click' } : null);
+
+// site.ts reads this for the menu; the page has no form.
+const t = { menu: c.menu, close: c.close, plans: {} };
+const siteLinks = [
+  { href: home, t: T.crumbs.home },
+  { href: B.pages.about[lang], t: T.links.about },
+  { href: contact, t: isPl ? 'Kontakt' : 'Contact' },
+  { href: B.pages.pricing[lang], t: T.links.pricing },
+  { href: privacy, t: c.footer.privacy },
+];
+---
+<SiteHeader lang={lang} page="terms" cta={{ href: contact, t: T.hero.cta }} />
+
+<main id="main" class="tm">
+
+<section class="hero tm-hero" id="top" data-enter aria-labelledby="tm-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="tm-hero-top">
+<nav class="crumbs" aria-label={T.crumbLabel}><ol><li><a class="draw" href={home}>{T.crumbs.home}</a></li><li aria-current="page">{T.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{T.hero.pre}</p>
+<h1 class="h1" id="tm-h1">{T.hero.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === T.hero.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < T.hero.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{T.hero.answer}</p>
+</div>
+<div class="tm-hero-f">
+<p class="tm-upd mono">{T.hero.updated} <time datetime={TERMS_UPDATED}>{fmtDate(updated)}</time></p>
+<div class="cta-row">
+<a class="btn btn-primary" href="#terms" data-mag><span>{T.hero.cta2}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href={contact} data-mag><span>{T.hero.cta}</span></a>
+</div>
+</div>
+</div>
+
+<div class="hero-side tm-side">
+<div class="tm-sheet">
+<p class="tm-sheet-h"><span class="mono">{T.sheet.label}</span><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg></p>
+<dl class="tm-rows">
+{T.sheet.rows.map((r, i) => (
+  <div class="tm-row" style={`--i: ${i}`}>
+  <dt><span class="tm-n">{r.n}</span><span class="tm-u mono">{r.u}</span></dt>
+  <dd>{r.t}</dd>
+  </div>
+))}
+</dl>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="key" aria-labelledby="key-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">01</span>{T.promise.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text tm-big" id="key-h">{T.promise.before} <strong>{T.promise.strong}</strong> {T.promise.after}</h2>
+</div>
+</section>
+
+<section class="sec" id="terms" aria-labelledby="terms-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{T.doc.eyebrow}</p>
+<h2 class="h2" id="terms-h">{T.doc.h2}</h2>
+</div>
+<div class="tm-doc">
+<nav class="tm-toc" aria-label={T.doc.tocLabel}>
+<ol>
+{T.doc.clauses.map((cl, i) => <li><a href={'#' + cl.id} data-toc={cl.id}><span class="mono">{num(i + 1)}</span><span class="tm-toc-t">{cl.h}</span></a></li>)}
+</ol>
+</nav>
+<ol class="tm-list">
+{T.doc.clauses.map((cl, i) => (
+  <li class="tm-cl" id={cl.id}>
+  <h3 class="tm-cl-h"><span class="mono">{num(i + 1)}</span>{cl.h}</h3>
+  <div class="tm-cl-b">
+  {cl.p.map((p) => <p>{p}</p>)}
+  {cl.list && <ul>{cl.list.map((x) => <li>{x}</li>)}</ul>}
+  {(cl.id === 'dane' || cl.id === 'data') && <p><a class="go lnk" href={privacy}>{T.doc.privacyLink}<Ic d={I.arrow} /></a></p>}
+  </div>
+  </li>
+))}
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="ask" aria-labelledby="ask-h">
+<div class="wrap">
+<div class="tm-ask">
+<div class="tm-ask-t">
+<p class="eyebrow"><span class="n">03</span>{T.close.eyebrow}</p>
+<h2 class="h2" id="ask-h">{T.close.h2}</h2>
+<p class="lead">{T.close.lead}</p>
+</div>
+<div class="cta-row tm-ask-c">
+<a class="btn btn-primary btn-lg" href={contact} data-mag><span>{T.close.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line btn-lg" href={B.pages.pricing[lang]} data-mag><span>{T.close.cta2}</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{T.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href={contact}>{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul>
+{siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
+<li><a class="draw" href={B.pages.terms[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
+</ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `Firmę ${B.name} prowadzi ${B.fullName} (sole trader).` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{T.hero.updated}: {fmtDate(updated)}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href={contact}>{T.hero.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script>
+import { init } from '../scripts/site';
+init();
+
+// The clause index marks the clause being read.
+const links = new Map<string, HTMLAnchorElement>();
+document.querySelectorAll<HTMLAnchorElement>('[data-toc]').forEach((a) => links.set(a.dataset.toc!, a));
+if (links.size && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(e.target.id)?.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+}
+</script>

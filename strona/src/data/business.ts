@@ -47,6 +47,7 @@ export const BUSINESS = {
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
     about: { pl: '/o-mnie/', en: '/en/about/' },
     contact: { pl: '/kontakt/', en: '/en/contact/' },
+    terms: { pl: '/warunki/', en: '/en/terms/' },
   },
 } as const;
 

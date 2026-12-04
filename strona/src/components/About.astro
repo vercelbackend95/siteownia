@@ -56,6 +56,7 @@ const siteLinks = [
   { href: B.pages.gbp[lang], t: A.links.gbp },
   isPl ? { href: B.pages.webDesign.pl, t: A.links.webDesign } : { href: B.pages.webDesignBournemouth.en, t: A.links.webDesign },
   { href: privacy, t: c.footer.privacy },
+  { href: B.pages.terms[lang], t: isPl ? 'Warunki współpracy' : 'Terms of business' },
 ];
 ---
 <SiteHeader lang={lang} page="about" cta={{ href: '#contact', t: A.cta }} />

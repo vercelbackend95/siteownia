@@ -1,0 +1,78 @@
+/* /warunki/ and /en/terms/: only what the shared blocks in site.css do not already cover. The hero, kickers, buttons,
+   the word-highlight statement and the footer are site.css. Palette: lime is a fill or a mark, never text on light. */
+
+/* Hero: copy left, the "in short" sheet right */
+.tm-hero .hero-copy{gap:28px}
+.tm-hero-top{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.tm-hero .h1{font-size:clamp(2.6rem,5vw,4.8rem);max-width:12ch}
+.tm-hero-f{display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:1px solid var(--rule)}
+.tm-upd{font-size:12.5px;letter-spacing:.04em;color:var(--ink2)}
+.tm-upd time{color:var(--ink)}
+.tm-side{display:flex;align-items:center;justify-content:flex-end}
+.m-enter .tm-side{animation:fadeUp 1s var(--expo) .35s both}
+
+/* The sheet: five numbers that matter, on a white card with a black rule */
+.tm-sheet{width:min(520px,100%);padding:clamp(22px,2.4vw,32px);border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink),0 50px 80px -60px rgba(0,0,0,.55);transition:transform .6s var(--expo),box-shadow .6s var(--expo)}
+@media (hover:hover){.tm-sheet:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--ink),0 60px 90px -56px rgba(0,0,0,.6)}}
+.tm-sheet-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px}
+.tm-sheet-h .mono{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.tm-sheet-h .mk{width:28px;height:28px}
+.tm-rows{display:flex;flex-direction:column}
+.tm-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.tm-row dt{display:flex;align-items:baseline;gap:8px}
+.tm-n{position:relative;z-index:0;font-size:clamp(2.4rem,3.4vw,3.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.tm-n::before{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.28em;border-radius:99px;background:var(--accent);z-index:-1;transform-origin:left center}
+.tm-u{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.tm-row dd{font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.m-enter .tm-n::before{animation:drawLine .8s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i,0) * 90ms + 700ms)}
+
+/* The key statement (word-highlight) */
+.tm-big{max-width:26ch}
+
+/* The full terms: a sticky clause index left, the clauses right */
+.tm-doc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:start}
+.tm-toc{grid-column:1/span 4;position:sticky;top:104px}
+.tm-toc ol{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.tm-toc a{display:flex;align-items:center;gap:14px;min-height:44px;padding:4px 12px 4px 0;border-bottom:1px solid var(--rule);font-size:15px;font-weight:560;color:var(--ink2);text-decoration:none;transition:color .25s,padding-left .35s var(--ease)}
+.tm-toc a .mono{font-size:11.5px;letter-spacing:.04em;min-width:26px;color:var(--field);transition:color .25s}
+.tm-toc a:hover{color:var(--ink);padding-left:6px}
+.tm-toc a[aria-current]{color:var(--ink);padding-left:6px}
+.tm-toc a[aria-current] .mono{color:var(--ink)}
+.tm-toc a[aria-current] .tm-toc-t{background:linear-gradient(var(--accent),var(--accent)) 0 88%/100% .38em no-repeat}
+.tm-list{grid-column:6/span 7;display:flex;flex-direction:column;counter-reset:none}
+.tm-cl{display:flex;flex-direction:column;gap:14px;padding:28px 0 32px;border-top:1px solid var(--rule);scroll-margin-top:104px}
+.tm-cl:first-child{padding-top:0;border-top:0}
+.tm-cl-h{display:flex;align-items:baseline;gap:14px;font-size:clamp(1.2rem,1.6vw,1.4rem);font-weight:680;letter-spacing:-.018em;line-height:1.2}
+.tm-cl-h .mono{flex:none;display:inline-grid;place-items:center;min-width:36px;height:26px;padding:0 6px;border-radius:7px;font-size:12px;font-weight:650;letter-spacing:.04em;background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-3px)}
+.tm-cl-b{display:flex;flex-direction:column;gap:12px;padding-left:50px}
+.tm-cl-b p,.tm-cl-b li{color:var(--ink2);font-size:16.5px;line-height:1.6;max-width:66ch;text-wrap:pretty}
+.tm-cl-b ul{display:flex;flex-direction:column;gap:8px}
+.tm-cl-b ul li{position:relative;padding-left:20px}
+.tm-cl-b ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.tm-cl-b .go{color:var(--ink)}
+
+/* Questions: one bordered panel, the shared buttons */
+.tm-ask{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:end;padding:clamp(28px,4vw,56px);border-radius:28px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tm-ask-t{grid-column:1/span 7;display:flex;flex-direction:column;gap:22px}
+.tm-ask-c{grid-column:8/span 5;justify-content:flex-end}
+
+@media (max-width:1100px){
+.tm-side{justify-content:flex-start}
+.tm-toc{grid-column:1/-1;position:static}
+.tm-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.tm-list{grid-column:1/-1}
+.tm-ask-t,.tm-ask-c{grid-column:1/-1}
+.tm-ask-c{justify-content:flex-start}
+}
+@media (max-width:640px){
+.tm-toc ol{grid-template-columns:1fr}
+.tm-row{grid-template-columns:84px minmax(0,1fr);gap:14px}
+.tm-row dt{flex-direction:column;align-items:flex-start;gap:4px}
+.tm-n{font-size:2.3rem}
+.tm-cl-b{padding-left:0}
+.tm-ask-c .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+.tm-sheet,.tm-toc a{transition:none}
+.m-enter .tm-n::before{animation:none}
+}
