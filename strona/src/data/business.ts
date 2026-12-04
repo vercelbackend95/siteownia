@@ -48,6 +48,10 @@ export const BUSINESS = {
     about: { pl: '/o-mnie/', en: '/en/about/' },
     contact: { pl: '/kontakt/', en: '/en/contact/' },
     terms: { pl: '/warunki/', en: '/en/terms/' },
+    // English only, one search each, no Polish pair.
+    tradesmen: { en: '/en/web-design-for-tradesmen/' },
+    plumbers: { en: '/en/website-for-plumbers/' },
+    construction: { en: '/en/construction-website-design/' },
   },
 } as const;
 

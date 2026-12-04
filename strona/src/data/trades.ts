@@ -1,0 +1,141 @@
+// Words for the per-trade English pages, in the same shape as tradesmen.ts (TradeCopy), rendered by TradePage.astro.
+// /en/website-for-plumbers/: "website for plumbers" 390 + "plumbing website design" 260 (strategia/03).
+// /en/construction-website-design/: "web design for construction companies" 390, "construction website design" 390 + 210.
+// Prices from pricing.ts, never typed. First person singular. No in-person meetings. Market numbers only with a source.
+import { PRICES, planPrice, gbp } from './pricing';
+import { TM, type TradeCopy } from './tradesmen';
+
+const P = {
+  website: gbp(PRICES.website),
+  setup: gbp(PRICES.setup),
+  from: gbp(planPrice('start', true)),
+};
+
+const CENSUS = {
+  src: 'Digital Royalty census of 6,266 claimed Google Business Profiles in 12 UK towns and cities, reported by TechRadar Pro, November 2026',
+  url: 'https://www.techradar.com/pro/a-third-of-businesses-on-google-maps-have-no-working-website-and-many-of-those-that-do-are-struggling-to-keep-them-up-to-date',
+};
+
+export const PLUMBERS: TradeCopy = {
+  ...TM,
+  meta: {
+    title: `Websites for Plumbers, from ${P.from}/month | Siteownia`,
+    description: `Plumbing website design for UK plumbers: a fast site for phones, your Google Business Profile and a form that catches emergency enquiries. ${P.website} one-off or from ${P.from} a month.`,
+    ogLocale: 'en_GB',
+  },
+  crumbs: { home: 'Home', here: 'Websites for plumbers' },
+  hero: {
+    ...TM.hero,
+    pre: 'Plumbing website design · UK',
+    h1: ['Websites', 'for', 'plumbers'],
+    mark: 2,
+    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for plumbers across the UK, set up the Google Business Profile that brings “plumber near me” calls, and make sure an enquiry still reaches you when you're under a sink. ${P.website} one-off or from ${P.from} a month.`,
+    stat: {
+      n: '41%',
+      t: 'of plumbers on Google Maps have no working website',
+      rows: [{ k: 'Plumbers', v: '41%' }, { k: 'All trades', v: '35%' }],
+      ...CENSUS,
+    },
+  },
+  leads: {
+    ...TM.leads,
+    before: 'An urgent job goes to whoever answers first.',
+    strong: 'A site and Google profile that take the enquiry for you',
+    after: 'keep that job yours while your hands are full.',
+  },
+  get: {
+    ...TM.get,
+    h2: 'A plumbing website that brings in calls and enquiries',
+    items: [
+      { k: 'site', h: 'Emergency work on the first screen', p: 'Leaks, blocked drains and boiler breakdowns up front, with the areas you cover and a clear button. Fast on a phone, where people search in a hurry.' },
+      { k: 'google', h: 'Found for “plumber near me”', p: 'Your Google Business Profile set up and verified, with the right categories, services and service area, plus a review link and QR code.' },
+      { k: 'enq', h: 'No enquiry lost under a sink', p: "A form that replies for you, with room for a photo of the problem. On the Growth plan, every caller you miss gets a text with a link." },
+    ],
+  },
+  trades: {
+    eyebrow: 'Pages',
+    h2: 'A page for every kind of job you want',
+    lead: 'People search for the job, not for “plumber”. Each service gets its own page, so Google can match you to the search.',
+    items: [
+      { k: 'emergency', ic: 'clock', h: 'Emergency plumbing', p: 'Leaks and burst pipes, with how fast you can come out and the areas you cover.' },
+      { k: 'boiler', ic: 'bolt', h: 'Boilers and heating', p: 'Servicing, repairs and installs. If you are Gas Safe registered, your number goes on the page.' },
+      { k: 'bathroom', ic: 'tapDrop', h: 'Bathrooms and kitchens', p: 'Finished jobs with photos and a quote form that asks the right questions.' },
+      { k: 'areas', ic: 'pin', h: 'Towns you cover', p: 'The towns you work in, written for people there, not copied page after page.' },
+    ],
+  },
+  faq: {
+    ...TM.faq,
+    h2: 'Questions plumbers ask me',
+    items: [
+      { q: 'How much does a website for a plumber cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'I miss calls when I am on a job. What happens to them?', a: "Your site takes enquiries in writing and replies straight away, so people don't move on to the next plumber. On the Growth plan, every call you miss gets a text with a link to tell you what they need." },
+      { q: 'Is Checkatrade or a website better for a plumber?', a: "They do different jobs. On a marketplace you pay for a listing or leads, often shared with other firms. Your own site and Google profile send enquiries only to you, and the reviews stay yours. Many plumbers keep both for a while." },
+      { q: 'Can you add my Gas Safe number?', a: 'Yes. If you are Gas Safe registered, your number and a link to check it go on the site. I only add registrations you actually hold.' },
+      { q: 'How quickly will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
+    ],
+  },
+  contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
+};
+
+export const CONSTRUCTION: TradeCopy = {
+  ...TM,
+  meta: {
+    title: `Construction Website Design, from ${P.website} | Siteownia`,
+    description: `Website design for UK construction companies and builders: projects with photos, a quote form with follow-ups and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
+    ogLocale: 'en_GB',
+  },
+  crumbs: { home: 'Home', here: 'Construction website design' },
+  hero: {
+    ...TM.hero,
+    pre: 'Web design · for construction companies',
+    h1: ['Construction', 'website', 'design'],
+    mark: 0,
+    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for small construction companies and builders across the UK: your projects with photos, a quote form that follows up for you, and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
+    cta2: 'See the plans',
+    stat: {
+      n: '846,000',
+      t: 'small and medium-sized construction businesses in the UK at the start of 2026',
+      rows: [{ k: 'Share of all UK SMEs', v: '15%' }],
+      src: 'Department for Business and Trade, Business population estimates for the UK and regions 2026, published 5 November 2026',
+      url: 'https://www.gov.uk/government/statistics/business-population-estimates-2026/business-population-estimates-for-the-uk-and-regions-2026-statistical-release',
+    },
+  },
+  leads: {
+    ...TM.leads,
+    before: 'Big jobs start with a quote, and quotes go quiet when nobody follows them up.',
+    strong: 'Your site shows the work, takes the enquiry and reminds you to chase it,',
+    after: 'so fewer quotes slip away.',
+  },
+  get: {
+    ...TM.get,
+    h2: 'A construction website that wins quotes',
+    items: [
+      { k: 'site', h: 'Your projects, shown properly', p: 'Finished jobs with photos, what you build and where you work. Clear on a phone, because that is where most people look first.' },
+      { k: 'google', h: 'Found by people nearby', p: 'Your Google Business Profile set up and verified for builder and construction searches, with your services, area and a review link.' },
+      { k: 'enq', h: 'Quotes that get followed up', p: 'A quote form that asks the right questions. On the Growth plan, a follow-up goes out after every quote and you get a reminder to call back.' },
+    ],
+  },
+  trades: {
+    eyebrow: 'Pages',
+    h2: 'Built around the work you want more of',
+    lead: 'Extensions, new builds or groundwork: each kind of job gets its own page, so Google can match you to the search.',
+    items: [
+      { k: 'projects', ic: 'bricks', h: 'Projects', p: 'Before and after photos with a few plain lines on each job. Real jobs only, with the client’s permission.' },
+      { k: 'services', ic: 'wrench', h: 'Services', p: 'Extensions, renovations, roofing or groundwork, each on its own page with what it involves.' },
+      { k: 'quote', ic: 'mail', h: 'Quote form', p: 'Job type, rough size, photos and timing, so your first reply can be a real answer.' },
+      { k: 'areas', ic: 'pin', h: 'Areas you cover', p: 'The towns you work in, written for people there, not copied page after page.' },
+    ],
+  },
+  faq: {
+    ...TM.faq,
+    h2: 'Questions builders ask me',
+    items: [
+      { q: 'How much does a construction website cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'I have lots of project photos on my phone. Can you use them?', a: 'Yes. Send them as they are and I pick the best, crop them and keep them fast to load. A few lines per job about what you did is enough.' },
+      { q: 'Can the site follow up quotes for me?', a: 'On the Growth plan, yes: every enquiry lands in one inbox, you get a reminder to call back and a follow-up goes out after each quote.' },
+      { q: 'I already have a website that brings nothing in. What then?', a: 'I start with a free check-up to see what stops people. If the site itself is the problem, I can move it from Wix, WordPress or Yell for the price of a new site.' },
+      { q: 'Will I be number one on Google?', a: "I won't promise that, and nobody honest can. I set up everything Google looks at for local builders, and you'll see the work and the enquiries in your monthly report." },
+    ],
+  },
+  contact: { ...TM.contact, tradePh: 'e.g. builder, Southampton' },
+};

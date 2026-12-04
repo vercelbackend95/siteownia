@@ -1,0 +1,269 @@
+---
+// The English trade service pages (/en/web-design-for-tradesmen/, /en/website-for-plumbers/,
+// /en/construction-website-design/) on the strategia/03 template: one component, words per page from data/trades.ts
+// (shape of TM in tradesmen.ts), prices from pricing.ts, contact details from business.ts. Kind: service.
+// Moment: word-highlight (#own). The hero's side card is a sourced market number, never a made-up result.
+import '../styles/tradesmen.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import type { TradeCopy } from '../data/tradesmen';
+import { PRICES, PLAN_IDS, planPrice, gbp } from '../data/pricing';
+import { BUSINESS } from '../data/business';
+import { TRADE_LINKS } from '../data/tradesmen';
+
+interface Props { d: TradeCopy; page: 'tradesmen' | 'plumbers' | 'construction'; source: string }
+const { d: TM, page, source } = Astro.props;
+const lang = 'en' as const;
+const c = CONTENT[lang];
+const B = BUSINESS;
+const home = B.pages.home.en;
+const privacy = B.pages.privacy.en;
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
+const H = TM.hero;
+const getIc: Record<string, string> = {
+  site: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2',
+  google: I.pin,
+  enq: I.inbox,
+};
+const tradeIc = I as Record<string, string>;
+
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const siteLinks = [
+  { href: home, t: TM.crumbs.home },
+  { href: B.pages.pricing.en, t: TM.links.pricing },
+  { href: B.pages.payMonthly.en, t: TM.links.payMonthly },
+  { href: B.pages.gbp.en, t: TM.links.gbp },
+  { href: B.pages.webDesignBournemouth.en, t: TM.links.bournemouth },
+  ...(['tradesmen', 'plumbers', 'construction'] as const).filter((k) => k !== page).map((k) => ({ href: B.pages[k].en, t: TRADE_LINKS[k] })),
+  { href: B.pages.about.en, t: TM.links.about },
+  { href: B.pages.contact.en, t: TM.links.contact },
+  { href: privacy, t: c.footer.privacy },
+];
+---
+<SiteHeader lang={lang} page={page} cta={{ href: '#contact', t: TM.cta }} />
+
+<main id="main" class="tm">
+
+<section class="hero tm-hero" id="top" data-enter aria-labelledby="tm-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="tm-hero-top">
+<nav class="crumbs" aria-label={TM.crumbLabel}><ol><li><a class="draw" href={home}>{TM.crumbs.home}</a></li><li aria-current="page">{TM.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{H.pre}</p>
+<h1 class="h1" id="tm-h1">{H.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === H.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < H.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{H.answer}</p>
+</div>
+<div class="tm-hero-f">
+<div class="cta-row">
+<a class="btn btn-primary" href="#contact" data-mag><span>{TM.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href="#plans" data-mag><span>{H.cta2}</span></a>
+</div>
+</div>
+</div>
+<div class="hero-side tm-side">
+<figure class="tm-stat">
+<p class:list={["tm-stat-n", { long: H.stat.n.length > 4 }]}>{H.stat.n}</p>
+<p class="tm-stat-t">{H.stat.t}</p>
+<dl class="tm-stat-r">{H.stat.rows.map((r) => <div><dt>{r.k}</dt><dd class="mono">{r.v}</dd>{r.v.endsWith('%') && <span class="bar" aria-hidden="true" style={`--v: ${parseFloat(r.v) / 100}`}></span>}</div>)}</dl>
+<figcaption class="mono"><a class="lnk" href={H.stat.url} rel="nofollow noopener">{H.stat.src}</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="own" aria-labelledby="own-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">01</span>{TM.leads.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text tm-big" id="own-h">{TM.leads.before} <strong>{TM.leads.strong}</strong> {TM.leads.after}</h2>
+<ol class="tm-promise">{TM.leads.items.map((x, i) => <li><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
+</div>
+</section>
+
+<section class="sec" id="get" aria-labelledby="get-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{TM.get.eyebrow}</p>
+<h2 class="h2" id="get-h">{TM.get.h2}</h2>
+<p class="lead">{TM.get.lead}</p>
+</div>
+<ul class="tm-get">
+{TM.get.items.map((it, i) => (
+  <li class="tm-card">
+  <span class="tm-card-top"><span class="tm-ic"><Ic d={getIc[it.k]} /></span><span class="mono">{num(i + 1)}</span></span>
+  <h3>{it.h}</h3>
+  <p>{it.p}</p>
+  </li>
+))}
+</ul>
+</div>
+</section>
+
+<section class="sec tight" id="trades" aria-labelledby="tr-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{TM.trades.eyebrow}</p>
+<h2 class="h2" id="tr-h">{TM.trades.h2}</h2>
+<p class="lead">{TM.trades.lead}</p>
+</div>
+<ul class="tm-trades">
+{TM.trades.items.map((it) => (
+  <li class="tm-tr">
+  <span class="tm-tr-i"><Ic d={tradeIc[it.ic]} /></span>
+  <div><h3>{it.h}</h3><p>{it.p}</p></div>
+  </li>
+))}
+</ul>
+</div>
+</section>
+
+<section class="sec" id="plans" aria-labelledby="pl-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{TM.plans.eyebrow}</p>
+<h2 class="h2" id="pl-h">{TM.plans.h2}</h2>
+<p class="lead">{TM.plans.lead}</p>
+</div>
+<div class="tm-plans">
+{PLAN_IDS.map((id) => (
+  <article class:list={['tm-plan', { 'is-rec': id === 'growth' }]}>
+  <p class="tm-plan-top"><span class="tm-plan-n">{c.prices.plans[id].name}</span>{id === 'growth' && <span class="mono tm-rec">{TM.plans.rec}</span>}</p>
+  <p class="tm-amt">{gbp(planPrice(id, true))}<small>{TM.plans.per}</small></p>
+  <p class="tm-q">{c.prices.plans[id].q}</p>
+  <ul class="tm-f">{c.prices.plans[id].f.slice(0, 4).map((f) => <li><Ic d={I.check} />{f}</li>)}</ul>
+  </article>
+))}
+<article class="tm-plan tm-once">
+<p class="tm-plan-top"><span class="tm-plan-n">{TM.plans.once.h}</span></p>
+<p class="tm-amt">{gbp(PRICES.website)}</p>
+<p class="tm-q">{TM.plans.once.p}</p>
+</article>
+</div>
+<p class="tm-fine">{c.prices.fine}</p>
+<a class="go lnk" href={B.pages.pricing.en}>{TM.plans.more}<Ic d={I.arrow} /></a>
+</div>
+</section>
+
+<section class="sec dark" id="how" aria-labelledby="how-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{TM.steps.eyebrow}</p>
+<h2 class="h2" id="how-h">{TM.steps.h2}</h2>
+</div>
+<ol class="tm-steps">{TM.steps.items.map((s, i) => <li><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+</div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">06</span>{TM.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{TM.faq.h2}</h2>
+<p class="lead">{TM.faq.lead}</p>
+<a class="go lnk" href="#contact">{TM.cta}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{TM.faq.items.map((f) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec on-accent" id="contact" aria-labelledby="ct-h">
+<div class="wrap">
+<div class="ct">
+<div class="ct-l">
+<p class="eyebrow"><span class="n">07</span>{TM.contact.eyebrow}</p>
+<h2 class="h2" id="ct-h">{TM.contact.h2}</h2>
+<p class="lead">{TM.contact.lead}</p>
+<ul class="ch">
+{TM.contact.ticks.map((x) => <li><span class="row2"><Ic d={I.check} />{x}</span></li>)}
+{chat && <li><a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}<Ic d={I.arrow} class="ar3" /></a></li>}
+</ul>
+</div>
+<div class="ct-f card-f">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{TM.contact.title}</p><p class="qf-tag">{TM.contact.reply}</p></div>
+<fieldset class="opts"><legend>{TM.contact.legend}</legend>
+<div>{TM.contact.needs.map((o, i) => <label class="opt"><input type="radio" name="need" value={o.v} checked={i === 0}><span>{o.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="tmerr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="tmerr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{TM.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={TM.contact.tradePh} maxlength="120"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value="en"><input type="hidden" name="source" value={source}><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="tmerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary" type="submit"><span>{TM.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{TM.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#contact">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul>
+{siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
+<li><a class="draw" href={B.pages.home.pl} lang="pl" hreflang="pl">{c.otherLang.name}</a></li>
+</ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{`${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#contact">{TM.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script>
+import { init } from '../scripts/site';
+init();
+</script>

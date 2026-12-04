@@ -1,0 +1,90 @@
+/* /en/web-design-for-tradesmen/: only what site.css does not cover. Lime is a fill or mark on light grounds. */
+
+/* Hero: copy left, a sourced market number right */
+.tm-hero .hero-copy{gap:28px}
+.tm-hero-top{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.tm-hero .h1{font-size:clamp(2.8rem,5.6vw,5.4rem);max-width:10ch}
+.tm-hero-f{display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:1px solid var(--rule)}
+.tm-side{display:flex;align-items:center;justify-content:center}
+.tm-stat{position:relative;width:min(520px,100%);margin:0;padding:clamp(26px,3vw,40px);border-radius:28px;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;gap:22px;box-shadow:0 60px 90px -50px rgba(0,0,0,.85)}
+.tm-stat::after{content:"";position:absolute;inset:auto -18px -18px 18px;height:100%;border-radius:28px;background:var(--accent);z-index:-1}
+.tm-stat-n{font-size:clamp(5rem,10vw,8.6rem);font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--accent)}
+.tm-stat-n.long{font-size:clamp(3.4rem,6vw,5.8rem);letter-spacing:-.05em}
+.tm-stat-t{font-size:clamp(1.15rem,1.6vw,1.4rem);font-weight:620;line-height:1.3;letter-spacing:-.012em;max-width:22ch}
+.tm-stat-r{display:flex;flex-direction:column;gap:14px;padding-top:18px;border-top:1px solid var(--rule-dark)}
+.tm-stat-r>div{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline}
+.tm-stat-r dt{font-size:15px;color:var(--on-dark2)}
+.tm-stat-r dd{margin:0;font-size:15px;color:var(--on-dark)}
+.tm-stat-r .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--rule-dark);position:relative;overflow:hidden}
+.tm-stat-r .bar::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(var(--v));transform-origin:left center}
+.tm-stat figcaption{font-size:11px;line-height:1.5;color:var(--on-dark2);letter-spacing:.02em}
+.m-enter .tm-side{animation:fadeUp 1s var(--expo) .35s both}
+.m-enter .tm-stat-r .bar::after{animation:tmBar 1.4s var(--expo) .9s both}
+@keyframes tmBar{from{transform:scaleX(0)}}
+
+/* Own your enquiries: statement + four promises on ink */
+.tm-big{max-width:24ch}
+.tm-promise{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule-dark)}
+.tm-promise li{display:flex;flex-direction:column;gap:12px;padding-top:20px;font-size:16px;color:var(--on-dark2);line-height:1.5}
+.tm-promise .mono{font-size:12px;color:var(--accent)}
+
+/* What you get */
+.tm-get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tm-card{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.4vw,30px);border-radius:20px;background:var(--paper2);min-height:300px;transition:transform .45s var(--ease),background-color .3s}
+@media (hover:hover){.tm-card:hover{transform:translateY(-2px);background:var(--paper3)}}
+.tm-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:28px}
+.tm-card-top .mono{font-size:12px;color:var(--ink2)}
+.tm-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--accent)}
+.tm-ic .ic{width:22px;height:22px}
+.tm-card h3{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:680;letter-spacing:-.018em;line-height:1.2}
+.tm-card p{color:var(--ink2);font-size:15.5px}
+
+/* Trades */
+.tm-trades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.tm-tr{display:flex;gap:18px;align-items:flex-start;padding:24px 24px 24px 0;border-bottom:1px solid var(--rule)}
+.tm-tr:nth-child(odd){border-right:1px solid var(--rule)}
+.tm-tr:nth-child(even){padding-left:24px}
+.tm-tr-i{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.tm-tr h3{font-size:1.2rem;font-weight:680;letter-spacing:-.014em;margin-bottom:6px}
+.tm-tr p{color:var(--ink2);font-size:15.5px;max-width:46ch}
+
+/* Plans */
+.tm-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tm-plan{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,28px);border-radius:20px;box-shadow:inset 0 0 0 1px var(--rule);background:var(--paper)}
+.tm-plan.is-rec{background:var(--ink);color:var(--on-dark);box-shadow:none}
+.tm-plan.tm-once{background:var(--paper2);box-shadow:none}
+.tm-plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tm-plan-n{font-weight:680;font-size:1.1rem}
+.tm-rec{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:7px;background:var(--accent);color:var(--ink)}
+.tm-amt{font-size:clamp(2.2rem,3vw,2.8rem);font-weight:740;letter-spacing:-.045em;line-height:1}
+.tm-amt small{font-size:.38em;font-weight:500;letter-spacing:0;margin-left:4px;color:var(--ink2)}
+.is-rec .tm-amt small,.is-rec .tm-q,.is-rec .tm-f li{color:var(--on-dark2)}
+.tm-q{color:var(--ink2);font-size:15px}
+.tm-f{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--rule)}
+.is-rec .tm-f{border-color:var(--rule-dark)}
+.tm-f li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.tm-f .ic{width:17px;height:17px;flex:none;margin-top:1px}
+.is-rec .tm-f .ic{color:var(--accent)}
+.tm-fine{margin-top:22px;font-size:13.5px;color:var(--ink2);max-width:90ch}
+#plans .go{margin-top:8px}
+
+/* How it works */
+.tm-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule-dark)}
+.tm-steps li{display:flex;flex-direction:column;gap:10px;padding-top:20px}
+.tm-steps .mono{font-size:12px;color:var(--accent)}
+.tm-steps h3{font-size:1.2rem;font-weight:680;letter-spacing:-.014em}
+.tm-steps p{color:var(--on-dark2);font-size:15.5px}
+
+@media (max-width:1100px){
+.tm-side{justify-content:flex-start;padding:0 18px 18px 0}
+.tm-promise,.tm-plans,.tm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tm-get{grid-template-columns:1fr}
+.tm-card{min-height:0}
+}
+@media (max-width:700px){
+.tm-promise,.tm-plans,.tm-steps,.tm-trades{grid-template-columns:1fr}
+.tm-tr:nth-child(odd){border-right:0}
+.tm-tr:nth-child(even){padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){.tm-card{transition:none}}
+

@@ -10,7 +10,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 
 ## ▶ Następna budowa w kolejce
 
-1. **`/en/web-design-for-tradesmen`** (etap 5, pierwsza strona fazy 2; w budowie w drugim wątku). (#3–#9 zbudowane 4.12, czekają na Twój przegląd; punkty warunków z #9 potwierdzone.)
+1. **`/en/website-for-electricians`** (etap 5). (#3–#9 oraz pierwsze 3 strony etapu 5 zbudowane 4.12, czekają na Twój przegląd. Bez domeny budujemy na zapas z umiarem.)
 
 **Blokuje publikację (Twoje, nie kod):** etap 0, przede wszystkim domena i numer telefonu → D0, oraz opłata ICO przed uruchomieniem formularza.
 
@@ -85,9 +85,9 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 
 ## Etap 5: Treści fazy 2 i katalogi (od D0+3, ~4 tyg., maks. 1 strona dziennie)
 
-- [ ] `/en/web-design-for-tradesmen`
-- [ ] `/en/website-for-plumbers`
-- [ ] `/en/construction-website-design`
+- [~] `/en/web-design-for-tradesmen` — zbudowana 4.12 (Claude): fraza „web design for tradesmen”, hero z liczbą 35% (spis Digital Royalty, TechRadar, XI 2026), „własne zapytania zamiast kupowanych” (word-highlight), co dostajesz, 4 branże, plany z pricing.ts, 4 kroki, FAQ, formularz (source: tradesmen); otwarte: Twój przegląd
+- [~] `/en/website-for-plumbers` — zbudowana 4.12 (Claude): 41% hydraulików bez strony (to samo źródło), strony usług (awarie, kotły, łazienki, miasta), FAQ m.in. o Gas Safe (tylko jeśli masz rejestrację), formularz (source: plumbers); otwarte: Twój przegląd
+- [~] `/en/construction-website-design` — zbudowana 4.12 (Claude): 846 000 firm budowlanych MŚP (DBT 2026), realizacje, usługi, formularz wyceny, follow-up, FAQ, formularz (source: construction); otwarte: Twój przegląd
 - [ ] `/en/website-for-electricians`
 - [ ] `/en/local-seo-services`
 - [ ] `/en/website-cost-uk`
@@ -146,3 +146,4 @@ Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 
 - **4.12.2026 (Claude), cd. 10:** `/kontakt` + `/en/contact`: `Contact.astro`, `styles/contact.css`, słowa w `data/contact.ts`, schema `contactSchema()`, `BUSINESS.pages.contact`, linki „Kontakt”/„Contact” w stopkach. Bez spotkań na miejscu i bez przycisku „Zadzwoń”.
 - **4.12.2026 (Claude), cd. 11:** `/warunki` + `/en/terms`: `Terms.astro` (jeden komponent na oba języki), `styles/terms.css`, słowa i schema `termsSchema()` w `data/terms.ts` (bez zmian w `schema.ts`), `BUSINESS.pages.terms`, linki w stopkach, w sekcji „Bez haczyków” i w `llms.txt`. Z strategii (01, 09, STRATEGIA etap 3): minimum 6 mies. / 30 dni, własność, 2 rundy poprawek, 7 dni od treści, płatność 50/50 i Direct Debit, ceny startowe zachowane, CPI raz w roku, powierzenie danych, PECR, DMCC, nofollow, 14 dni dla konsumentów. **Dopisane przeze mnie, potwierdzone przez Bartka 4.12:** opłaty miesięczne w planie ze stroną od dnia publikacji (i od niej liczone minimum), 30 dni wypowiedzenia także po minimum ze stroną, wstrzymanie prac po 14 dniach zaległości, uprzedzenie 30 dni o CPI i o zmianie warunków, wykup strony przed 12. opłatą (£495 minus £20 za każdy opłacony miesiąc), przekazanie strony bez dopłaty, gdy to ja kończę współpracę, limit odpowiedzialności do płatności z 12 miesięcy, prawo Anglii i Walii. copy-lint: 0 FAIL, 2 WARN (numerowane punkty to numeracja klauzul, karta liczb ze strategii).
 - **4.12.2026 (Claude), cd. 12:** system zapytań (etap 4) na AWS zamiast Twilio (decyzja Bartka: Twilio za drogie). `/api/lead` zapisuje do arkusza Google (Apps Script), mailuje Bartkowi i potwierdza klientowi przez Amazon SES; nowe `/api/missed-call` (jeden SMS z linkiem do `/en/contact/`, tylko komórki UK, raz na 12 godz.) i `/api/review` (prośba o opinię po statusie „Zakończone”). Podpis AWS SigV4 bez SDK (`lib/aws.ts`, sprawdzony na wektorach testowych AWS), teksty w `data/zapytania.ts`, zmienne `LEAD_*` w `astro.config.mjs`. Polityka prywatności wymienia AWS, Google i SMS po nieodebranym. Instrukcja i koszty (< £5/mies.): `system-zapytan/README.md`.
+- **4.12.2026 (Claude), cd. 12:** trzy strony z etapu 5 na zapas (tylko EN): `/en/web-design-for-tradesmen`, `/en/website-for-plumbers`, `/en/construction-website-design`. Jeden komponent `TradePage.astro` + `styles/tradesmen.css`, słowa w `data/tradesmen.ts` i `data/trades.ts`, schema w `data/trades-schema.ts` (WebPage, BreadcrumbList, Service z ofertami, FAQPage), wpisy w `BUSINESS.pages`, llms.txt, link w angielskiej stopce strony głównej. Liczby rynkowe tylko ze źródłem podlinkowanym na stronie.
