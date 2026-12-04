@@ -13,6 +13,8 @@
  *    trafia tu z jego id w kolumnie „Klient”. Poranny raport obejmuje tylko moje zapytania.
  *  - monitoring (/api/cron/monitor co godzinę): zakładka „Monitoring” trzyma stan każdej strony i formularza,
  *    „Awarie” to dziennik zmian; mail do Ciebie, gdy coś przestaje działać (2 błędy z rzędu) i gdy wraca.
+ *  - raport miesięczny: zakładka „Zdarzenia” liczy wyświetlenia i kliknięcia na stronach klientów (form.js),
+ *    akcja report-data podaje liczby za miesiąc, send-mail wysyła maila z Twojego Gmaila, dopóki nie ma SES.
  *
  * Jeden arkusz dla wszystkich klientów Siteowni: każde zapytanie ma kolumnę „Klient” (siteownia = moje własne),
  * a zakładka „Klienci” to rejestr klientów. Później te same dane przejdą do bazy (DynamoDB) bez zmian w panelu.
@@ -28,7 +30,9 @@ var KOLUMNY = ['Data', 'Status', 'Następny kontakt', 'Imię', 'Kontakt', 'Typ k
 var STATUSY = ['Nowe', 'Oddzwonić', 'Oferta wysłana', 'Wygrane', 'W realizacji', 'Zakończone', 'Przegrane', 'Spam', 'Test'];
 var KLIENCI = 'Klienci';
 var KOLUMNY_KLIENTOW = ['Id', 'Firma', 'Osoba', 'Kontakt', 'Strona', 'Plan', 'Ze stroną', 'Miesięcznie £', 'Jednorazowo £',
-  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań'];
+  'Od', 'Status', 'Wizytówka Google', 'Notatki', 'Zmieniono', 'E-mail do zapytań', 'Język'];
+var ZDARZENIA = 'Zdarzenia';
+var KOLUMNY_ZDARZEN = ['Dzień', 'Klient', 'Typ', 'Liczba'];
 var MOJ_KLIENT = 'siteownia';
 var MONITORING = 'Monitoring';
 var KOLUMNY_MONITORINGU = ['Klucz', 'Nazwa', 'Adres', 'Stan', 'Kod', 'Czas ms', 'Uwagi', 'Sprawdzono', 'Stan od',
@@ -87,6 +91,9 @@ function doPost(e) {
     if (lead.action === 'panel-client') return odpowiedz_(panelKlient_(lead.client || {}));
     if (lead.action === 'client-config') return odpowiedz_(konfiguracjaKlienta_(lead.id));
     if (lead.action === 'monitor-save') return odpowiedz_(zapiszMonitoring_(lead.results || []));
+    if (lead.action === 'event') return odpowiedz_(zdarzenie_(lead));
+    if (lead.action === 'report-data') return odpowiedz_(daneRaportu_(lead.client, lead.from, lead.to));
+    if (lead.action === 'send-mail') return odpowiedz_(wyslijMail_(lead));
     var sh = arkusz_();
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
@@ -271,7 +278,7 @@ function panelLista_() {
         plan: tekst_(g('Plan')), withWebsite: g('Ze stroną') === true || g('Ze stroną') === 'tak', monthly: Number(g('Miesięcznie £')) || 0,
         oneOff: Number(g('Jednorazowo £')) || 0, since: g('Od') instanceof Date ? Utilities.formatDate(g('Od'), 'Europe/London', 'yyyy-MM-dd') : tekst_(g('Od')),
         status: tekst_(g('Status')), gbp: tekst_(g('Wizytówka Google')), notes: tekst_(g('Notatki')),
-        notifyEmail: tekst_(g('E-mail do zapytań')),
+        notifyEmail: tekst_(g('E-mail do zapytań')), lang: tekst_(g('Język')) || 'en',
       });
     });
   }
@@ -361,6 +368,69 @@ function monitoringLista_() {
   });
 }
 
+/* ---------- Statystyki stron klientów i raport miesięczny ---------- */
+
+/** Jedno zdarzenie ze strony klienta (wyświetlenie, kliknięcie w telefon, WhatsApp, e-mail): +1 w wierszu dnia. */
+function zdarzenie_(z) {
+  var typy = ['view', 'tel', 'whatsapp', 'email'];
+  if (!z.client || typy.indexOf(z.type) < 0) return { ok: false, error: 'invalid' };
+  var sh = zakladka_(ZDARZENIA, KOLUMNY_ZDARZEN);
+  var dzien = Utilities.formatDate(new Date(), 'Europe/London', 'yyyy-MM-dd');
+  var ostatni = sh.getLastRow();
+  // Dzisiejsze wiersze są na końcu: wystarczy przejrzeć ostatnie 300.
+  var od = Math.max(2, ostatni - 299);
+  if (ostatni >= 2) {
+    var dane = sh.getRange(od, 1, ostatni - od + 1, 4).getValues();
+    for (var i = dane.length - 1; i >= 0; i--) {
+      var d = dane[i][0] instanceof Date ? Utilities.formatDate(dane[i][0], 'Europe/London', 'yyyy-MM-dd') : String(dane[i][0]);
+      if (d < dzien) break;
+      if (d === dzien && dane[i][1] === z.client && dane[i][2] === z.type) {
+        sh.getRange(od + i, 4).setValue(Number(dane[i][3] || 0) + 1);
+        return { ok: true };
+      }
+    }
+  }
+  sh.appendRow([dzien, z.client, z.type, 1]);
+  return { ok: true };
+}
+
+/** Liczby do raportu klienta za okres [from, to) (rrrr-mm-dd): zdarzenia, zapytania, awarie, prośby o opinię. */
+function daneRaportu_(klient, from, to) {
+  var wynik = { ok: true, events: { view: 0, tel: 0, whatsapp: 0, email: 0 }, enquiries: [], incidents: 0, reviews: 0 };
+  var dzien_ = function (v) { return v instanceof Date ? Utilities.formatDate(v, 'Europe/London', 'yyyy-MM-dd') : String(v || ''); };
+  var ev = zakladka_(ZDARZENIA, KOLUMNY_ZDARZEN);
+  if (ev.getLastRow() >= 2) ev.getRange(2, 1, ev.getLastRow() - 1, 4).getValues().forEach(function (r) {
+    var d = dzien_(r[0]);
+    if (r[1] === klient && d >= from && d < to && wynik.events[r[2]] !== undefined) wynik.events[r[2]] += Number(r[3]) || 0;
+  });
+  var sh = arkusz_();
+  if (sh.getLastRow() >= 2) sh.getRange(2, 1, sh.getLastRow() - 1, KOLUMNY.length).getValues().forEach(function (r) {
+    if (tekst_(r[kol_('Klient') - 1]) !== klient) return;
+    var d = dzien_(r[kol_('Data') - 1]);
+    var status = r[kol_('Status') - 1];
+    if (d < from || d >= to || status === 'Spam' || status === 'Test') return;
+    wynik.enquiries.push({ date: d, source: tekst_(r[kol_('Źródło') - 1]), status: tekst_(status), kind: tekst_(r[kol_('Typ kontaktu') - 1]) });
+    if (String(r[kol_('Prośba o opinię') - 1]).indexOf('wysłana') === 0) wynik.reviews++;
+  });
+  var aw = zakladka_(AWARIE, ['Data', 'Zdarzenie', 'Nazwa', 'Adres', 'Uwagi']);
+  var klienci = panelLista_().clients.filter(function (c) { return c.id === klient; });
+  if (klienci.length && aw.getLastRow() >= 2) aw.getRange(2, 1, aw.getLastRow() - 1, 4).getValues().forEach(function (r) {
+    var d = dzien_(r[0]);
+    if (r[1] === 'nie działa' && r[3] === klienci[0].site && d >= from && d < to) wynik.incidents++;
+  });
+  return wynik;
+}
+
+/** Mail z Twojego Gmaila (MailApp), gdy SES jeszcze nie działa. Limit Google: ok. 100 maili dziennie. */
+function wyslijMail_(m) {
+  if (!m.to || !m.subject) return { ok: false, error: 'invalid' };
+  var opcje = { name: m.fromName || 'Siteownia' };
+  if (m.html) opcje.htmlBody = m.html;
+  if (m.replyTo) opcje.replyTo = m.replyTo;
+  MailApp.sendEmail(m.to, m.subject, m.text || '', opcje);
+  return { ok: true };
+}
+
 /** Dane klienta dla wspólnego formularza (/api/k/lead): nazwa, strona, status, gdzie wysłać zapytanie. */
 function konfiguracjaKlienta_(id) {
   var sh = klienci_();
@@ -387,7 +457,7 @@ function panelKlient_(k) {
     'Id': id, 'Firma': k.name || '', 'Osoba': k.person || '', 'Kontakt': k.contact || '', 'Strona': k.site || '', 'Plan': k.plan || '',
     'Ze stroną': k.withWebsite ? 'tak' : 'nie', 'Miesięcznie £': Number(k.monthly) || 0, 'Jednorazowo £': Number(k.oneOff) || 0,
     'Od': k.since || '', 'Status': k.status || '', 'Wizytówka Google': k.gbp || '', 'Notatki': k.notes || '', 'Zmieniono': new Date(),
-    'E-mail do zapytań': k.notifyEmail || '',
+    'E-mail do zapytań': k.notifyEmail || '', 'Język': k.lang === 'pl' ? 'pl' : 'en',
   };
   var wartosci = KOLUMNY_KLIENTOW.map(function (c) {
     var v = w[c];

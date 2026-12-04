@@ -15,6 +15,8 @@ export type Client = {
   monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string;
   /** Where enquiries from the client's website go (the shared form, /api/k/lead). */
   notifyEmail: string;
+  /** Language of the monthly report and of my emails to the client: 'pl' or 'en'. */
+  lang: string;
 };
 
 /** One monitored thing (a page, a client's site, a client's form, the weekly form test), as the sheet keeps it. */
@@ -84,8 +86,8 @@ function sample(): { enquiries: Enquiry[]; clients: Client[] } {
       { ...base, id: 's5', date: day(-30, 11), status: 'Zakończone', next: '', name: 'Kasia (przykład)', contact: 'kasia@example.com', contactKind: 'e-mail', need: 'strona', business: 'Kasia Beauty', source: 'home', lang: 'pl', review: 'wysłana' },
     ],
     clients: [
-      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '', notifyEmail: 'mark@example.com' },
-      { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?', notifyEmail: '' },
+      { id: 'c1', name: 'MR Electrical (przykład)', person: 'Mark', contact: 'mark@example.com', site: 'https://example.com', plan: 'Wzrost', withWebsite: true, monthly: 89, oneOff: 49, since: day(-10).slice(0, 10), status: 'Aktywny', gbp: '', notes: '', notifyEmail: 'mark@example.com', lang: 'en' },
+      { id: 'c2', name: 'Kasia Beauty (przykład)', person: 'Kasia', contact: 'kasia@example.com', site: 'https://example.org', plan: 'Strona jednorazowo', withWebsite: false, monthly: 0, oneOff: 495, since: day(-40).slice(0, 10), status: 'Aktywny', gbp: '', notes: 'Plan bez strony od przyszłego miesiąca?', notifyEmail: '', lang: 'pl' },
     ],
   };
 }

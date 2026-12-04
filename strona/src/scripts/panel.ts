@@ -4,7 +4,7 @@ import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT } from '../data/pane
 import { PRICES, planPrice, type PlanId } from '../data/pricing';
 
 type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
-type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string };
+type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string };
 type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
 type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
 type Monitored = { key: string; label: string; url: string; ok: boolean; status: number; ms: number; note: string; checked: string; since: string; uptime: number | null };
@@ -170,7 +170,7 @@ function renderClients() {
       <div><h3>${esc(c.name)}</h3><div class="pn-muted">${esc([c.plan + (c.withWebsite ? ' ze stroną' : ''), c.status, c.person].filter(Boolean).join(' · '))}</div><div class="pn-muted">zapytania ze strony: ${recent} w 30 dni${waiting ? `, ${waiting} czeka na odpowiedź` : ''}${c.notifyEmail ? '' : ' · brak e-maila do zapytań'}</div></div>
       <div class="pn-hide-sm">${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/^https?:\/\//, ''))}</a>` : ''}<div class="pn-muted">${esc(siteTxt)}</div>${monTxt ? `<div class="pn-muted">${esc(monTxt)}</div>` : ''}</div>
       <div class="pn-hide-sm"><span class="pn-money">${c.monthly ? gbp(c.monthly) + '/mies.' : '—'}</span>${c.oneOff ? `<div class="pn-muted">+ ${gbp(c.oneOff)} jednorazowo</div>` : ''}</div>
-      <button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button>
+      <div class="pn-act"><a class="pn-chip pn-chip-link" href="/panel/raport/?klient=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Raport</a><button class="pn-chip" type="button" data-edit-client="${esc(c.id)}">Edytuj</button></div>
     </div>`;
   }).join('');
   $('[data-clients]').innerHTML = sum + (rows || `<p class="pn-empty">Nie masz jeszcze klientów. Dodaj pierwszego przyciskiem „Dodaj klienta”.</p>`);
@@ -358,7 +358,7 @@ function openClient(c?: Client) {
   form.reset();
   $('[data-cd-err]').hidden = true;
   $('[data-cd-title]').textContent = c ? 'Edytuj klienta' : 'Dodaj klienta';
-  const v = c || { id: '', name: '', person: '', contact: '', site: '', plan: 'Wzrost', withWebsite: true, monthly: 0, oneOff: 0, since: dayStr(new Date()), status: 'Wdrożenie', gbp: '', notes: '', notifyEmail: '' };
+  const v = c || { id: '', name: '', person: '', contact: '', site: '', plan: 'Wzrost', withWebsite: true, monthly: 0, oneOff: 0, since: dayStr(new Date()), status: 'Wdrożenie', gbp: '', notes: '', notifyEmail: '', lang: 'en' };
   for (const [k, val] of Object.entries(v)) {
     const el = form.elements.namedItem(k) as HTMLInputElement | null;
     if (!el) continue;

@@ -11,6 +11,10 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  // Clients' websites post their forms and counters here from other domains (/api/k/*, a plain HTML form
+  // works too), which Astro's built-in origin check would refuse. Every route that changes something checks
+  // the origin itself instead: /panel/* only from this site, /api/k/* only from the client's own site.
+  security: { checkOrigin: false },
   // three.js (the Bournemouth hero map, ~130 KB gzipped) is one lazy chunk loaded after the page paints.
   vite: { build: { chunkSizeWarningLimit: 600 } },
   env: {

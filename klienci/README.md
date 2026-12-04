@@ -16,6 +16,12 @@ Każda strona klienta wysyła formularz do jednego backendu na stronie Siteowni 
 - Własny tekst podziękowania: atrybut `data-thanks="…"` na `<form>`; zdarzenie `siteownia:sent` po wysłaniu (np. do pomiaru konwersji).
 - Zapytania przyjmowane są tylko z adresu strony wpisanego w panelu (z `www` albo bez). Przy zmianie domeny klienta zmień „Adres strony” w panelu.
 
+## Liczniki i raport miesięczny
+
+Ten sam skrypt liczy na stronie klienta wyświetlenia oraz kliknięcia w `tel:`, `mailto:` i WhatsApp (bez ciasteczek i bez danych o odwiedzających, tylko „+1 dziś”). Na podstronach bez formularza dodaj sam skrypt z id: `<script src="https://siteownia.co.uk/k/form.js" data-client="ID" defer></script>`.
+
+1. dnia miesiąca o 8:00 (UTC) każdy aktywny klient z planem Start, Wzrost lub Pro dostaje raport za poprzedni miesiąc (zapytania, wyświetlenia, kliknięcia, działanie strony, a w Wzroście i Pro też prośby o opinię, z porównaniem do miesiąca wcześniej), w języku ustawionym w panelu. Ty dostajesz podsumowanie. Podgląd i ręczna wysyłka: panel → Klienci → Raport. Dopóki nie ma SES, raporty wychodzą z Twojego Gmaila przez arkusz.
+
 ## Maile
 
 - Do klienta: „New enquiry from your website” z danymi i stroną, z której przyszło. Odpowiedź na maila idzie prosto do osoby, która pisała (gdy podała e-mail).

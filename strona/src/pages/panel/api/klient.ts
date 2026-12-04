@@ -29,6 +29,7 @@ export const POST: APIRoute = async ({ cookies, request }) => {
     status: (CLIENT_STATUSES as readonly string[]).includes(String(b.status)) ? String(b.status) : 'Wdrożenie',
     gbp: txt(b.gbp, 300),
     notes: txt(b.notes, 1000),
+    lang: b.lang === 'pl' ? 'pl' : 'en',
     notifyEmail: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt(b.notifyEmail, 120)) ? txt(b.notifyEmail, 120) : '',
   };
   if (!client.name) return json(422, { ok: false, error: 'name' });

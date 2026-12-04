@@ -1,0 +1,72 @@
+---
+// /panel/raport/?klient=<id>&miesiac=yyyy-mm: preview of a client's monthly report, exactly as the email looks,
+// with a button to send it now. Without the sheet: sample numbers, clearly marked.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import { loggedIn, noStore } from '../../../lib/panel-auth';
+import { loadAll } from '../../../lib/panel-store';
+import { reportData, buildReport, lastMonth, monthRange, type ReportData } from '../../../lib/report';
+
+export const prerender = false;
+
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+if (!loggedIn(Astro.cookies)) return Astro.redirect('/panel/');
+
+const id = Astro.url.searchParams.get('klient') || '';
+const qm = Astro.url.searchParams.get('miesiac') || '';
+const ym = /^\d{4}-\d{2}$/.test(qm) ? qm : lastMonth();
+const store = await loadAll();
+const client = store.clients.find((c) => c.id === id);
+const sample: ReportData = { events: { view: 412, tel: 23, whatsapp: 6, email: 2 }, enquiries: [
+  { date: `${ym}-03`, source: 'web /', status: 'Nowe', kind: 'telefon' }, { date: `${ym}-09`, source: 'web /contact', status: 'Wygrane', kind: 'e-mail' },
+  { date: `${ym}-15`, source: 'missed-call', status: 'Oddzwonić', kind: 'telefon' }, { date: `${ym}-21`, source: 'web /', status: 'Zakończone', kind: 'e-mail' } ], incidents: 0, reviews: 1 };
+let report = null as ReturnType<typeof buildReport> | null;
+let isSample = false;
+if (client) {
+  const [d, prev] = store.source === 'sheet' ? await Promise.all([reportData(client.id, ym), reportData(client.id, monthRange(ym).prev)]) : [null, null];
+  isSample = !d;
+  report = buildReport(client, ym, d || sample, d ? prev : { ...sample, events: { view: 380, tel: 19, whatsapp: 4, email: 1 }, enquiries: sample.enquiries.slice(0, 3) });
+}
+---
+<!doctype html>
+<html lang="pl-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Raport · panel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<body class="so pn">
+<main class="pn-main pn-report">
+  {!client ? <p class="pn-banner is-err">Nie ma takiego klienta. <a href="/panel/#klienci">Wróć do panelu</a>.</p> : (
+    <>
+    <div class="pn-sec">
+      <div class="pn-head pn-head--act">
+        <div><span class="eyebrow"><span class="n">R</span>Raport miesięczny</span><h1 class="pn-h1">{client.name}</h1></div>
+        <form class="pn-act" method="get">
+          <input type="hidden" name="klient" value={client.id}>
+          <label class="pn-field"><span>Miesiąc</span><input type="month" name="miesiac" value={ym}></label>
+          <button class="pn-chip" type="submit">Pokaż</button>
+        </form>
+      </div>
+      {isSample && <p class="pn-banner">Przykładowe liczby: arkusz nie jest podłączony albo nie podał danych. Tak będzie wyglądał mail.</p>}
+      <p class="pn-muted">Temat: <b>{report!.subject}</b> · do: {client.notifyEmail || 'brak e-maila klienta'} · język: {report!.lang === 'pl' ? 'polski' : 'angielski'}. Automatycznie wychodzi 1. dnia miesiąca do aktywnych klientów z planem Start, Wzrost lub Pro.</p>
+      <div class="pn-act">
+        <button class="btn btn-primary btn-sm" type="button" data-send disabled={isSample || !client.notifyEmail} data-client={client.id} data-month={ym}>Wyślij teraz do klienta</button>
+        <a class="pn-chip pn-chip-link" href="/panel/#klienci">Wróć do panelu</a>
+        <span class="pn-muted" data-send-out role="status"></span>
+      </div>
+    </div>
+    <iframe class="pn-mail" title="Podgląd maila" srcdoc={report!.html}></iframe>
+    </>
+  )}
+</main>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('[data-send]');
+  const out = document.querySelector('[data-send-out]');
+  b?.addEventListener('click', async () => {
+    b.disabled = true;
+    out!.textContent = 'Wysyłam…';
+    const r = await fetch('/panel/api/raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client: b.dataset.client, month: b.dataset.month }) }).then((x) => x.json()).catch(() => ({ ok: false }));
+    out!.textContent = r.ok ? `Wysłany do ${r.to} (${r.via === 'ses' ? 'Amazon SES' : 'z Twojego Gmaila'}).` : `Nie wysłany: ${r.error || 'błąd'}`;
+    b.disabled = false;
+  });
+</script>
+</body>
+</html>
