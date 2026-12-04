@@ -1,0 +1,405 @@
+---
+// The pricing page, in English (/en/pricing/) or Polish (/cennik/). Words from pricing-page.ts (and the shared plan
+// copy in content.ts), every price from pricing.ts, every contact detail from business.ts.
+// Kind: service. Moments: pinned-chapters (#over-time) and word-highlight (#no-catches), dealt 4.12.
+import '../styles/pricing.css';
+import Ic from './Ic.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { PRICING_COPY, TABLE_GROUPS } from '../data/pricing-page';
+import { BUSINESS, type Lang } from '../data/business';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, gbp, isIntro, type PlanId } from '../data/pricing';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = CONTENT[lang];
+const p = PRICING_COPY[lang];
+const B = BUSINESS;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const recommended: PlanId = 'growth';
+const num = (n: number) => String(n).padStart(2, '0');
+const yesNo = (v: string) => (v === 'y' ? 'yes' : v === 'n' ? 'no' : 'txt');
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const chat = isPl && B.messenger
+  ? { href: B.messenger, label: 'Messenger', text: c.hero.chatMs, ev: 'messenger_click' }
+  : B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.hero.chatWa, ev: 'whatsapp_click' } : null;
+
+// Default estimate: Growth with a website (the recommended plan), no add-ons.
+const g = { with: planPrice('growth', true), without: planPrice('growth', false) };
+const start0 = PRICES.setup + g.with;
+const year0 = PRICES.setup + 12 * g.with;
+
+// Prices and labels the client script needs.
+const data = {
+  lang,
+  setup: PRICES.setup, extra: PRICES.withWebsiteExtra, code: PRICES.codeAfterPayments,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, { with: planPrice(id, true), without: planPrice(id, false), name: c.prices.plans[id].name }])),
+  once: { website: PRICES.website, gbp: PRICES.googleListing },
+  onceNames: p.calc.onceOpts,
+  addons: Object.fromEntries(ADDON_IDS.map((id) => [id, { price: PRICES.addons[id], name: c.addons.items[id].n }])),
+  modes: p.calc.modes,
+  per: p.calc.per, perOnce: p.calc.perOnce, noAddons: p.calc.noAddons, sr: p.calc.sr,
+  rows: p.calc.rows, empty: p.close.empty, picked: p.plans.picked, pick: p.plans.pick,
+  added: p.once.added, add: p.once.add,
+};
+
+// The homepage form script reads these strings (#so-text).
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, c.prices.plans[id].name])),
+  menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+
+const tv = p.time;
+const growthName = c.prices.plans.growth.name;
+---
+<header class="hdr" data-hdr>
+<div class="wrap">
+<div class="hdr-in">
+<a class="skip" href="#main">{c.skip}</a>
+<a class="logo" href={home} aria-label={`${B.shortName}, ${p.crumbs.home}`}><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<nav class="nav" aria-label={c.navLabel}>{p.nav.map((n) => <a href={n.href} class:list={{ 'is-here': n.here }} aria-current={n.here ? 'page' : undefined}>{n.t}</a>)}</nav>
+<nav class="lang" aria-label={c.langLabel}><a href={B.pages.pricing.pl} lang="pl" hreflang="pl" aria-current={isPl ? 'page' : undefined}>PL</a><a href={B.pages.pricing.en} lang="en" hreflang="en" aria-current={isPl ? undefined : 'page'}>EN</a></nav>
+<a class="btn btn-primary" href="#contact"><span>{p.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
+</div>
+</div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
+<div class="mnav-top">
+<a class="logo" href={home} data-menu-close><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
+</div>
+<nav class="mnav-l" aria-label={c.navLabel}>
+{p.nav.map((n, i) => <a href={n.href} class:list={{ 'is-on': n.here }} aria-current={n.here ? 'page' : undefined} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
+<a href={B.pages.pricing[other]} lang={other} hreflang={other} style={`--i: ${p.nav.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
+</nav>
+<div class="mnav-f">
+<a class="btn btn-primary" href="#contact" data-menu-close><span>{p.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p>{c.menuFoot}</p>
+</div>
+</div>
+
+<main id="main">
+<section class="hero pr-hero" id="top" data-enter aria-labelledby="pr-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="pr-hero-top">
+<nav class="crumbs" aria-label={isPl ? 'Ścieżka' : 'Breadcrumb'}><ol><li><a class="draw" href={home}>{p.crumbs.home}</a></li><li aria-current="page">{p.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{p.hero.pre}</p>
+<h1 class="h1" id="pr-h1">{p.hero.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === p.hero.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < p.hero.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+</div>
+<p class="answer">{p.hero.answer}</p>
+<div class="pr-hero-f">
+<div class="cta-row">
+<a class="btn btn-primary" href="#plans"><span>{p.hero.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<p class="pr-note"><Ic d={I.check} />{p.hero.note}</p>
+</div>
+</div>
+
+<div class="hero-side">
+<form class="calc" data-calc aria-labelledby="calc-h" onsubmit="return false">
+<div class="calc-top"><p class="calc-h" id="calc-h">{p.calc.label}</p><span class="live"><i></i>{p.calc.live}</span></div>
+
+<fieldset class="seg3" data-seg3><legend class="sr">{p.calc.modeLabel}</legend><span class="seg3-th" aria-hidden="true"></span>
+{(['with', 'without', 'once'] as const).map((m) => <label class="seg3-o"><input type="radio" name="mode" value={m} checked={m === 'with'}><span>{p.calc.modes[m]}</span></label>)}
+</fieldset>
+
+<fieldset class="pills" data-pills="plan"><legend class="calc-l">{p.calc.planLabel}</legend><div class="pills-g">
+{PLAN_IDS.map((id) => <label class="pill"><input type="radio" name="plan" value={id} checked={id === recommended}><span class="pill-in"><span class="pill-n">{c.prices.plans[id].name}</span><span class="pill-p mono" data-plan-price={id}>{gbp(planPrice(id, true))}</span></span></label>)}
+</div></fieldset>
+<fieldset class="pills" data-pills="once" hidden><legend class="calc-l">{p.calc.onceLabel}</legend><div class="pills-g">
+{(['website', 'gbp'] as const).map((k) => <label class="pill"><input type="radio" name="onceItem" value={k} checked={k === 'website'}><span class="pill-in"><span class="pill-n">{p.calc.onceOpts[k]}</span><span class="pill-p mono">{gbp(k === 'website' ? PRICES.website : PRICES.googleListing)}</span></span></label>)}
+</div></fieldset>
+
+<div class="calc-out">
+<p class="calc-big"><span class="cur">£</span><span data-out="big">{g.with}</span><span class="calc-per" data-out="per">{p.calc.per}</span></p>
+<dl class="calc-rows">
+<div><dt>{p.calc.rows.today}</dt><dd class="mono" data-out="today">{gbp(start0)}</dd></div>
+<div data-row="year"><dt>{p.calc.rows.year}</dt><dd class="mono" data-out="year">{gbp(year0)}</dd></div>
+<div data-row="after"><dt data-out="afterLabel">{p.calc.rows.after}</dt><dd class="mono" data-out="after">{gbp(g.with - PRICES.withWebsiteExtra)}{p.calc.per}</dd></div>
+<div data-row="then" hidden><dt>{p.calc.rows.then}</dt><dd data-out="then">{p.calc.thenOnce}</dd></div>
+<div><dt>{p.calc.rows.addons}</dt><dd class="mono"><span data-out="addons">{p.calc.noAddons}</span> <a class="calc-add lnk" href="#once">{p.calc.addAddons}</a></dd></div>
+</dl>
+</div>
+
+<div class="chart" role="img" aria-label={p.calc.chartLabel} data-chart>
+<div class="chart-bars">{Array.from({ length: 24 }, (_, i) => <i class:list={{ late: i >= PRICES.codeAfterPayments }}></i>)}</div>
+<div class="chart-ax mono" aria-hidden="true"><span>{p.calc.chartA}</span><span>{p.calc.chartB}</span><span>{p.calc.chartC}</span></div>
+</div>
+
+<a class="btn btn-primary calc-go" href="#contact"><span>{p.calc.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p class="sr" aria-live="polite" data-calc-sr></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="plans" aria-labelledby="pl-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{p.plans.eyebrow}</p>
+<h2 class="h2" id="pl-h">{p.plans.h2}</h2>
+<p class="lead">{p.plans.lead}</p>
+</div>
+{isIntro && <p class="intro pr-intro"><span class="tag2">{c.prices.introTag}</span>{c.prices.introLine}</p>}
+<div class="plans">
+{PLAN_IDS.map((id) => {
+  const pl = c.prices.plans[id];
+  return (
+  <article class:list={['plan', { 'plan--rec': id === recommended }]} id={'plan-' + id} data-plan-card={id}>
+  <div class="plan-top"><h3 class="h3">{pl.name}</h3>{id === recommended && <span class="rec">{c.prices.rec}</span>}</div>
+  <p class="plan-q">“{pl.q}”</p>
+  <p class="amt"><span class="cur" aria-hidden="true">£</span><span aria-hidden="true">{planPrice(id, true)}</span><span class="per" aria-hidden="true">{c.prices.per}</span><span class="sr">{gbp(planPrice(id, true))} {c.prices.perSr} {p.plans.withLabel}</span></p>
+  <p class="plan-sub"><span aria-hidden="true">{p.plans.withLabel} · + {gbp(PRICES.setup)}</span></p>
+  <p class="plan-alt"><b>{gbp(planPrice(id, false))}{c.prices.per}</b> {p.plans.withoutLabel}</p>
+  <ul class="ticks">{pl.f.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
+  <button class="btn btn-primary" type="button" data-pick={id} aria-pressed={id === recommended ? 'true' : 'false'}><span data-pick-label>{id === recommended ? p.plans.picked : `${p.plans.pick} ${pl.name}`}</span><span class="ar"><Ic d={id === recommended ? I.check : I.plus} /></span></button>
+  </article>
+  );
+})}
+</div>
+<p class="fine">{c.prices.fine}</p>
+</div>
+</section>
+
+<section class="sec tight" id="compare" aria-labelledby="cm-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{p.table.eyebrow}</p>
+<h2 class="h2" id="cm-h">{p.table.h2}</h2>
+<p class="lead">{p.table.lead}</p>
+</div>
+<div class="chips" role="group" aria-label={p.table.filterLabel} data-filters>
+<button type="button" class="chip" aria-pressed="true" data-filter="all">{p.table.all}</button>
+{TABLE_GROUPS.map((gr) => <button type="button" class="chip" aria-pressed="false" data-filter={gr.id}>{p.table.groups[gr.id]}<span class="chip-n mono">{gr.rows.length}</span></button>)}
+</div>
+<div class="pt pr-pt"><div class="pt-in" role="table" aria-label={p.table.h2} data-table>
+<div class="pt-r pt-h" role="row"><div role="columnheader">{c.prices.tableH}</div>{PLAN_IDS.map((id) => <div class:list={['pt-c', { 'is-rec': id === recommended }]} role="columnheader"><span class="pt-name">{c.prices.plans[id].name}</span><span class="pt-price mono">{gbp(planPrice(id, true))}{c.prices.per}</span></div>)}</div>
+{TABLE_GROUPS.map((gr) => (
+  <Fragment>
+  <div class="pt-r pt-g" role="row" data-group={gr.id}><div role="rowheader">{p.table.groups[gr.id]}</div>{PLAN_IDS.map(() => <div class="pt-c" role="cell"></div>)}</div>
+  {gr.rows.map((ri) => {
+    const r = c.prices.table[ri];
+    return (
+    <div class="pt-r" role="row" data-group={gr.id}>
+    <div role="rowheader">{r[0]}</div>
+    {r.slice(1).map((v, k) => {
+      const kind = yesNo(v);
+      return <div class:list={['pt-c', { 'is-rec': PLAN_IDS[k] === recommended }]} role="cell">{kind === 'yes' ? <Fragment><Ic d={I.check} /><span class="sr">{c.prices.yes}</span></Fragment> : kind === 'no' ? <Fragment><span class="dash" aria-hidden="true"></span><span class="sr">{c.prices.no}</span></Fragment> : <span class="mono">{v}</span>}</div>;
+    })}
+    </div>
+    );
+  })}
+  </Fragment>
+))}
+</div></div>
+</div>
+</section>
+
+<section class="sec pr-time" id="over-time" data-moment="pinned-chapters" aria-labelledby="ot-h">
+<div class="wrap mo-pc__grid">
+<div class="mo-pc__text">
+<p class="eyebrow"><span class="n">03</span>{tv.eyebrow}</p>
+<h2 class="h2" id="ot-h">{tv.h2}</h2>
+<ol class="mo-pc__steps">
+<li class="mo-pc__step">
+<h3>{tv.steps[0].h}</h3><p>{tv.steps[0].p}</p>
+<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" aria-hidden="true">
+<p class="win-k mono">{tv.v1.title}</p>
+<div class="rcpt">
+<p><span>{tv.v1.setup}</span><b class="mono">{gbp(PRICES.setup)}</b></p>
+<p><span>{tv.v1.month}</span><b class="mono">{gbp(g.with)}</b></p>
+<p class="tot"><span>{tv.v1.total}</span><b class="mono">{gbp(start0)}</b></p>
+</div>
+<p class="win-chip"><i></i>{B.domain.replace('siteownia', isPl ? 'twojafirma' : 'yourbusiness')}</p>
+</div></figure>
+</li>
+<li class="mo-pc__step">
+<h3>{tv.steps[1].h}</h3><p>{tv.steps[1].p}</p>
+<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" aria-hidden="true">
+<p class="win-k mono">{tv.v2.title}</p>
+<div class="cal">{Array.from({ length: 12 }, (_, i) => <span class:list={{ on: i < PRICES.minMonthsWithWebsite }}><span class="mono">{i + 1}</span></span>)}</div>
+<div class="cal-l"><p><b>{PRICES.minMonthsWithWebsite} {tv.v2.months}</b> · {tv.v2.done}</p><p>{tv.v2.after}</p></div>
+</div></figure>
+</li>
+<li class="mo-pc__step">
+<h3>{tv.steps[2].h}</h3><p>{tv.steps[2].p}</p>
+<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" aria-hidden="true">
+<p class="win-k mono">{tv.v3.title}</p>
+<div class="drop">
+<div class="drop-c"><span class="drop-b" style={`--v: 1`}></span><b class="mono">{gbp(g.with)}</b><span>{tv.v3.before}</span></div>
+<div class="drop-c late"><span class="drop-b" style={`--v: ${((g.with - PRICES.withWebsiteExtra) / g.with).toFixed(3)}`}></span><b class="mono">{gbp(g.with - PRICES.withWebsiteExtra)}</b><span>{tv.v3.after}</span></div>
+</div>
+<p class="win-chip"><i></i>{tv.v3.yours}</p>
+</div></figure>
+</li>
+</ol>
+</div>
+<div class="mo-pc__visuals"></div>
+</div>
+</section>
+
+<section class="sec" id="once" aria-labelledby="on-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{p.once.eyebrow}</p>
+<h2 class="h2" id="on-h">{p.once.h2}</h2>
+<p class="lead">{p.once.lead}</p>
+</div>
+<div class="once-g">
+<ul class="once-l">
+{p.once.items.map((o) => (
+  <li class="oc">
+  <p class:list={["oc-b", { "oc-b--t": !o.b.startsWith("£") }]}>{o.b}</p>
+  <div class="oc-t"><h3 class="h3">{o.s}</h3><p>{o.x}</p></div>
+  <button class="go oc-go" type="button" data-once={o.k === 'gbp' ? 'gbp' : 'website'}>{p.once.choose}<Ic d={I.arrow} /></button>
+  </li>
+))}
+</ul>
+<div class="once-a">
+<h3 class="h3">{p.once.addonsH}</h3>
+<ul class="adds pr-adds">
+{ADDON_IDS.map((id) => (
+  <li class="add">
+  <span class="add-n">{c.addons.items[id].n}</span>
+  <span class="add-p">{gbp(PRICES.addons[id])}</span>
+  {c.addons.items[id].x && <span class="add-x">{c.addons.items[id].x}</span>}
+  <button class="add-t" type="button" aria-pressed="false" data-addon={id}><span class="add-tl" data-addon-label>{p.once.add}</span><span class="sr"> {c.addons.items[id].n} {p.once.addSr}</span><span class="add-ti" aria-hidden="true"><Ic d={I.plus} /></span></button>
+  </li>
+))}
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="no-catches" aria-labelledby="nc-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">05</span>{p.promise.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text pr-big" id="nc-h">{p.promise.h2.slice(0, p.promise.strong[0]).join(' ')}{p.promise.strong[0] > 0 ? ' ' : ''}<strong>{p.promise.h2.slice(p.promise.strong[0], p.promise.strong[1]).join(' ')}</strong> {p.promise.h2.slice(p.promise.strong[1]).join(' ')}</h2>
+<ol class="promise">{p.promise.items.map((x, i) => <li><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
+</div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">06</span>{p.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{p.faq.h2}</h2>
+<p class="lead">{p.faq.lead}</p>
+<a class="go lnk" href="#contact">{p.close.h2}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{p.faq.items.map((f) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec on-accent" id="contact" aria-labelledby="ct-h">
+<div class="wrap">
+<div class="ct">
+<div class="ct-l">
+<p class="eyebrow"><span class="n">07</span>{p.close.eyebrow}</p>
+<h2 class="h2" id="ct-h">{p.close.h2}</h2>
+<p class="lead">{p.close.lead}</p>
+<div class="sum" data-sum>
+<p class="sum-k mono">{p.close.summary}</p>
+<p class="sum-h" data-sum-title>{c.prices.plans.growth.name} · {p.calc.modes.with}</p>
+<ul class="sum-l" data-sum-list>
+<li><span>{p.calc.rows.today}</span><b class="mono">{gbp(start0)}</b></li>
+<li><span>{p.calc.rows.year}</span><b class="mono">{gbp(year0)}</b></li>
+</ul>
+</div>
+</div>
+<div class="ct-f">
+<div class="card-f">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{p.close.send}</p><p class="qf-tag">{p.close.reply}</p></div>
+<div class="fields">
+<label class="fld"><span>{p.close.name}</span><input name="name" autocomplete="given-name" required aria-describedby="perr" maxlength="80"></label>
+<label class="fld"><span>{p.close.contact}</span><input name="contact" autocomplete="email" required aria-describedby="perr" maxlength="120"></label>
+</div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="pricing"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<input type="hidden" name="need" value="website" data-h="need"><input type="hidden" name="mode" value="with" data-h="mode"><input type="hidden" name="plans" value="growth" data-h="plan">
+<span data-h="addons" hidden></span>
+<p class="err" id="perr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<div class="qf-foot"><button class="btn btn-primary" type="submit"><span>{p.close.send}</span><span class="ar"><Ic d={I.arrow} /></span></button></div>
+<p class="consent">{p.close.consent} <a class="lnk" href={privacy}>{p.close.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{c.footer.desc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{isPl && B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#contact">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{p.crumbs.home}</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.pricing[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span lang="en">{B.name} is a trading name of {B.fullName}.</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<a class="est" href="#contact" data-est aria-hidden="true" tabindex="-1"><span class="est-k mono">{p.calc.label}</span><span class="est-v"><b data-est-v>{gbp(g.with)}</b><span data-est-per>{p.calc.per}</span></span><span class="ar"><Ic d={I.arrow} /></span></a>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#contact">{p.getInTouch}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="pr-data" set:html={JSON.stringify(data)}></script>
+<script>
+import { init } from '../scripts/site';
+import { initPricing } from '../scripts/pricing';
+init();
+initPricing();
+</script>

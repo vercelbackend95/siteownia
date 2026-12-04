@@ -1,0 +1,137 @@
+# Dziennik budowy Siteowni
+
+Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzasadnienia są w [strategia/STRATEGIA.md](strategia/STRATEGIA.md) (rozdział 7), tutaj tylko stan.
+
+**Jak odhaczać:** `[ ]` nie zrobione, `[~]` w toku, `[x]` zrobione. Przy odhaczeniu dopisz datę i kto: `[x] … (5.12, Bartek)` albo `(5.12, Claude)`. Każdą sesję pracy zapisz jedną linijką w „Wpisach” na dole.
+
+**D0** (domena + brytyjski numer) = ____ . Do D0 można budować, publikować dopiero po nim.
+
+---
+
+## ▶ Następna budowa w kolejce
+
+1. **`/en/pay-monthly-website`** (#3), musi być w indeksie przed świętami.
+2. Potem `/en/web-design-bournemouth` (#4).
+
+**Blokuje publikację (Twoje, nie kod):** etap 0, przede wszystkim domena i numer telefonu → D0, oraz opłata ICO przed uruchomieniem formularza.
+
+---
+
+## Etap 0: Formalności (Bartek, do D0)
+
+- [ ] Sole trader w HMRC (Self Assessment)
+- [ ] Domena `siteownia.co.uk` + przekierowania (`siteownia.uk`, `sajtownia.co.uk`, `sajtownia.pl`), zabezpieczone `.pl` i `.com`
+- [ ] Brytyjski numer + WhatsApp Business
+- [ ] Poczta na domenie (SPF, DKIM, DMARC)
+- [ ] Opłata ICO Tier 1
+- [ ] Wydruki z nazwą firmy do weryfikacji wizytówki
+- [ ] Konta `@siteownia`: Facebook, Instagram, YouTube, LinkedIn
+- [ ] Arkusz „Dane firmy” (PL i EN, opis 750 znaków)
+- [x] Ceny startowe (3.12)
+
+## Etap 1: Fundament widoczności (D0)
+
+- [ ] Wizytówka Google (obszar usług BCP, ukryty adres)
+- [ ] Weryfikacja wideo wizytówki
+- [ ] Search Console + Bing Webmaster (rekord DNS)
+- [ ] Bing Places + Apple Business Connect
+- [ ] Profile społecznościowe uzupełnione
+- [ ] Lista dotychczasowych klientów do próśb o opinię
+
+## Etap 2: Strona Siteowni v1 (budowa teraz, publikacja D0+1)
+
+**Strony:**
+
+- [~] 1. `/` + `/en/` (strona główna) — zbudowana 3.12; otwarte: wysokości sekcji (bramka jakości), test na telefonie
+- [~] 2. `/cennik` + `/en/pricing` — zbudowana 4.12 (Claude): kalkulator wyceny, porównanie planów z filtrem, dodatki do wyceny, formularz z wyceną; otwarte: Twój przegląd, test na telefonie, bramka jakości skilla nieuruchomiona
+- [ ] 3. `/en/pay-monthly-website` ◀ następna
+- [ ] 4. `/en/web-design-bournemouth`
+- [ ] 5. `/wizytowka-google` + `/en/google-business-profile-setup`
+- [ ] 6. `/tworzenie-stron-internetowych`
+- [ ] 7. `/o-mnie` + `/en/about`
+- [ ] 8. `/kontakt` + `/en/contact`
+- [~] 9. Prawo: polityka prywatności PL/EN zrobiona (3.12); brakuje `/warunki` + `/en/terms`
+
+**Technika:**
+
+- [x] `pricing.ts` z przełącznikiem `PRICE_STAGE` (3.12)
+- [~] Dane strukturalne: `ProfessionalService` i `Person` są; `Service` + `Offer` + `BreadcrumbList` na cenniku (4.12); brakuje na kolejnych podstronach
+- [x] Sitemap z i18n, `robots.txt`, `llms.txt` (3.12)
+- [~] Formularz dwuetapowy + `/api/lead` (3.12); brakuje podpięcia webhooka (powiadomienie na telefon, auto-odpowiedź), czeka na etap 4
+- [ ] Vercel Web Analytics włączone + zdarzenia (teraz wyłączone w `astro.config.mjs`)
+- [ ] Core Web Vitals na telefonie zmierzone (LCP < 2 s, INP < 200 ms, CLS < 0.1)
+- [ ] WCAG 2.2 AA sprawdzone
+- [ ] Minimalny `strona/CLAUDE.md`
+- [ ] Publikacja na Vercel → sitemap w Search Console i Bing → IndexNow → ręczne zgłoszenie adresów
+
+## Etap 3: Gotowość sprzedażowa (równolegle z 2)
+
+- [ ] Cal.com (15 min PL/EN, spotkanie w BCP)
+- [ ] Szablon oferty
+- [ ] Warunki współpracy B2B
+- [ ] Stripe: Payment Links + Bacs Direct Debit
+- [ ] Brief klienta w Tally (PL i EN)
+- [ ] Arkusz zapytań i klientów (CRM)
+- [ ] Program do faktur zgodny z MTD
+- [ ] Checklisty: start, publikacja, przekazanie, prośba o opinię
+- [ ] Gotowe odpowiedzi na 10 pytań (PL i EN)
+
+## Etap 4: Dowody i system zapytań (od D0+2)
+
+- [ ] 3 przykładowe strony (hydraulik, budowlaniec, elektryk) pod `/examples/…` → karty w `src/data/examples.ts` na `live`
+- [ ] System zapytań na sobie (SMS po nieodebranym, potwierdzenie formularza, lista, przypomnienia, prośba o opinię)
+- [ ] 2–3 opisane realizacje
+- [ ] 3–5 opinii Google
+- [ ] 2 filmy na YouTube
+
+## Etap 5: Treści fazy 2 i katalogi (od D0+3, ~4 tyg., maks. 1 strona dziennie)
+
+- [ ] `/en/web-design-for-tradesmen`
+- [ ] `/en/website-for-plumbers`
+- [ ] `/en/construction-website-design`
+- [ ] `/en/website-for-electricians`
+- [ ] `/en/local-seo-services`
+- [ ] `/en/website-cost-uk`
+- [ ] `/en/checkatrade-vs-own-website`
+- [ ] `/en/free-google-review-link-qr-code` (narzędzie)
+- [ ] `/en/google-business-profile-suspended`
+- [ ] `/strony-dla-firm-budowlanych`
+- [ ] `/poradniki/wizytowka-google-w-uk`
+- [ ] `/poradniki/ile-kosztuje-strona-internetowa-w-uk`
+- [ ] `/porownanie-firm-robiacych-strony-uk`
+- [ ] Platformy agencji (Sortlist, Clutch, DesignRush, GoodFirms)
+- [ ] Katalogi UK (Yell, FreeIndex, Thomson Local, Scoot, 192.com, Yelp, Hotfrog, Cylex, Bark, Trustpilot)
+- [ ] Polskie katalogi (polskiestrony.co.uk, londynek.net, mypolska.uk)
+- [ ] Pomiar bazowy AI (20 promptów), potem co tydzień
+- [ ] Filmy 3–4
+
+## Etap 6: Pierwsi klienci (od pierwszego zapytania)
+
+- [ ] Pierwsze zapytanie przyjęte
+- [ ] Pierwsza oferta wysłana
+- [ ] Pierwszy klient podpisany (zaliczka / Direct Debit)
+- [ ] Pierwsza strona klienta opublikowana
+- [ ] Pierwszy raport miesięczny wysłany
+
+## Etap 7: Skala treści i GEO (luty – marzec)
+
+- [ ] Strony z listy lutowej (STRATEGIA, etap 7)
+- [ ] Strony z listy marcowej
+- [ ] 10+ opinii
+- [ ] Pierwsza wzmianka w AI
+
+## Etap 8: Optymalizacja na danych (od lutego)
+
+- [ ] Pierwszy comiesięczny przegląd (pierwszy poniedziałek lutego)
+
+## Etap 9–10: Rozszerzenie i skalowanie
+
+Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 10.
+
+---
+
+## Wpisy
+
+- **3.12.2026 (Claude):** strategia v1.2; strona główna PL/EN, polityka prywatności, `/api/lead`, `pricing.ts`, sitemap, `robots.txt`, `llms.txt` w `strona/`. Bramka jakości zostawiona otwarta (wysokości sekcji).
+- **3.12.2026 (Claude):** założony ten dziennik.
+- **4.12.2026 (Claude):** `/cennik` + `/en/pricing` (GSAP: liczby, wykres 24 mies., filtr Flip; momenty pinned-chapters i word-highlight); link z sekcji cen i stopki strony głównej; `llms.txt` i sitemap z cennikiem; poprawka przewijania tabeli w `site.css` (`.pt` position:relative).

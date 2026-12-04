@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Pricing from '../components/Pricing.astro';
+import { PRICING_COPY } from '../data/pricing-page';
+import { BUSINESS } from '../data/business';
+import { pricingSchema } from '../data/schema';
+
+const p = PRICING_COPY.pl;
+---
+<Base lang="pl" title={p.meta.title} description={p.meta.description} path={BUSINESS.pages.pricing.pl} pair={BUSINESS.pages.pricing} ogImage="/og-pl.jpg" ogLocale={p.meta.ogLocale} moments={['pinned-chapters', 'word-highlight']} schema={pricingSchema('pl', p.meta.title, p.crumbs)}>
+  <Pricing lang="pl" />
+</Base>
