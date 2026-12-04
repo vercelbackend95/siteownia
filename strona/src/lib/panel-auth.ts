@@ -47,9 +47,12 @@ export function endSession(cookies: AstroCookies) {
   cookies.delete(COOKIE, { path: '/panel' });
 }
 
-/** Writes from the panel must come from the panel's own page (on top of the SameSite=Strict cookie). */
+/** Writes from the panel must come from the panel's own page (on top of the SameSite=Strict cookie).
+ *  Our pages set referrer policy no-referrer, so a browser sends "Origin: null" with a plain form POST (login, logout,
+ *  the payment button). Then Sec-Fetch-Site, which every current browser sends, tells whether it came from this site. */
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');
+  if (origin === 'null') return request.headers.get('sec-fetch-site') === 'same-origin';
   return !origin || origin === new URL(request.url).origin;
 }
 

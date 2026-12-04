@@ -1,6 +1,7 @@
 // POST /k/platnosc/start (the button on /k/platnosc/): a fresh Stripe Checkout session for the client, then a redirect.
 import type { APIRoute } from 'astro';
 import { payOk, payLink } from '../../../lib/client-link';
+import { sameOrigin } from '../../../lib/panel-auth';
 import { loadClient } from '../../../lib/panel-store';
 import { canStart, startCheckout } from '../../../lib/billing';
 import { stripeReady } from '../../../lib/stripe';
@@ -10,8 +11,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   const origin = new URL(request.url).origin;
-  const from = request.headers.get('origin');
-  if (from && from !== origin) return new Response('Forbidden', { status: 403 });
+  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 });
   const fd = await request.formData().catch(() => null);
   const k = String(fd?.get('k') || '');
   const t = String(fd?.get('t') || '');
