@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-04T11:55:41.193Z",
+        "reason": "Claude: Geist Mono is the site's existing mono face (site.css: 'Archivo + Geist Mono, self-hosted'); the pricing page must match it"
+      }
+    ]
+  }
+}
