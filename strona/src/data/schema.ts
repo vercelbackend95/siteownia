@@ -7,6 +7,7 @@ import { CONTENT } from './content';
 import { PM_COPY } from './pay-monthly';
 import { WB } from './bournemouth';
 import { GB_COPY } from './gbp';
+import { WD } from './tworzenie';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -216,3 +217,36 @@ export function gbpSchema(lang: Lang) {
 }
 
 /** /tworzenie-stron-internetowych/ (Polish only): WebPage, BreadcrumbList, Service with its two offers, FAQPage. */
+export function webDesignSchema() {
+  const B = BUSINESS;
+  const site = B.siteUrl;
+  const url = site + B.pages.webDesign.pl;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: WD.meta.title, inLanguage: 'pl-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: WD.crumbs.home, item: site + B.pages.home.pl },
+        { '@type': 'ListItem', position: 2, name: WD.crumbs.here, item: url },
+      ] },
+      {
+        '@type': 'Service',
+        name: 'Tworzenie stron internetowych dla firm w UK',
+        serviceType: 'Projektowanie i tworzenie stron internetowych',
+        description: WD.meta.description,
+        provider: { '@id': site + '/#business' },
+        areaServed: { '@type': 'Country', name: 'United Kingdom' },
+        availableLanguage: ['pl', 'en'],
+        offers: [
+          { '@type': 'Offer', name: 'Strona internetowa jednorazowo, z wizytówką Google', price: PRICES.website, priceCurrency: 'GBP', url },
+          { '@type': 'Offer', name: 'Strona w abonamencie (plan Start)', price: planPrice('start', true), priceCurrency: 'GBP', url: site + B.pages.payMonthly.pl,
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice('start', true), priceCurrency: 'GBP', unitCode: 'MON' } },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: WD.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  };
+}

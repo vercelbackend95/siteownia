@@ -1,0 +1,378 @@
+---
+// /tworzenie-stron-internetowych/ (Polish only): the website service page for Polish firms and trades in the UK.
+// Words from tworzenie.ts, prices from pricing.ts (through tworzenie.ts), contact details from business.ts. Motion lives
+// in scripts/tworzenie.ts (GSAP: ScrollTrigger, SplitText, Flip, ScrambleText) and the hero's stack of website layers
+// in scripts/layers.ts (three.js, loaded after the text). Without either, every section is complete and readable: the
+// build frame shows the finished site, the preview shows the plumber on a phone, the language demo its first example.
+import '../styles/tworzenie.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { WD, TRADE_KEYS, type TradeKey } from '../data/tworzenie';
+import { BUSINESS } from '../data/business';
+
+const lang = 'pl' as const;
+const c = CONTENT[lang];
+const B = BUSINESS;
+const home = B.pages.home.pl;
+const privacy = B.pages.privacy.pl;
+const links = { pricing: B.pages.pricing.pl, payMonthly: B.pages.payMonthly.pl } as const;
+const fmtDate = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+const num = (n: number) => String(n).padStart(2, '0');
+const chat = B.messenger ? { href: B.messenger, label: 'Messenger', text: c.contact.messenger, ev: 'messenger_click' } : null;
+
+const H = WD.hero;
+const BU = WD.build;
+const U = BU.ui;
+const PV = WD.preview;
+const L = WD.lang;
+const IN = WD.included;
+const PR = WD.prices;
+const T0: TradeKey = 'plumber';
+const tr0 = PV.trades[T0];
+
+const tradeIc: Record<TradeKey, string> = { plumber: I.tapDrop, builder: I.bricks, electrician: I.bolt, roofer: I.roof };
+const svcIc: Record<TradeKey, string[]> = {
+  plumber: [I.wrench, I.tapDrop, I.tap],
+  builder: [I.bricks, I.roof, I.wrench],
+  electrician: [I.bolt, I.clock, I.search],
+  roofer: [I.roof, I.bricks, I.tapDrop],
+};
+// Icons for the "what's included" cards.
+const incIc: Record<string, string> = {
+  pages: 'M4 4h10l6 6v10H4zM14 4v6h6M8 13h8M8 16.5h5',
+  phone: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2',
+  copy: 'M4 6h10M4 10h16M4 14h12M4 18h7',
+  gbp: I.pin,
+  seo: I.search,
+  form: I.mail,
+  rounds: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
+  own: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2',
+};
+
+const digits = (n: number) => String(n).split('');
+const col = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// Strings the shared form script reads (#so-text), and the preview and language demo data for this page (#wd-data).
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const wdData = {
+  trades: PV.trades, svcIc, tradeIc,
+  steps: BU.steps.map((s) => s.k), stepLabel: BU.stepLabel,
+  examples: L.examples,
+  msg: WD.contact.msg, moveMsg: WD.contact.moveMsg,
+  // The words and pictures drawn onto the hero's five sheets (layers.ts).
+  layer: {
+    brand: U.brand, nav: U.nav, h: U.h, p: U.p, btn: U.btn, btn2: U.btn2, cards: U.cards,
+    serpUrl: U.url, serpTitle: U.serpTitle, serpDesc: U.serpDesc, tags: U.schema,
+    toastH: U.toastH, toastP: U.toastP, auto: U.auto, area: PV.ui.area, img: '/img/electrician-980.webp',
+    icons: svcIc.electrician, chat: I.chat, check: I.check, inbox: I.inbox, pin: I.pin, globe: I.globe,
+  },
+};
+---
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('wd-js');setTimeout(function(){document.documentElement.classList.add('wd-safe')},2500)}</script>
+<div class="wd-prog" aria-hidden="true" data-wd-prog></div>
+
+<SiteHeader lang={lang} page="webDesign" cta={{ href: '#order', t: WD.cta }} />
+
+<main id="main" class="wd" data-wd>
+
+<section class="wd-hero" id="top" aria-labelledby="wd-h1" data-wd-hero>
+<div class="wd-scene" aria-hidden="true">
+<svg class="wd-still" viewBox="-560 -260 1120 760" preserveAspectRatio="xMidYMid slice">
+{[0, 1, 2, 3, 4].map((i) => (
+<g class:list={['l', `l${i}`]} transform={`translate(240 ${300 - i * 74})`}>
+<path class="sh" d="M0 18L305 194L114 304L-190 128Z"/>
+<path class="pg" d="M0 0L305 176L114 286L-190 110Z"/>
+{i === 1 && <path class="lm" d="M30 160L88 194L66 207L8 173Z"/>}
+{i === 2 && <g class="tx"><path d="M-110 100L40 186"/><path d="M-90 92L10 150"/><path d="M-60 86L-10 114"/></g>}
+{i === 4 && <path class="lm" d="M150 150L196 177L176 189L130 162Z"/>}
+</g>))}
+</svg>
+<canvas class="wd-canvas" data-wd-canvas></canvas>
+{H.layers.map((l, i) => <span class="wd-ltag mono" data-wd-ltag={i}><b>{num(i + 1)}</b>{l}</span>)}
+</div>
+<div class="wd-shade" aria-hidden="true"></div>
+<div class="wrap wd-hero-in">
+<div class="wd-hero-copy">
+<nav class="crumbs wd-fade" aria-label={WD.crumbLabel}><ol><li><a class="draw" href={home}>{WD.crumbs.home}</a></li><li aria-current="page">{WD.crumbs.here}</li></ol></nav>
+<p class="pre wd-fade"><span class="dot" aria-hidden="true"></span>{H.pre}</p>
+<h1 class="wd-h1" id="wd-h1" data-wd-h1>{H.h1a} <span class="wd-hl" data-wd-hl>{H.h1b}</span> {H.h1c}</h1>
+<p class="lead wd-fade wd-hero-lead">{H.lead}</p>
+<div class="wd-cta wd-fade">
+<a class="btn btn-primary" href="#order" data-mag><span>{WD.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href="#build" data-mag><span>{H.cta2}</span></a>
+</div>
+</div>
+<dl class="wd-facts">{H.facts.map((f) => <div class="wd-fact wd-fade"><dt class="mono">{f.s}</dt><dd>{f.b}</dd></div>)}</dl>
+</div>
+</section>
+
+<section class="wd-sec wd-build" id="build" aria-labelledby="wd-build-h" data-wd-build>
+<div class="wd-build-pin" data-wd-bpin>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{BU.eyebrow}</p>
+<h2 class="h2" id="wd-build-h" data-wd-split>{BU.h2}</h2>
+<p class="lead">{BU.lead}</p>
+</div>
+<div class="wd-build-g">
+<ol class="wd-steps">
+{BU.steps.map((s, i) => (
+<li class:list={['wd-step', { 'is-on': i === 4 }]} data-wd-step>
+<button type="button" aria-pressed={i === 4 ? 'true' : 'false'} data-wd-stepb={i}>
+<span class="mono wd-step-k"><b>{num(i + 1)}</b>{s.k}</span>
+<span class="wd-step-h">{s.h}</span>
+<span class="wd-step-p">{s.p}</span>
+</button>
+</li>))}
+</ol>
+
+<div class="wd-br-w">
+<div class="wd-br s4" data-wd-br aria-hidden="true">
+<div class="wd-br-bar">
+<span class="dots"><i></i><i></i><i></i></span>
+<span class="wd-url"><Ic d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />{U.url}</span>
+<span class="wd-br-st mono"><b data-wd-stn>05</b><span data-wd-stt>{BU.steps[4].k}</span></span>
+</div>
+<div class="wd-br-in">
+<div class="ms-nav">
+<span class="ms-logo"><b></b><span class="tx">{U.brand}</span></span>
+<span class="ms-links">{U.nav.map((n) => <span class="tx">{n}</span>)}</span>
+<span class="ms-cta tx">{U.btn}</span>
+</div>
+<div class="ms-hero">
+<div class="ms-copy">
+<p class="ms-h tx">{U.h}</p>
+<p class="ms-p tx">{U.p}</p>
+<div class="ms-btns"><span class="b1 tx">{U.btn}</span><span class="b2 tx">{U.btn2}</span></div>
+</div>
+<div class="ms-img"><picture><source type="image/avif" srcset="/img/electrician-640.avif"><img src="/img/electrician-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async"></picture></div>
+</div>
+<div class="ms-cards">{U.cards.map((x, i) => <span class="ms-card"><i><Ic d={svcIc.electrician[i]} /></i><span class="tx">{x}</span></span>)}</div>
+<div class="ms-serp">
+<p class="mono ms-serp-u"><Ic d={I.globe} />{U.url}</p>
+<p class="ms-serp-t">{U.serpTitle}</p>
+<p class="ms-serp-d">{U.serpDesc}</p>
+<p class="ms-tags">{U.schema.map((s) => <span class="mono">{s}</span>)}</p>
+</div>
+<div class="ms-toast"><span class="i"><Ic d={I.inbox} /></span><span><b>{U.toastH}</b><small>{U.toastP}</small></span><span class="ok mono"><Ic d={I.check} />{U.auto}</span></div>
+<div class="ms-speed"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="18"/><circle class="fl" cx="22" cy="22" r="18"/></svg><span class="mono">{U.speed}</span></div>
+</div>
+</div>
+<div class="wd-br-prog"><i data-wd-bbar></i></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wd-sec wd-preview" id="preview" aria-labelledby="wd-pv-h" data-wd-preview>
+<div class="wrap wd-pv-g">
+<div class="wd-pv-l">
+<p class="eyebrow"><span class="n">02</span>{PV.eyebrow}</p>
+<h2 class="h2" id="wd-pv-h" data-wd-split>{PV.h2}</h2>
+<p class="lead">{PV.lead}</p>
+<fieldset class="opts wd-trades"><legend>{PV.tradeLegend}</legend>
+<div>{TRADE_KEYS.map((k) => <label class="opt"><input type="radio" name="wd-trade" value={k} checked={k === T0} data-wd-trade><span><Ic d={tradeIc[k]} />{PV.trades[k].t}</span></label>)}</div>
+</fieldset>
+<div class="wd-devrow">
+<span class="wd-devk">{PV.deviceLabel}</span>
+<div class="seg" role="group" aria-label={PV.deviceLabel} data-wd-dseg>
+<span class="seg-th" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-wd-dev="phone">{PV.devices.phone}</button>
+<button type="button" aria-pressed="false" data-wd-dev="desk">{PV.devices.desk}</button>
+</div>
+</div>
+<ul class="wd-ticks">{PV.ticks.map((x) => <li><span class="ck"><Ic d={I.check} /></span>{x}</li>)}</ul>
+</div>
+<div class="wd-pv-stage" aria-hidden="true">
+<div class="wd-dev is-phone" data-wd-device>
+<span class="wd-dev-island"></span>
+<div class="wd-scr" data-wd-scr>
+<div class="pv-nav"><span class="pv-logo"><i data-wd-pvic><Ic d={tradeIc[T0]} /></i><span data-wd-pv="brand">{tr0.brand}</span></span><span class="pv-menu"><Ic d={I.bars} /></span><span class="pv-links"><span>Services</span><span>Areas</span><span>Reviews</span></span></div>
+<div class="pv-hero">
+<p class="pv-rate"><span class="st">{[0, 1, 2, 3, 4].map(() => <Ic d={I.star} />)}</span><span class="mono">{PV.ui.rating}</span></p>
+<p class="pv-h" data-wd-pv="h">{tr0.h}</p>
+<p class="pv-p" data-wd-pv="p">{tr0.p}</p>
+<div class="pv-btns"><span class="b1">{PV.ui.btn}<Ic d={I.arrow} /></span><span class="b2"><Ic d={I.chat} />{PV.ui.wa}</span></div>
+</div>
+<div class="pv-svc">{tr0.s.map((s, i) => <span class="pv-s"><i><Ic d={svcIc[T0][i]} /></i><span data-wd-pvs={i}>{s}</span></span>)}</div>
+<p class="pv-area mono"><Ic d={I.pin} />{PV.ui.area}</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wd-sec dark wd-lang" id="language" aria-labelledby="wd-lang-h" data-wd-lang>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{L.eyebrow}</p>
+<h2 class="h2" id="wd-lang-h" data-wd-split>{L.h2}</h2>
+<p class="lead">{L.lead}</p>
+</div>
+<div class="wd-lang-g">
+<div class="wd-lang-in">
+<div class="wd-picks" role="group" aria-label={L.pickLabel}>
+{L.examples.map((e, i) => <button type="button" class="wd-pick" aria-pressed={i === 0 ? 'true' : 'false'} data-wd-ex={i}>{e.t}</button>)}
+</div>
+<p class="mono wd-lk">{L.inK}</p>
+<p class="wd-bub" aria-live="polite"><span data-wd-pl>{L.examples[0].pl}</span><i class="wd-caret" aria-hidden="true"></i></p>
+</div>
+<div class="wd-arrow" aria-hidden="true"><span><Ic d={I.arrow} /></span></div>
+<div class="wd-lang-out">
+<p class="mono wd-lk">{L.outK}</p>
+<div class="wd-out" aria-live="polite">
+<div class="wd-out-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="wd-out-h" lang="en" data-wd-en="h">{L.examples[0].h}</p>
+<p class="wd-out-p" lang="en" data-wd-en="p">{L.examples[0].p}</p>
+<span class="wd-out-b" lang="en" aria-hidden="true">Get a free quote</span>
+</div>
+</div>
+</div>
+<p class="wd-say" data-wd-say>{L.note}</p>
+</div>
+</section>
+
+<section class="wd-sec wd-inc" id="included" aria-labelledby="wd-inc-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{IN.eyebrow}</p>
+<h2 class="h2" id="wd-inc-h" data-wd-split>{IN.h2}</h2>
+<p class="lead">{IN.lead}</p>
+</div>
+<ul class="wd-inc-g">
+{IN.items.map((it) => (
+<li class:list={['wd-ic', { 'is-key': 'key' in it && it.key }]} data-spot>
+<span class="wd-ic-i"><Ic d={incIc[it.k]} /></span>
+<h3 class="wd-ic-h">{it.h}</h3>
+<p>{it.p}</p>
+</li>))}
+</ul>
+<div class="wd-move">
+<span class="wd-move-i" aria-hidden="true"><Ic d="M4 7h12l-3-3M20 17H8l3 3" /></span>
+<p><b>{IN.move.h}</b> {IN.move.p}</p>
+</div>
+</div>
+</section>
+
+<section class="wd-sec wd-prices" id="prices" aria-labelledby="wd-prices-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{PR.eyebrow}</p>
+<h2 class="h2" id="wd-prices-h" data-wd-split>{PR.h2}</h2>
+<p class="lead">{PR.lead}</p>
+</div>
+<div class="wd-pc">
+{PR.cards.map((p) => (
+<article class:list={['wd-pcard', { 'is-rec': 'rec' in p && p.rec }]} data-spot>
+<p class="mono wd-pk">{p.k}</p>
+<p class="wd-amt"><span class="sr">{'pre' in p ? PR.sr.from + ' ' : ''}£{p.n}{'per' in p ? ' ' + PR.sr.per : ''}</span>{'pre' in p && <span class="pre-w" aria-hidden="true">{p.pre}</span>}<span class="cur" aria-hidden="true">£</span>{digits(p.n).map((d) => <span class="odo" aria-hidden="true" style={`--d: ${d}`} data-odo={d}><span>{col.map((n) => <b>{n}</b>)}</span></span>)}{'per' in p && <span class="per" aria-hidden="true">{p.per}</span>}</p>
+<p class="wd-pp">{p.p}</p>
+<div class="wd-pa">
+{'rec' in p && p.rec && <a class="btn btn-lime" href="#order"><span>{WD.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>}
+<a class="go lnk" href={links[p.to]}>{p.link}<Ic d={I.arrow} /></a>
+</div>
+</article>))}
+</div>
+<p class="wd-extra">{PR.extra}</p>
+</div>
+</section>
+
+<section class="wd-sec" id="faq" aria-labelledby="wd-faq-h">
+<div class="wrap wd-faq-g">
+<div class="wd-faq-l">
+<p class="eyebrow"><span class="n">06</span>{WD.faq.eyebrow}</p>
+<h2 class="h2" id="wd-faq-h" data-wd-split>{WD.faq.h2}</h2>
+<p class="lead">{WD.faq.lead}</p>
+<a class="btn btn-line" href="#order"><span>{WD.faq.ask}</span></a>
+</div>
+<div class="wd-faq">
+{WD.faq.items.map((f) => <details><summary>{f.q}<span class="pl" aria-hidden="true"><Ic d={I.plus} /></span></summary><p>{f.a}</p></details>)}
+</div>
+</div>
+</section>
+
+<section class="wd-sec on-accent wd-order" id="order" aria-labelledby="wd-order-h">
+<div class="wrap wd-order-g">
+<div class="wd-order-l">
+<p class="eyebrow"><span class="n">07</span>{WD.contact.eyebrow}</p>
+<h2 class="wd-h2xl" id="wd-order-h" data-wd-split>{WD.contact.h2}</h2>
+<p class="lead">{WD.contact.lead}</p>
+<ul class="wd-oticks">{WD.contact.ticks.map((x) => <li><span class="ck"><Ic d={I.check} /></span>{x}</li>)}</ul>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<div class="card-f wd-form" id="contact">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{WD.contact.title}</p><p class="qf-tag">{WD.contact.reply}</p></div>
+<fieldset class="opts"><legend>{WD.contact.legend}</legend>
+<div>{WD.contact.needs.map((n, i) => <label class="opt"><input type="radio" name="need" value={n.v} checked={i === 0}><span>{n.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="wderr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="wderr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{WD.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={WD.contact.tradePh} maxlength="120"></label>
+<p class="wd-from mono" data-wd-from hidden><Ic d={I.check} /><span>{WD.contact.fromPreview}</span></p>
+<input type="hidden" name="message" value="" data-wd-msg>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value="pl"><input type="hidden" name="source" value="web-design"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="wderr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary wd-send" type="submit"><span>{WD.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{WD.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#order">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{WD.crumbs.home}</a></li><li><a class="draw" href={links.pricing}>{WD.links.pricing}</a></li><li><a class="draw" href={links.payMonthly}>{WD.links.payMonthly}</a></li><li><a class="draw" href={B.pages.gbp.pl}>{WD.links.gbp}</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.home.en} lang="en" hreflang="en">{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{`${B.name} to nazwa handlowa ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#order">{WD.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="wd-data" set:html={JSON.stringify(wdData)}></script>
+<script>
+import { init } from '../scripts/site';
+import { initWebDesign } from '../scripts/tworzenie';
+init();
+initWebDesign();
+</script>

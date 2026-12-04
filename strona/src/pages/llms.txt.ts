@@ -32,6 +32,7 @@ export const GET: APIRoute = () => {
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
     `- [Wizytówka Google (Polski)](${site}${B.pages.gbp.pl})`,
+    `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile](${site}${B.pages.webDesign.pl})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',

@@ -42,7 +42,9 @@ export const BUSINESS = {
     payMonthly: { pl: '/strona-w-abonamencie/', en: '/en/pay-monthly-website/' },
     // English only: a local page for the Bournemouth search, no Polish pair.
     webDesignBournemouth: { en: '/en/web-design-bournemouth/' },
-    gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
+    gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
+    // Polish only: the "tworzenie stron internetowych" search, no English pair.
+    webDesign: { pl: '/tworzenie-stron-internetowych/' },
   },
 } as const;
 

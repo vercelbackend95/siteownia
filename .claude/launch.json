@@ -53,6 +53,19 @@
       ],
       "port": 4431,
       "autoPort": false
+    },
+    {
+      "name": "siteownia-built-4447",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4447",
+        "--directory",
+        "strona/dist/client"
+      ],
+      "port": 4447,
+      "autoPort": false
     }
   ]
 }
