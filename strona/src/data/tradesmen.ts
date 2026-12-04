@@ -1,8 +1,12 @@
-// Every word on /en/web-design-for-tradesmen/ (English only, no Polish pair). Search: "web design for tradesmen"
+// Every word on /en/web-design-for-tradesmen/ (English only, no Polish pair; the Polish trade pages in trades-pl.ts
+// are written for a different reader). Search: "web design for tradesmen"
 // (320/month, avg 1.9 linking domains in the top 10; strategia/03). Not "website for tradesmen" or "tradesman website":
 // those are directory searches (Checkatrade). Prices come from pricing.ts, never typed. First person singular.
 // No in-person meetings. Market numbers only with their source (strategia/03, service page template, point 6).
 import { PRICES, planPrice, gbp } from './pricing';
+import type { BUSINESS } from './business';
+
+type TradeLinks = Partial<Record<keyof typeof BUSINESS.pages, string>>;
 
 const P = {
   website: gbp(PRICES.website),
@@ -127,15 +131,17 @@ export const TM = {
     send: 'Send my enquiry',
   },
 
-  links: { about: 'About me', contact: 'Contact', pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', bournemouth: 'Web design in Bournemouth' },
+  // Footer links by page key, in order; the other trade pages go in before 'about'. Pages missing in a language are skipped.
+  links: {
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', webDesignBournemouth: 'Web design in Bournemouth',
+    about: 'About me', contact: 'Contact', terms: 'Terms of business',
+  } as TradeLinks,
+  tradeLinks: {
+    tradesmen: 'Web design for tradesmen',
+    plumbers: 'Websites for plumbers',
+    construction: 'Construction website design',
+  } as TradeLinks,
   footerDesc: 'Websites, Google Business Profiles and enquiry systems for UK trades and small businesses.',
 };
 
 export type TradeCopy = typeof TM;
-
-/** Footer link text for each English trade page. */
-export const TRADE_LINKS = {
-  tradesmen: 'Web design for tradesmen',
-  plumbers: 'Websites for plumbers',
-  construction: 'Construction website design',
-} as const;

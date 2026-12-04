@@ -1,0 +1,33 @@
+/* Main menu: Usługi and Branże open a list under the header (desktop); the mobile sheet shows them as headed groups.
+   Builds on the .nav, .mnav-l rules in site.css. */
+.nv-g{position:relative;display:flex}
+.nv-b{position:relative;z-index:1;min-height:40px;padding:0 10px 0 14px;border:0;border-radius:11px;background:none;display:inline-flex;align-items:center;gap:4px;font:inherit;color:var(--ink2);white-space:nowrap;cursor:pointer;transition:color .35s,background-color .25s}
+.nv-b .ic{width:16px;height:16px;transition:transform .35s var(--ease)}
+.nv-b:hover,.nv-g.is-open .nv-b{color:var(--ink)}
+.nv-g.is-open .nv-b{background:var(--paper2)}
+.nv-g.is-open .nv-b .ic{transform:rotate(180deg)}
+.nv-b.is-here{background:var(--ink);color:var(--paper)}
+.nv-g.is-open .nv-b.is-here{background:var(--ink);color:var(--paper)}
+@media (max-width:1240px){.nv-b{padding:0 8px 0 10px}}
+
+/* The open list: a white card under its button. Padding on top keeps the pointer inside while moving down. */
+.nv-p{position:absolute;left:-8px;top:100%;z-index:5;padding-top:10px;min-width:340px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s var(--ease),transform .32s var(--ease),visibility 0s .32s}
+.nv-g.is-open .nv-p{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--ease),transform .32s var(--ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){.nv-p,.nv-g.is-open .nv-p{transition:none;transform:none}}
+.nv-p ul{list-style:none;margin:0;padding:8px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--rule),0 28px 56px -30px rgba(0,0,0,.5)}
+.nav .nv-p a{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:16px;align-items:center;min-height:0;padding:12px 14px;border-radius:12px;white-space:normal;color:var(--ink);transition:background-color .25s}
+.nav .nv-p a::after{display:none}
+.nv-p b{font-weight:640;font-size:15px;letter-spacing:-.01em}
+.nv-p span{grid-column:1;font-size:13.5px;font-weight:450;color:var(--ink2)}
+.nv-p a .ic{grid-column:2;grid-row:1 / span 2;width:32px;height:32px;padding:8px;border-radius:9px;background:var(--paper2);color:var(--ink);transition:background-color .25s,color .25s,transform .35s var(--ease)}
+.nav .nv-p a:hover{background:var(--paper2)}
+.nav .nv-p a:hover .ic{background:var(--ink);color:var(--accent);transform:translateX(3px)}
+.nav .nv-p a.is-here{background:var(--ink);color:var(--paper)}
+.nav .nv-p a.is-here span{color:var(--on-dark2)}
+.nav .nv-p a.is-here .ic{background:var(--accent);color:var(--ink)}
+
+/* Mobile sheet: a group is a small mono heading with its pages under it. */
+.mnav-g{display:flex;flex-direction:column;padding:16px 0 8px;border-bottom:1px solid var(--rule-dark);animation:mLink .7s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms + 160ms)}
+.mnav-h{font-family:'Geist Mono Variable',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark2);margin:0 0 4px}
+.mnav-l .mnav-g a.sub{min-height:52px;font-size:clamp(1.25rem,5vw,1.6rem);font-weight:620;letter-spacing:-.02em;border-bottom:0;animation:none}
+.mnav-l > a .mono{width:auto}

@@ -1,0 +1,61 @@
+// The main menu, the same on every page. A group lists only the pages that exist in the visitor's language, and a
+// group with no pages is not shown. A new trade page needs one line in TRADES.
+import { BUSINESS, type Lang } from './business';
+
+type PageKey = keyof typeof BUSINESS.pages;
+type Label = Partial<Record<Lang, { t: string; d: string }>>;
+
+/** Service pages, in menu order. */
+const SERVICES: [PageKey, Label][] = [
+  ['payMonthly', {
+    pl: { t: 'Strona w abonamencie', d: 'Strona, hosting i poprawki w jednej opłacie' },
+    en: { t: 'Pay monthly website', d: 'Site, hosting and changes in one monthly fee' },
+  }],
+  ['webDesign', { pl: { t: 'Tworzenie stron internetowych', d: 'Strona za jednorazową opłatę' } }],
+  ['webDesignBournemouth', { en: { t: 'Web design in Bournemouth', d: 'Websites for local firms, one-off or monthly' } }],
+  ['gbp', {
+    pl: { t: 'Wizytówka Google', d: 'Założenie i weryfikacja profilu w Mapach' },
+    en: { t: 'Google Business Profile setup', d: 'Set up and verified in Google Maps' },
+  }],
+];
+
+/** Trade pages, in menu order. */
+const TRADES: [PageKey, Label][] = [
+  ['tradesmen', { en: { t: 'Tradesmen', d: 'Web design for trades' } }],
+  ['plumbers', { en: { t: 'Plumbers', d: 'Websites for plumbers' } }],
+  ['construction', { en: { t: 'Construction', d: 'Builders and construction firms' } }],
+  ['tradesmenPl', { pl: { t: 'Fachowcy', d: 'Elektrycy, dekarze, malarze i złote rączki' } }],
+  ['plumbersPl', { pl: { t: 'Hydraulicy', d: 'Awarie, bojlery i łazienki na pierwszym ekranie' } }],
+  ['constructionPl', { pl: { t: 'Firmy budowlane', d: 'Strona, która zdobywa zlecenia na budowy i remonty' } }],
+];
+
+const NAV_TEXT = {
+  pl: { services: 'Usługi', trades: 'Branże', pricing: 'Cennik', about: 'O mnie', contact: 'Kontakt' },
+  en: { services: 'Services', trades: 'Trades', pricing: 'Pricing', about: 'About', contact: 'Contact' },
+} as const;
+
+export type NavLink = { key: PageKey; href: string; t: string; d?: string };
+export type NavItem = NavLink | { group: string; t: string; links: NavLink[] };
+
+const url = (key: PageKey, lang: Lang) => (BUSINESS.pages[key] as Partial<Record<Lang, string>>)[lang];
+
+function links(list: [PageKey, Label][], lang: Lang): NavLink[] {
+  return list.flatMap(([key, label]) => {
+    const href = url(key, lang);
+    const l = label[lang];
+    return href && l ? [{ key, href, t: l.t, d: l.d }] : [];
+  });
+}
+
+/** The menu for one language, plus the contact button. */
+export function navFor(lang: Lang) {
+  const x = NAV_TEXT[lang];
+  const items: NavItem[] = [];
+  const services = links(SERVICES, lang);
+  if (services.length) items.push({ group: 'services', t: x.services, links: services });
+  const trades = links(TRADES, lang);
+  if (trades.length) items.push({ group: 'trades', t: x.trades, links: trades });
+  items.push({ key: 'pricing', href: url('pricing', lang)!, t: x.pricing });
+  items.push({ key: 'about', href: url('about', lang)!, t: x.about });
+  return { items, contact: { key: 'contact' as PageKey, href: url('contact', lang)!, t: x.contact } };
+}

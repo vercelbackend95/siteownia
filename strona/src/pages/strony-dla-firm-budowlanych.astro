@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { BUDOWLANKA } from '../data/trades-pl';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
+
+const d = BUDOWLANKA;
+---
+<Base lang="pl" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.constructionPl.pl} ogImage="/og-pl.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'constructionPl', { name: 'Strony internetowe dla firm budowlanych', type: 'Strona internetowa po angielsku z realizacjami, formularzem wyceny i wizytówką Google, dla polskich firm budowlanych w UK', audience: 'Polskie firmy budowlane i remontowe w UK' }, 'pl')}>
+  <TradePage d={d} page="constructionPl" source="pl-budowlanka" lang="pl" />
+</Base>

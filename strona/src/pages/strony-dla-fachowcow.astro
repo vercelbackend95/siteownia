@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { FACHOWCY } from '../data/trades-pl';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
+
+const d = FACHOWCY;
+---
+<Base lang="pl" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.tradesmenPl.pl} ogImage="/og-pl.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'tradesmenPl', { name: 'Strony internetowe dla fachowców', type: 'Strona internetowa po angielsku z wizytówką Google i obsługą zapytań, dla polskich fachowców w UK', audience: 'Polscy fachowcy w UK (elektrycy, dekarze, malarze, złote rączki)' }, 'pl')}>
+  <TradePage d={d} page="tradesmenPl" source="pl-fachowcy" lang="pl" />
+</Base>

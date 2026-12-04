@@ -52,6 +52,10 @@ export const BUSINESS = {
     tradesmen: { en: '/en/web-design-for-tradesmen/' },
     plumbers: { en: '/en/website-for-plumbers/' },
     construction: { en: '/en/construction-website-design/' },
+    // Polish only, written for Polish firms in the UK, not translations of the English trade pages (no hreflang).
+    tradesmenPl: { pl: '/strony-dla-fachowcow/' },
+    plumbersPl: { pl: '/strony-dla-hydraulikow/' },
+    constructionPl: { pl: '/strony-dla-firm-budowlanych/' },
   },
 } as const;
 

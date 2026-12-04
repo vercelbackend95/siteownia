@@ -1,21 +1,23 @@
 ---
-// The one Siteownia header and mobile menu, on every page. Items come from CONTENT[lang].nav: a homepage section
-// (`id`) is a local anchor with scrollspy on the homepage and a link back to it elsewhere; a page (`page`) is marked
-// as the current page when you are on it. The PL/EN switch goes to the same page in the other language.
+// The one Siteownia header and mobile menu, on every page. The menu comes from data/nav.ts: Usługi and Branże open a
+// list of pages, Cennik and O mnie are links, and Kontakt is the header button. The page you are on is marked, and so
+// is the group it belongs to. The PL/EN switch goes to the same page in the other language.
 import Ic from './Ic.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
 import { BUSINESS, type Lang } from '../data/business';
+import { navFor } from '../data/nav';
+import '../styles/nav.css';
 
 type PageKey = keyof typeof BUSINESS.pages;
 interface Props {
   lang: Lang;
-  /** Which page this is: the homepage gets anchors and scrollspy, a page in the menu is marked; 'other' marks none. */
+  /** Which page this is: a page in the menu is marked as current; 'home' and 'other' mark none. */
   page: PageKey | 'other';
-  /** Where the header button goes on this page, and what it says. */
-  cta: { href: string; t: string };
+  /** Kept so existing pages still compile; the header button is now always Kontakt. */
+  cta?: { href: string; t: string };
 }
-const { lang, page, cta } = Astro.props;
+const { lang, page } = Astro.props;
 const c = CONTENT[lang];
 const B = BUSINESS;
 const isHome = page === 'home';
@@ -24,25 +26,32 @@ const pages = (page === 'other' ? B.pages.home : B.pages[page]) as Partial<Recor
 const here = pages[lang] ?? B.pages.home[lang];
 const there = pages[other] ?? B.pages.home[other];
 const home = B.pages.home[lang];
-const num = (n: number) => String(n).padStart(2, '0');
-
-type Item = { href: string; t: string; spy?: string; current?: boolean };
-const items: Item[] = c.nav.map((n) => {
-  if ('id' in n && n.id) return { href: isHome ? '#' + n.id : home + '#' + n.id, t: n.t, spy: isHome ? n.id : undefined };
-  const key = (n as { page: PageKey }).page;
-  return { href: (B.pages[key] as Partial<Record<Lang, string>>)[lang] ?? home, t: n.t, current: key === page };
-});
+const { items, contact } = navFor(lang);
+const onContact = page === contact.key;
+const chev = 'M6 9.5l6 6 6-6';
 const logo = '<svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg>';
 const logoLabel = `${B.shortName}, ${isHome ? (lang === 'pl' ? 'początek strony' : 'back to top') : (lang === 'pl' ? 'strona główna' : 'home')}`;
+let n = 0;
 ---
 <header class="hdr" data-hdr>
 <div class="wrap">
 <div class="hdr-in">
 <a class="skip" href="#main">{c.skip}</a>
 <a class="logo" href={isHome ? '#top' : home} aria-label={logoLabel}><Fragment set:html={logo} /><span>{B.shortName}</span></a>
-<nav class="nav" aria-label={c.navLabel} data-nav>{isHome && <span class="nav-pill" aria-hidden="true"></span>}{items.map((n) => <a href={n.href} data-spy={n.spy} class:list={{ 'is-here': n.current }} aria-current={n.current ? 'page' : undefined}>{n.t}</a>)}</nav>
+<nav class="nav" aria-label={c.navLabel} data-nav>
+{items.map((it) => 'group' in it ? (
+  <div class="nv-g" data-dd>
+    <button type="button" class:list={['nv-b', { 'is-here': it.links.some((l) => l.key === page) }]} aria-expanded="false" aria-controls={`nv-${it.group}`}>{it.t}<Ic d={chev} /></button>
+    <div class="nv-p" id={`nv-${it.group}`}>
+      <ul>{it.links.map((l) => <li><a href={l.href} class:list={{ 'is-here': l.key === page }} aria-current={l.key === page ? 'page' : undefined}><b>{l.t}</b><span>{l.d}</span><Ic d={I.arrow} /></a></li>)}</ul>
+    </div>
+  </div>
+) : (
+  <a href={it.href} class:list={{ 'is-here': it.key === page }} aria-current={it.key === page ? 'page' : undefined}>{it.t}</a>
+))}
+</nav>
 <nav class="lang" aria-label={c.langLabel}><a href={lang === 'pl' ? here : there} lang="pl" hreflang="pl" aria-current={lang === 'pl' ? 'page' : undefined}>PL</a><a href={lang === 'en' ? here : there} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a></nav>
-<a class="btn btn-primary btn-sm" href={cta.href}><span>{cta.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-primary btn-sm" href={contact.href} aria-current={onContact ? 'page' : undefined}><span>{contact.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
 </div>
 </div>
@@ -54,11 +63,52 @@ const logoLabel = `${B.shortName}, ${isHome ? (lang === 'pl' ? 'początek strony
 <button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
 </div>
 <nav class="mnav-l" aria-label={c.navLabel}>
-{items.map((n, i) => <a href={n.href} data-spy={n.spy} class:list={{ 'is-on': n.current }} aria-current={n.current ? 'page' : undefined} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
-<a href={there} lang={other} hreflang={other} style={`--i: ${items.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
+{items.map((it) => 'group' in it ? (
+  <div class="mnav-g" style={`--i: ${n++}`}>
+    <p class="mnav-h">{it.t}</p>
+    {it.links.map((l) => <a class:list={['sub', { 'is-on': l.key === page }]} href={l.href} aria-current={l.key === page ? 'page' : undefined} data-menu-close>{l.t}<Ic d={I.arrow} /></a>)}
+  </div>
+) : (
+  <a href={it.href} class:list={{ 'is-on': it.key === page }} aria-current={it.key === page ? 'page' : undefined} data-menu-close style={`--i: ${n++}`}>{it.t}<Ic d={I.arrow} /></a>
+))}
+<a href={there} lang={other} hreflang={other} style={`--i: ${n}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
 </nav>
 <div class="mnav-f">
-<a class="btn btn-primary" href={cta.href} data-menu-close><span>{cta.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-primary" href={contact.href} aria-current={onContact ? 'page' : undefined} data-menu-close><span>{contact.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
 <p>{c.menuFoot}</p>
 </div>
 </div>
+
+<script>
+// Desktop dropdowns: click or hover opens, Escape, a click outside or tabbing away closes.
+const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-dd]'));
+const hover = matchMedia('(hover: hover)');
+const set = (g: HTMLElement, open: boolean) => {
+  const b = g.querySelector('button')!;
+  b.setAttribute('aria-expanded', String(open));
+  g.classList.toggle('is-open', open);
+};
+const closeAll = (except?: HTMLElement) => groups.forEach((g) => g !== except && set(g, false));
+groups.forEach((g) => {
+  const b = g.querySelector('button')!;
+  let t: ReturnType<typeof setTimeout> | undefined;
+  let byHover = false;
+  b.addEventListener('click', () => {
+    const open = byHover || b.getAttribute('aria-expanded') !== 'true';
+    byHover = false;
+    closeAll(g);
+    set(g, open);
+  });
+  g.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || !hover.matches) return;
+    clearTimeout(t);
+    if (b.getAttribute('aria-expanded') !== 'true') byHover = true;
+    closeAll(g);
+    set(g, true);
+  });
+  g.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; byHover = false; t = setTimeout(() => set(g, false), 180); });
+  g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget as Node)) set(g, false); });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(g, false); b.focus(); } });
+});
+document.addEventListener('click', (e) => { if (!groups.some((g) => g.contains(e.target as Node))) closeAll(); });
+</script>

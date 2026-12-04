@@ -1,7 +1,8 @@
 ---
-// The English trade service pages (/en/web-design-for-tradesmen/, /en/website-for-plumbers/,
-// /en/construction-website-design/) on the strategia/03 template: one component, words per page from data/trades.ts
-// (shape of TM in tradesmen.ts), prices from pricing.ts, contact details from business.ts. Kind: service.
+// The trade service pages on the strategia/03 template, English (/en/web-design-for-tradesmen/ and the others, words in
+// data/trades.ts) and Polish (/strony-dla-fachowcow/ and the others, words in data/trades-pl.ts, written for Polish
+// firms in the UK, not translated). One component, shape of TM in tradesmen.ts, prices from pricing.ts, contact
+// details from business.ts. The two languages are not pairs: no hreflang, the switch goes to the other homepage. Kind: service.
 // Moment: word-highlight (#own). The hero's side card is a sourced market number, never a made-up result.
 import '../styles/tradesmen.css';
 import Ic from './Ic.astro';
@@ -10,19 +11,22 @@ import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
 import type { TradeCopy } from '../data/tradesmen';
 import { PRICES, PLAN_IDS, planPrice, gbp } from '../data/pricing';
-import { BUSINESS } from '../data/business';
-import { TRADE_LINKS } from '../data/tradesmen';
+import { BUSINESS, type Lang } from '../data/business';
 
-interface Props { d: TradeCopy; page: 'tradesmen' | 'plumbers' | 'construction'; source: string }
-const { d: TM, page, source } = Astro.props;
-const lang = 'en' as const;
+type PageKey = keyof typeof BUSINESS.pages;
+interface Props { d: TradeCopy; page: PageKey; source: string; lang?: Lang }
+const { d: TM, page, source, lang = 'en' } = Astro.props;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const url = (k: PageKey) => (BUSINESS.pages[k] as Partial<Record<Lang, string>>)[lang];
 const c = CONTENT[lang];
 const B = BUSINESS;
-const home = B.pages.home.en;
-const privacy = B.pages.privacy.en;
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
 const num = (n: number) => String(n).padStart(2, '0');
-const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const chat = isPl && B.messenger ? { href: B.messenger, label: 'Messenger', text: c.contact.messenger, ev: 'messenger_click' }
+  : B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
 const H = TM.hero;
 const getIc: Record<string, string> = {
   site: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2',
@@ -39,17 +43,19 @@ const t = {
   subWith: c.prices.subWith, subWithout: c.prices.subWithout,
   planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
   plans: {}, menu: c.menu, close: c.close,
-  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+  fallback: [isPl && B.messenger && { href: B.messenger, t: 'Messenger' }, B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
 };
+// Footer: the copy's own page links in order, with the other trade pages after the services; only pages that exist.
+const linkKeys = Object.keys(TM.links) as PageKey[];
+const tradeKeys = (Object.keys(TM.tradeLinks) as PageKey[]).filter((k) => k !== page);
+const cut = Math.max(0, linkKeys.indexOf('about'));
 const siteLinks = [
   { href: home, t: TM.crumbs.home },
-  { href: B.pages.pricing.en, t: TM.links.pricing },
-  { href: B.pages.payMonthly.en, t: TM.links.payMonthly },
-  { href: B.pages.gbp.en, t: TM.links.gbp },
-  { href: B.pages.webDesignBournemouth.en, t: TM.links.bournemouth },
-  ...(['tradesmen', 'plumbers', 'construction'] as const).filter((k) => k !== page).map((k) => ({ href: B.pages[k].en, t: TRADE_LINKS[k] })),
-  { href: B.pages.about.en, t: TM.links.about },
-  { href: B.pages.contact.en, t: TM.links.contact },
+  ...[...linkKeys.slice(0, cut), ...tradeKeys, ...linkKeys.slice(cut)].flatMap((k) => {
+    const href = url(k);
+    const t = TM.links[k] ?? TM.tradeLinks[k];
+    return href && t ? [{ href, t }] : [];
+  }),
   { href: privacy, t: c.footer.privacy },
 ];
 ---
@@ -81,7 +87,7 @@ const siteLinks = [
 <p class:list={["tm-stat-n", { long: H.stat.n.length > 4 }]}>{H.stat.n}</p>
 <p class="tm-stat-t">{H.stat.t}</p>
 <dl class="tm-stat-r">{H.stat.rows.map((r) => <div><dt>{r.k}</dt><dd class="mono">{r.v}</dd>{r.v.endsWith('%') && <span class="bar" aria-hidden="true" style={`--v: ${parseFloat(r.v) / 100}`}></span>}</div>)}</dl>
-<figcaption class="mono"><a class="lnk" href={H.stat.url} rel="nofollow noopener">{H.stat.src}</a></figcaption>
+<figcaption class="mono">{H.stat.url ? <a class="lnk" href={H.stat.url} rel="nofollow noopener">{H.stat.src}</a> : H.stat.src}</figcaption>
 </figure>
 </div>
 </div>
@@ -158,7 +164,7 @@ const siteLinks = [
 </article>
 </div>
 <p class="tm-fine">{c.prices.fine}</p>
-<a class="go lnk" href={B.pages.pricing.en}>{TM.plans.more}<Ic d={I.arrow} /></a>
+<a class="go lnk" href={B.pages.pricing[lang]}>{TM.plans.more}<Ic d={I.arrow} /></a>
 </div>
 </section>
 
@@ -217,7 +223,7 @@ const siteLinks = [
 </div>
 <label class="fld"><span>{TM.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={TM.contact.tradePh} maxlength="120"></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
-<input type="hidden" name="lang" value="en"><input type="hidden" name="source" value={source}><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value={source}><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
 <p class="err" id="tmerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
 <button class="btn btn-primary" type="submit"><span>{TM.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
 <p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
@@ -240,6 +246,7 @@ const siteLinks = [
 <div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{TM.footerDesc}</p></div>
 <div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
 <div><p class="ft-h">{c.footer.contactH}</p><ul>
+{isPl && B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
 {B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
 {B.email && <li>{B.email}</li>}
 {B.phone && <li>{c.footer.phone}: {B.phone}</li>}
@@ -247,11 +254,11 @@ const siteLinks = [
 </ul></div>
 <div><p class="ft-h">{c.footer.siteH}</p><ul>
 {siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
-<li><a class="draw" href={B.pages.home.pl} lang="pl" hreflang="pl">{c.otherLang.name}</a></li>
+<li><a class="draw" href={B.pages.home[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
 </ul></div>
 </div>
 <div class="ft-b">
-{(B.fullName || B.ico) && <p>{B.fullName && <span>{`${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `Firmę ${B.name} prowadzi ${B.fullName} (sole trader).` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
 <p>{c.footer.updated}: {fmtDate(new Date())}</p>
 </div>
 </div>

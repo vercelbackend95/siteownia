@@ -1,19 +1,22 @@
-// Structured data for the English trade pages: WebPage, BreadcrumbList, Service with its offers, FAQPage.
+// Structured data for the trade pages (English and Polish): WebPage, BreadcrumbList, Service with its offers, FAQPage.
 // Kept out of schema.ts so these pages touch as few shared files as possible.
-import { BUSINESS } from './business';
+import { BUSINESS, type Lang } from './business';
 import { PRICES, planPrice } from './pricing';
 import type { TradeCopy } from './tradesmen';
 
-export function tradeSchema(d: TradeCopy, page: 'tradesmen' | 'plumbers' | 'construction', service: { name: string; type: string; audience: string }) {
+type PageKey = keyof typeof BUSINESS.pages;
+
+export function tradeSchema(d: TradeCopy, page: PageKey, service: { name: string; type: string; audience: string }, lang: Lang = 'en') {
   const B = BUSINESS;
   const site = B.siteUrl;
-  const url = site + B.pages[page].en;
+  const pl = lang === 'pl';
+  const url = site + (B.pages[page] as Partial<Record<Lang, string>>)[lang];
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': url + '#page', url, name: d.meta.title, description: d.meta.description, inLanguage: 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'WebPage', '@id': url + '#page', url, name: d.meta.title, description: d.meta.description, inLanguage: pl ? 'pl-GB' : 'en-GB', dateModified: new Date().toISOString().slice(0, 10), isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: d.crumbs.home, item: site + B.pages.home.en },
+        { '@type': 'ListItem', position: 1, name: d.crumbs.home, item: site + B.pages.home[lang] },
         { '@type': 'ListItem', position: 2, name: d.crumbs.here, item: url },
       ] },
       {
@@ -25,8 +28,8 @@ export function tradeSchema(d: TradeCopy, page: 'tradesmen' | 'plumbers' | 'cons
         areaServed: { '@type': 'Country', name: 'United Kingdom' },
         audience: { '@type': 'BusinessAudience', audienceType: service.audience },
         offers: [
-          { '@type': 'Offer', name: 'Website, one-off, with Google Business Profile', price: PRICES.website, priceCurrency: 'GBP', url },
-          { '@type': 'Offer', name: 'Start plan with a website', price: planPrice('start', true), priceCurrency: 'GBP', url: site + B.pages.pricing.en,
+          { '@type': 'Offer', name: pl ? 'Strona jednorazowo, z wizytówką Google' : 'Website, one-off, with Google Business Profile', price: PRICES.website, priceCurrency: 'GBP', url },
+          { '@type': 'Offer', name: pl ? 'Plan Start ze stroną' : 'Start plan with a website', price: planPrice('start', true), priceCurrency: 'GBP', url: site + B.pages.pricing[lang],
             priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice('start', true), priceCurrency: 'GBP', unitCode: 'MON' } },
         ],
       },

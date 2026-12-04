@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { HYDRAULICY } from '../data/trades-pl';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
+
+const d = HYDRAULICY;
+---
+<Base lang="pl" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.plumbersPl.pl} ogImage="/og-pl.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'plumbersPl', { name: 'Strony internetowe dla hydraulików', type: 'Strona internetowa po angielsku z wizytówką Google i obsługą zgłoszeń, dla polskich hydraulików w UK', audience: 'Polscy hydraulicy i instalatorzy w UK' }, 'pl')}>
+  <TradePage d={d} page="plumbersPl" source="pl-hydraulicy" lang="pl" />
+</Base>
