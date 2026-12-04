@@ -1,0 +1,229 @@
+---
+// /kontakt/ and /en/contact/ (a page pair): the form first, then what happens after you send it (word-highlight),
+// business details with whichever channels business.ts has, FAQ. Words from contact.ts, the form's words and needs
+// from content.ts (the same two-step form as the homepage, source: contact-page). Phone only as plain text.
+// Kind: service. Moment: word-highlight (#next).
+import '../styles/contact.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT, NEED_ICONS } from '../data/content';
+import { CT_COPY } from '../data/contact';
+import { PLAN_IDS, ADDON_IDS, type PlanId } from '../data/pricing';
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isPl = lang === 'pl';
+const other: Lang = isPl ? 'en' : 'pl';
+const c = CONTENT[lang];
+const K = CT_COPY[lang];
+const B = BUSINESS;
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const planLabel = (id: PlanId) => c.prices.plans[id].name;
+// WhatsApp leads on the English page, Messenger on the Polish one (strategia, table of pages, #8).
+const channels = [
+  isPl && B.messenger && { href: B.messenger, text: c.contact.messenger, icon: I.chatDots, ev: 'messenger_click' },
+  B.whatsapp && { href: B.whatsapp, text: c.contact.whatsapp, icon: I.chat, ev: 'whatsapp_click' },
+  !isPl && B.messenger && { href: B.messenger, text: c.contact.messenger, icon: I.chatDots, ev: 'messenger_click' },
+  B.email && { href: 'mailto:' + B.email, text: c.contact.email, icon: I.mail, ev: 'email_click' },
+  B.calcom && { href: B.calcom, text: c.contact.cal, icon: I.cal, ev: 'cal_open' },
+].filter(Boolean) as { href: string; text: string; icon: string; ev: string }[];
+const chat = channels.find((ch) => ch.ev === (isPl ? 'messenger_click' : 'whatsapp_click')) ?? null;
+const D = K.details;
+const rows = [
+  { k: D.nameK, v: B.name },
+  B.fullName && { k: D.ownerK, v: `${B.fullName} (sole trader)` },
+  { k: D.placeK, v: D.place },
+  { k: D.areaK, v: D.area },
+  { k: D.langK, v: D.langs },
+  { k: D.replyK, v: D.reply },
+  B.email && { k: D.emailK, v: B.email },
+  B.phone && { k: D.phoneK, v: `${B.phone} · ${D.phoneNote}` },
+].filter(Boolean) as { k: string; v: string }[];
+
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, planLabel(id)])), menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const siteLinks = [
+  { href: home, t: K.crumbs.home },
+  { href: B.pages.about[lang], t: K.links.about },
+  { href: B.pages.pricing[lang], t: K.links.pricing },
+  { href: B.pages.payMonthly[lang], t: K.links.payMonthly },
+  { href: B.pages.gbp[lang], t: K.links.gbp },
+  isPl ? { href: B.pages.webDesign.pl, t: K.links.webDesign } : { href: B.pages.webDesignBournemouth.en, t: K.links.webDesign },
+  { href: privacy, t: c.footer.privacy },
+];
+---
+<SiteHeader lang={lang} page="contact" cta={{ href: '#form', t: K.cta }} />
+
+<main id="main" class="kt">
+
+<section class="hero kt-hero" id="top" data-enter aria-labelledby="kt-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="kt-hero-top">
+<nav class="crumbs" aria-label={K.crumbLabel}><ol><li><a class="draw" href={home}>{K.crumbs.home}</a></li><li aria-current="page">{K.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{K.hero.pre}</p>
+<h1 class="h1" id="kt-h1">{K.hero.h1.map((w, i) => (
+  <span class:list={['wd', { u: i === K.hero.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < K.hero.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{K.hero.answer}</p>
+</div>
+<ul class="ch kt-ch">
+{K.hero.facts.map((x, i) => <li><span class="row2"><Ic d={[I.clock, I.globe, I.check][i]} />{x}</span></li>)}
+{channels.map((ch) => <li><a href={ch.href} rel="noopener" data-ev={ch.ev}><Ic d={ch.icon} />{ch.text}<Ic d={I.arrow} class="ar3" /></a></li>)}
+</ul>
+</div>
+
+<div class="hero-side kt-side" id="form">
+<div class="card-f kt-card">
+<form action="/api/lead" method="post" novalidate data-form="full">
+<div class="banner" role="status" hidden data-banner><span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span><p><b data-banner-title></b>{c.contact.bannerP}</p></div>
+<div class="s1" data-s1>
+<div class="qf-head"><p class="qf-title">{K.formTitle}</p><p class="qf-tag">{K.formTag}</p></div>
+<p class="plan-chip" hidden data-chip><i></i><span></span></p>
+<fieldset class="tiles lt"><legend class="grp-l">{c.contact.legend}</legend>
+{c.needs.map((o, i) => (
+  <label class="tile"><input type="radio" name="need" value={o.key} checked={i === 0}><span class="tile-in"><span class="tile-ic"><Ic d={NEED_ICONS[o.key]} /></span><span class="tile-t">{o.label}</span><span class="tile-ck" aria-hidden="true"><Ic d={I.check} /></span></span></label>
+))}
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="kterr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="kterr" maxlength="120"></label>
+</div>
+</div>
+<details class="s2d" data-s2>
+<summary class="disc"><Ic d={I.plus} />{c.contact.disc} <span class="opt">{c.contact.opt}</span></summary>
+<div class="s2">
+<div class="fields">
+<label class="fld"><span>{c.contact.business}</span><input name="business" autocomplete="organization" maxlength="120"></label>
+<label class="fld"><span>{c.contact.town}</span><input name="town" autocomplete="address-level2" maxlength="80"></label>
+<label class="fld"><span>{c.contact.site} <span class="opt">{c.contact.siteOpt}</span></span><input name="site" inputmode="url" autocomplete="url" maxlength="200"></label>
+<label class="fld"><span>{c.contact.heard}</span><select name="heard">{c.contact.heardOpts.map((o, i) => <option value={i === 0 ? '' : o}>{o}</option>)}</select></label>
+</div>
+<fieldset class="checks-f" style="border:0;margin:0;padding:0;min-width:0"><legend class="grp">{c.contact.plansLbl}</legend><div class="checks">{PLAN_IDS.map((id) => <label class="chk"><input type="checkbox" name="plans" value={id}><span><i class="box" aria-hidden="true"><Ic d={I.check} /></i>{planLabel(id)}</span></label>)}</div></fieldset>
+<fieldset class="checks-f" style="border:0;margin:0;padding:0;min-width:0"><legend class="grp">{c.contact.addonsLbl}</legend><div class="checks">{ADDON_IDS.map((id) => <label class="chk"><input type="checkbox" name="addons" value={id}><span><i class="box" aria-hidden="true"><Ic d={I.check} /></i>{c.addons.items[id].n}</span></label>)}</div></fieldset>
+<label class="fld"><span>{c.contact.message}</span><textarea name="message" maxlength="2000"></textarea></label>
+</div>
+</details>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="contact-page"><input type="hidden" name="step" value="full"><input type="hidden" name="id" value=""><input type="hidden" name="ts" value=""><input type="hidden" name="mode" value="with">
+<p class="err" id="kterr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<div class="qf-foot">
+<button class="btn btn-primary" type="submit"><span data-btn-label>{c.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+</div>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="full">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.contact.ok2P}</p>
+<p data-ok-email hidden>{c.form.okEmail}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="next" aria-labelledby="next-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">01</span>{K.after.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text kt-big" id="next-h">{K.after.before} <strong>{K.after.strong}</strong> {K.after.after}</h2>
+<ol class="kt-steps">{K.after.steps.map((s, i) => <li><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+</div>
+</section>
+
+<section class="sec" id="details" aria-labelledby="dt-h">
+<div class="wrap">
+<div class="kt-dt">
+<div class="kt-dt-l">
+<p class="eyebrow"><span class="n">02</span>{D.eyebrow}</p>
+<h2 class="h2" id="dt-h">{D.h2}</h2>
+<p class="lead">{D.lead}</p>
+<a class="btn btn-primary" href="#form"><span>{K.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+</div>
+<div class="kt-dt-r">
+<dl class="kt-dl">{rows.map((r) => <div><dt class="mono">{r.k}</dt><dd>{r.v}</dd></div>)}</dl>
+{channels.length > 0 && (
+  <div class="kt-chan">
+  <p class="mono kt-chan-h">{D.channelsH}</p>
+  <ul class="ch">{channels.map((ch) => <li><a href={ch.href} rel="noopener" data-ev={ch.ev}><Ic d={ch.icon} />{ch.text}<Ic d={I.arrow} class="ar3" /></a></li>)}</ul>
+  </div>
+)}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">03</span>{K.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{K.faq.h2}</h2>
+<p class="lead">{K.faq.lead}</p>
+<a class="go lnk" href="#form">{K.cta}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{K.faq.items.map((f) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{K.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#form">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul>
+{siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
+<li><a class="draw" href={B.pages.contact[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
+</ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `Firmę ${B.name} prowadzi ${B.fullName} (sole trader).` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#form">{K.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{isPl ? 'Messenger' : 'WhatsApp'}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script>
+import { init } from '../scripts/site';
+init();
+</script>

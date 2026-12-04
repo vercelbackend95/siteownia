@@ -9,6 +9,7 @@ import { WB } from './bournemouth';
 import { GB_COPY } from './gbp';
 import { WD } from './tworzenie';
 import { AB_COPY } from './about';
+import { CT_COPY } from './contact';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -281,6 +282,39 @@ export function aboutSchema(lang: Lang) {
       {
         '@type': 'FAQPage',
         mainEntity: A.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** /kontakt/ and /en/contact/: a ContactPage about the business, its breadcrumb, the business with a ContactPoint
+ *  (email and phone only once business.ts has them) and the page's FAQ. Words from contact.ts. */
+export function contactSchema(lang: Lang) {
+  const B = BUSINESS;
+  const K = CT_COPY[lang];
+  const site = B.siteUrl;
+  const url = site + B.pages.contact[lang];
+  const point: Record<string, unknown> = { '@type': 'ContactPoint', contactType: 'customer service', url, areaServed: 'GB', availableLanguage: ['en-GB', 'pl'] };
+  if (B.email) point.email = B.email;
+  if (B.phone) point.telephone = B.phone;
+  const business: Record<string, unknown> = {
+    '@type': 'ProfessionalService', '@id': site + '/#business', name: B.name, url: site + B.pages.home[lang],
+    address: { '@type': 'PostalAddress', addressLocality: B.locality, addressRegion: B.region, addressCountry: B.country },
+    contactPoint: point,
+  };
+  if (B.fullName) business.founder = { '@id': site + '/#person' };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'ContactPage', '@id': url + '#page', url, name: K.meta.title, description: K.meta.description, inLanguage: lang === 'pl' ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: K.crumbs.home, item: site + B.pages.home[lang] },
+        { '@type': 'ListItem', position: 2, name: K.crumbs.here, item: url },
+      ] },
+      business,
+      {
+        '@type': 'FAQPage',
+        mainEntity: K.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     ],
   };

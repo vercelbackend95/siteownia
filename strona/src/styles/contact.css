@@ -1,0 +1,39 @@
+/* /kontakt/ and /en/contact/: only what site.css does not cover. The form card, tiles, fields, FAQ and footer are
+   site.css. Lime stays a fill or a mark on light grounds. */
+
+/* Hero: copy and promises left, the two-step form right, on the first screen */
+.kt-hero .hero-copy{gap:32px}
+.kt-hero-top{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.kt-hero .h1{font-size:clamp(2.6rem,5vw,4.8rem);max-width:11ch}
+.kt-ch{max-width:520px}
+.kt-ch .row2 .ic{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--accent);color:var(--ink);stroke-width:2.4}
+.kt-side{display:flex;align-items:flex-start;scroll-margin-top:96px}
+.kt-card{width:100%;box-shadow:0 50px 90px -50px rgba(0,0,0,.45),inset 0 0 0 1px var(--rule)}
+.m-enter .kt-side{animation:fadeUp 1s var(--expo) .3s both}
+
+/* What happens next: the statement and three steps on ink */
+.kt-big{max-width:22ch}
+.kt-steps{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule-dark);counter-reset:none}
+.kt-steps li{display:flex;flex-direction:column;gap:10px;padding-top:20px}
+.kt-steps .mono{font-size:12px;color:var(--accent)}
+.kt-steps h3{font-size:clamp(1.15rem,1.4vw,1.3rem);font-weight:680;letter-spacing:-.016em;color:var(--on-dark)}
+.kt-steps p{font-size:16px;color:var(--on-dark2);line-height:1.5;max-width:38ch}
+
+/* Business details: a plain list, then whichever channels exist */
+.kt-dt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:start}
+.kt-dt-l{grid-column:1/span 5;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.kt-dt-r{grid-column:7/span 6;display:flex;flex-direction:column;gap:36px}
+.kt-dl{border-top:1.5px solid var(--ink)}
+.kt-dl>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.kt-dl dt{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.kt-dl dd{margin:0;font-weight:560;font-size:16.5px}
+.kt-chan{display:flex;flex-direction:column;gap:12px}
+.kt-chan-h{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+
+@media (max-width:1100px){
+.kt-dt-l,.kt-dt-r{grid-column:1/-1}
+.kt-steps{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+.kt-dl>div{grid-template-columns:1fr;gap:4px}
+}

@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
     B.email && `- Email: ${B.email}`,
     B.whatsapp && `- WhatsApp: ${B.whatsapp}`,
     B.calcom && `- Book a 15-minute call: ${B.calcom}`,
-    `- Enquiry form: ${site}${B.pages.home.en}#contact`,
+    `- Enquiry form: ${site}${B.pages.contact.en}`,
   ].filter(Boolean);
   const text = [
     `# ${B.name}`,
@@ -35,6 +35,8 @@ export const GET: APIRoute = () => {
     `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile](${site}${B.pages.webDesign.pl})`,
     `- [About: ${B.firstName}, the one person behind ${B.name}, why the studio exists and how the work is done](${site}${B.pages.about.en})`,
     `- [O mnie (Polski)](${site}${B.pages.about.pl})`,
+    `- [Contact: the enquiry form, reply within 24 hours](${site}${B.pages.contact.en})`,
+    `- [Kontakt (Polski)](${site}${B.pages.contact.pl})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',

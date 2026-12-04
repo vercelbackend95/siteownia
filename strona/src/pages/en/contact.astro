@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { CT_COPY } from '../../data/contact';
+import { BUSINESS } from '../../data/business';
+import { contactSchema } from '../../data/schema';
+
+const K = CT_COPY.en;
+---
+<Base lang="en" title={K.meta.title} description={K.meta.description} path={BUSINESS.pages.contact.en} pair={BUSINESS.pages.contact} ogImage="/og-en.jpg" ogLocale={K.meta.ogLocale} moments={['word-highlight']} schema={contactSchema('en')}>
+  <Contact lang="en" />
+</Base>

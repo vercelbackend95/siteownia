@@ -46,6 +46,7 @@ export const BUSINESS = {
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
     about: { pl: '/o-mnie/', en: '/en/about/' },
+    contact: { pl: '/kontakt/', en: '/en/contact/' },
   },
 } as const;
 
