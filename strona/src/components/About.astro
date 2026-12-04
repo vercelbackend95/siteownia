@@ -245,7 +245,7 @@ const siteLinks = [
 </ul></div>
 </div>
 <div class="ft-b">
-{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `${B.name} to nazwa handlowa ${B.fullName}.` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `Firmę ${B.name} prowadzi ${B.fullName} (sole trader).` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
 <p>{c.footer.updated}: {fmtDate(new Date())}</p>
 </div>
 </div>

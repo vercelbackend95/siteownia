@@ -5,7 +5,7 @@ export const BUSINESS = {
   name: 'Siteownia Web Design',
   shortName: 'Siteownia',
   firstName: 'Bartek',
-  fullName: '',            // [Imię Nazwisko] for "a trading name of …", the Person schema and the privacy policy
+  fullName: 'Bartosz Jasiński',            // [Imię Nazwisko] for "a trading name of …", the Person schema and the privacy policy
   email: '',               // e.g. on the domain, once it exists
   phone: '',               // shown in the footer as plain text only, never as a button
   whatsapp: '',            // full wa.me link, e.g. https://wa.me/447000000000

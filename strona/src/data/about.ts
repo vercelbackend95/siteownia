@@ -2,7 +2,8 @@
 // First person singular: Bartek works alone. No in-person meetings anywhere on the page: Bournemouth, online across
 // the UK. Prices come from pricing.ts, never typed. Facts only: nothing here about Bartek's past that he has not given.
 //
-// `story` is Bartek's own story in his words (strategia: "imię, nazwisko, historia, dlaczego to studio"). While it is
+// `story` is Bartek's own story, written from what he gave on 4.12 (from Poland, lives in Bournemouth, built websites
+// before, started Siteownia because he enjoys the work) (strategia: "imię, nazwisko, historia, dlaczego to studio"). While it is
 // empty the "Moja historia" section does not render. Fill it with 2–4 short paragraphs, nothing invented.
 import { PRICES, gbp } from './pricing';
 import type { Lang } from './business';
@@ -70,7 +71,11 @@ const pl = {
   story: {
     eyebrow: 'Moja historia',
     h2: 'Jak to się zaczęło',
-    paras: [] as string[],
+    paras: [
+      'Pochodzę z Polski, a mieszkam i pracuję w Bournemouth. Strony internetowe robiłem już wcześniej, a Siteownię założyłem z prostego powodu: lubię tę robotę. Lubię wziąć firmę, której w internecie prawie nie widać, i poukładać jej stronę, wizytówkę Google i zapytania tak, żeby klient mógł ją znaleźć i od razu napisać.',
+      'Na co dzień żyję między dwoma językami i to widać w tym, co robię. Z Tobą mogę rozmawiać po polsku, a stronę piszę po angielsku, dla Twoich klientów w okolicy. Stąd też nazwa: angielskie „site” i polska „pracownia” w jednym słowie.',
+      'Pracuję sam, więc nie obiecuję więcej, niż sam zrobię. Za to każdą stronę, którą oddaję, znam od pierwszej linijki, i to do mnie piszesz, kiedy trzeba coś zmienić.',
+    ] as string[],
   },
 
   faq: {
@@ -169,7 +174,11 @@ const en: About = {
   story: {
     eyebrow: 'My story',
     h2: 'How it started',
-    paras: [] as string[],
+    paras: [
+      "I'm from Poland and I live and work in Bournemouth. I built websites before, and I started Siteownia for a simple reason: I enjoy the work. I like taking a business that barely shows up online and sorting out its website, Google profile and enquiries, so customers can find it and get in touch straight away.",
+      "I live between two languages every day, and it shows in what I do. I can talk to you in English or Polish, and your website is written in English for the customers around you. That's where the name comes from too: the English “site” and the Polish “pracownia”, a workshop, in one word.",
+      "I work alone, so I don't promise more than I can do myself. In return, I know every site I hand over from the first line, and I'm the one you message when something needs changing.",
+    ] as string[],
   },
 
   faq: {
