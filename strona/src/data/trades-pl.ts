@@ -147,6 +147,49 @@ export const FACHOWCY: TradeCopy = {
     send: 'Wyślij zapytanie',
   },
 
+  facts: [
+    { n: P.website, k: 'jednorazowo, wizytówka Google w cenie' },
+    { n: `${P.from}/mies.`, k: `w planie, + ${P.setup} na start` },
+    { n: '7 dni', k: 'od materiałów do gotowej strony' },
+  ],
+  mock: {
+    label: 'Przykładowa strona',
+    brand: 'Your business',
+    ic: 'bolt',
+    h: 'Electrician in Poole, booked this week',
+    p: 'Fault finding, rewires and EV chargers. Free quotes within a day.',
+    s: [{ ic: 'bolt', t: 'Fault finding' }, { ic: 'wrench', t: 'Rewires' }, { ic: 'clock', t: 'Same week' }],
+    area: 'Covering Poole & Bournemouth',
+    btn: 'Get a quote',
+    rating: '5.0 on Google',
+    toastK: 'Nowe zapytanie',
+    toastV: 'Wymiana rozdzielnicy · Poole',
+  },
+  strip: ['Elektrycy', 'Hydraulicy', 'Budowlańcy', 'Dekarze', 'Malarze', 'Złote rączki', 'Glazurnicy', 'Ogrodnicy'],
+  compare: {
+    h3: 'Portal czy własna strona?',
+    cols: ['Portale ze zleceniami', 'Twoja strona i wizytówka Google'],
+    rows: [
+      ['Kto dostaje zapytanie', 'Często kilka firm naraz', 'Tylko Ty'],
+      ['Za co płacisz', 'Za miejsce albo za każde zlecenie', 'Jedna cena miesięcznie, bez względu na liczbę zapytań'],
+      ['Twoje opinie', 'Zostają na portalu', 'Na Twojej wizytówce Google'],
+      ['Gdy przestajesz płacić', 'Profil cichnie', 'Domena i wizytówka zostają Twoje'],
+    ],
+  },
+  flow: {
+    eyebrow: 'Nieodebrane telefony',
+    h2: 'Co się dzieje, gdy nie możesz odebrać',
+    lead: 'Zwykły dzień pracy w planie Wzrost. Wybierz moment albo obejrzyj po kolei. Wiadomości do klientów są po angielsku, tak jak strona.',
+    label: 'Przykładowy scenariusz',
+    steps: [
+      { t: '10:14', h: 'Telefon, którego nie odbierzesz', p: 'Jesteś na drabinie. Klient dzwoni raz i zwykle próbuje u następnej firmy.', k: 'call', a: 'Missed call', b: '07700 900123' },
+      { t: '10:15', h: 'Klient od razu dostaje SMS', p: 'SMS z linkiem wychodzi sam, więc klient czeka na Ciebie, zamiast dzwonić dalej.', k: 'sms', a: "Sorry I missed your call. Tell me what you need here and I'll get back to you today.", b: 'Describe the job' },
+      { t: '10:21', h: 'Zapytanie przychodzi ze zdjęciem', p: 'Rodzaj pracy, adres i zdjęcie trafiają do jednej skrzynki i na Twój telefon.', k: 'enq', a: 'New enquiry', b: 'Sockets tripping in the kitchen. Photo attached.' },
+      { t: 'Piątek', h: 'Prośba o opinię wychodzi sama', p: 'Po zleceniu klient dostaje uprzejmą prośbę o opinię, więc Twoja ocena w Google rośnie.', k: 'review', a: 'Leave a review', b: 'Came the same week and sorted it fast.' },
+    ],
+  },
+  pagesUi: { browser: 'twojafirma.co.uk', label: 'Podgląd podstrony' },
+
   links: {
     pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
     about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
@@ -220,6 +263,24 @@ export const HYDRAULICY: TradeCopy = {
       { q: 'Jak szybko pojawię się w Mapach Google?', a: 'Weryfikacja wizytówki trwa zwykle od kilku dni do kilku tygodni i decyduje o niej Google. Wspinanie się w wynikach to tygodnie albo miesiące. Nie obiecuję miejsca w pierwszej trójce, a postępy widzisz w miesięcznym raporcie.' },
     ],
   },
+  mock: {
+    ...FACHOWCY.mock,
+    ic: 'tapDrop',
+    h: 'Emergency plumber in Poole, out within the hour',
+    p: 'Leaks, boilers and blocked drains. Gas Safe registered engineers.',
+    s: [{ ic: 'tapDrop', t: 'Leaks' }, { ic: 'bolt', t: 'Boilers' }, { ic: 'clock', t: '24/7' }],
+    toastV: 'Bojler nie grzeje · Poole',
+  },
+  strip: ['Awarie', 'Bojlery', 'Przecieki', 'Udrażnianie', 'Łazienki', 'Ogrzewanie', 'Gas Safe'],
+  flow: {
+    ...FACHOWCY.flow,
+    steps: [
+      { t: '07:52', h: 'Telefon, którego nie odbierzesz', p: 'Leżysz pod zlewem u innego klienta. Ten ma wodę na podłodze i długo nie poczeka.', k: 'call', a: 'Missed call', b: '07700 900456' },
+      { t: '07:53', h: 'Klient od razu dostaje SMS', p: 'SMS z linkiem wychodzi sam, więc klient wysyła Ci szczegóły, zamiast dzwonić do następnego hydraulika.', k: 'sms', a: "Sorry I missed your call. Send me a photo of the leak here and I'll call you back shortly.", b: 'Send the details' },
+      { t: '07:58', h: 'Zgłoszenie przychodzi ze zdjęciem', p: 'Gdzie cieknie, adres i zdjęcie trafiają do jednej skrzynki i na Twój telefon.', k: 'enq', a: 'New enquiry', b: 'Pipe leaking under the kitchen sink. Photo attached.' },
+      { t: 'Następny dzień', h: 'Prośba o opinię wychodzi sama', p: 'Po zleceniu klient dostaje uprzejmą prośbę o opinię, więc Twoja ocena w Google rośnie.', k: 'review', a: 'Leave a review', b: 'Came within the hour and fixed the leak.' },
+    ],
+  },
   contact: { ...FACHOWCY.contact, tradePh: 'np. hydraulik, Poole' },
 };
 
@@ -283,6 +344,27 @@ export const BUDOWLANKA: TradeCopy = {
       { q: 'Czy strona będzie też po polsku?', a: FACHOWCY.faq.items[2].a },
       { q: 'Mam już stronę, która nic nie przynosi. Co wtedy?', a: 'Zaczynam od bezpłatnej diagnozy, żeby zobaczyć, co zatrzymuje klientów. Jeśli problemem jest sama strona, przeniosę ją z Wixa, WordPressa albo Yell w cenie nowej strony.' },
       { q: 'Czy moja firma będzie pierwsza w Google?', a: 'Tego nie obiecam i nikt uczciwy tego nie obieca. Ustawiam wszystko, na co Google patrzy przy lokalnych firmach budowlanych, a efekty pracy i zapytania widzisz co miesiąc w raporcie.' },
+    ],
+  },
+  mock: {
+    ...FACHOWCY.mock,
+    ic: 'bricks',
+    h: 'Extensions and renovations in Bournemouth',
+    p: 'Single and double storey extensions, lofts and full renovations, priced room by room.',
+    s: [{ ic: 'bricks', t: 'Extensions' }, { ic: 'roof', t: 'Lofts' }, { ic: 'wrench', t: 'Renovations' }],
+    toastV: 'Wycena rozbudowy · Christchurch',
+  },
+  strip: ['Rozbudowy', 'Poddasza', 'Remonty', 'Nowe domy', 'Prace ziemne', 'Dachy', 'Kuchnie'],
+  flow: {
+    ...FACHOWCY.flow,
+    eyebrow: 'Wyceny, o które ktoś dopyta',
+    h2: 'Co się dzieje po wysłaniu wyceny',
+    lead: 'Zwykły tydzień w planie Wzrost. Wybierz moment albo obejrzyj po kolei. Wiadomości do klientów są po angielsku, tak jak strona.',
+    steps: [
+      { t: 'Pon 09:02', h: 'Zapytanie ze zdjęciami', p: 'Formularz wyceny pyta o rodzaj prac, przybliżoną wielkość, zdjęcia i termin, więc wiesz, co wyceniasz.', k: 'enq', a: 'New enquiry', b: 'Rear extension, about 4 x 5 m. Photos attached.' },
+      { t: 'Pon 18:30', h: 'Wysyłasz wycenę', p: 'Wyceniasz wieczorem i wysyłasz tak jak zawsze.', k: 'sms', a: 'Your quote for the rear extension is ready. Any questions, just reply here.', b: 'View quote' },
+      { t: 'Czw 09:00', h: 'Przypomnienie wychodzi samo', p: 'Jeśli klient milczy, dostaje uprzejme przypomnienie, a Ty przypomnienie, żeby zadzwonić.', k: 'call', a: 'Reminder: call back', b: 'Rear extension · Christchurch' },
+      { t: 'Czw 11:40', h: 'Klient odpisuje', p: 'Wyceny, które by ucichły, zamieniają się w rozmowę, a potem w zlecenie.', k: 'reply', a: 'New reply', b: 'Thanks for checking in. Could you start in March?' },
     ],
   },
   contact: { ...FACHOWCY.contact, tradePh: 'np. remonty, Bournemouth' },

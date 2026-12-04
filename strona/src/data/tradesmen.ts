@@ -131,6 +131,50 @@ export const TM = {
     send: 'Send my enquiry',
   },
 
+  // Hero proof row under the buttons, and the example site on the phone beside the copy (labelled as an example).
+  facts: [
+    { n: P.website, k: 'one-off, Google profile included' },
+    { n: `${P.from}/mo`, k: `on a plan, + ${P.setup} to start` },
+    { n: '7 days', k: 'from your content to live' },
+  ],
+  mock: {
+    label: 'Example site',
+    brand: 'Your business',
+    ic: 'bolt',
+    h: 'Electrician in Poole, booked this week',
+    p: 'Fault finding, rewires and EV chargers. Free quotes within a day.',
+    s: [{ ic: 'bolt', t: 'Fault finding' }, { ic: 'wrench', t: 'Rewires' }, { ic: 'clock', t: 'Same week' }],
+    area: 'Covering Poole & Bournemouth',
+    btn: 'Get a quote',
+    rating: '5.0 on Google',
+    toastK: 'New enquiry',
+    toastV: 'Consumer unit swap · Poole',
+  },
+  strip: ['Plumbers', 'Electricians', 'Builders', 'Roofers', 'Decorators', 'Handymen', 'Landscapers', 'Plasterers'],
+  compare: {
+    h3: 'Lead sites or your own site?',
+    cols: ['Lead sites and portals', 'Your own site and Google profile'],
+    rows: [
+      ['Who gets the enquiry', 'Often several firms at once', 'Only you'],
+      ['What you pay for', 'A listing, or each lead', 'One monthly price, however many enquiries'],
+      ['Your reviews', 'On their platform', 'On your Google profile'],
+      ['If you stop paying', 'Your profile goes quiet', 'Domain and Google profile stay yours'],
+    ],
+  },
+  flow: {
+    eyebrow: 'Missed calls, caught',
+    h2: "What happens when you can't pick up",
+    lead: 'A normal working day on the Growth plan. Pick a moment, or let it play.',
+    label: 'Example scenario',
+    steps: [
+      { t: '10:14', h: "A call you can't take", p: "You're up a ladder. The customer rings once and would usually try the next firm.", k: 'call', a: 'Missed call', b: '07700 900123' },
+      { t: '10:15', h: 'They get a text straight away', p: 'A text with a link goes out on its own, so the customer waits for you instead of ringing round.', k: 'sms', a: "Sorry I missed your call. Tell me what you need here and I'll get back to you today.", b: 'Describe the job' },
+      { t: '10:21', h: 'The enquiry lands with a photo', p: 'The job, the address and a photo arrive in one inbox and on your phone.', k: 'enq', a: 'New enquiry', b: 'Sockets tripping in the kitchen. Photo attached.' },
+      { t: 'Friday', h: 'A review, asked for you', p: 'After the job a polite review request goes out by itself, so your Google rating keeps growing.', k: 'review', a: 'Leave a review', b: 'Came the same week and sorted it fast.' },
+    ],
+  },
+  pagesUi: { browser: 'yourbusiness.co.uk', label: 'Page preview' },
+
   // Footer links by page key, in order; the other trade pages go in before 'about'. Pages missing in a language are skipped.
   links: {
     pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', webDesignBournemouth: 'Web design in Bournemouth',

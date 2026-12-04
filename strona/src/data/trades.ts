@@ -74,6 +74,24 @@ export const PLUMBERS: TradeCopy = {
       { q: 'How quickly will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
     ],
   },
+  mock: {
+    ...TM.mock,
+    ic: 'tapDrop',
+    h: 'Emergency plumber in Poole, out within the hour',
+    p: 'Leaks, boilers and blocked drains. Gas Safe registered engineers.',
+    s: [{ ic: 'tapDrop', t: 'Leaks' }, { ic: 'bolt', t: 'Boilers' }, { ic: 'clock', t: '24/7' }],
+    toastV: 'Boiler not heating · Poole',
+  },
+  strip: ['Emergency plumbing', 'Boiler repairs', 'Leaks', 'Blocked drains', 'Bathrooms', 'Central heating', 'Gas Safe'],
+  flow: {
+    ...TM.flow,
+    steps: [
+      { t: '07:52', h: "A call you can't take", p: "You're under a sink on another job. The customer has water on the floor and won't wait long.", k: 'call', a: 'Missed call', b: '07700 900456' },
+      { t: '07:53', h: 'They get a text straight away', p: 'A text with a link goes out on its own, so they send you the details instead of ringing the next plumber.', k: 'sms', a: "Sorry I missed your call. Send me a photo of the leak here and I'll call you back shortly.", b: 'Send the details' },
+      { t: '07:58', h: 'The enquiry lands with a photo', p: 'Where the leak is, the address and a photo arrive in one inbox and on your phone.', k: 'enq', a: 'New enquiry', b: 'Pipe leaking under the kitchen sink. Photo attached.' },
+      { t: 'Next day', h: 'A review, asked for you', p: 'After the job a polite review request goes out by itself, so your Google rating keeps growing.', k: 'review', a: 'Leave a review', b: 'Came within the hour and fixed the leak.' },
+    ],
+  },
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
 };
 
@@ -135,6 +153,27 @@ export const CONSTRUCTION: TradeCopy = {
       { q: 'Can the site follow up quotes for me?', a: 'On the Growth plan, yes: every enquiry lands in one inbox, you get a reminder to call back and a follow-up goes out after each quote.' },
       { q: 'I already have a website that brings nothing in. What then?', a: 'I start with a free check-up to see what stops people. If the site itself is the problem, I can move it from Wix, WordPress or Yell for the price of a new site.' },
       { q: 'Will I be number one on Google?', a: "I won't promise that, and nobody honest can. I set up everything Google looks at for local builders, and you'll see the work and the enquiries in your monthly report." },
+    ],
+  },
+  mock: {
+    ...TM.mock,
+    ic: 'bricks',
+    h: 'Extensions and renovations in Bournemouth',
+    p: 'Single and double storey extensions, lofts and full renovations, priced room by room.',
+    s: [{ ic: 'bricks', t: 'Extensions' }, { ic: 'roof', t: 'Lofts' }, { ic: 'wrench', t: 'Renovations' }],
+    toastV: 'Rear extension quote · Christchurch',
+  },
+  strip: ['Extensions', 'Loft conversions', 'Renovations', 'New builds', 'Groundwork', 'Roofing', 'Kitchens'],
+  flow: {
+    ...TM.flow,
+    eyebrow: 'Quotes, followed up',
+    h2: 'What happens after you send a quote',
+    lead: 'A normal week on the Growth plan. Pick a moment, or let it play.',
+    steps: [
+      { t: 'Mon 09:02', h: 'An enquiry with photos', p: 'The quote form asks for the type of job, the rough size, photos and timing, so you know what you are pricing.', k: 'enq', a: 'New enquiry', b: 'Rear extension, about 4 x 5 m. Photos attached.' },
+      { t: 'Mon 18:30', h: 'You send the quote', p: 'You price it in the evening and send it the way you always do.', k: 'sms', a: 'Your quote for the rear extension is ready. Any questions, just reply here.', b: 'View quote' },
+      { t: 'Thu 09:00', h: 'A follow-up goes out on its own', p: 'If nothing comes back, a polite follow-up goes out and you get a reminder to call.', k: 'call', a: 'Reminder: call back', b: 'Rear extension · Christchurch' },
+      { t: 'Thu 11:40', h: 'The customer replies', p: 'Quotes that would have gone quiet turn into a conversation, and into work.', k: 'reply', a: 'New reply', b: 'Thanks for checking in. Could you start in March?' },
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. builder, Southampton' },
