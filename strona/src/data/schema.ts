@@ -6,6 +6,7 @@ import { PRICES, PLAN_IDS, planPrice } from './pricing';
 import { CONTENT } from './content';
 import { PM_COPY } from './pay-monthly';
 import { WB } from './bournemouth';
+import { GB_COPY } from './gbp';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -177,3 +178,41 @@ export function bournemouthSchema() {
     ],
   };
 }
+
+/** /wizytowka-google/ and /en/google-business-profile-setup/: the page, its breadcrumb, the Google Business Profile
+ *  Service with its one-off Offer and the add-on for a suspended profile, and the page's FAQ. Words from gbp.ts. */
+export function gbpSchema(lang: Lang) {
+  const B = BUSINESS;
+  const G = GB_COPY[lang];
+  const isPl = lang === 'pl';
+  const site = B.siteUrl;
+  const url = site + B.pages.gbp[lang];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: G.meta.title, inLanguage: isPl ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: G.crumbs.home, item: site + B.pages.home[lang] },
+        { '@type': 'ListItem', position: 2, name: G.crumbs.here, item: url },
+      ] },
+      {
+        '@type': 'Service',
+        name: isPl ? 'Wizytówka Google: założenie i weryfikacja' : 'Google Business Profile setup',
+        serviceType: isPl ? 'Założenie, weryfikacja i optymalizacja wizytówki Google' : 'Google Business Profile setup, verification and optimisation',
+        description: G.meta.description,
+        provider: { '@id': site + '/#business' },
+        areaServed: { '@type': 'Country', name: 'United Kingdom' },
+        offers: [
+          { '@type': 'Offer', name: isPl ? 'Sama wizytówka Google' : 'Google Business Profile only', price: PRICES.googleListing, priceCurrency: 'GBP', url },
+          { '@type': 'Offer', name: isPl ? 'Przywrócenie zawieszonej wizytówki' : 'Suspended profile recovery', price: PRICES.addons.gbpRecovery, priceCurrency: 'GBP', url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: G.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** /tworzenie-stron-internetowych/ (Polish only): WebPage, BreadcrumbList, Service with its two offers, FAQPage. */

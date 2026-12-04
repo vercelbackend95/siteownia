@@ -1,0 +1,428 @@
+---
+// /wizytowka-google/ (PL) and /en/google-business-profile-setup/ (EN): the Google Business Profile service page.
+// Words from gbp.ts, prices from pricing.ts (through gbp.ts), contact details from business.ts. Motion lives in
+// scripts/gbp.ts (GSAP, ScrollTrigger, SplitText, Flip) and the hero's field of pins in scripts/pins.ts (three.js,
+// loaded after the text). Without either, every section is complete and readable, and the profile check still
+// shows a whole profile and its list of what is missing as rendered here.
+import '../styles/gbp.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { GB_COPY, CHECK_KEYS, CHECK_WEIGHTS, CHECK_START } from '../data/gbp';
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isPl = lang === 'pl';
+const G = GB_COPY[lang];
+const c = CONTENT[lang];
+const B = BUSINESS;
+const other: Lang = isPl ? 'en' : 'pl';
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const links = { pricing: B.pages.pricing[lang], payMonthly: B.pages.payMonthly[lang] } as const;
+const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const num = (n: number) => String(n).padStart(2, '0');
+const chat = isPl
+  ? (B.messenger ? { href: B.messenger, label: 'Messenger', text: c.contact.messenger, ev: 'messenger_click' } : null)
+  : (B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null);
+
+// The profile check, as it stands when the page loads.
+const K = G.check;
+const on = new Set<string>(CHECK_START);
+const startScore = CHECK_KEYS.reduce((s, k) => s + (on.has(k) ? CHECK_WEIGHTS[k] : 0), 0);
+const startMissing = CHECK_KEYS.filter((k) => !on.has(k));
+const has = CHECK_START.map((k) => 'has-' + k).join(' ');
+const RING = 2 * Math.PI * 52;
+
+// The review kit's QR picture: a 25-module pattern with the three corner squares, drawn the same on every build.
+// It is a picture of the kit, not a code to scan (the real one is made for each client's own review link).
+const QN = 25;
+const qr: [number, number][] = [];
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const finder = (x: number, y: number) => [[0, 0], [QN - 7, 0], [0, QN - 7]].some(([fx, fy]) => x >= fx - 1 && x < fx + 8 && y >= fy - 1 && y < fy + 8);
+for (let y = 0; y < QN; y++) for (let x = 0; x < QN; x++) if (!finder(x, y) && rnd() > 0.52) qr.push([x, y]);
+
+// The odometer, as on the other pages: a 0–9 column the script rolls; without it, the real digit.
+const digits = (n: number) => String(n).split('');
+const col = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// Strings the shared form script reads (#so-text), and the profile check's words for this script (#gb-data).
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const gbData = {
+  keys: CHECK_KEYS, weights: CHECK_WEIGHTS,
+  titles: Object.fromEntries(CHECK_KEYS.map((k) => [k, K.items[k].t])),
+  msg: K.msg, complete: K.complete, send: K.send, cta: G.cta,
+};
+const tagIc: Record<string, string> = { set: I.check, help: I.plus, no: I.close };
+---
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gb-js');setTimeout(function(){document.documentElement.classList.add('gb-safe')},2500)}</script>
+<div class="gb-prog" aria-hidden="true" data-gb-prog></div>
+
+<SiteHeader lang={lang} page="gbp" cta={{ href: '#order', t: G.cta }} />
+
+<main id="main" class="gb" data-gb>
+
+<section class="gb-hero" id="top" aria-labelledby="gb-h1" data-gb-hero>
+<div class="gb-scene" aria-hidden="true">
+<svg class="gb-still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+<g class="rd"><path d="M-40 420 L840 300"/><path d="M-40 520 L840 380"/><path d="M180 640 L360 -20"/><path d="M420 640 L520 -20"/><path d="M640 640 L660 -20"/><path d="M-40 250 L840 190"/></g>
+<g class="pn">{[[120,380],[250,300],[300,470],[380,230],[470,420],[560,250],[600,500],[690,330],[740,210],[210,520],[520,330]].map(([x,y]) => <circle cx={x} cy={y} r="9"/>)}</g>
+<circle class="rg" cx="520" cy="350" r="46"/><circle class="me" cx="520" cy="350" r="15"/>
+</svg>
+<canvas class="gb-canvas" data-gb-canvas></canvas>
+<div class="gb-pcard" data-gb-pcard>
+<p class="n"><span>{G.hero.card.name}</span><i><Ic d={I.check} /></i></p>
+<p class="mono m">{G.hero.card.meta}</p>
+<p class="o"><b></b>{G.hero.card.open}</p>
+<div>{G.hero.card.btns.map((b, i) => <span class:list={{ k: i === 0 }}>{b}</span>)}</div>
+</div>
+</div>
+<div class="gb-shade" aria-hidden="true"></div>
+<div class="wrap gb-hero-in">
+<div class="gb-hero-copy">
+<nav class="crumbs gb-fade" aria-label={G.crumbLabel}><ol><li><a class="draw" href={home}>{G.crumbs.home}</a></li><li aria-current="page">{G.crumbs.here}</li></ol></nav>
+<p class="pre gb-fade"><span class="dot" aria-hidden="true"></span>{G.hero.pre}</p>
+<h1 class="gb-h1" id="gb-h1" data-gb-h1>{G.hero.h1a && <>{G.hero.h1a} </>}<span class="gb-hl" data-gb-hl>{G.hero.h1b}</span> {G.hero.h1c}</h1>
+<p class="lead gb-fade gb-hero-lead">{G.hero.lead}</p>
+<div class="gb-cta gb-fade">
+<a class="btn btn-primary" href="#order" data-mag><span>{G.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href="#check" data-mag><span>{G.hero.cta2}</span></a>
+</div>
+</div>
+<dl class="gb-facts">{G.hero.facts.map((f) => <div class="gb-fact gb-fade"><dt class="mono">{f.s}</dt><dd>{f.b}</dd></div>)}</dl>
+</div>
+</section>
+
+<section class="gb-sec gb-check" id="check" aria-labelledby="gb-check-h" data-gb-check>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{K.eyebrow}</p>
+<h2 class="h2" id="gb-check-h" data-gb-split>{K.h2}</h2>
+<p class="lead">{K.lead}</p>
+</div>
+<div class="gb-check-g">
+<fieldset class="gb-sws">
+<legend class="sr">{K.legend}</legend>
+<div class="gb-mscore" aria-hidden="true"><span class="mono">{K.score}</span><b><span data-gb-mscore>{startScore}</span>%</b><i style={`--p:${startScore / 100}`} data-gb-mbar></i></div>
+{CHECK_KEYS.map((k) => {
+  const it = K.items[k] as { t: string; h?: string };
+  return (
+  <label class="gb-sw">
+  <input type="checkbox" name={'ck-' + k} value={k} checked={on.has(k)} data-ck={k}>
+  <span class="gb-sw-k" aria-hidden="true"><i></i></span>
+  <span class="gb-sw-t"><b>{it.t}</b>{it.h && <small>{it.h}</small>}</span>
+  <span class="gb-sw-w mono" aria-hidden="true">+{CHECK_WEIGHTS[k]}</span>
+  </label>);
+})}
+</fieldset>
+
+<div class="gb-stage">
+<div class:list={['gb-phone', has]} data-gb-phone aria-hidden="true">
+<div class="gb-island"></div>
+<div class="gb-q"><Ic d={I.search} /><span>{K.ui.q}</span></div>
+<div class="gb-mapm">
+<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice"><path class="sea" d="M0 96 C 60 88, 110 78, 170 80 S 260 70, 320 62 L320 130 L0 130Z"/><path class="rd" d="M0 34 L120 52 L210 24 L320 38"/><path class="rd" d="M80 0 L120 52 L150 96"/><path class="rd" d="M240 0 L210 24 L262 84"/></svg>
+<span class="gb-area-c"></span>
+<span class="gb-mpin"><Ic d={I.check} /></span>
+</div>
+<div class="gb-li">
+<div class="gb-ghost"><span>{K.ui.hidden}</span></div>
+<p class="gb-li-n">{K.ui.name}<i class="gb-vb"><Ic d={I.check} /></i></p>
+<p class="gb-li-m mono"><span class="gb-cat-y">{K.ui.cat}</span><span class="gb-cat-n">{K.ui.catNone}</span> · {K.ui.town}</p>
+<p class="gb-li-h"><span class="gb-hrs-y"><b></b>{K.ui.open}</span><span class="gb-hrs-n">{K.ui.noHours}</span></p>
+<p class="gb-li-a"><Ic d={I.pin} />{K.ui.area}</p>
+<div class="gb-li-s">{K.ui.services.map((s) => <span>{s}</span>)}</div>
+<div class="gb-li-b"><span class="k">{K.ui.btns.dir}</span><span class="w">{K.ui.btns.web}</span><span>{K.ui.btns.call}</span></div>
+<div class="gb-li-p"><i></i><i></i><i></i><i></i><span class="mono">{K.ui.noPhotos}</span></div>
+<div class="gb-li-r"><p class="gb-stars">{[0, 1, 2, 3, 4].map(() => <Ic d={I.star} />)}</p><i></i><i class="s"></i><p class="rp">{K.ui.reply}</p></div>
+</div>
+</div>
+
+<div class="gb-res">
+<div class="gb-score">
+<svg class="gb-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="fl" cx="60" cy="60" r="52" style={`stroke-dasharray:${RING.toFixed(1)};stroke-dashoffset:${(RING * (1 - startScore / 100)).toFixed(1)}`} data-gb-ring/></svg>
+<p class="gb-score-n" aria-live="polite"><span class="sr">{K.score}: </span><b data-gb-score>{startScore}</b><span>%</span></p>
+<p class="mono gb-score-k" aria-hidden="true">{K.score}</p>
+</div>
+<div class="gb-miss">
+<p class="mono gb-miss-k">{K.missing}</p>
+<ul data-gb-missing>{startMissing.map((k) => <li>{K.items[k].t}</li>)}</ul>
+<p class="gb-done" data-gb-done hidden>{K.complete}</p>
+</div>
+<a class="btn btn-primary gb-res-btn" href="#order" data-gb-order><span data-gb-order-t>{K.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p class="gb-note">{K.note}</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gb-sec gb-setup" id="setup" aria-labelledby="gb-setup-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{G.setup.eyebrow}</p>
+<h2 class="h2" id="gb-setup-h" data-gb-split>{G.setup.h2}</h2>
+<p class="lead">{G.setup.lead}</p>
+</div>
+<ol class="gb-stack" data-gb-stack>
+{G.setup.steps.map((s, i) => {
+  const V = G.setup.v;
+  return (
+  <li class:list={['gb-card', `gb-card-${i % 3}`]} style={`--i: ${i}`} data-gb-card>
+  <div class="gb-card-t">
+  <p class="mono gb-card-k"><span>{num(i + 1)}</span>{s.k}</p>
+  <h3>{s.h}</h3>
+  <p>{s.p}</p>
+  </div>
+  <div class="gb-card-v" aria-hidden="true">
+  {i === 0 && <div class="v-prof">
+    <span class="v-pin" data-pl><Ic d={I.pin} /></span>
+    <p class="v-name" data-pl>{V.name}</p>
+    <p class="v-addr" data-pl><Ic d={I.close} /><s>••••••• Road</s><b>{V.hidden}</b></p>
+    <p class="v-area mono" data-pl>{V.area}</p>
+  </div>}
+  {i === 1 && <div class="v-seal">
+    <svg viewBox="0 0 200 200"><defs><path id={`seal-${lang}`} d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text><textPath href={`#seal-${lang}`} textLength="486" lengthAdjust="spacing">{`${V.verified} · ${V.verified} · ${V.verified} · `}</textPath></text></svg>
+    <span class="v-seal-c" data-pl><Ic d={I.check} /></span>
+  </div>}
+  {i === 2 && <div class="v-cats">
+    <span class="v-prim" data-pl><Ic d={I.check} />{V.primary}</span>
+    {V.extra.map((x) => <span class="v-ext" data-pl>{x}</span>)}
+    <span class="v-desc" data-pl><i></i><i></i><i class="s"></i><b class="mono">750</b></span>
+  </div>}
+  {i === 3 && <div class="v-ph">
+    <div class="v-grid"><i data-pl></i><i data-pl><Ic d={I.wrench} /></i><i data-pl></i><i data-pl><Ic d={I.tapDrop} /></i></div>
+    <ul class="v-hrs">{V.hours.map(([d, h]) => <li data-pl><span>{d}</span><b class="mono">{h}</b></li>)}</ul>
+  </div>}
+  {i === 4 && <div class="v-rev">
+    <svg class="v-qr" viewBox={`-2 -2 ${QN + 4} ${QN + 4}`}>
+      <rect x="-2" y="-2" width={QN + 4} height={QN + 4} rx="2" class="bg"/>
+      {[[0, 0], [QN - 7, 0], [0, QN - 7]].map(([x, y]) => <g class="fd"><rect x={x + 0.5} y={y + 0.5} width="6" height="6" rx="1.2"/><rect x={x + 2} y={y + 2} width="3" height="3" rx=".6" class="in"/></g>)}
+      <g class="md">{qr.map(([x, y]) => <rect x={x + 0.08} y={y + 0.08} width=".84" height=".84" rx=".2"/>)}</g>
+    </svg>
+    <div class="v-rev-t">
+      <p class="v-link mono" data-pl><Ic d={I.globe} />{V.link}</p>
+      <p class="v-msg" data-pl>{V.msg}</p>
+    </div>
+  </div>}
+  {i === 5 && <div class="v-sync">
+    {V.sync.map((p, k) => <div class="v-row" data-pl><b class:list={{ k: k === 0 }}>{p}</b><span class="mono">{V.same}</span><i><Ic d={I.check} /></i></div>)}
+  </div>}
+  </div>
+  </li>);
+})}
+</ol>
+</div>
+</section>
+
+<section class="gb-sec dark gb-verify" id="verify" aria-labelledby="gb-verify-h" data-gb-verify>
+<div class="gb-verify-pin" data-gb-vpin>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{G.verify.eyebrow}</p>
+<h2 class="h2" id="gb-verify-h" data-gb-split>{G.verify.h2}</h2>
+<p class="lead">{G.verify.lead}</p>
+</div>
+<div class="gb-verify-g">
+<div class="gb-vf" data-shot="0" data-gb-vf aria-hidden="true">
+<div class="gb-vf-in">
+<svg class="vs vs-0" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+<path class="sky" d="M0 0H640V230H0z"/>
+<g class="hs"><path d="M20 230V150l60-44 60 44v80z"/><path d="M150 230V130h110v100z"/><path d="M270 230V160l50-36 50 36v70z"/><path d="M470 230V120l70-50 70 50v110z"/></g>
+<g class="wn"><path d="M50 170h20v20H50zM90 170h20v20H90zM170 150h24v24h-24zM216 150h24v24h-24zM295 175h18v18h-18zM500 140h26v26h-26zM556 140h26v26h-26z"/></g>
+<path class="road" d="M0 230H640V400H0z"/>
+<path class="ln" d="M320 400L330 230M120 400L300 230M520 400L360 230"/>
+<g class="sign"><path class="post" d="M402 330V196"/><rect x="336" y="150" width="150" height="50" rx="6"/><text x="411" y="182">{G.verify.v.street}</text></g>
+</svg>
+<svg class="vs vs-1" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+<path class="desk" d="M0 260H640V400H0z"/>
+<g class="lap"><path d="M90 250V120a8 8 0 0 1 8-8h196a8 8 0 0 1 8 8v130z"/><path d="M60 250h272l-14 20H74z"/></g>
+<g class="doc"><path d="M360 300l14-190 176 14-14 190z"/><text x="392" y="160" transform="rotate(4 392 160)">{G.verify.v.doc}</text><path class="hl" d="M388 178l120 9-1 18-120-9z"/><text class="b" x="394" y="196" transform="rotate(4 394 196)">{G.verify.v.biz}</text><path class="lt" d="M384 226l128 9M382 248l100 7M380 270l120 9"/></g>
+<g class="tool"><path d="M110 330l120-30 6 22-120 30z"/><circle cx="244" cy="306" r="18"/></g>
+</svg>
+<svg class="vs vs-2" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+<path class="desk" d="M0 300H640V400H0z"/>
+<g class="scrn"><rect x="120" y="40" width="400" height="250" rx="12"/><path class="bar" d="M120 52a12 12 0 0 1 12-12h376a12 12 0 0 1 12 12v22H120z"/><circle class="me" cx="146" cy="57" r="7"/><text x="164" y="62">{G.verify.v.mail}</text>
+<text class="s" x="146" y="104">{G.verify.v.inbox}</text>
+<g class="rows"><rect x="146" y="120" width="348" height="34" rx="6"/><rect x="146" y="162" width="348" height="34" rx="6"/><rect x="146" y="204" width="348" height="34" rx="6"/></g>
+<path class="lt" d="M164 137h120M164 179h160M164 221h90"/></g>
+<path class="st" d="M300 290h40l10 24h-60z"/>
+</svg>
+<div class="gb-vf-ui">
+<span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+<p class="mono rec"><i></i>{G.verify.rec} <span data-gb-tc>00:00</span></p>
+<p class="mono cnt"><span data-gb-cnt>1</span> / 3</p>
+<span class="x"></span>
+</div>
+</div>
+<div class="gb-vf-bar"><i data-gb-vbar></i><i data-gb-vbar></i><i data-gb-vbar></i></div>
+</div>
+<div class="gb-shots">
+<ol>{G.verify.shots.map((s, i) => (
+<li class:list={['gb-shot', { 'is-on': i === 0 }]} data-gb-shot>
+<button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-gb-shotb={i}>
+<span class="mono gb-shot-tc">{G.verify.shotLabel} {i + 1} · {s.tc}</span>
+<span class="gb-shot-h">{s.h}</span>
+<span class="gb-shot-p">{s.p}</span>
+</button>
+</li>))}</ol>
+<ul class="gb-rules">{G.verify.rules.map((r) => <li><Ic d={I.check} />{r}</li>)}</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gb-sec gb-factors" id="factors" aria-labelledby="gb-fac-h" data-gb-factors>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{G.factors.eyebrow}</p>
+<h2 class="h2" id="gb-fac-h" data-gb-split>{G.factors.h2}</h2>
+<p class="lead">{G.factors.lead}</p>
+</div>
+<div class="gb-fac-top">
+<div class="seg gb-fac-seg" role="group" aria-label={G.factors.eyebrow} data-gb-fseg>
+<span class="seg-th" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-gb-fmode="all">{G.factors.segAll}</button>
+<button type="button" aria-pressed="false" data-gb-fmode="mine">{G.factors.segMine}</button>
+</div>
+<ul class="gb-legend">{(['set', 'help', 'no'] as const).map((k) => <li><span class:list={['gb-tag', `t-${k}`]}><Ic d={tagIc[k]} />{G.factors.tags[k]}</span></li>)}</ul>
+</div>
+<ol class="gb-fac" data-gb-fac>
+{G.factors.items.map((f, i) => (
+<li class:list={['gb-f', `s-${f.s}`]} data-gb-f={f.s}>
+<span class="mono gb-f-n">{num(i + 1)}</span>
+<span class="gb-f-t">{f.t}{'x' in f && f.x && <small>{f.x}</small>}</span>
+<span class:list={['gb-tag', `t-${f.s}`]}><Ic d={tagIc[f.s]} />{G.factors.tags[f.s as 'set' | 'help' | 'no']}</span>
+</li>))}
+</ol>
+<p class="gb-say" data-gb-say>{G.factors.say}</p>
+</div>
+</section>
+
+<section class="gb-sec gb-prices" id="prices" aria-labelledby="gb-prices-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{G.prices.eyebrow}</p>
+<h2 class="h2" id="gb-prices-h" data-gb-split>{G.prices.h2}</h2>
+<p class="lead">{G.prices.lead}</p>
+</div>
+<div class="gb-pc">
+{G.prices.cards.map((p, i) => {
+  const to = 'to' in p && p.to ? links[p.to] : '';
+  return (
+  <article class:list={['gb-pcard2', { 'is-rec': i === 0 }]} data-spot>
+  <p class="mono gb-pk">{p.k}</p>
+  <p class="gb-amt"><span class="sr">{'pre' in p ? G.prices.sr.from + ' ' : ''}£{p.n}{'per' in p ? ' ' + G.prices.sr.per : ''}</span>{'pre' in p && <span class="pre-w" aria-hidden="true">{p.pre}</span>}<span class="cur" aria-hidden="true">£</span>{digits(p.n).map((d) => <span class="odo" aria-hidden="true" style={`--d: ${d}`} data-odo={d}><span>{col.map((n) => <b>{n}</b>)}</span></span>)}{'per' in p && <span class="per" aria-hidden="true">{p.per}</span>}</p>
+  <p class="gb-pp">{p.p}</p>
+  {'cta' in p && <a class="btn btn-lime gb-pbtn" href="#order"><span>{G.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>}
+  {to && 'link' in p && <a class="go lnk gb-pgo" href={to}>{p.link}<Ic d={I.arrow} /></a>}
+  </article>);
+})}
+</div>
+<div class="gb-adds">
+<p class="mono gb-adds-k">{G.prices.addH}</p>
+<ul>{G.prices.adds.map((a) => <li><span class="n">{a.n}<small>{a.x}</small></span><b class="mono">{a.p}</b></li>)}</ul>
+</div>
+</div>
+</section>
+
+<section class="gb-sec" id="faq" aria-labelledby="gb-faq-h">
+<div class="wrap gb-faq-g">
+<div class="gb-faq-l">
+<p class="eyebrow"><span class="n">06</span>{G.faq.eyebrow}</p>
+<h2 class="h2" id="gb-faq-h" data-gb-split>{G.faq.h2}</h2>
+<p class="lead">{G.faq.lead}</p>
+<a class="btn btn-line" href="#order"><span>{G.faq.ask}</span></a>
+</div>
+<div class="gb-faq">
+{G.faq.items.map((f) => <details><summary>{f.q}<span class="pl" aria-hidden="true"><Ic d={I.plus} /></span></summary><p>{f.a}</p></details>)}
+</div>
+</div>
+</section>
+
+<section class="gb-sec on-accent gb-order" id="order" aria-labelledby="gb-order-h">
+<div class="wrap gb-order-g">
+<div class="gb-order-l">
+<p class="eyebrow"><span class="n">07</span>{G.contact.eyebrow}</p>
+<h2 class="gb-h2xl" id="gb-order-h" data-gb-split>{G.contact.h2}</h2>
+<p class="lead">{G.contact.lead}</p>
+<ul class="gb-ticks">{G.contact.ticks.map((x) => <li><span class="ck"><Ic d={I.check} /></span>{x}</li>)}</ul>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<div class="card-f gb-form" id="contact">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{G.contact.title}</p><p class="qf-tag">{G.contact.reply}</p></div>
+<fieldset class="opts"><legend>{G.contact.legend}</legend>
+<div>{G.contact.needs.map((n, i) => <label class="opt"><input type="radio" name="need" value={n.v} checked={i === 0}><span>{n.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="gberr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="gberr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{G.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={G.contact.tradePh} maxlength="120"></label>
+<p class="gb-from mono" data-gb-from hidden><Ic d={I.check} />{G.contact.fromCheck}</p>
+<input type="hidden" name="message" value="" data-gb-msg>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="gbp"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="gberr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary gb-send" type="submit"><span>{G.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{G.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{isPl && B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#order">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{G.crumbs.home}</a></li><li><a class="draw" href={links.pricing}>{G.links.pricing}</a></li><li><a class="draw" href={links.payMonthly}>{G.links.payMonthly}</a></li>{!isPl && <li><a class="draw" href={B.pages.webDesignBournemouth.en}>Web design in Bournemouth</a></li>}<li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.gbp[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{isPl ? `${B.name} to nazwa handlowa ${B.fullName}.` : `${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#order">{G.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="gb-data" set:html={JSON.stringify(gbData)}></script>
+<script>
+import { init } from '../scripts/site';
+import { initGbp } from '../scripts/gbp';
+init();
+initGbp();
+</script>

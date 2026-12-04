@@ -30,6 +30,8 @@ export const GET: APIRoute = () => {
     `- [Pay monthly website: what ${gbp(fromMonthly)} a month covers, month by month](${site}${B.pages.payMonthly.en})`,
     `- [Strona w abonamencie (Polski)](${site}${B.pages.payMonthly.pl})`,
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
+    `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
+    `- [Wizytówka Google (Polski)](${site}${B.pages.gbp.pl})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',
