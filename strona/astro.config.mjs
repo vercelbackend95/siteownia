@@ -21,7 +21,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/'),
+      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/'),
       i18n: { defaultLocale: 'pl', locales: { pl: 'pl-GB', en: 'en-GB' } },
     }),
   ],

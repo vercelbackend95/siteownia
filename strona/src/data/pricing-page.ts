@@ -33,13 +33,6 @@ const en = {
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pricing' },
-  nav: [
-    { href: '/en/#how-it-works', t: 'How it works' },
-    { href: '/en/pricing/', t: 'Pricing', here: true },
-    { href: '/en/#who-its-for', t: "Who it's for" },
-    { href: '/en/#examples', t: 'Examples' },
-    { href: '/en/#faq', t: 'FAQ' },
-  ],
   getInTouch: 'Get in touch',
   hero: {
     pre: 'Pricing · intro prices',
@@ -148,13 +141,6 @@ const pl: PricingCopy = {
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Cennik' },
-  nav: [
-    { href: '/#how-it-works', t: 'Jak to działa' },
-    { href: '/cennik/', t: 'Cennik', here: true },
-    { href: '/#who-its-for', t: 'Dla kogo' },
-    { href: '/#examples', t: 'Przykłady' },
-    { href: '/#faq', t: 'Pytania' },
-  ],
   getInTouch: 'Wyślij zapytanie',
   hero: {
     pre: 'Cennik · ceny startowe',

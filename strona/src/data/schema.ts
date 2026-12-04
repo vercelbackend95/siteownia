@@ -4,7 +4,7 @@
 import { BUSINESS, profileLinks, type Lang } from './business';
 import { PRICES, PLAN_IDS, planPrice } from './pricing';
 import { CONTENT } from './content';
-import { PM } from './pay-monthly';
+import { PM_COPY } from './pay-monthly';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -100,34 +100,36 @@ export function pricingSchema(lang: Lang, title: string, crumbs: { home: string;
   };
 }
 
-/** /en/pay-monthly-website/: the page, its breadcrumb, one Service with an Offer per plan (with a website) plus the
+/** The pay monthly page (PL or EN): the page, its breadcrumb, one Service with an Offer per plan (with a website) plus the
  *  setup fee, and the page's FAQ. Prices from pricing.ts, words from pay-monthly.ts. */
-export function payMonthlySchema() {
+export function payMonthlySchema(lang: Lang) {
   const B = BUSINESS;
-  const c = CONTENT.en;
+  const c = CONTENT[lang];
+  const PM = PM_COPY[lang];
+  const isPl = lang === 'pl';
   const site = B.siteUrl;
-  const url = site + B.pages.payMonthly.en;
+  const url = site + B.pages.payMonthly[lang];
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': url + '#page', url, name: PM.meta.title, inLanguage: 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'WebPage', '@id': url + '#page', url, name: PM.meta.title, inLanguage: isPl ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: PM.crumbs.home, item: site + B.pages.home.en },
+        { '@type': 'ListItem', position: 1, name: PM.crumbs.home, item: site + B.pages.home[lang] },
         { '@type': 'ListItem', position: 2, name: PM.crumbs.here, item: url },
       ] },
       {
         '@type': 'Service',
-        name: 'Pay monthly website',
-        serviceType: 'Website design and hosting on a monthly plan',
+        name: isPl ? 'Strona internetowa w abonamencie' : 'Pay monthly website',
+        serviceType: isPl ? 'Projekt strony i hosting w abonamencie' : 'Website design and hosting on a monthly plan',
         description: PM.meta.description,
         provider: { '@id': site + '/#business' },
         areaServed: { '@type': 'Country', name: 'United Kingdom' },
         offers: [
           ...PLAN_IDS.map((id) => ({
-            '@type': 'Offer', name: `${c.prices.plans[id].name} · plan with a website`, price: planPrice(id, true), priceCurrency: 'GBP', url,
-            priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice(id, true), priceCurrency: 'GBP', unitText: 'per month' },
+            '@type': 'Offer', name: `${c.prices.plans[id].name} · ${isPl ? 'plan ze stroną' : 'plan with a website'}`, price: planPrice(id, true), priceCurrency: 'GBP', url,
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice(id, true), priceCurrency: 'GBP', unitText: isPl ? 'miesięcznie' : 'per month' },
           })),
-          { '@type': 'Offer', name: 'Setup fee on plans with a website', price: PRICES.setup, priceCurrency: 'GBP', url },
+          { '@type': 'Offer', name: isPl ? 'Opłata na start w planach ze stroną' : 'Setup fee on plans with a website', price: PRICES.setup, priceCurrency: 'GBP', url },
         ],
       },
       {

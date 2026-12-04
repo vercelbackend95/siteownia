@@ -1,0 +1,158 @@
+---
+// /system/: the Siteownia design system on one page. Every element here is the real class from site.css, so this
+// page breaks the moment a shared style breaks. Build new pages from these pieces; add a piece here when it becomes
+// shared. Internal: noindex, not in the sitemap, not linked from the site.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Ic from '../components/Ic.astro';
+import { I } from '../data/icons';
+
+const colours = [
+  { n: 'Lime', v: '#DFFE02', t: '--lime / --accent', use: 'Fills, marks, highlights. Never text on a light ground.' },
+  { n: 'Ink', v: '#000000', t: '--ink', use: 'Text, outlines, dark sections, primary buttons.' },
+  { n: 'Grey', v: '#E8E8E8', t: '--paper2', use: 'Quiet sections, cards, the line-button fill.' },
+  { n: 'Paper', v: '#FFFFFF', t: '--paper', use: 'Page ground, cards on grey or ink.' },
+  { n: 'Ink 2', v: '#4D4D4D', t: '--ink2', use: 'Secondary text on light.' },
+  { n: 'Field', v: '#8C8C8C', t: '--field / --on-dark2', use: 'Input outlines, secondary text on ink.' },
+  { n: 'Rule', v: '#DADADA', t: '--rule', use: 'Hairlines on light.' },
+  { n: 'Rule dark', v: '#2B2B2B', t: '--rule-dark', use: 'Hairlines on ink.' },
+];
+const arrow = I.arrow;
+---
+<Base lang="en" title="Siteownia design system" description="Buttons, kickers, toggles, chips and colours used on every Siteownia page." path="/system/" noindex>
+<SiteHeader lang="en" page="other" cta={{ href: '#buttons', t: 'Get in touch' }} />
+<main id="main" class="sys">
+
+<section class="sec" id="top" style="padding-top:140px">
+<div class="wrap">
+<div class="sec-head">
+<p class="pre"><span class="dot" aria-hidden="true"></span>Design system · internal</p>
+<h1 class="h1" style="grid-column:1/span 8">One Siteownia style, in one place.</h1>
+<p class="lead" style="grid-column:1/span 7">Every piece below is the real class from <code>site.css</code>. New pages use these and nothing else: if a page needs something new, it is added here first.</p>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="colours">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">01</span>Colour</p><h2 class="h2">Lime, ink, grey, paper. No olive, no tints of lime.</h2><p class="lead">Lime on white is 1.1:1, so on light grounds it is only ever a fill or a mark with ink on or around it. On ink it can be text, lines or fills.</p></div>
+<div class="sys-sw">{colours.map((c) => <div class="sys-c"><i style={`background:${c.v}`}></i><p><b>{c.n}</b> <span class="mono">{c.v}</span></p><p class="mono sys-t">{c.t}</p><p class="sys-u">{c.use}</p></div>)}</div>
+</div>
+</section>
+
+<section class="sec tight" id="type">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">02</span>Type</p><h2 class="h2">Archivo for words, Geist Mono for labels and numbers.</h2></div>
+<div class="sys-type">
+<p class="mono sys-t">.h1 · clamp(2.5rem, 4.7vw, 4.6rem) · 720</p><p class="h1">Websites for UK trades</p>
+<p class="mono sys-t">.h2 · var(--t-h2) · 700</p><p class="h2">Everything a trade website needs</p>
+<p class="mono sys-t">.h3 · 650</p><p class="h3">A form that replies for you</p>
+<p class="mono sys-t">.lead</p><p class="lead">Website, hosting, your Google Business Profile and monthly changes in one plan.</p>
+<p class="mono sys-t">highlight (.wd.u / .pm-hl): a lime bar under ink, never lime text</p><p class="h2"><span class="pm-hl" style="background:linear-gradient(var(--accent),var(--accent)) 0 88%/100% 36% no-repeat">£49 a month.</span></p>
+<p class="mono sys-t">.lnk / .draw</p><p><a class="lnk" href="#type">An underlined link</a> · <a class="draw" href="#type">A link that draws its line</a></p>
+</div>
+</div>
+</section>
+
+<section class="sec tight" id="kickers">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">03</span>Kickers</p><h2 class="h2">One tag above every heading.</h2><p class="lead"><code>.eyebrow</code> with a number in <code>.n</code> for sections, <code>.pre</code> with a live dot for the hero. The lime cell fills as it scrolls in.</p></div>
+<div class="sys-row">
+<p class="eyebrow"><span class="n">01</span>What you get</p>
+<p class="pre"><span class="dot" aria-hidden="true"></span>Pay monthly website · for UK tradespeople</p>
+</div>
+</div>
+</section>
+<section class="sec dark" style="padding:56px 0">
+<div class="wrap sys-row">
+<p class="eyebrow"><span class="n">05</span>From brief to live · on ink</p>
+<p class="pre"><span class="dot" aria-hidden="true"></span>Live 7 days after your content</p>
+</div>
+</section>
+<section class="on-accent" style="padding:56px 0">
+<div class="wrap sys-row">
+<p class="eyebrow"><span class="n">13</span>Free check-up · on lime</p>
+</div>
+</section>
+
+<section class="sec" id="buttons">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">04</span>Buttons</p><h2 class="h2">Three buttons, three sizes.</h2><p class="lead">The fill rises from the bottom on hover, the arrow tile steps right and swaps colour, a press scales to .97. Add <code>data-mag</code> to a hero CTA and it leans towards the pointer.</p></div>
+<div class="sys-grid">
+<div class="sys-cell"><p class="mono sys-t">.btn .btn-primary</p><a class="btn btn-primary" href="#buttons" data-mag><span>Get a free check-up</span><span class="ar"><Ic d={arrow} /></span></a></div>
+<div class="sys-cell"><p class="mono sys-t">.btn .btn-line</p><a class="btn btn-line" href="#buttons" data-mag><span>See your first year</span></a></div>
+<div class="sys-cell"><p class="mono sys-t">.btn .btn-line + arrow</p><a class="btn btn-line" href="#buttons"><span>Full pricing</span><span class="ar"><Ic d={arrow} /></span></a></div>
+<div class="sys-cell"><p class="mono sys-t">.btn-sm (header) · .btn-lg</p><div class="sys-inline"><a class="btn btn-primary btn-sm" href="#buttons"><span>Get in touch</span><span class="ar"><Ic d={arrow} /></span></a><a class="btn btn-primary btn-lg" href="#buttons"><span>Send my request</span><span class="ar"><Ic d={arrow} /></span></a></div></div>
+</div>
+</div>
+</section>
+<section class="sec dark" style="padding:64px 0">
+<div class="wrap sys-grid">
+<div class="sys-cell"><p class="mono sys-t">on ink: .btn-primary turns white</p><a class="btn btn-primary" href="#buttons"><span>Choose Growth</span><span class="ar"><Ic d={arrow} /></span></a></div>
+<div class="sys-cell"><p class="mono sys-t">.btn-lime</p><a class="btn btn-lime" href="#buttons"><span>Book the check-up</span><span class="ar"><Ic d={arrow} /></span></a></div>
+<div class="sys-cell"><p class="mono sys-t">on ink: .btn-line fills lime</p><a class="btn btn-line" href="#buttons"><span>Ask a question</span></a></div>
+</div>
+</section>
+<section class="on-accent" style="padding:64px 0">
+<div class="wrap sys-grid">
+<div class="sys-cell"><p class="mono sys-t">on lime: .btn-primary fills white</p><a class="btn btn-primary" href="#buttons"><span>Send my enquiry</span><span class="ar"><Ic d={arrow} /></span></a></div>
+<div class="sys-cell"><p class="mono sys-t">on lime: .btn-line</p><a class="btn btn-line" href="#buttons"><span>See prices</span></a></div>
+</div>
+</section>
+
+<section class="sec" id="controls">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">05</span>Toggles and chips</p><h2 class="h2">Switches that slide, chips that light up.</h2><p class="lead"><code>.seg</code> for two options (ink thumb, lime on ink), <code>.opt</code> chips for a choice in a form, <code>.lang</code> for PL / EN.</p></div>
+<div class="sys-grid">
+<div class="sys-cell"><p class="mono sys-t">.seg</p><div class="seg" role="group" aria-label="Demo" data-demo-seg><span class="seg-th" aria-hidden="true"></span><button type="button" aria-pressed="true">I need a website</button><button type="button" aria-pressed="false">I already have one</button></div></div>
+<div class="sys-cell"><p class="mono sys-t">.opts / .opt</p><fieldset class="opts"><legend>What do you need?</legend><div><label class="opt"><input type="radio" name="d" checked><span>A new website</span></label><label class="opt"><input type="radio" name="d"><span>More enquiries</span></label><label class="opt"><input type="radio" name="d"><span>Just the check-up</span></label></div></fieldset></div>
+<div class="sys-cell"><p class="mono sys-t">.lang</p><nav class="lang" aria-label="Language demo"><a href="#controls">PL</a><a href="#controls" aria-current="page">EN</a></nav></div>
+<div class="sys-cell"><p class="mono sys-t">.fld</p><label class="fld"><span>Your name</span><input name="demo" autocomplete="off"></label></div>
+</div>
+</div>
+</section>
+<section class="sec dark" style="padding:64px 0">
+<div class="wrap sys-grid">
+<div class="sys-cell"><p class="mono sys-t">.seg on ink</p><div class="seg" role="group" aria-label="Demo on ink" data-demo-seg><span class="seg-th" aria-hidden="true"></span><button type="button" aria-pressed="true">With a website</button><button type="button" aria-pressed="false">Without</button></div></div>
+</div>
+</section>
+
+<section class="sec" id="marks">
+<div class="wrap">
+<div class="sec-head"><p class="eyebrow"><span class="n">06</span>Marks</p><h2 class="h2">Ticks, tags and dots.</h2></div>
+<ul class="ticks">{['I reply within 24 hours', 'No 12-month contract', 'Your domain and site are yours'].map((x) => <li><Ic d={I.check} /><span>{x}</span></li>)}</ul>
+<p class="intro" style="margin-top:24px"><span class="tag2">Intro prices</span>Join now and keep this price.</p>
+</div>
+</section>
+</main>
+
+<script type="application/json" id="so-text">{}</script>
+<script>
+import { init } from '../scripts/site';
+init();
+document.querySelectorAll<HTMLElement>('[data-demo-seg]').forEach((seg) => {
+  const btns = Array.from(seg.querySelectorAll('button'));
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    seg.classList.toggle('is-b', i === 1);
+    btns.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+  }));
+});
+</script>
+</Base>
+
+<style is:global>
+.sys code{font-family:'Geist Mono Variable',monospace;font-size:.88em;padding:1px 6px;border-radius:6px;background:var(--paper2)}
+.dark .sys code,.sys .dark code{background:#1A1A1A}
+.sys-t{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.dark .sys-t{color:var(--on-dark2)}
+.sys-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.sys-c{display:flex;flex-direction:column;gap:6px}
+.sys-c i{display:block;height:120px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--rule)}
+.sys-u{font-size:14px;color:var(--ink2)}
+.sys-type{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px 32px;align-items:baseline}
+.sys-row{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:36px 28px;align-items:start}
+.sys-cell{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sys-inline{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (max-width:700px){.sys-type{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>

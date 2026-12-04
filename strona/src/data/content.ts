@@ -37,10 +37,11 @@ const en = {
     ogLocale: 'en_GB',
   },
   skip: 'Skip to content',
+  // The one site menu (SiteHeader.astro): `id` is a homepage section, `page` a key of BUSINESS.pages.
   nav: [
     { id: 'how-it-works', t: 'How it works' },
-    { id: 'prices', t: 'Prices' },
-    { id: 'who-its-for', t: "Who it's for" },
+    { page: 'payMonthly', t: 'Pay monthly' },
+    { page: 'pricing', t: 'Pricing' },
     { id: 'examples', t: 'Examples' },
     { id: 'faq', t: 'FAQ' },
   ],
@@ -328,8 +329,8 @@ const pl: Content = {
   skip: 'Przejdź do treści',
   nav: [
     { id: 'how-it-works', t: 'Jak to działa' },
-    { id: 'prices', t: 'Ceny' },
-    { id: 'who-its-for', t: 'Dla kogo' },
+    { page: 'payMonthly', t: 'Abonament' },
+    { page: 'pricing', t: 'Cennik' },
     { id: 'examples', t: 'Przykłady' },
     { id: 'faq', t: 'Pytania' },
   ],

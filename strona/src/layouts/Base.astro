@@ -19,9 +19,11 @@ interface Props {
   schema?: unknown;
   /** Scroll moments from /assets/moments (copied from the taste skill's kit) mounted on this page. */
   moments?: string[];
+  /** Never index this page (internal pages such as /system/), whatever BUSINESS.indexable says. */
+  noindex?: boolean;
 }
 
-const { lang, title, description, path, pair, ogImage, ogLocale, schema, moments = [] } = Astro.props;
+const { lang, title, description, path, pair, ogImage, ogLocale, schema, moments = [], noindex = false } = Astro.props;
 warnEmptyFields();
 
 const site = BUSINESS.siteUrl;
@@ -36,7 +38,7 @@ const og = ogImage ? site + ogImage : undefined;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-{!BUSINESS.indexable && <meta name="robots" content="noindex, nofollow">}
+{(noindex || !BUSINESS.indexable) && <meta name="robots" content="noindex, nofollow">}
 <link rel="canonical" href={canonical}>
 {pair && <link rel="alternate" hreflang="pl-GB" href={site + pair.pl}>}
 {pair && <link rel="alternate" hreflang="en-GB" href={site + pair.en}>}

@@ -4,6 +4,7 @@
 // Kind: service. Moments: pinned-chapters (#over-time) and word-highlight (#no-catches), dealt 4.12.
 import '../styles/pricing.css';
 import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
 import { PRICING_COPY, TABLE_GROUPS } from '../data/pricing-page';
@@ -63,33 +64,7 @@ const t = {
 const tv = p.time;
 const growthName = c.prices.plans.growth.name;
 ---
-<header class="hdr" data-hdr>
-<div class="wrap">
-<div class="hdr-in">
-<a class="skip" href="#main">{c.skip}</a>
-<a class="logo" href={home} aria-label={`${B.shortName}, ${p.crumbs.home}`}><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
-<nav class="nav" aria-label={c.navLabel}>{p.nav.map((n) => <a href={n.href} class:list={{ 'is-here': n.here }} aria-current={n.here ? 'page' : undefined}>{n.t}</a>)}</nav>
-<nav class="lang" aria-label={c.langLabel}><a href={B.pages.pricing.pl} lang="pl" hreflang="pl" aria-current={isPl ? 'page' : undefined}>PL</a><a href={B.pages.pricing.en} lang="en" hreflang="en" aria-current={isPl ? undefined : 'page'}>EN</a></nav>
-<a class="btn btn-primary" href="#contact"><span>{p.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
-</div>
-</div>
-</header>
-
-<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
-<div class="mnav-top">
-<a class="logo" href={home} data-menu-close><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
-<button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
-</div>
-<nav class="mnav-l" aria-label={c.navLabel}>
-{p.nav.map((n, i) => <a href={n.href} class:list={{ 'is-on': n.here }} aria-current={n.here ? 'page' : undefined} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
-<a href={B.pages.pricing[other]} lang={other} hreflang={other} style={`--i: ${p.nav.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
-</nav>
-<div class="mnav-f">
-<a class="btn btn-primary" href="#contact" data-menu-close><span>{p.getInTouch}</span><span class="ar"><Ic d={I.arrow} /></span></a>
-<p>{c.menuFoot}</p>
-</div>
-</div>
+<SiteHeader lang={lang} page="pricing" cta={{ href: '#contact', t: p.getInTouch }} />
 
 <main id="main">
 <section class="hero pr-hero" id="top" data-enter aria-labelledby="pr-h1">
@@ -106,7 +81,7 @@ const growthName = c.prices.plans.growth.name;
 <p class="answer">{p.hero.answer}</p>
 <div class="pr-hero-f">
 <div class="cta-row">
-<a class="btn btn-primary" href="#plans"><span>{p.hero.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-primary" href="#plans" data-mag><span>{p.hero.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
 {chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
 </div>
 <p class="pr-note"><Ic d={I.check} />{p.hero.note}</p>
@@ -379,7 +354,7 @@ const growthName = c.prices.plans.growth.name;
 {B.phone && <li>{c.footer.phone}: {B.phone}</li>}
 <li><a class="draw" href="#contact">{c.footer.send}</a></li>
 </ul></div>
-<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{p.crumbs.home}</a></li>{!isPl && <li><a class="draw" href={B.pages.payMonthly.en}>Pay monthly website</a></li>}<li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.pricing[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li></ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{p.crumbs.home}</a></li><li><a class="draw" href={B.pages.payMonthly[lang]}>{isPl ? 'Strona w abonamencie' : 'Pay monthly website'}</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.pricing[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li></ul></div>
 </div>
 <div class="ft-b">
 {(B.fullName || B.ico) && <p>{B.fullName && <span lang="en">{B.name} is a trading name of {B.fullName}.</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}

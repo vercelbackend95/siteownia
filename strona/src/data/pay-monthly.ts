@@ -1,5 +1,6 @@
-// Every word on /en/pay-monthly-website/ (English only: no Polish pair). Prices come from pricing.ts only, so the
-// page, its JSON-LD and llms.txt can never disagree with the pricing page. First person singular throughout.
+// Every word on the pay monthly page: /en/pay-monthly-website/ and /strona-w-abonamencie/. Prices come from
+// pricing.ts only, so the page, its JSON-LD and llms.txt can never disagree with the pricing page. First person
+// singular throughout. Mock-ups of a client's site (demo, chat bubbles) stay in English: client sites are English.
 
 import { PRICES, planPrice, gbp } from './pricing';
 
@@ -17,7 +18,7 @@ const P = {
 };
 
 /** Month-by-month story for the "first year" scrubber: [from month, title, text]. The last row runs to month 18. */
-const months: [number, string, string][] = [
+const monthsEn: [number, string, string][] = [
   [1, 'Live in 7 days', `Pay ${P.setup} to start and your first ${P.start}. Fill in a 15-minute brief, send some photos, and your site goes live 7 days after I get your content.`],
   [2, 'Your first monthly report', 'A plain report: calls, forms and where each enquiry came from.'],
   [3, 'Looked after, every month', `Hosting, SSL, backups and a weekly form test, without you asking. Need a change? Send a message: 30 minutes a month on Start.`],
@@ -27,20 +28,13 @@ const months: [number, string, string][] = [
   [P.code + 1, `Your plan drops to ${P.startNo}`, `The site is paid off, so your plan drops by ${P.extra} a month. Google, changes and your monthly report carry on.`],
 ];
 
-export const PM = {
+const en = {
   meta: {
     title: `Pay Monthly Website for Tradespeople, from ${P.start}/month | Siteownia`,
     description: `A pay monthly website for UK trades: from ${P.start} a month plus ${P.setup} to start, with hosting, your Google Business Profile and monthly changes. Yours after ${P.code} payments. No VAT.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pay monthly website' },
-  nav: [
-    { href: '#year', t: 'Your first year' },
-    { href: '#covers', t: "What's included" },
-    { href: '#plans', t: 'Plans' },
-    { href: '#faq', t: 'FAQ' },
-    { href: '/en/pricing/', t: 'Full pricing' },
-  ],
   cta: 'Free check-up',
   hero: {
     pre: 'Pay monthly website · for UK tradespeople',
@@ -68,7 +62,7 @@ export const PM = {
     play: 'Play the year', flag: 'Yours', slider: 'Drag through 18 months',
     cell: 'Show month {n}',
     once: 'Prefer to pay once?', onceLink: `${P.website} for the site`, onceRest: ', with your Google Business Profile included.',
-    months,
+    months: monthsEn,
   },
   covers: {
     eyebrow: `What ${P.start} a month covers`,
@@ -154,4 +148,148 @@ export const PM = {
     reply: 'Reply within 24 hours',
   },
   footerDesc: 'Pay monthly websites for UK tradespeople',
-} as const;
+  perMonthSr: '£{n} a month',
+  crumbLabel: 'Breadcrumb',
+  pricingLink: 'Pricing',
+};
+
+export type PmCopy = typeof en;
+
+const monthsPl: [number, string, string][] = [
+  [1, 'Strona gotowa w 7 dni', `Płacisz ${P.setup} na start i pierwszą ratę ${P.start}. Wypełniasz 15-minutowy brief, wysyłasz kilka zdjęć, a strona rusza 7 dni od otrzymania treści.`],
+  [2, 'Pierwszy raport miesięczny', 'Prosty raport: telefony, formularze i skąd przyszło każde zapytanie.'],
+  [3, 'Opieka co miesiąc', 'Hosting, SSL, kopie zapasowe i cotygodniowy test formularza, bez proszenia. Potrzebujesz zmiany? Napisz: w planie Start masz 30 minut w miesiącu.'],
+  [P.min, 'Minimalny okres za Tobą', `Mija ${P.min} miesięcy. Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia.`],
+  [P.min + 1, 'Ta sama cena co miesiąc', `Dalej ${P.start}. Ceny startowe zostają z Tobą tak długo, jak jesteś klientem.`],
+  [P.code, `Rata ${P.code}: strona jest Twoja`, `Z ${P.code}. ratą kod strony przechodzi na Ciebie.`],
+  [P.code + 1, `Abonament spada do ${P.startNo}`, `Strona jest spłacona, więc abonament spada o ${P.extra} miesięcznie. Google, zmiany i raport zostają.`],
+];
+
+const pl: PmCopy = {
+  meta: {
+    title: `Strona internetowa w abonamencie od ${P.start}/mies. | Siteownia`,
+    description: `Strona internetowa w abonamencie dla fachowców w UK: od ${P.start} miesięcznie i ${P.setup} na start, z hostingiem, wizytówką Google i zmianami co miesiąc. Po ${P.code} ratach strona jest Twoja. Bez VAT.`,
+    ogLocale: 'pl_PL',
+  },
+  crumbs: { home: 'Strona główna', here: 'Strona w abonamencie' },
+  cta: 'Bezpłatna diagnoza',
+  hero: {
+    pre: 'Strona w abonamencie · dla fachowców w UK',
+    h1a: 'Strona dla Twojej firmy od',
+    h1b: `${P.start} miesięcznie.`,
+    lead: `Strona, hosting, wizytówka Google i zmiany co miesiąc w jednym planie. Gotowa 7 dni od otrzymania treści, a po ${P.code} ratach strona jest Twoja. Obsługa po polsku.`,
+    cta: 'Zamów bezpłatną diagnozę',
+    cta2: 'Zobacz pierwszy rok',
+    ticks: [`${P.setup} na start`, 'Bez VAT', 'Domena na Ciebie'],
+    alt: 'Elektryk przy pracy na zleceniu',
+    chipA: 'Nowe zapytanie · Cieknący kran', chipAp: 'Poole · z formularza na stronie',
+    chipB: 'Gotowa 7 dni od treści',
+    chipC: `Rata ${P.code} · strona jest Twoja`,
+    tileK: 'Plan Start · ze stroną',
+    tileSub: `+ ${P.setup} na start · minimum ${P.min} mies.`,
+    per: '/mies.',
+  },
+  marquee: ['Strona', 'Hosting i SSL', 'Kopie zapasowe', 'Wizytówka Google', 'Kod QR do opinii', 'Formularz, który odpowiada', 'Raport co miesiąc'],
+  year: {
+    eyebrow: 'Twój pierwszy rok',
+    h2: 'Każda rata na widoku, i miesiąc, w którym strona staje się Twoja.',
+    lead: `Przesuń suwak albo kliknij miesiąc. ${P.code} rat po ${P.start}, potem kod strony jest Twój, a abonament spada do ${P.startNo}.`,
+    month: 'Miesiąc', paid: 'Zapłacone', now: 'Ten miesiąc', owner: 'Kod strony', yours: 'Twój', inMonths: 'Za {n} mies.',
+    legendA: `Rata ${P.start}`, legendB: `${P.startNo}, gdy strona jest Twoja`,
+    play: 'Odtwórz rok', flag: 'Twoja', slider: 'Przesuń przez 18 miesięcy',
+    cell: 'Pokaż miesiąc {n}',
+    once: 'Wolisz zapłacić raz?', onceLink: `${P.website} za stronę`, onceRest: ', z wizytówką Google w cenie.',
+    months: monthsPl,
+  },
+  covers: {
+    eyebrow: `Co obejmuje ${P.start} miesięcznie`,
+    h2: 'Wszystko, czego potrzebuje strona fachowca, z opieką co miesiąc.',
+    lead: 'Sama strona rzadko przynosi zlecenia. Hosting, Google i zapytania są w cenie, więc nic nie kosztuje ekstra, dopóki o to nie poprosisz.',
+    site: { k: '01 · Strona', h: 'Strona gotowa w 7 dni', p: 'Do 5 podstron, zbudowana pod telefon, z Twoimi tekstami i zdjęciami. Gotowa 7 dni od otrzymania treści.', f: 'Domena na Ciebie', demoH: en.covers.site.demoH, demoBtn: en.covers.site.demoBtn },
+    host: { k: '02 · Hosting', h: 'Hosting, SSL i kopie zapasowe', p: 'Monitorowana, z kopiami i szybka, bez proszenia.', f: 'Test formularza co tydzień' },
+    google: { k: '03 · Google', h: 'Wizytówka Google', p: 'Założona i zweryfikowana, do tego Bing i Apple Maps. Plus link i kod QR do opinii.', name: 'Twoja firma', meta: 'Hydraulik · Poole · Otwarte', btns: ['Trasa', 'Strona', 'Wiadomość'] },
+    changes: { k: '04 · Zmiany', n: '30', unit: 'min', h: 'zmian co miesiąc', p: 'Piszesz na WhatsAppie albo Messengerze, a ja wprowadzam zmianę. 60 minut we Wzroście, 90 w Pro.' },
+    form: { k: '05 · Zapytania', h: 'Formularz, który odpowiada za Ciebie', a: en.covers.form.a, b: en.covers.form.b, auto: 'Wysłane automatycznie' },
+    report: { k: '06 · Raport', h: 'Prosty raport co miesiąc', p: 'Telefony, formularze i skąd przyszło każde zapytanie. Bez paneli do nauki.', ex: 'Przykład · skąd przyszły zapytania', bars: ['Mapy Google', 'Formularz na stronie', 'Telefony'] },
+  },
+  plans: {
+    eyebrow: 'Plany',
+    h2: 'Trzy plany. Jedna cena miesięcznie, bez VAT.',
+    lead: 'Ceny startowe: dołączasz teraz i ta cena zostaje z Tobą tak długo, jak jesteś klientem.',
+    segLabel: 'Wybierz swoją sytuację', segA: 'Potrzebuję strony', segB: 'Mam już stronę',
+    rec: 'Polecam', choose: 'Wybieram',
+    subWith: `+ ${P.setup} na start · minimum ${P.min} mies.`,
+    subWithout: `${P.notice} dni wypowiedzenia · do strony, którą już masz`,
+    firstWith: 'Strona do 5 podstron, zbudowana pod telefon',
+    firstWithout: 'Działam wokół strony, którą już masz',
+    f: {
+      start: ['Wizytówka Google założona i zweryfikowana', 'Link i kod QR do opinii oraz formularz, który odpowiada za Ciebie', '30 minut zmian w miesiącu'],
+      growth: ['SMS do każdego, kogo nie odebrałeś', 'Skrzynka zapytań z przypomnieniem o oddzwonieniu', 'Automatyczne prośby o opinię po zleceniu'],
+      pro: [`Asystent AI odbiera telefon, gdy nie możesz, do ${P.ai} minut w miesiącu`, 'Połączenie z programem do zleceń i faktur', '15 minut rozmowy co miesiąc'],
+    },
+    head: { growth: 'Wszystko ze Startu i 60 minut zmian', pro: 'Wszystko ze Wzrostu i 90 minut zmian' },
+    fine: `Po ${P.code} ratach strona jest Twoja, a abonament spada o ${P.extra} · Wolisz zapłacić raz? ${P.website} za stronę, wizytówka Google w cenie · Ceny bez VAT: nie jestem płatnikiem VAT`,
+    more: 'Pełny cennik: kalkulator, porównanie planów i dodatki',
+  },
+  terms: {
+    eyebrow: 'Drobny druk, dużymi literami',
+    h2: 'Sześć pytań do każdego, kto robi strony w abonamencie.',
+    lead: 'Zadaj je, zanim cokolwiek podpiszesz. To moje odpowiedzi.',
+    rows: [
+      ['Do kogo należy domena?', 'Do Ciebie, od pierwszego dnia. Domena, wizytówka Google i statystyki są na Ciebie.'],
+      ['Kiedy strona jest moja?', `Po ${P.code} ratach kod strony jest Twój, albo od razu, jeśli płacisz ${P.website} jednorazowo.`],
+      ['Na jak długo się wiążę?', `${P.min} miesięcy w planie ze stroną. ${P.notice} dni wypowiedzenia w planie bez strony.`],
+      ['Ile kosztuje start?', `${P.setup} w planach ze stroną. Nic więcej z góry.`],
+      ['Czy doliczasz VAT?', 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, to cena, którą płacisz.'],
+      [`Co się dzieje po ${P.code}. racie?`, `Abonament spada o ${P.extra} miesięcznie. W planie Start z ${P.start} do ${P.startNo}.`],
+    ] as [string, string][],
+  },
+  live: {
+    eyebrow: 'Od briefu do startu',
+    h2: 'Gotowa 7 dni od otrzymania treści.',
+    lead: 'Około 15 minut na brief, kilka zdjęć z telefonu i akceptacja projektu. Tyle po Twojej stronie.',
+    steps: [
+      { d: 'Dzień 0', h: '15-minutowy brief', p: 'Krótki formularz online o Twoich usługach, cenach i obszarze działania.' },
+      { d: 'Dni 1–5', h: 'Buduję', p: 'Podstrony, teksty, szybkość i podstawy SEO, do tego wizytówka Google.' },
+      { d: 'Dzień 6', h: 'Sprawdzasz projekt', p: 'Dwie rundy poprawek, przesłane wiadomością.' },
+      { d: 'Dzień 7', h: 'Start', p: 'Strona rusza i zaczyna się pierwszy miesiąc opieki.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'Pytania',
+    h2: 'Abonament, wyjaśniony.',
+    lead: 'Nie ma Twojego pytania? Wyślij je w formularzu, odpowiem w ciągu 24 godzin.',
+    ask: 'Zadaj pytanie',
+    items: [
+      { q: 'Czy abonament wychodzi taniej niż płatność jednorazowa?', a: `W skali roku abonament kosztuje więcej: ${P.setup} na start i ${P.code} rat po ${P.start}. Jednorazowo płacisz ${P.website} za stronę, z wizytówką Google w cenie. Abonament rozkłada koszt i łączy hosting, zmiany, Google i raport w jednej cenie.` },
+      { q: 'Czy strona i domena są moje?', a: `Tak. Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia. Kod strony jest Twój po ${P.code} ratach albo od razu, jeśli płacisz jednorazowo.` },
+      { q: 'Co, jeśli zrezygnuję?', a: `W planie ze stroną minimum to ${P.min} miesięcy, bez strony ${P.notice} dni wypowiedzenia. Domena, wizytówka Google i statystyki zostają Twoje, cokolwiek zdecydujesz.` },
+      { q: 'Mam już stronę. Co wtedy?', a: `Wybierasz plan bez strony, od ${P.startNo} miesięcznie, a ja zajmuję się Google i zapytaniami wokół Twojej obecnej strony. Jeśli to sama strona Cię blokuje, przeniosę ją z Wix, WordPressa albo Yell w cenie nowej strony.` },
+      { q: 'Ile pracy to dla mnie?', a: 'Około 15 minut na krótki brief online, potem kilka zdjęć z telefonu i akceptacja projektu. Strona rusza 7 dni od otrzymania treści, z 2 rundami poprawek.' },
+      { q: 'Czy płacę VAT?', a: 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, to cena, którą płacisz.' },
+    ],
+  },
+  contact: {
+    eyebrow: 'Bezpłatna diagnoza',
+    h2: 'Jeszcze nie wiesz? Zacznij od bezpłatnej diagnozy.',
+    lead: 'Nagrywam 10-minutowy film i przygotowuję jedną stronę: Twoja wizytówka Google, miejsce w Mapach, 3 konkurentów i 3 rzeczy do poprawy na początek. Za darmo, dla firm w UK.',
+    ticks: ['Odpowiadam w ciągu 24 godzin', 'Bez umowy na 12 miesięcy', 'Domena i strona należą do Ciebie'],
+    legend: 'Czego potrzebujesz?',
+    needs: [
+      { v: 'website', t: 'Nowa strona' },
+      { v: 'enquiries', t: 'Więcej zapytań z obecnej strony' },
+      { v: 'checkup', t: 'Tylko bezpłatna diagnoza' },
+    ],
+    trade: 'Branża i miasto', tradePh: 'Hydraulik, Poole',
+    send: 'Wyślij zgłoszenie',
+    reply: 'Odpowiedź w ciągu 24 godzin',
+  },
+  footerDesc: 'Strony w abonamencie dla fachowców w UK',
+  perMonthSr: '£{n} miesięcznie',
+  crumbLabel: 'Ścieżka',
+  pricingLink: 'Cennik',
+};
+
+export const PM_COPY = { en, pl };
+/** English copy: the JSON-LD and llms.txt default. */
+export const PM = en;

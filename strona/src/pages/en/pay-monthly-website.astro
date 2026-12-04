@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PayMonthly from '../../components/PayMonthly.astro';
-import { PM } from '../../data/pay-monthly';
+import { PM_COPY } from '../../data/pay-monthly';
 import { BUSINESS } from '../../data/business';
 import { payMonthlySchema } from '../../data/schema';
+
+const PM = PM_COPY.en;
 ---
-<Base lang="en" title={PM.meta.title} description={PM.meta.description} path={BUSINESS.pages.payMonthly.en} ogImage="/og-en.jpg" ogLocale={PM.meta.ogLocale} schema={payMonthlySchema()}>
-  <PayMonthly />
+<Base lang="en" title={PM.meta.title} description={PM.meta.description} path={BUSINESS.pages.payMonthly.en} pair={BUSINESS.pages.payMonthly} ogImage="/og-en.jpg" ogLocale={PM.meta.ogLocale} schema={payMonthlySchema('en')}>
+  <PayMonthly lang="en" />
 </Base>

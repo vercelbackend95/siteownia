@@ -2,22 +2,13 @@
    contact. New here: the live estimate card, plan pills, the 24-month chart, filter chips, the once and add-on
    grid, the drawn windows of the pinned chapters, the promise list and the estimate pill. */
 
-/* Header: this page's own link is marked without the scroll-spy pill */
-.nav a.is-here{background:var(--ink);color:var(--paper)}
-.nav a.is-here::after{display:none}
-
 /* Hero */
 .pr-hero .hero-copy{gap:28px}
 .pr-hero-top{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:'Geist Mono Variable',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
-.crumbs li{display:inline-flex;align-items:center;gap:10px}
-.crumbs li+li::before{content:"/";color:var(--field)}
-.crumbs a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-.crumbs [aria-current]{color:var(--ink)}
 .pr-hero .h1{font-size:clamp(2.5rem,4.6vw,4.5rem)}
 .pr-hero-f{display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:1px solid var(--rule)}
 .pr-note{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:540}
-.pr-note .ic{width:18px;height:18px;color:var(--acc-ink)}
+.pr-note .ic{width:18px;height:18px;color:var(--ink)}
 
 /* The live estimate: an ink card beside the copy */
 .calc{height:100%;display:flex;flex-direction:column;gap:18px;padding:clamp(20px,2.4vw,30px);border-radius:28px;background:var(--ink);color:var(--on-dark);box-shadow:0 50px 90px -60px rgba(0,0,0,.9);position:relative}
@@ -50,7 +41,7 @@
 .pill-p{font-size:12.5px;color:var(--on-dark2);transition:color .3s}
 @media (hover:hover){.pill:hover .pill-in{box-shadow:inset 0 0 0 1.5px var(--on-dark2)}}
 .pill input:checked+.pill-in{background:var(--paper);color:var(--ink);box-shadow:none}
-.pill input:checked+.pill-in .pill-p{color:var(--acc-ink)}
+.pill input:checked+.pill-in .pill-p{color:var(--ink);font-weight:650}
 .pill input:active+.pill-in{transform:scale(.97)}
 
 /* the figures */
@@ -75,7 +66,6 @@
 .chart-ax{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--on-dark2)}
 .chart-ax span:nth-child(2){position:relative;left:-2%}
 .calc-go{width:100%}
-.calc .btn-primary{background:var(--paper);color:var(--ink)}
 
 /* Plans: the price for the site you already have, under the main one */
 .pr-intro{margin-bottom:22px}
@@ -84,7 +74,7 @@
 .plan--rec .plan-alt{background:rgba(255,255,255,.07);color:var(--on-dark2)}
 .plan--rec .plan-alt b{color:var(--on-dark)}
 .plan{transition:box-shadow .45s var(--ease)}
-.plan:has([data-pick][aria-pressed="true"]){box-shadow:0 0 0 3px var(--acc-ink)}
+.plan:has([data-pick][aria-pressed="true"]){box-shadow:0 0 0 3px var(--ink),0 0 0 8px var(--accent)}
 .plan--rec:has([data-pick][aria-pressed="true"]){box-shadow:0 0 0 3px var(--accent)}
 .plan [data-pick][aria-pressed="true"]{background:var(--accent);color:var(--ink)}
 .plan [data-pick][aria-pressed="true"] .ar{background:var(--ink);color:var(--accent)}
@@ -102,9 +92,9 @@
 .pr-pt .pt-h>div{display:flex;flex-direction:column;gap:4px;padding-top:16px;padding-bottom:16px}
 .pr-pt .pt-h .pt-c{align-items:center}
 .pt-name{font-family:'Archivo Variable',sans-serif;font-size:17px;font-weight:680;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
-.pt-price{font-size:12px;color:var(--acc-ink);text-transform:none;letter-spacing:.02em}
+.pt-price{font-size:12px;color:var(--ink);font-weight:600;text-transform:none;letter-spacing:.02em}
 .pt-g{background:transparent}
-.pt-g>div[role="rowheader"]{font-family:'Geist Mono Variable',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--acc-ink);padding-top:22px;padding-bottom:8px}
+.pt-g>div[role="rowheader"]{font-family:'Geist Mono Variable',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink);font-weight:600;padding-top:22px;padding-bottom:8px}
 .pt-g:hover{background:transparent!important}
 .pt-c.is-rec{background:color-mix(in srgb,var(--paper2) 60%,transparent)}
 .pt-in:has(.pt-c:nth-child(2):hover) .pt-c:nth-child(2),
@@ -118,7 +108,7 @@
 }
 
 /* Pinned chapters (moment kit): the kit's tokens mapped onto this palette */
-.pr-time{--s-2:8px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--gutter:24px;--line:var(--rule);--muted:var(--ink2);--t-lead:clamp(1.15rem,1.4vw,1.3rem);--font-text:inherit;--r-md:20px;--nav:84px;--ground-bg:var(--paper2);--accent:var(--acc-ink)}
+.pr-time{--s-2:8px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--gutter:24px;--line:var(--rule);--muted:var(--ink2);--t-lead:clamp(1.15rem,1.4vw,1.3rem);--font-text:inherit;--r-md:20px;--nav:84px;--ground-bg:var(--paper2);--accent:var(--ink)}
 .pr-time .mo-pc__text{gap:22px}
 .pr-time .mo-pc__text .h2{max-width:18ch}
 .pr-time .mo-pc__step h3{font-weight:650}
@@ -162,7 +152,7 @@
 .oc-b{font-size:clamp(1.7rem,2.4vw,2.2rem);font-weight:720;letter-spacing:-.04em;line-height:1.05}
 .oc-t{display:flex;flex-direction:column;gap:6px}
 .oc-t p{font-size:15px;color:var(--ink2)}
-.oc-go{grid-column:2;justify-self:start;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:620;color:var(--acc-ink)}
+.oc-go{grid-column:2;justify-self:start;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:620;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
 .once-a{grid-column:8/span 5;display:flex;flex-direction:column;gap:12px}
 .pr-adds{display:block}
 .pr-adds .add{grid-template-columns:1fr auto auto;align-items:center;padding:12px 0}

@@ -1,4 +1,4 @@
-// /en/pay-monthly-website/: the first-year scrubber, the plan toggle and the page's motion (GSAP, ScrollTrigger,
+// The pay monthly page (/strona-w-abonamencie/, /en/pay-monthly-website/): the first-year scrubber, the plan toggle and the page's motion (GSAP, ScrollTrigger,
 // SplitText). The page reads fine without this file; the scrubber and toggle then show their first state.
 // Reduced motion: no entrance, no scroll effects; the scrubber jumps straight to payment 12.
 import { gsap } from 'gsap';
@@ -11,7 +11,7 @@ type YearData = {
   setup: number; with: number; without: number; code: number; months: number;
   story: [number, string, string][]; yours: string; inMonths: string; label: string;
   plans: Record<string, { with: number; without: number }>;
-  subWith: string; subWithout: string; firstWith: string; firstWithout: string;
+  subWith: string; subWithout: string; firstWith: string; firstWithout: string; perMonth: string;
 };
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -109,7 +109,7 @@ function initPlans(D: YearData) {
       const price = withSite ? p.with : p.without;
       roll($$(`[data-odo-plan="${id}"]`), price);
       const sr = $(`[data-price-sr="${id}"]`);
-      if (sr) sr.textContent = `£${price} a month`;
+      if (sr) sr.textContent = D.perMonth.replace('{n}', String(price));
     });
     $$('[data-plan-sub]').forEach((el) => { el.textContent = withSite ? D.subWith : D.subWithout; });
     const first = $('[data-plan-first]');
@@ -226,15 +226,4 @@ function motion(year: ReturnType<typeof initYear>) {
 
   // The year plays itself once, unless someone has already touched it
   if (year) ScrollTrigger.create({ trigger: year.root, start: 'top 55%', once: true, onEnter: () => { if (!year.root.dataset.touched) year.play(); } });
-
-  // Buttons lean towards the pointer
-  if (fine) $$('[data-mag]').forEach((el) => {
-    const x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), y = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      x((e.clientX - r.left - r.width / 2) * 0.22);
-      y((e.clientY - r.top - r.height / 2) * 0.32);
-    });
-    el.addEventListener('pointerleave', () => { x(0); y(0); });
-  });
 }

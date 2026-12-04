@@ -39,8 +39,7 @@ export const BUSINESS = {
     home: { pl: '/', en: '/en/' },
     pricing: { pl: '/cennik/', en: '/en/pricing/' },
     privacy: { pl: '/polityka-prywatnosci/', en: '/en/privacy/' },
-    // English only (no Polish pair): no hreflang.
-    payMonthly: { en: '/en/pay-monthly-website/' },
+    payMonthly: { pl: '/strona-w-abonamencie/', en: '/en/pay-monthly-website/' },
   },
 } as const;
 

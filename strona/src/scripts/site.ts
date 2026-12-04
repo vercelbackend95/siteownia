@@ -30,9 +30,26 @@ export function init() {
   story();
   prices();
   forms();
+  magnet();
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLElement>('[data-ev]');
     if (a?.dataset.ev) ev(a.dataset.ev);
+  });
+}
+
+/* Magnetic buttons ([data-mag], the hero CTAs): the button leans towards the pointer and settles back on leave.
+   Uses the `translate` property, so the press (transform: scale) still works; the easing is the CSS transition. */
+function magnet() {
+  if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('[data-mag]').forEach((el) => {
+    let tx = 0, ty = 0;
+    el.addEventListener('pointermove', (e) => {
+      const box = el.getBoundingClientRect();
+      tx = (e.clientX - (box.left - tx) - box.width / 2) * 0.22;
+      ty = (e.clientY - (box.top - ty) - box.height / 2) * 0.32;
+      el.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
+    });
+    el.addEventListener('pointerleave', () => { tx = 0; ty = 0; el.style.translate = ''; });
   });
 }
 

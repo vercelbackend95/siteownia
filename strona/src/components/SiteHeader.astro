@@ -1,0 +1,64 @@
+---
+// The one Siteownia header and mobile menu, on every page. Items come from CONTENT[lang].nav: a homepage section
+// (`id`) is a local anchor with scrollspy on the homepage and a link back to it elsewhere; a page (`page`) is marked
+// as the current page when you are on it. The PL/EN switch goes to the same page in the other language.
+import Ic from './Ic.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { BUSINESS, type Lang } from '../data/business';
+
+type PageKey = keyof typeof BUSINESS.pages;
+interface Props {
+  lang: Lang;
+  /** Which page this is: the homepage gets anchors and scrollspy, a page in the menu is marked; 'other' marks none. */
+  page: PageKey | 'other';
+  /** Where the header button goes on this page, and what it says. */
+  cta: { href: string; t: string };
+}
+const { lang, page, cta } = Astro.props;
+const c = CONTENT[lang];
+const B = BUSINESS;
+const isHome = page === 'home';
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const pages = (page === 'other' ? B.pages.home : B.pages[page]) as Partial<Record<Lang, string>>;
+const here = pages[lang] ?? B.pages.home[lang];
+const there = pages[other] ?? B.pages.home[other];
+const home = B.pages.home[lang];
+const num = (n: number) => String(n).padStart(2, '0');
+
+type Item = { href: string; t: string; spy?: string; current?: boolean };
+const items: Item[] = c.nav.map((n) => {
+  if ('id' in n && n.id) return { href: isHome ? '#' + n.id : home + '#' + n.id, t: n.t, spy: isHome ? n.id : undefined };
+  const key = (n as { page: PageKey }).page;
+  return { href: (B.pages[key] as Partial<Record<Lang, string>>)[lang] ?? home, t: n.t, current: key === page };
+});
+const logo = '<svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg>';
+const logoLabel = `${B.shortName}, ${isHome ? (lang === 'pl' ? 'początek strony' : 'back to top') : (lang === 'pl' ? 'strona główna' : 'home')}`;
+---
+<header class="hdr" data-hdr>
+<div class="wrap">
+<div class="hdr-in">
+<a class="skip" href="#main">{c.skip}</a>
+<a class="logo" href={isHome ? '#top' : home} aria-label={logoLabel}><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<nav class="nav" aria-label={c.navLabel} data-nav>{isHome && <span class="nav-pill" aria-hidden="true"></span>}{items.map((n) => <a href={n.href} data-spy={n.spy} class:list={{ 'is-here': n.current }} aria-current={n.current ? 'page' : undefined}>{n.t}</a>)}</nav>
+<nav class="lang" aria-label={c.langLabel}><a href={lang === 'pl' ? here : there} lang="pl" hreflang="pl" aria-current={lang === 'pl' ? 'page' : undefined}>PL</a><a href={lang === 'en' ? here : there} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a></nav>
+<a class="btn btn-primary btn-sm" href={cta.href}><span>{cta.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
+</div>
+</div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
+<div class="mnav-top">
+<a class="logo" href={isHome ? '#top' : home} data-menu-close><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
+</div>
+<nav class="mnav-l" aria-label={c.navLabel}>
+{items.map((n, i) => <a href={n.href} data-spy={n.spy} class:list={{ 'is-on': n.current }} aria-current={n.current ? 'page' : undefined} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
+<a href={there} lang={other} hreflang={other} style={`--i: ${items.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
+</nav>
+<div class="mnav-f">
+<a class="btn btn-primary" href={cta.href} data-menu-close><span>{cta.t}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p>{c.menuFoot}</p>
+</div>
+</div>
