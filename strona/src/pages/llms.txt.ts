@@ -27,6 +27,7 @@ export const GET: APIRoute = () => {
     `- [Strona główna (Polski)](${site}${B.pages.home.pl})`,
     `- [Pricing: every plan, one-off price and add-on](${site}${B.pages.pricing.en})`,
     `- [Cennik (Polski)](${site}${B.pages.pricing.pl})`,
+    `- [Pay monthly website: what ${gbp(fromMonthly)} a month covers, month by month](${site}${B.pages.payMonthly.en})`,
     `- [Privacy policy](${site}${B.pages.privacy.en})`,
     '',
     '## Monthly plans',

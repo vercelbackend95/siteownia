@@ -1,0 +1,370 @@
+---
+// /en/pay-monthly-website/: English only. Words from pay-monthly.ts, prices from pricing.ts, contact details from
+// business.ts. Built from the Design canvas "Siteownia — Pay Monthly Website page" (4.12). Motion lives in
+// scripts/pay-monthly.ts (GSAP, ScrollTrigger, SplitText); without it every section is complete and readable.
+import '../styles/pay-monthly.css';
+import Ic from './Ic.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { PM } from '../data/pay-monthly';
+import { BUSINESS } from '../data/business';
+import { PRICES, PLAN_IDS, planPrice, type PlanId } from '../data/pricing';
+
+const c = CONTENT.en;
+const B = BUSINESS;
+const home = B.pages.home.en;
+const privacy = B.pages.privacy.en;
+const pricing = B.pages.pricing.en;
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.hero.chatWa, ev: 'whatsapp_click' } : null;
+
+const CODE = PRICES.codeAfterPayments;
+const MONTHS = 18;
+const START_WITH = planPrice('start', true);
+const START_WITHOUT = planPrice('start', false);
+const startDigits = String(START_WITH).split('');
+
+// An odometer digit: a column 0–9 the script rolls; without the script it shows the real digit.
+const digitStyle = (d: string | number) => `--d: ${d}`;
+const priceDigits = (id: PlanId) => String(planPrice(id, true)).split('');
+
+// What the scrubber script needs: every number is from pricing.ts.
+const yearData = {
+  setup: PRICES.setup, with: START_WITH, without: START_WITHOUT, code: CODE, months: MONTHS,
+  story: PM.year.months, yours: PM.year.yours, inMonths: PM.year.inMonths, label: PM.year.month,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, { with: planPrice(id, true), without: planPrice(id, false) }])),
+  subWith: PM.plans.subWith, subWithout: PM.plans.subWithout,
+  firstWith: PM.plans.firstWith, firstWithout: PM.plans.firstWithout,
+};
+const story0 = PM.year.months[0];
+
+// Strings the shared form script reads (#so-text), as on the pricing page.
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: Object.fromEntries(PLAN_IDS.map((id) => [id, c.prices.plans[id].name])),
+  menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const check = I.check;
+const logo = '<svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg>';
+---
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm-js');setTimeout(function(){document.documentElement.classList.add('pm-safe')},2500)}</script>
+<div class="pm-prog" aria-hidden="true" data-pm-prog></div>
+
+<header class="hdr" data-hdr>
+<div class="wrap">
+<div class="hdr-in">
+<a class="skip" href="#main">{c.skip}</a>
+<a class="logo" href={home} aria-label={`${B.shortName}, ${PM.crumbs.home}`}><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<nav class="nav" aria-label={c.navLabel}>{PM.nav.map((n) => <a href={n.href}>{n.t}</a>)}</nav>
+<a class="btn btn-primary" href="#check"><span>{PM.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open><span>{c.menu}</span><span class="bars" aria-hidden="true"><Ic d={I.bars} /></span></button>
+</div>
+</div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
+<div class="mnav-top">
+<a class="logo" href={home} data-menu-close><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
+</div>
+<nav class="mnav-l" aria-label={c.navLabel}>
+{PM.nav.map((n, i) => <a href={n.href} data-menu-close style={`--i: ${i}`}><span class="mono">{num(i + 1)}</span>{n.t}<Ic d={I.arrow} /></a>)}
+<a href={B.pages.home.pl} lang="pl" hreflang="pl" style={`--i: ${PM.nav.length}`}><span class="mono">{c.otherLang.short}</span>{c.otherLang.name}<Ic d={I.arrow} /></a>
+</nav>
+<div class="mnav-f">
+<a class="btn btn-primary" href="#check" data-menu-close><span>{PM.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<p>{c.menuFoot}</p>
+</div>
+</div>
+
+<main id="main" class="pm" data-pm>
+
+<section class="pm-hero" id="top" aria-labelledby="pm-h1">
+<div class="wrap pm-hero-g">
+<div class="pm-hero-copy">
+<nav class="crumbs pm-fade" aria-label="Breadcrumb"><ol><li><a class="draw" href={home}>{PM.crumbs.home}</a></li><li aria-current="page">{PM.crumbs.here}</li></ol></nav>
+<p class="pm-pre pm-fade"><span class="dot" aria-hidden="true"></span>{PM.hero.pre}</p>
+<h1 class="pm-h1" id="pm-h1" data-pm-h1>{PM.hero.h1a} <span class="pm-hl" data-pm-hl>{PM.hero.h1b}</span></h1>
+<p class="lead pm-fade pm-hero-lead">{PM.hero.lead}</p>
+<div class="pm-cta pm-fade">
+<a class="btn btn-primary" href="#check" data-mag><span>{PM.hero.cta}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn pm-btn-o" href="#year" data-mag><span>{PM.hero.cta2}</span></a>
+</div>
+<ul class="pm-ticks mono pm-fade">{PM.hero.ticks.map((x) => <li><Ic d={check} />{x}</li>)}</ul>
+</div>
+
+<div class="pm-card" data-pm-card>
+<div class="pm-card-par" data-pm-par>
+<picture>
+<source type="image/avif" srcset="/img/electrician-640.avif 640w, /img/electrician-980.avif 980w" sizes="(max-width: 880px) 100vw, 620px">
+<source type="image/webp" srcset="/img/electrician-640.webp 640w, /img/electrician-980.webp 980w" sizes="(max-width: 880px) 100vw, 620px">
+<img src="/img/electrician-980.webp" alt={PM.hero.alt} width="980" height="780" fetchpriority="high" decoding="async" data-pm-img>
+</picture>
+</div>
+<div class="pm-card-shade" aria-hidden="true"></div>
+
+<div class="pm-depth pm-depth-a" data-depth="-26" aria-hidden="true">
+<div class="pm-chip pm-chip-w" data-pm-chip>
+<span class="pm-chip-ic"><span class="pm-ping"></span></span>
+<span class="pm-chip-t"><b>{PM.hero.chipA}</b><span class="mono">{PM.hero.chipAp}</span></span>
+</div>
+</div>
+<div class="pm-depth pm-depth-b" data-depth="18" aria-hidden="true">
+<div class="pm-chip pm-chip-k mono" data-pm-chip><Ic d={I.clock} />{PM.hero.chipB}</div>
+</div>
+<div class="pm-depth pm-depth-c" data-depth="34">
+<div class="pm-tile" data-pm-tile>
+<p class="mono pm-tile-k">{PM.hero.tileK}</p>
+<p class="pm-tile-p"><span class="sr">£{START_WITH} a month</span><span class="cur" aria-hidden="true">£</span>{startDigits.map((d) => <span class="odo" aria-hidden="true" style={digitStyle(d)} data-odo-hero={d}><span>{[0,1,2,3,4,5,6,7,8,9].map((n) => <b>{n}</b>)}</span></span>)}<span class="per" aria-hidden="true">{PM.hero.per}</span></p>
+<p class="mono pm-tile-s">{PM.hero.tileSub}</p>
+</div>
+<div class="pm-chip pm-chip-w pm-chip-key" data-pm-chip aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M15 8l2 2"></path></svg>{PM.hero.chipC}</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="pm-mq" aria-hidden="true">
+<div class="pm-mq-in" data-pm-mq>
+{[0, 1].map(() => <div class="pm-mq-set">{PM.marquee.map((m) => <><span>{m}</span><i></i></>)}</div>)}
+</div>
+</div>
+
+<section class="pm-sec dark pm-year" id="year" aria-labelledby="pm-year-h" data-pm-year>
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">01</span>{PM.year.eyebrow}</p>
+<h2 class="h2" id="pm-year-h" data-pm-split>{PM.year.h2}</h2>
+<p class="lead">{PM.year.lead}</p>
+</div>
+
+<div class="pm-year-g">
+<div class="pm-year-l">
+<p class="mono pm-k">{PM.year.month}</p>
+<p class="pm-month" aria-hidden="true">{['0', '1'].map((d) => <span class="odo" style={digitStyle(d)} data-odo-month><span>{[0,1,2,3,4,5,6,7,8,9].map((n) => <b>{n}</b>)}</span></span>)}</p>
+<div aria-live="polite" class="pm-story">
+<p class="sr" data-y="sr">{PM.year.month} 1</p>
+<h3 class="pm-story-h" data-y="title">{story0[1]}</h3>
+<p class="pm-story-p" data-y="text">{story0[2]}</p>
+</div>
+<dl class="pm-stats">
+<div><dt class="mono">{PM.year.paid}</dt><dd>£<span data-y="paid">{PRICES.setup + START_WITH}</span></dd></div>
+<div><dt class="mono">{PM.year.now}</dt><dd>£<span data-y="now">{START_WITH}</span></dd></div>
+<div><dt class="mono">{PM.year.owner}</dt><dd data-y="owner">{PM.year.inMonths.replace('{n}', String(CODE - 1))}</dd></div>
+</dl>
+</div>
+
+<div class="pm-track">
+<div class="pm-track-top">
+<p class="mono pm-legend"><span><i class="a"></i>{PM.year.legendA}</span><span><i class="b"></i>{PM.year.legendB}</span></p>
+<button type="button" class="mono pm-play" data-y="play">{PM.year.play}</button>
+</div>
+<div class="pm-bars" style={`--n: ${MONTHS}; --code: ${CODE}`}>
+<span class="pm-flag mono" aria-hidden="true"><b>{PM.year.flag}</b></span>
+{Array.from({ length: MONTHS }, (_, i) => (
+  <button type="button" class:list={['pm-cell', { late: i >= CODE, fill: i === 0 }]} data-m={i + 1} aria-label={PM.year.cell.replace('{n}', String(i + 1))} aria-pressed={i === 0 ? 'true' : 'false'}><i></i></button>
+))}
+</div>
+<div class="pm-nums mono" aria-hidden="true">{Array.from({ length: MONTHS }, (_, i) => <span class:list={{ on: i === 0 }}>{i + 1}</span>)}</div>
+<label for="pm-month" class="mono pm-k">{PM.year.slider}</label>
+<input id="pm-month" class="pm-rng" type="range" min="1" max={MONTHS} step="1" value="1" data-y="range">
+<p class="pm-once">{PM.year.once} <a class="lnk" href="#plans">{PM.year.onceLink}</a>{PM.year.onceRest}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pm-sec" id="covers" aria-labelledby="pm-cov-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">02</span>{PM.covers.eyebrow}</p>
+<h2 class="h2" id="pm-cov-h" data-pm-split>{PM.covers.h2}</h2>
+<p class="lead">{PM.covers.lead}</p>
+</div>
+<div class="pm-bento">
+<article class="pm-b pm-b-site" data-rv>
+<div class="pm-b-txt"><p class="mono pm-b-lbl">{PM.covers.site.k}</p><h3 class="pm-b-h">{PM.covers.site.h}</h3><p class="pm-b-p">{PM.covers.site.p}</p><p class="mono pm-b-f">{PM.covers.site.f}</p></div>
+<div class="pm-demo" aria-hidden="true"><div class="pm-demo-bar"><i></i><i></i><i></i></div><div class="pm-demo-in"><p>{PM.covers.site.demoH}</p><i></i><i></i><span>{PM.covers.site.demoBtn}</span></div></div>
+</article>
+<article class="pm-b pm-b-k" data-rv>
+<p class="mono pm-b-lbl">{PM.covers.host.k}</p><h3 class="pm-b-h">{PM.covers.host.h}</h3><p class="pm-b-p">{PM.covers.host.p}</p>
+<div class="pm-up" aria-hidden="true">{Array.from({ length: 24 }, () => <i data-up></i>)}</div>
+<p class="mono pm-b-f">{PM.covers.host.f}</p>
+</article>
+<article class="pm-b pm-b-line" data-rv>
+<p class="mono pm-b-lbl">{PM.covers.google.k}</p><h3 class="pm-b-h">{PM.covers.google.h}</h3><p class="pm-b-p">{PM.covers.google.p}</p>
+<div class="pm-gbp" aria-hidden="true"><p class="n">{PM.covers.google.name}</p><p class="mono m">{PM.covers.google.meta}</p><div>{PM.covers.google.btns.map((b, i) => <span class:list={{ k: i === 0 }}>{b}</span>)}</div></div>
+</article>
+<article class="pm-b pm-b-acc" data-rv>
+<p class="mono pm-b-lbl">{PM.covers.changes.k}</p>
+<p class="pm-big">{PM.covers.changes.n}<span>{PM.covers.changes.unit}</span></p>
+<h3 class="pm-b-h pm-b-h-s">{PM.covers.changes.h}</h3><p>{PM.covers.changes.p}</p>
+</article>
+<article class="pm-b pm-b-line" data-rv>
+<p class="mono pm-b-lbl">{PM.covers.form.k}</p><h3 class="pm-b-h">{PM.covers.form.h}</h3>
+<div class="pm-chat" aria-hidden="true"><p class="in" data-bub>{PM.covers.form.a}</p><p class="out" data-bub>{PM.covers.form.b}</p><p class="mono auto" data-bub>{PM.covers.form.auto}</p></div>
+</article>
+<article class="pm-b pm-b-k pm-b-report" data-rv>
+<div><p class="mono pm-b-lbl">{PM.covers.report.k}</p><h3 class="pm-b-h">{PM.covers.report.h}</h3><p class="pm-b-p">{PM.covers.report.p}</p></div>
+<div class="pm-rep" aria-hidden="true"><p class="mono pm-b-lbl">{PM.covers.report.ex}</p>{PM.covers.report.bars.map((b, i) => <div><span>{b}</span><i data-bar class={`w${i}`}></i></div>)}</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="pm-sec pm-plans" id="plans" aria-labelledby="pm-plans-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">03</span>{PM.plans.eyebrow}</p>
+<h2 class="h2" id="pm-plans-h" data-pm-split>{PM.plans.h2}</h2>
+<p class="lead">{PM.plans.lead}</p>
+</div>
+<div class="pm-seg" role="group" aria-label={PM.plans.segLabel} data-seg>
+<span class="pm-seg-th" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" data-site="with">{PM.plans.segA}</button>
+<button type="button" aria-pressed="false" data-site="without">{PM.plans.segB}</button>
+</div>
+<div class="pm-pl">
+{PLAN_IDS.map((id) => {
+  const rec = id === 'growth';
+  const plan = c.prices.plans[id];
+  return (
+  <article class:list={['pm-plan', { 'is-rec': rec }]} data-rv data-spot>
+  {rec && <span class="pm-rec mono">{PM.plans.rec}</span>}
+  <h3>{plan.name}</h3>
+  <p class="pm-plan-q">{plan.q}</p>
+  <p class="pm-price"><span class="sr" data-price-sr={id}>£{planPrice(id, true)} a month</span><span class="cur" aria-hidden="true">£</span>{priceDigits(id).map((d) => <span class="odo" aria-hidden="true" style={digitStyle(d)} data-odo-plan={id}><span>{[0,1,2,3,4,5,6,7,8,9].map((n) => <b>{n}</b>)}</span></span>)}<span class="per" aria-hidden="true">{PM.hero.per}</span></p>
+  <p class="mono pm-plan-sub" data-plan-sub>{PM.plans.subWith}</p>
+  <ul>
+  {id === 'start' ? <li><Ic d={check} /><span data-plan-first>{PM.plans.firstWith}</span></li> : <li><Ic d={check} /><span>{PM.plans.head[id as 'growth' | 'pro']}</span></li>}
+  {PM.plans.f[id].map((x) => <li><Ic d={check} /><span>{x}</span></li>)}
+  </ul>
+  <a class="btn btn-primary" href="#check" data-plan-pick={id}><span>{PM.plans.choose} {plan.name}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+  </article>);
+})}
+</div>
+<p class="mono pm-fine">{PM.plans.fine}</p>
+<a class="go lnk pm-more" href={pricing}>{PM.plans.more}<Ic d={I.arrow} /></a>
+</div>
+</section>
+
+<section class="pm-sec" id="terms" aria-labelledby="pm-terms-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">04</span>{PM.terms.eyebrow}</p>
+<h2 class="h2" id="pm-terms-h" data-pm-split>{PM.terms.h2}</h2>
+<p class="lead">{PM.terms.lead}</p>
+</div>
+<dl class="pm-rows">
+{PM.terms.rows.map(([q, a], i) => <div class="pm-row" data-rv><span class="mono">Q{i + 1}</span><dt>{q}</dt><dd>{a}</dd></div>)}
+</dl>
+</div>
+</section>
+
+<section class="pm-sec dark" id="live" aria-labelledby="pm-live-h">
+<div class="wrap">
+<div class="sec-head">
+<p class="eyebrow"><span class="n">05</span>{PM.live.eyebrow}</p>
+<h2 class="h2" id="pm-live-h" data-pm-split>{PM.live.h2}</h2>
+<p class="lead">{PM.live.lead}</p>
+</div>
+<div class="pm-tl" data-tl>
+<div class="pm-tl-line" aria-hidden="true"><i data-tl-line></i></div>
+<ol>{PM.live.steps.map((s) => <li class="pm-step" data-step><span class="dot" aria-hidden="true"></span><p class="mono">{s.d}</p><h3>{s.h}</h3><p class="sb">{s.p}</p></li>)}</ol>
+</div>
+</div>
+</section>
+
+<section class="pm-sec" id="faq" aria-labelledby="pm-faq-h">
+<div class="wrap pm-faq-g">
+<div class="pm-faq-l">
+<p class="eyebrow"><span class="n">06</span>{PM.faq.eyebrow}</p>
+<h2 class="h2" id="pm-faq-h" data-pm-split>{PM.faq.h2}</h2>
+<p class="lead">{PM.faq.lead}</p>
+<a class="btn pm-btn-o" href="#check"><span>{PM.faq.ask}</span></a>
+</div>
+<div class="pm-faq">
+{PM.faq.items.map((f) => <details><summary>{f.q}<span class="pl" aria-hidden="true"><Ic d={I.plus} /></span></summary><p>{f.a}</p></details>)}
+</div>
+</div>
+</section>
+
+<section class="pm-sec dark" id="check" aria-labelledby="pm-check-h">
+<div class="wrap pm-check-g">
+<div class="pm-check-l">
+<p class="eyebrow"><span class="n">07</span>{PM.contact.eyebrow}</p>
+<h2 class="pm-h2xl" id="pm-check-h" data-pm-split>{PM.contact.h2}</h2>
+<p class="lead">{PM.contact.lead}</p>
+<ul class="mono pm-ticks pm-ticks-d">{PM.contact.ticks.map((x) => <li><Ic d={check} />{x}</li>)}</ul>
+{chat && <a class="wa lnk" href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}</a>}
+</div>
+<div class="pm-form" id="contact" data-rv>
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{c.contact.title}</p><p class="qf-tag">{PM.contact.reply}</p></div>
+<fieldset class="pm-needs"><legend>{PM.contact.legend}</legend>
+<div>{PM.contact.needs.map((n, i) => <label class="pm-need"><input type="radio" name="need" value={n.v} checked={i === 0}><span>{n.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="pmerr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="pmerr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{PM.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={PM.contact.tradePh} maxlength="120"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value="en"><input type="hidden" name="source" value="pay-monthly"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<input type="hidden" name="mode" value="with" data-h="mode"><input type="hidden" name="plans" value="" data-h="plan" disabled>
+<p class="err" id="pmerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary pm-send" type="submit"><span>{PM.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{PM.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#check">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul><li><a class="draw" href={home}>{PM.crumbs.home}</a></li><li><a class="draw" href={pricing}>Pricing</a></li><li><a class="draw" href={privacy}>{c.footer.privacy}</a></li><li><a class="draw" href={B.pages.home.pl} lang="pl" hreflang="pl">{c.otherLang.name}</a></li></ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{B.name} is a trading name of {B.fullName}.</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#check">{PM.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="pm-data" set:html={JSON.stringify(yearData)}></script>
+<script>
+import { init } from '../scripts/site';
+import { initPayMonthly } from '../scripts/pay-monthly';
+init();
+initPayMonthly();
+</script>

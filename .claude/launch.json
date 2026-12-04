@@ -40,6 +40,19 @@
         "strona/dist/client"
       ],
       "port": 4420
+    },
+    {
+      "name": "siteownia-built-4431",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4431",
+        "--directory",
+        "strona/dist/client"
+      ],
+      "port": 4431,
+      "autoPort": false
     }
   ]
 }

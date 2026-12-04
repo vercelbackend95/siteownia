@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PayMonthly from '../../components/PayMonthly.astro';
+import { PM } from '../../data/pay-monthly';
+import { BUSINESS } from '../../data/business';
+import { payMonthlySchema } from '../../data/schema';
+---
+<Base lang="en" title={PM.meta.title} description={PM.meta.description} path={BUSINESS.pages.payMonthly.en} ogImage="/og-en.jpg" ogLocale={PM.meta.ogLocale} schema={payMonthlySchema()}>
+  <PayMonthly />
+</Base>

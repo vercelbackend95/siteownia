@@ -1,0 +1,157 @@
+// Every word on /en/pay-monthly-website/ (English only: no Polish pair). Prices come from pricing.ts only, so the
+// page, its JSON-LD and llms.txt can never disagree with the pricing page. First person singular throughout.
+
+import { PRICES, planPrice, gbp } from './pricing';
+
+const W = PRICES.withWebsiteExtra;
+const P = {
+  start: gbp(planPrice('start', true)),
+  startNo: gbp(planPrice('start', false)),
+  setup: gbp(PRICES.setup),
+  website: gbp(PRICES.website),
+  extra: gbp(W),
+  min: PRICES.minMonthsWithWebsite,
+  notice: PRICES.noticeDaysWithoutWebsite,
+  code: PRICES.codeAfterPayments,
+  ai: PRICES.proAiMinutes,
+};
+
+/** Month-by-month story for the "first year" scrubber: [from month, title, text]. The last row runs to month 18. */
+const months: [number, string, string][] = [
+  [1, 'Live in 7 days', `Pay ${P.setup} to start and your first ${P.start}. Fill in a 15-minute brief, send some photos, and your site goes live 7 days after I get your content.`],
+  [2, 'Your first monthly report', 'A plain report: calls, forms and where each enquiry came from.'],
+  [3, 'Looked after, every month', `Hosting, SSL, backups and a weekly form test, without you asking. Need a change? Send a message: 30 minutes a month on Start.`],
+  [P.min, 'The minimum term is done', `${P.min} months in. Your domain, Google profile and analytics have been in your name since day one.`],
+  [P.min + 1, 'Same price, every month', `Still ${P.start}. Intro prices stay the same for as long as you're a client.`],
+  [P.code, `Payment ${P.code}: the site is yours`, `With your ${P.code}th payment, the site's code is yours to keep.`],
+  [P.code + 1, `Your plan drops to ${P.startNo}`, `The site is paid off, so your plan drops by ${P.extra} a month. Google, changes and your monthly report carry on.`],
+];
+
+export const PM = {
+  meta: {
+    title: `Pay Monthly Website for Tradespeople, from ${P.start}/month | Siteownia`,
+    description: `A pay monthly website for UK trades: from ${P.start} a month plus ${P.setup} to start, with hosting, your Google Business Profile and monthly changes. Yours after ${P.code} payments. No VAT.`,
+    ogLocale: 'en_GB',
+  },
+  crumbs: { home: 'Home', here: 'Pay monthly website' },
+  nav: [
+    { href: '#year', t: 'Your first year' },
+    { href: '#covers', t: "What's included" },
+    { href: '#plans', t: 'Plans' },
+    { href: '#faq', t: 'FAQ' },
+    { href: '/en/pricing/', t: 'Full pricing' },
+  ],
+  cta: 'Free check-up',
+  hero: {
+    pre: 'Pay monthly website · for UK tradespeople',
+    h1a: 'A website for your trade, from',
+    h1b: `${P.start} a month.`,
+    lead: `Website, hosting, your Google Business Profile and monthly changes in one plan. Live 7 days after I get your content, and after ${P.code} payments the site is yours.`,
+    cta: 'Get a free check-up',
+    cta2: 'See your first year',
+    ticks: [`${P.setup} to start`, 'No VAT on top', 'Domain in your name'],
+    alt: 'An electrician at work on a job',
+    chipA: 'New enquiry · Leaking tap', chipAp: 'Poole · via your website form',
+    chipB: 'Live 7 days after your content',
+    chipC: `Payment ${P.code} · the site is yours`,
+    tileK: 'Start plan · with a website',
+    tileSub: `+ ${P.setup} to start · ${P.min}-month minimum`,
+    per: '/month',
+  },
+  marquee: ['Website', 'Hosting and SSL', 'Backups', 'Google Business Profile', 'Review QR code', 'A form that replies for you', 'Monthly report'],
+  year: {
+    eyebrow: 'Your first year',
+    h2: 'See every payment, and the month the site becomes yours.',
+    lead: `Drag the slider or tap a month. ${P.code} payments of ${P.start}, then the site's code is yours and your plan drops to ${P.startNo}.`,
+    month: 'Month', paid: 'Paid so far', now: 'This month', owner: 'Site code', yours: 'Yours', inMonths: 'In {n} mo',
+    legendA: `${P.start} payment`, legendB: `${P.startNo} once the site is yours`,
+    play: 'Play the year', flag: 'Yours', slider: 'Drag through 18 months',
+    cell: 'Show month {n}',
+    once: 'Prefer to pay once?', onceLink: `${P.website} for the site`, onceRest: ', with your Google Business Profile included.',
+    months,
+  },
+  covers: {
+    eyebrow: `What ${P.start} a month covers`,
+    h2: 'Everything a trade website needs, looked after every month.',
+    lead: 'A website on its own rarely brings work in. Hosting, Google and enquiries are in the price, so nothing is extra unless you ask for it.',
+    site: { k: '01 · Website', h: 'Your site, live in 7 days', p: 'Up to 5 pages, built for phones, with your words and photos. Live 7 days after I get your content.', f: 'Your domain, in your name', demoH: 'Emergency plumber in Poole', demoBtn: 'Get a quote' },
+    host: { k: '02 · Hosting', h: 'Hosting, SSL and backups', p: 'Monitored, backed up and kept fast, without you asking.', f: 'Weekly form test' },
+    google: { k: '03 · Google', h: 'Google Business Profile', p: 'Set up and verified, plus Bing and Apple Maps. A review link and QR code too.', name: 'Your business', meta: 'Plumber · Poole · Open', btns: ['Directions', 'Website', 'Message'] },
+    changes: { k: '04 · Changes', n: '30', unit: 'min', h: 'of changes every month', p: 'Send a message on WhatsApp or Messenger and I make the change. 60 minutes on Growth, 90 on Pro.' },
+    form: { k: '05 · Enquiries', h: 'A form that replies for you', a: 'Hi, my kitchen tap is leaking. Can you come this week?', b: "Thanks, got it. I'll call you back today.", auto: 'Sent automatically' },
+    report: { k: '06 · Report', h: 'A plain report, every month', p: 'Calls, forms and where each enquiry came from. No dashboards to learn.', ex: 'Example · where enquiries came from', bars: ['Google Maps', 'Website form', 'Phone calls'] },
+  },
+  plans: {
+    eyebrow: 'Plans',
+    h2: 'Three plans. One price a month, no VAT on top.',
+    lead: "Intro prices: join now and you keep this price for as long as you're a client.",
+    segLabel: 'Choose your situation', segA: 'I need a website', segB: 'I already have one',
+    rec: 'Recommended', choose: 'Choose',
+    subWith: `+ ${P.setup} to start · ${P.min}-month minimum`,
+    subWithout: `${P.notice} days' notice · for the site you already have`,
+    firstWith: 'Website up to 5 pages, built for phones',
+    firstWithout: 'Works around the site you already have',
+    f: {
+      start: ['Google Business Profile set up and verified', 'Review link, QR code and a form that replies for you', '30 minutes of changes a month'],
+      growth: ['A text to every caller you miss', 'One inbox for enquiries, with call-back reminders', 'Automatic review requests after each job'],
+      pro: [`An AI assistant answers calls you can't take, up to ${P.ai} minutes a month`, 'A link to your job and invoicing software', 'A 15-minute call every month'],
+    },
+    head: { growth: 'Everything in Start, with 60 minutes of changes', pro: 'Everything in Growth, with 90 minutes of changes' },
+    fine: `After ${P.code} payments the site is yours and your plan drops by ${P.extra} · Prefer to pay once? ${P.website} for the site, Google Business Profile included · Prices without VAT: I'm not VAT registered`,
+    more: 'Full pricing: estimate, plan comparison and add-ons',
+  },
+  terms: {
+    eyebrow: 'The small print, in big print',
+    h2: 'Six questions to ask any pay-monthly web designer.',
+    lead: 'Ask them before you sign anything. These are my answers.',
+    rows: [
+      ['Who owns the domain?', 'You do, from day one. Your domain, Google profile and analytics are all in your name.'],
+      ['When is the website mine?', `After ${P.code} payments the site's code is yours, or straight away if you pay ${P.website} once.`],
+      ['How long am I tied in?', `${P.min} months on a plan with a website. ${P.notice} days' notice on a plan without one.`],
+      ['What does it cost to start?', `${P.setup} on plans with a website. Nothing else up front.`],
+      ['Is VAT added on top?', "No. I'm not VAT registered, so the price you see is the price you pay."],
+      [`What happens after payment ${P.code}?`, `Your plan drops by ${P.extra} a month. On Start, that's ${P.start} down to ${P.startNo}.`],
+    ] as [string, string][],
+  },
+  live: {
+    eyebrow: 'From brief to live',
+    h2: 'Live 7 days after I get your content.',
+    lead: "About 15 minutes for the brief, some photos from your phone and a yes on the draft. That's your part.",
+    steps: [
+      { d: 'Day 0', h: 'A 15-minute brief', p: 'A short online form about your services, prices and the area you cover.' },
+      { d: 'Days 1–5', h: 'I build it', p: 'Pages, copy, speed and SEO basics, and your Google Business Profile set up.' },
+      { d: 'Day 6', h: 'You check the draft', p: 'Two rounds of changes, sent by message.' },
+      { d: 'Day 7', h: 'Live', p: 'Your site goes live, and your first month of looking after it begins.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    h2: 'Pay monthly, answered.',
+    lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
+    ask: 'Ask a question',
+    items: [
+      { q: 'Is paying monthly cheaper than paying once?', a: `Over a year, monthly costs more: ${P.setup} to start plus ${P.code} payments of ${P.start}. Paying once is ${P.website} for the site, with your Google Business Profile included. The plan spreads the cost and keeps hosting, changes, Google and a monthly report in one price.` },
+      { q: 'Are the website and domain mine?', a: `Yes. The domain, your Google Business Profile and your analytics are in your name from day one. The site's code is yours after ${P.code} payments, or straight away if you pay once.` },
+      { q: 'What happens if I cancel?', a: `On a plan with a website the minimum is ${P.min} months; without a website it's ${P.notice} days' notice. Your domain, Google profile and analytics stay yours whatever you decide.` },
+      { q: 'I already have a website. What then?', a: `Take a plan without a website, from ${P.startNo} a month, and I work on Google and enquiries around your current site. If the site itself is holding you back, I can move it from Wix, WordPress or Yell for the price of a new site.` },
+      { q: 'How much work is this for me?', a: 'About 15 minutes for a short online brief, then some photos from your phone and a yes on the draft. Your site is live 7 days after I get your content, with 2 rounds of changes.' },
+      { q: 'Do I pay VAT?', a: "No. I'm not VAT registered, so the price you see is the price you pay." },
+    ],
+  },
+  contact: {
+    eyebrow: 'Free check-up',
+    h2: 'Not sure yet? Start with a free check-up.',
+    lead: 'I record a 10-minute video and prepare one page: your Google profile, where you sit in Maps, 3 competitors and the 3 things to fix first. Free, for UK businesses.',
+    ticks: ['I reply within 24 hours', 'No 12-month contract', 'Your domain and site are yours'],
+    legend: 'What do you need?',
+    needs: [
+      { v: 'website', t: 'A new website' },
+      { v: 'enquiries', t: 'More enquiries for my current site' },
+      { v: 'checkup', t: 'Just the free check-up' },
+    ],
+    trade: 'Your trade and town', tradePh: 'Plumber, Poole',
+    send: 'Send my request',
+    reply: 'Reply within 24 hours',
+  },
+  footerDesc: 'Pay monthly websites for UK tradespeople',
+} as const;

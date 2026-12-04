@@ -10,8 +10,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 
 ## ▶ Następna budowa w kolejce
 
-1. **`/en/pay-monthly-website`** (#3), musi być w indeksie przed świętami.
-2. Potem `/en/web-design-bournemouth` (#4).
+1. **`/en/web-design-bournemouth`** (#4). (#3 `/en/pay-monthly-website` zbudowana 4.12, czeka na Twój przegląd.)
 
 **Blokuje publikację (Twoje, nie kod):** etap 0, przede wszystkim domena i numer telefonu → D0, oraz opłata ICO przed uruchomieniem formularza.
 
@@ -44,7 +43,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 
 - [~] 1. `/` + `/en/` (strona główna) — zbudowana 3.12; otwarte: wysokości sekcji (bramka jakości), test na telefonie
 - [~] 2. `/cennik` + `/en/pricing` — zbudowana 4.12 (Claude): kalkulator wyceny, porównanie planów z filtrem, dodatki do wyceny, formularz z wyceną; otwarte: Twój przegląd, test na telefonie, bramka jakości skilla nieuruchomiona
-- [ ] 3. `/en/pay-monthly-website` ◀ następna
+- [~] 3. `/en/pay-monthly-website` — zbudowana 4.12 (Claude) z projektu na canvasie (https://claude.ai/artifact/CQmDpuM8dCGxWEEYkvU3UH): GSAP + ScrollTrigger + SplitText, suwak „pierwszy rok”, przełącznik planów, formularz do /api/lead (source: pay-monthly), JSON-LD z FAQPage, link w stopkach EN i w llms.txt; sprawdzona w przeglądarce (desktop + telefon); otwarte: Twój przegląd, test na prawdziwym telefonie
 - [ ] 4. `/en/web-design-bournemouth`
 - [ ] 5. `/wizytowka-google` + `/en/google-business-profile-setup`
 - [ ] 6. `/tworzenie-stron-internetowych`
