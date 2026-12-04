@@ -2,7 +2,7 @@
 // The client's own name signs every email; Siteownia appears only in the small print.
 import { BUSINESS } from './business';
 
-export type ClientConfig = { id: string; name: string; site: string; status: string; notifyEmail: string };
+export type ClientConfig = { id: string; name: string; site: string; status: string; notifyEmail: string; reviewUrl?: string; lang?: string; plan?: string };
 
 export type ClientLead = { name: string; contact: string; contactKind: string; service: string; town: string; message: string; extra: [string, string][]; page: string };
 
@@ -27,6 +27,14 @@ export const CLIENT_MAIL = {
       '',
       `—\nSent by your website's enquiry system (${BUSINESS.shortName}). Page: ${l.page || '-'}`,
     ].filter((x) => x !== null).join('\n'),
+  }),
+  /** To the client's customer after a finished job (status "Zakończone"), and one reminder 5 days later.
+   *  The same request for every finished job: no reward, no filtering by how happy they are (DMCC). */
+  review: (c: ClientConfig, name: string, reminder: boolean) => ({
+    subject: reminder ? `A quick reminder from ${c.name}` : `How did we do? A short review for ${c.name}`,
+    text: `Hi${name ? ` ${name}` : ''},\n\n${reminder
+      ? `just a gentle reminder in case our last email got buried: if you have a minute, a few honest words about the job would help ${c.name} a lot.`
+      : `thanks for choosing ${c.name}. If you have a minute, could you leave a few honest words about how the job went? Other people read Google reviews before they pick someone, so each one really helps.`}\n\n${c.reviewUrl}\n\nTwo or three sentences are plenty. If anything isn't right, just reply to this email.\n\n${c.name}\n${host(c.site)}\n\n—\nSent for ${c.name} because you used their services. ${reminder ? 'This is the last email about it.' : 'At most one short reminder will follow.'}`,
   }),
   /** To the visitor, when they gave an email: the client's name, the client's reply-to. */
   confirm: (c: ClientConfig, name: string) => ({

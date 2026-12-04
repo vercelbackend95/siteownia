@@ -172,3 +172,7 @@
 .pn-report{max-width:900px}
 .pn-h1{margin:0;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.03em}
 .pn-mail{width:100%;height:900px;border:0;border-radius:20px;background:#E8E8E8}
+
+/* Client inbox (/k/skrzynka/) */
+.pn-inbox{max-width:760px}
+.pn-inbox .pn-today{grid-template-columns:1fr}

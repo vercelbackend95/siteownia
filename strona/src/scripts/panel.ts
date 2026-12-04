@@ -4,7 +4,7 @@ import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT } from '../data/pane
 import { PRICES, planPrice, type PlanId } from '../data/pricing';
 
 type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
-type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string };
+type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string; reviewUrl?: string; inboxLink?: string };
 type Probe = { label: string; url: string; status: number; ms: number; ok: boolean; noindex?: boolean; error?: string; id?: string };
 type Deploy = { id: string; state: string; created: number; message: string; branch: string; url: string; target: string };
 type Monitored = { key: string; label: string; url: string; ok: boolean; status: number; ms: number; note: string; checked: string; since: string; uptime: number | null };
@@ -369,6 +369,9 @@ function openClient(c?: Client) {
   const embed = $('[data-embed]');
   embed.hidden = !c?.id;
   if (c?.id) $('[data-embed-code]').textContent = embedCode(c.id);
+  const hasInbox = !!c?.inboxLink;
+  $('[data-inbox-row]').hidden = !hasInbox;
+  $('[data-inbox-text]').hidden = !hasInbox;
   if (!dialog.open) dialog.showModal();
 }
 
@@ -386,6 +389,13 @@ function embedCode(id: string) {
 }
 
 document.addEventListener('click', async (ev) => {
+  const inb = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-inbox]');
+  if (inb) {
+    const id = (form.elements.namedItem('id') as HTMLInputElement).value;
+    const link = state.clients.find((c) => c.id === id)?.inboxLink || '';
+    await navigator.clipboard.writeText(link).then(() => toast('Link do skrzynki skopiowany.'), () => toast(link));
+    return;
+  }
   const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-embed]');
   if (!b) return;
   await navigator.clipboard.writeText($('[data-embed-code]').textContent || '').then(() => toast('Kod skopiowany.'), () => toast('Zaznacz kod i skopiuj ręcznie.'));
@@ -403,7 +413,8 @@ form.addEventListener('submit', async (ev) => {
   const r = await api('klient', body).catch((err) => ({ ok: false, error: String(err) }));
   save.disabled = false;
   if (!r.ok) { const e = $('[data-cd-err]'); e.hidden = false; e.textContent = 'Nie zapisano: ' + (r.error || 'błąd'); return; }
-  const client: Client = { ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0 };
+  const prevC = state.clients.find((c) => c.id === (r.id || String(body.id)));
+  const client: Client = { ...(body as any), id: r.id || String(body.id), monthly: Number(body.monthly) || 0, oneOff: Number(body.oneOff) || 0, inboxLink: r.inboxLink || prevC?.inboxLink || '' };
   const i = state.clients.findIndex((c) => c.id === client.id);
   if (i >= 0) state.clients[i] = client; else state.clients.push(client);
   renderKpis();

@@ -11,8 +11,9 @@ export const GET: APIRoute = () => {
     'Allow: /',
     'Disallow: /api/',
     'Disallow: /panel/',
+    'Disallow: /k/skrzynka/',
     '',
-    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /panel/', '']),
+    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /panel/', 'Disallow: /k/skrzynka/', '']),
     `Sitemap: ${BUSINESS.siteUrl}/sitemap-index.xml`,
     '',
   ];

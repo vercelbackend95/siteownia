@@ -1,0 +1,146 @@
+---
+// /k/skrzynka/?k=<client id>&t=<token>: the client's own enquiry inbox (plans Wzrost and Pro). Opens from a link,
+// no login; works as a phone home-screen shortcut. Lists the client's enquiries, newest first, with one-tap
+// status changes, "call again in N days" and notes. Never indexed.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import { noStore } from '../../../lib/panel-auth';
+import { inboxOk } from '../../../lib/client-link';
+import { loadInbox } from '../../../lib/panel-store';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+
+const k = Astro.url.searchParams.get('k') || '';
+const t = Astro.url.searchParams.get('t') || '';
+const valid = inboxOk(k, t);
+const data = valid ? await loadInbox(k) : null;
+const c = data?.client;
+const pl = c?.lang === 'pl';
+const included = !!c && ['Wzrost', 'Pro'].includes(c.plan) && ['Aktywny', 'Wdrożenie'].includes(c.status);
+
+const L = pl
+  ? { title: 'Zapytania', sub: 'Twoje zapytania ze strony i nieodebrane telefony', todo: 'Do odezwania się', all: 'Wszystkie', none: 'Nic nie czeka. Dobra robota.', bad: 'Ten link nie działa. Poproś Bartka o nowy.', plan: 'Skrzynka zapytań jest w planach Wzrost i Pro. Napisz do Bartka, jeśli chcesz ją włączyć.', err: 'Nie udało się wczytać zapytań. Spróbuj za chwilę.', sample: 'Przykładowe dane.' }
+  : { title: 'Enquiries', sub: 'Enquiries from your website and missed calls', todo: 'To get back to', all: 'All', none: 'Nothing waiting. Nice work.', bad: 'This link does not work. Ask Bartek for a new one.', plan: 'The enquiry inbox comes with the Growth and Pro plans. Ask Bartek to switch it on.', err: 'Could not load your enquiries. Please try again in a minute.', sample: 'Example data.' };
+const STATUS_EN: Record<string, string> = { 'Nowe': 'New', 'Oddzwonić': 'Call back', 'Oferta wysłana': 'Quote sent', 'Wygrane': 'Won', 'W realizacji': 'In progress', 'Zakończone': 'Job done', 'Przegrane': 'Lost', 'Spam': 'Spam' };
+const statuses = Object.keys(STATUS_EN).map((s) => ({ value: s, label: pl ? s : STATUS_EN[s] }));
+---
+<!doctype html>
+<html lang={pl ? 'pl-GB' : 'en-GB'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>{c ? `${L.title} · ${c.name}` : L.title}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="so pn">
+<header class="pn-top"><div class="pn-top-in"><span class="pn-brand"><span class="pn-mark" aria-hidden="true"></span>{c?.name || 'Siteownia'} <span>{L.title}</span></span></div></header>
+<main class="pn-main pn-inbox">
+  {!valid ? <p class="pn-banner is-err">{L.bad}</p>
+  : !data?.ok ? <p class="pn-banner is-err">{L.err}</p>
+  : !included ? <p class="pn-banner">{L.plan}</p>
+  : (
+    <>
+    {data.sample && <p class="pn-banner">{L.sample}</p>}
+    <p class="pn-muted">{L.sub}</p>
+    <div class="pn-filters" role="group" data-filters>
+      <label class="opt"><input type="radio" name="f" value="todo" checked><span>{L.todo}</span></label>
+      <label class="opt"><input type="radio" name="f" value="all"><span>{L.all}</span></label>
+    </div>
+    <div class="pn-today" data-list></div>
+    <div class="pn-toast" role="status" aria-live="polite" data-toast></div>
+    <script is:inline type="application/json" id="inbox-data" set:html={JSON.stringify({ k, t, pl, statuses, none: L.none, enquiries: data.enquiries })}></script>
+    <script>
+      type E = { id: string; date: string; status: string; next: string; name: string; contact: string; contactKind: string; need: string; town: string; message: string; source: string; notes: string; review: string };
+      const D = JSON.parse(document.getElementById('inbox-data')!.textContent || '{}') as { k: string; t: string; pl: boolean; statuses: { value: string; label: string }[]; none: string; enquiries: E[] };
+      const T = D.pl
+        ? { from: 'przyszło', next: 'kontakt', missed: 'Nieodebrany telefon', noName: '(bez imienia)', tomorrow: 'jutro', d3: '+3 dni', d7: '+7 dni', note: 'Notatka po rozmowie', add: 'Dodaj', saved: 'Zapisane.', fail: 'Nie zapisano. Spróbuj jeszcze raz.', late: 'po terminie', review: 'opinia', today: 'dziś', yesterday: 'wczoraj' }
+        : { from: 'received', next: 'next contact', missed: 'Missed call', noName: '(no name)', tomorrow: 'tomorrow', d3: '+3 days', d7: '+7 days', note: 'Note after the call', add: 'Add', saved: 'Saved.', fail: 'Not saved. Please try again.', late: 'overdue', review: 'review', today: 'today', yesterday: 'yesterday' };
+      const ACTIVE = ['Nowe', 'Oddzwonić', 'Oferta wysłana'];
+      const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+      const label = (s: string) => D.statuses.find((x) => x.value === s)?.label || s;
+      const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const fmt = (s: string, time = false) => {
+        if (!s) return '';
+        const d = new Date(s);
+        const diff = Math.round((+new Date(day(d)) - +new Date(day(new Date()))) / 864e5);
+        const base = diff === 0 ? T.today : diff === -1 ? T.yesterday : diff === 1 ? T.tomorrow : d.toLocaleDateString(D.pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'short' });
+        return time ? `${base}, ${d.toLocaleTimeString(D.pl ? 'pl-PL' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}` : base;
+      };
+      const start = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+      const end = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d; };
+      const due = (e: E) => ACTIVE.includes(e.status) && (!e.next || +new Date(e.next) <= +end());
+      const late = (e: E) => ACTIVE.includes(e.status) && !!e.next && +new Date(e.next) < +start();
+      let filter = 'todo';
+
+      function card(e: E) {
+        const c = String(e.contact || '');
+        const href = c.includes('@') ? `mailto:${c}` : `tel:${c.replace(/[^\d+]/g, '')}`;
+        return `<article class="pn-enq${late(e) ? ' is-late' : ''}" data-id="${esc(e.id)}">
+          <div class="pn-enq-top"><h3>${esc(e.name || (e.source === 'missed-call' ? T.missed : T.noName))}</h3><span class="pn-tag${late(e) ? ' pn-tag--late' : e.status === 'Nowe' ? ' pn-tag--new' : ''}">${esc(late(e) ? T.late : label(e.status))}</span></div>
+          <div class="pn-meta">${c ? `<a class="pn-contact" href="${esc(href)}">${esc(c)}</a>` : ''}<span>${esc([e.need, e.town].filter(Boolean).join(' · '))}</span></div>
+          <div class="pn-meta"><span>${T.from} ${esc(fmt(e.date, true))}</span>${e.next && ACTIVE.includes(e.status) ? `<span>${T.next}: ${esc(fmt(e.next))}</span>` : ''}${e.review ? `<span>${T.review}: ${esc(e.review)}</span>` : ''}</div>
+          ${e.message ? `<p class="pn-msg">${esc(e.message)}</p>` : ''}
+          ${e.notes ? `<p class="pn-msg pn-muted">${esc(e.notes)}</p>` : ''}
+          <div class="pn-act">
+            <select class="pn-inline" data-act="status" aria-label="Status">${D.statuses.map((s) => `<option value="${esc(s.value)}"${s.value === e.status ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select>
+            <button class="pn-chip" type="button" data-days="1">${T.tomorrow}</button><button class="pn-chip" type="button" data-days="3">${T.d3}</button><button class="pn-chip" type="button" data-days="7">${T.d7}</button>
+          </div>
+          <div class="pn-act"><input class="pn-inline" type="text" data-note placeholder="${esc(T.note)}" maxlength="1000" aria-label="${esc(T.note)}"><button class="pn-chip pn-chip--ink" type="button" data-add>${T.add}</button></div>
+        </article>`;
+      }
+
+      function render() {
+        const rows = (filter === 'todo' ? D.enquiries.filter(due) : D.enquiries).slice()
+          .sort((a, b) => filter === 'todo' ? +new Date(a.next || a.date) - +new Date(b.next || b.date) : +new Date(b.date) - +new Date(a.date));
+        document.querySelector('[data-list]')!.innerHTML = rows.length ? rows.map(card).join('') : `<p class="pn-empty">${esc(D.none)}</p>`;
+      }
+
+      let tt = 0;
+      function toast(m: string) { const el = document.querySelector('[data-toast]')!; el.textContent = m; el.classList.add('is-on'); clearTimeout(tt); tt = window.setTimeout(() => el.classList.remove('is-on'), 2500); }
+
+      async function change(id: string, patch: { status?: string; next?: string; note?: string }) {
+        const e = D.enquiries.find((x) => x.id === id)!;
+        const before = { ...e };
+        if (patch.status) e.status = patch.status;
+        if (patch.next !== undefined) e.next = new Date(patch.next + 'T09:00:00').toISOString();
+        if (patch.status === 'Oferta wysłana' && patch.next === undefined) { const d = new Date(); d.setDate(d.getDate() + 3); e.next = d.toISOString(); }
+        if (patch.note) e.notes = (e.notes ? e.notes + '\n' : '') + `${new Date().toLocaleDateString('pl-PL')}: ${patch.note}`;
+        render();
+        const r = await fetch('/k/skrzynka/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k: D.k, t: D.t, id, ...patch }) }).then((x) => x.json()).catch(() => ({ ok: false }));
+        if (!r.ok) { Object.assign(e, before); render(); toast(T.fail); return; }
+        toast(T.saved + (r.review ? ` (${T.review}: ${r.review})` : ''));
+      }
+
+      document.addEventListener('change', (ev) => {
+        const t = ev.target as HTMLElement;
+        if (t.matches('[data-filters] input')) { filter = (t as HTMLInputElement).value; render(); }
+        if (t.matches('select[data-act="status"]')) change(t.closest<HTMLElement>('[data-id]')!.dataset.id!, { status: (t as HTMLSelectElement).value });
+      });
+      document.addEventListener('click', (ev) => {
+        const t = ev.target as HTMLElement;
+        const card = t.closest<HTMLElement>('[data-id]');
+        if (!card) return;
+        const days = t.closest<HTMLElement>('[data-days]');
+        if (days) {
+          const d = new Date(); d.setDate(d.getDate() + Number(days.dataset.days));
+          const e = D.enquiries.find((x) => x.id === card.dataset.id);
+          change(card.dataset.id!, { next: day(d), ...(e?.status === 'Nowe' ? { status: 'Oddzwonić' } : {}) });
+        }
+        if (t.closest('[data-add]')) {
+          const inp = card.querySelector<HTMLInputElement>('[data-note]')!;
+          if (inp.value.trim()) change(card.dataset.id!, { note: inp.value.trim() });
+        }
+      });
+      render();
+    </script>
+    </>
+  )}
+</main>
+</body>
+</html>

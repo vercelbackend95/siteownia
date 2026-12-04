@@ -22,6 +22,13 @@ Ten sam skrypt liczy na stronie klienta wyświetlenia oraz kliknięcia w `tel:`,
 
 1. dnia miesiąca o 8:00 (UTC) każdy aktywny klient z planem Start, Wzrost lub Pro dostaje raport za poprzedni miesiąc (zapytania, wyświetlenia, kliknięcia, działanie strony, a w Wzroście i Pro też prośby o opinię, z porównaniem do miesiąca wcześniej), w języku ustawionym w panelu. Ty dostajesz podsumowanie. Podgląd i ręczna wysyłka: panel → Klienci → Raport. Dopóki nie ma SES, raporty wychodzą z Twojego Gmaila przez arkusz.
 
+## Skrzynka zapytań, follow-up i opinie (Wzrost i Pro)
+
+- **Skrzynka**: po zapisaniu klienta panel pokazuje „Link do skrzynki”. Wyślij go klientowi (np. na WhatsApp), żeby dodał go do ekranu telefonu. Bez logowania: widzi swoje zapytania, jednym kliknięciem zmienia status, przesuwa termin („jutro / +3 / +7 dni”) i dopisuje notatki. Link działa tylko dla planów Wzrost i Pro. Zmiana `PANEL_PASSWORD` zmienia wszystkie linki (zapisz klienta ponownie i wyślij nowy).
+- **Rano o 7:00** klient dostaje maila z listą osób, do których ma się dziś odezwać (z Twojego Gmaila jako „Siteownia”).
+- **Follow-up po wycenie**: status „Quote sent” bez terminu sam ustawia kontakt za 3 dni, więc wycena wraca na listę.
+- **Opinie**: status „Job done” wysyła klientowi klienta prośbę o opinię z linkiem z pola „Link do opinii Google” (nazwa firmy klienta, odpowiedź trafia do klienta), a po 5 dniach jedno przypomnienie. Każdy zakończony klient dostaje to samo, bez nagród i bez filtrowania (DMCC). Wymaga SES.
+
 ## Maile
 
 - Do klienta: „New enquiry from your website” z danymi i stroną, z której przyszło. Odpowiedź na maila idzie prosto do osoby, która pisała (gdy podała e-mail).

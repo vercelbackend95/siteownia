@@ -17,6 +17,10 @@ export type Client = {
   notifyEmail: string;
   /** Language of the monthly report and of my emails to the client: 'pl' or 'en'. */
   lang: string;
+  /** The client's Google review link ("Ask for reviews"), used in review requests to their customers. */
+  reviewUrl?: string;
+  /** The client's inbox link (/k/skrzynka/), set by the panel when the client is saved. */
+  inboxLink?: string;
 };
 
 /** One monitored thing (a page, a client's site, a client's form, the weekly form test), as the sheet keeps it. */
@@ -48,7 +52,7 @@ export async function loadAll(): Promise<StoreData> {
   }
 }
 
-export type EnquiryChange = { id: string; status?: string; next?: string; note?: string };
+export type EnquiryChange = { id: string; status?: string; next?: string; note?: string; /** Set by a client's inbox: the sheet refuses rows of other clients. */ client?: string };
 
 /** Changes one enquiry. Status "Zakończone" makes the sheet ask the client for a review, as an edit in the sheet does. */
 export async function updateEnquiry(change: EnquiryChange): Promise<{ ok: boolean; saved: boolean; review?: string; error?: string }> {
@@ -58,6 +62,22 @@ export async function updateEnquiry(change: EnquiryChange): Promise<{ ok: boolea
     return { ok: true, saved: true, review: a.review ? String(a.review) : undefined };
   } catch (err) {
     return { ok: false, saved: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+export type InboxData = { ok: boolean; sample?: boolean; error?: string; client?: { id: string; name: string; lang: string; plan: string; status: string }; enquiries: Enquiry[] };
+
+/** One client's enquiries for their inbox (/k/skrzynka/). Without the sheet: sample rows. */
+export async function loadInbox(clientId: string): Promise<InboxData> {
+  if (!hook()) {
+    const s = sample();
+    return { ok: true, sample: true, client: { id: clientId, name: 'TJ Plumbing (example)', lang: 'en', plan: 'Wzrost', status: 'Aktywny' }, enquiries: s.enquiries.map((e) => ({ ...e, client: clientId })) };
+  }
+  try {
+    const a = await call({ action: 'inbox-list', client: clientId });
+    return { ok: true, client: a.client as InboxData['client'], enquiries: (a.enquiries as Enquiry[]) || [] };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err), enquiries: [] };
   }
 }
 

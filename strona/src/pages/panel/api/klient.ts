@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { loggedIn, sameOrigin, json } from '../../../lib/panel-auth';
 import { saveClient, type Client } from '../../../lib/panel-store';
 import { CLIENT_PLANS, CLIENT_STATUSES } from '../../../data/panel';
+import { inboxLink } from '../../../lib/client-link';
 
 export const prerender = false;
 
@@ -30,9 +31,17 @@ export const POST: APIRoute = async ({ cookies, request }) => {
     gbp: txt(b.gbp, 300),
     notes: txt(b.notes, 1000),
     lang: b.lang === 'pl' ? 'pl' : 'en',
+    reviewUrl: /^https:\/\/\S+$/.test(txt(b.reviewUrl, 300)) ? txt(b.reviewUrl, 300) : '',
     notifyEmail: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt(b.notifyEmail, 120)) ? txt(b.notifyEmail, 120) : '',
   };
   if (!client.name) return json(422, { ok: false, error: 'name' });
-  const r = await saveClient(client);
+  const origin = new URL(request.url).origin;
+  // A new client gets its id first (from the sheet), then the inbox link built from it.
+  let r = await saveClient(client);
+  if (r.ok && r.id) {
+    const link = inboxLink(origin, r.id);
+    if (link && r.saved) r = { ...(await saveClient({ ...client, id: r.id, inboxLink: link })), id: r.id };
+    return json(r.ok ? 200 : 502, { ...r, inboxLink: link });
+  }
   return json(r.ok ? 200 : 502, r);
 };

@@ -45,7 +45,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/') && !page.includes('/panel'),
+      filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/') && !page.includes('/panel') && !page.includes('/k/'),
       i18n: { defaultLocale: 'pl', locales: { pl: 'pl-GB', en: 'en-GB' } },
     }),
   ],

@@ -127,6 +127,8 @@ const locked = !devOpen() && !passwordSet();
       <div class="pn-embed" data-embed hidden>
         <div class="pn-embed-top"><b>Formularz na stronę klienta</b><button class="pn-chip" type="button" data-copy-embed>Kopiuj kod</button></div>
         <pre><code data-embed-code></code></pre>
+        <div class="pn-embed-top" data-inbox-row hidden><b>Skrzynka zapytań klienta</b><button class="pn-chip" type="button" data-copy-inbox>Kopiuj link</button></div>
+        <p class="pn-muted" data-inbox-text hidden>Wyślij klientowi ten link (np. na WhatsApp), żeby dodał go do ekranu telefonu: widzi swoje zapytania, zmienia statusy, a rano dostaje listę, do kogo się odezwać (Wzrost i Pro).</p>
         <p class="pn-muted">Wklej na stronie klienta. Zapytania trafią do arkusza z jego id, do panelu i na e-mail powyżej. Strona musi działać pod adresem wpisanym w „Adres strony”.</p>
       </div>
       <input type="hidden" name="id">
@@ -143,6 +145,7 @@ const locked = !devOpen() && !passwordSet();
         <label class="pn-check"><input type="checkbox" name="withWebsite"><span>Plan ze stroną</span></label>
         <label class="pn-field"><span>Język raportu</span><select name="lang"><option value="en">angielski</option><option value="pl">polski</option></select></label>
         <label class="pn-field pn-span2"><span>E-mail, na który idą zapytania z jego strony</span><input name="notifyEmail" type="email" maxlength="120"></label>
+        <label class="pn-field pn-span2"><span>Link do opinii Google (z wizytówki: „Poproś o opinie”)</span><input name="reviewUrl" type="url" maxlength="300" placeholder="https://g.page/r/…/review"></label>
         <label class="pn-field pn-span2"><span>Link do wizytówki Google</span><input name="gbp" maxlength="300"></label>
         <label class="pn-field pn-span2"><span>Notatki</span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
       </div>
