@@ -15,8 +15,8 @@ export const BUSINESS = {
   photo: '',               // path in /public, e.g. /img/bartek.jpg: the about section shows it when set
   domain: 'tradesbury.co.uk',
   siteUrl: 'https://tradesbury.co.uk',
-  // Until D0 (domain and number bought) the site runs on a Vercel preview only, with noindex.
-  indexable: false,
+  // 5.12.2026 Bartek: indexed from now on, on tradesbury.co.uk (false puts noindex on every page).
+  indexable: true,
   locality: 'Bournemouth',
   region: 'Dorset',
   country: 'GB',
