@@ -1,0 +1,124 @@
+/* /en/local-seo-services/: only what tradesmen.css and site.css do not cover. */
+
+/* Hero: an example Google search on the phone */
+.ls-serp{padding:48px 0 0;gap:0;background:#FFFFFF}
+.ls-q{display:flex;align-items:center;gap:10px;margin:6px 14px 12px;padding:11px 14px;border-radius:22px;box-shadow:0 0 0 1px var(--rule),0 6px 14px -10px rgba(0,0,0,.3);font-size:13px}
+.ls-q .ic{width:15px;height:15px;color:var(--ink2)}
+.ls-map{position:relative;height:150px;background:#ECECEC;background-image:linear-gradient(#F7F7F7 1px,transparent 1px),linear-gradient(90deg,#F7F7F7 1px,transparent 1px);background-size:26px 26px;overflow:hidden}
+.ls-map .road{position:absolute;background:#FFFFFF;height:10px;left:-10%;right:-10%}
+.ls-map .r1{top:38%;transform:rotate(-8deg)}
+.ls-map .r2{top:10%;transform:rotate(62deg)}
+.ls-map .r3{top:70%;transform:rotate(14deg);height:7px}
+.ls-map .pin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 5px;rotate:-45deg;background:var(--paper3);display:grid;place-items:center;box-shadow:0 6px 10px -6px rgba(0,0,0,.5)}
+.ls-map .pin .ic{rotate:45deg;width:14px;height:14px;color:var(--ink2)}
+.ls-map .pin.me{background:var(--ink);width:36px;height:36px;z-index:2}
+.ls-map .pin.me .ic{color:var(--accent);width:16px;height:16px}
+.ls-map .p1{left:44%;top:22%}
+.ls-map .p2{left:18%;top:52%}
+.ls-map .p3{left:72%;top:58%}
+.m-enter .ls-map .pin.me{animation:lsDrop .9s var(--expo) 1s both}
+@keyframes lsDrop{from{opacity:0;translate:0 -30px}}
+.ls-res{display:flex;flex-direction:column;padding:6px 12px 14px}
+.ls-res li{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 10px;border-bottom:1px solid var(--rule);font-size:12px}
+.ls-res li.me{border-radius:14px;border:0;margin:4px 0;box-shadow:inset 0 0 0 2px var(--ink);background:#FBFFE6}
+.ls-res b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.ls-r{display:flex;align-items:center;gap:5px;color:var(--ink2)}
+.ls-st{display:inline-flex;gap:1px;color:var(--star)}
+.ls-st .ic{width:11px;height:11px;fill:currentColor;stroke:none}
+.ls-k{color:var(--ink2)}
+.ls-tag{position:absolute;top:10px;right:10px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--accent);color:var(--ink)}
+.ls-btns{display:flex;gap:6px;margin-top:6px}
+.ls-btns i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rule)}
+.ls-btns .ic{width:14px;height:14px}
+.ls-stat-r{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--rule-dark)}
+.ls-stat-r li{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:620}
+.ls-stat-r .mono{font-size:11px;color:var(--accent)}
+
+/* Factors (ink) */
+.ls-quote{margin:clamp(32px,4vw,48px) 0 0;padding-left:22px;border-left:3px solid var(--accent);max-width:60ch}
+.ls-quote p{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:560;line-height:1.4;color:var(--on-dark)}
+.ls-quote footer{margin-top:10px;font-size:11px;color:var(--on-dark2)}
+.ls-quote a{color:inherit}
+.ls-fac{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ls-fac li{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,30px);border-radius:24px;background:#111;box-shadow:inset 0 0 0 1px var(--rule-dark);transition:box-shadow .3s,transform .45s var(--ease)}
+@media (hover:hover){.ls-fac li:hover{box-shadow:inset 0 0 0 1px var(--accent);transform:translateY(-3px)}}
+.ls-fac .mono{font-size:12px;color:var(--accent)}
+.ls-fac h3{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:760;letter-spacing:-.04em;color:var(--on-dark)}
+.ls-fac-q{font-weight:620;color:var(--on-dark)}
+.ls-fac p:not(.ls-fac-q){color:var(--on-dark2);font-size:15.5px}
+
+/* Month scenario screens */
+.ls-left{align-self:flex-start}
+.ls-reply{font-size:10.5px;color:var(--ink2);padding-top:8px;border-top:1px solid var(--rule)}
+.ls-ranks,.ls-rep{display:flex;flex-direction:column;gap:2px}
+.ls-ranks li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:12.5px}
+.ls-ranks li:last-child{border:0}
+.ls-ranks b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--paper2);font-size:12.5px}
+.ls-ranks b.top{background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ls-rep li{display:flex;flex-direction:column;gap:6px;padding:8px 0;font-size:12.5px}
+.ls-rep i{display:block;height:8px;border-radius:4px;background:var(--paper2);position:relative;overflow:hidden}
+.ls-rep i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink);border-radius:4px}
+.tm-fs.is-on .ls-rep i::after{animation:lsW 1.1s var(--expo) .2s both}
+@keyframes lsW{from{width:0}}
+
+/* Plan table */
+.ls-tbl-top{display:flex;justify-content:flex-end;margin-bottom:18px}
+.ls-tbl-wrap{border-radius:24px;box-shadow:inset 0 0 0 1px var(--rule);overflow-x:auto}
+.ls-tbl{width:100%;border-collapse:collapse;min-width:720px}
+.ls-tbl thead th{text-align:left;vertical-align:bottom;padding:28px 20px 20px;width:19%;border-bottom:1.5px solid var(--ink)}
+.ls-tbl thead th.ls-g{background:var(--ink);color:var(--on-dark)}
+.ls-tbl thead td{border-bottom:1.5px solid var(--ink)}
+.ls-tbl .tm-rec{display:inline-block;margin-bottom:10px}
+.ls-pn{display:block;font-weight:680;font-size:1.05rem}
+.ls-pp{display:flex;align-items:baseline;gap:4px;margin-top:4px}
+.ls-pp b{font-size:clamp(1.8rem,2.6vw,2.4rem);font-weight:760;letter-spacing:-.045em;display:inline-block}
+.ls-pp small{font-size:13px;color:var(--ink2)}
+.ls-g .ls-pp small{color:var(--on-dark2)}
+.ls-tbl tbody th{text-align:left;font-weight:500;font-size:15px;padding:16px 20px;color:var(--ink)}
+.ls-tbl tbody td{padding:16px 20px;font-size:14.5px}
+.ls-tbl tbody tr{border-bottom:1px solid var(--rule)}
+.ls-tbl tbody tr:last-child{border:0}
+.ls-tbl td.ls-g{background:var(--ink);color:var(--on-dark)}
+.ls-tbl td .ic{width:18px;height:18px}
+.ls-tbl td.ls-g .ic{color:var(--accent)}
+.ls-no{color:var(--paper3)}
+.ls-tbl td.ls-g .ls-no{color:#444}
+.ls-tx{font-size:13.5px;color:var(--ink2)}
+.ls-tbl td.ls-g .ls-tx{color:var(--on-dark2)}
+@media (hover:hover){.ls-tbl tbody tr:hover th{background:var(--paper2)}}
+
+/* One-off add-ons */
+.ls-add{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ls-add .tm-card{min-height:0}
+.ls-add .tm-card-top{margin-bottom:18px}
+.ls-price{font-size:1.5rem;font-weight:760;letter-spacing:-.04em}
+
+/* What I won't do (ink) */
+.ls-wont{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule-dark)}
+.ls-wont li{display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.ls-x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1A1A1A;box-shadow:inset 0 0 0 1px var(--rule-dark);color:var(--accent)}
+.ls-x .ic{width:18px;height:18px}
+.ls-wont h3{font-size:1.2rem;font-weight:680;letter-spacing:-.014em}
+.ls-wont p{color:var(--on-dark2);font-size:15.5px}
+
+/* Steps on light ground */
+.ls-steps::before{background:var(--rule)}
+.ls-steps .tm-st-dot{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.ls-steps li:first-child .tm-st-dot{background:var(--accent)}
+.ls-steps .mono{color:var(--ink2)}
+.ls-steps p{color:var(--ink2)}
+
+@media (max-width:1100px){
+.ls-fac,.ls-add,.ls-wont{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ls-fac li:last-child{grid-column:1/-1}
+}
+@media (max-width:700px){
+.ls-fac,.ls-add,.ls-wont{grid-template-columns:1fr}
+.ls-tbl-top{justify-content:flex-start}
+.ls-tbl-wrap{margin-right:-20px;border-radius:20px 0 0 20px}
+.ls-tbl{min-width:620px}
+.ls-tbl tbody th,.ls-tbl thead td{position:sticky;left:0;z-index:1;background:var(--paper);width:150px;min-width:150px;font-size:13.5px;padding:14px 12px;box-shadow:1px 0 0 var(--rule)}
+.ls-tbl thead th,.ls-tbl tbody td{padding-left:14px;padding-right:14px}
+}
+@media (prefers-reduced-motion:reduce){.ls-fac li{transition:none}.m-enter .ls-map .pin.me{animation:none}}
+@media (min-width:701px){.ls .tm-toast{top:auto;bottom:6%}}

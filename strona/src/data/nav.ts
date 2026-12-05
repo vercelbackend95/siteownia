@@ -17,6 +17,7 @@ const SERVICES: [PageKey, Label][] = [
     pl: { t: 'Wizytówka Google', d: 'Założenie i weryfikacja profilu w Mapach' },
     en: { t: 'Google Business Profile setup', d: 'Set up and verified in Google Maps' },
   }],
+  ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
 ];
 
 /** Trade pages, in menu order. */

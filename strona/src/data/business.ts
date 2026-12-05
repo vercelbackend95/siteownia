@@ -43,6 +43,8 @@ export const BUSINESS = {
     // English only: a local page for the Bournemouth search, no Polish pair.
     webDesignBournemouth: { en: '/en/web-design-bournemouth/' },
     gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
+    // English only: the "local seo services" search, no Polish pair.
+    localSeo: { en: '/en/local-seo-services/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
     about: { pl: '/o-mnie/', en: '/en/about/' },
