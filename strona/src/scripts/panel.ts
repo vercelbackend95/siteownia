@@ -2,6 +2,7 @@
 // draws every section and sends changes back. No framework: plain DOM, one render per section.
 import { STATUSES, ACTIVE, HIDDEN, GOAL_MONTHLY, OWN_CLIENT, BILLING } from '../data/panel';
 import { PRICES, planPrice, type PlanId } from '../data/pricing';
+import { buildRows, COLUMNS, STATE_WORD, type Row, type Flags } from './panel-services';
 
 type Enquiry = Record<string, string> & { id: string; status: string; next: string; date: string };
 type Client = { id: string; name: string; person: string; contact: string; site: string; plan: string; withWebsite: boolean; monthly: number; oneOff: number; since: string; status: string; gbp: string; notes: string; notifyEmail: string; lang: string; reviewUrl?: string; inboxLink?: string;
@@ -25,6 +26,11 @@ const state = {
   filter: 'aktywne',
   /** '' = Stripe not connected, 'test' or 'live'. */
   stripe: '',
+  flags: null as Flags | null,
+  siteProbes: null as Probe[] | null,
+  checkedAt: '',
+  svcFilter: 'all' as 'all' | 'bad',
+  svcOpen: '',
 };
 
 // ---------- dates ----------
@@ -217,7 +223,94 @@ function renderMonitor() {
   ].join('');
 }
 
-function renderAll() { renderKpis(); renderToday(); renderList(); renderClients(); renderSettings(); renderMonitor(); }
+function renderAll() { renderKpis(); renderToday(); renderList(); renderClients(); renderSettings(); renderMonitor(); renderOverview(); }
+
+// ---------- overview: service table + "needs attention" ----------
+const rows = (): Row[] => buildRows({
+  source: state.source, origin: location.origin, flags: state.flags, clients: state.clients as any, enquiries: state.enquiries as any,
+  monitoring: state.monitoring, siteProbes: state.siteProbes, clientProbes: state.clientProbes, checkedAt: state.checkedAt, ownId: OWN_CLIENT,
+});
+
+function renderServices(all: Row[]) {
+  const shown = state.svcFilter === 'bad' ? all.filter((r) => r.cells.some((c) => c.state === 'bad')) : all;
+  const head = `<thead><tr><th scope="col" class="pn-svc-name">Firma</th>${COLUMNS.map((c) => `<th scope="col" title="${esc(c.hint)}">${esc(c.label)}</th>`).join('')}</tr></thead>`;
+  const body = shown.map((r) => {
+    const bad = r.cells.filter((c) => c.state === 'bad').length;
+    return `<tr class="${r.own ? 'is-own' : ''}">
+      <th scope="row" class="pn-svc-name">${r.own ? `<span>${esc(r.name)}</span>` : `<button type="button" data-edit-client="${esc(r.id)}">${esc(r.name)}</button>`}<small>${esc(r.sub)}${bad ? ` · <b class="is-warn">${bad} ${bad === 1 ? 'problem' : 'problemy'}</b>` : ''}</small></th>
+      ${r.cells.map((c, i) => `<td><button type="button" class="pn-cell is-${c.state}${state.svcOpen === `${r.id}|${i}` ? ' is-open' : ''}" data-cell="${esc(r.id)}|${i}" aria-label="${esc(`${r.name}, ${COLUMNS[i].label}: ${STATE_WORD[c.state]}, ${c.short}`)}"><i class="pn-st is-${c.state}" aria-hidden="true"></i>${c.short === '—' ? '' : `<span>${esc(c.short)}</span>`}</button></td>`).join('')}
+    </tr>`;
+  }).join('');
+  const empty = !shown.length ? `<tbody><tr><td colspan="${COLUMNS.length + 1}" class="pn-empty">Nic nie zgłasza problemu.</td></tr></tbody>` : `<tbody>${body}</tbody>`;
+  $('[data-svc]').innerHTML = `<caption class="sr-only">Stan usług: wiersz to firma, kolumna to usługa</caption>${head}${empty}`;
+  const seg = $('[data-svc-seg]');
+  seg.classList.toggle('is-b', state.svcFilter === 'bad');
+  seg.querySelectorAll<HTMLButtonElement>('[data-svc-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.svcFilter === state.svcFilter)));
+  renderCellDetail(all);
+}
+
+function renderCellDetail(all: Row[]) {
+  const box = $('[data-svc-detail]');
+  const [id, i] = state.svcOpen.split('|');
+  const r = all.find((x) => x.id === id);
+  const c = r?.cells[Number(i)];
+  if (!r || !c) { box.hidden = true; return; }
+  box.hidden = false;
+  box.className = `pn-svc-detail is-${c.state}`;
+  box.innerHTML = `<div><span class="pn-tag">${esc(STATE_WORD[c.state])}</span><h3>${esc(r.name)} · ${esc(COLUMNS[Number(i)].label)}</h3><p>${esc(c.detail)}</p>${c.checked ? `<p class="pn-muted">Sprawdzone: ${esc(fmtDate(c.checked, true))}</p>` : ''}</div>
+    <div class="pn-act">${r.own ? '' : `<button class="pn-chip pn-chip--ink" type="button" data-edit-client="${esc(r.id)}">Otwórz klienta</button>`}<button class="pn-chip" type="button" data-cell-close>Zamknij</button></div>`;
+}
+
+type Attn = { text: string; sub: string; act: string };
+function renderAttention(all: Row[]) {
+  const items: Attn[] = [];
+  if (state.source === 'error') items.push({ text: 'Arkusz nie odpowiada', sub: 'Zapytania i klienci mogą być nieaktualne.', act: `<a class="pn-chip pn-chip-link" href="#ustawienia">Ustawienia</a>` });
+  for (const r of all) r.cells.forEach((c, i) => {
+    if (c.state !== 'bad') return;
+    items.push({ text: `${r.name}: ${COLUMNS[i].label.toLowerCase()}`, sub: c.detail, act: r.own ? `<a class="pn-chip pn-chip-link" href="#strona">Zobacz stronę</a>` : `<button class="pn-chip pn-chip--ink" type="button" data-edit-client="${esc(r.id)}">Otwórz klienta</button>` });
+  });
+  const late = state.enquiries.filter(visible).filter(own).filter(isLate);
+  if (late.length) items.push({ text: `${late.length} ${late.length === 1 ? 'zapytanie' : 'zapytania'} po terminie`, sub: late.slice(0, 3).map(who).join(', ') + (late.length > 3 ? '…' : ''), act: `<a class="pn-chip pn-chip-link pn-chip--ink" href="#dzis">Odezwij się</a>` });
+  const fresh = state.enquiries.filter(visible).filter(own).filter((e) => e.status === 'Nowe');
+  if (fresh.length) items.push({ text: `${fresh.length} ${fresh.length === 1 ? 'nowe zapytanie' : 'nowe zapytania'}`, sub: fresh.slice(0, 3).map(who).join(', '), act: `<a class="pn-chip pn-chip-link" href="#dzis">Zobacz</a>` });
+  const wrap = $('[data-attn-wrap]');
+  const checking = !state.siteProbes;
+  wrap.classList.toggle('is-ok', !items.length && !checking);
+  wrap.classList.toggle('is-bad', !!items.length);
+  $('[data-attn-title]').textContent = items.length ? `Wymaga uwagi: ${items.length}` : checking ? 'Sprawdzam, czy wszystko działa…' : 'Wszystko działa. Nic nie wymaga Twojej uwagi.';
+  $('[data-attn]').innerHTML = items.map((x) => `<li><div><b>${esc(x.text)}</b><span>${esc(x.sub)}</span></div>${x.act}</li>`).join('');
+  badge('przeglad', items.length);
+}
+
+function badge(tab: string, n: number) {
+  const b = document.querySelector<HTMLElement>(`[data-badge="${tab}"]`);
+  if (!b) return;
+  b.hidden = !n;
+  b.textContent = n > 99 ? '99+' : String(n);
+}
+
+function renderOverview() {
+  const all = rows();
+  renderServices(all);
+  renderAttention(all);
+  badge('zapytania', state.enquiries.filter(visible).filter(own).filter(isDue).length);
+}
+
+// ---------- views (tabs) ----------
+const VIEWS = ['przeglad', 'zapytania', 'klienci', 'strona', 'odpowiedzi', 'ustawienia'];
+/** Old anchors (#dzis, #uslugi) live inside the overview. */
+const viewOf = (hash: string) => (VIEWS.includes(hash) ? hash : ['dzis', 'uslugi'].includes(hash) ? 'przeglad' : 'przeglad');
+function showView(scrollTo?: string) {
+  const hash = location.hash.slice(1);
+  const v = viewOf(hash);
+  document.querySelectorAll<HTMLElement>('[data-view]').forEach((el) => { el.hidden = el.dataset.view !== v; });
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach((a) => { if (a.dataset.tab === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const target = scrollTo || (hash !== v ? hash : '');
+  if (target) document.getElementById(target)?.scrollIntoView({ block: 'start' });
+  else window.scrollTo({ top: 0 });
+}
+window.addEventListener('hashchange', () => showView());
+showView();
 
 // ---------- loading ----------
 async function loadData() {
@@ -228,6 +321,7 @@ async function loadData() {
   state.settings = d.settings || [];
   state.monitoring = d.monitoring || [];
   state.stripe = d.stripe || '';
+  state.flags = d.flags || null;
   const b = $('[data-source]');
   b.hidden = d.source === 'sheet';
   b.classList.toggle('is-err', d.source === 'error');
@@ -263,7 +357,10 @@ async function loadChecks() {
     <span class="pn-num">${esc(x.state === 'READY' ? (x.target === 'production' ? 'produkcja' : x.target) : x.state)}${x.created ? ' · ' + esc(fmtDate(new Date(x.created).toISOString(), true)) : ''}</span>
   </li>`).join('');
   state.clientProbes = new Map((d.clients || []).map((p: Probe) => [p.id!, p]));
+  state.siteProbes = site;
+  state.checkedAt = d.at || new Date().toISOString();
   renderClients();
+  renderOverview();
   return d;
 }
 
@@ -314,6 +411,11 @@ document.addEventListener('click', (ev) => {
   if (t.closest('[data-add-client]')) openClient();
   if (t.closest('[data-refresh]')) refresh();
   if (t.closest('[data-test-form]')) testForm(t.closest('[data-test-form]') as HTMLButtonElement);
+  const cell = t.closest<HTMLElement>('[data-cell]');
+  if (cell) { state.svcOpen = state.svcOpen === cell.dataset.cell ? '' : cell.dataset.cell!; renderServices(rows()); if (state.svcOpen) $('[data-svc-detail]').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (t.closest('[data-cell-close]')) { state.svcOpen = ''; renderServices(rows()); }
+  const f = t.closest<HTMLButtonElement>('[data-svc-filter]');
+  if (f) { state.svcFilter = f.dataset.svcFilter === 'bad' ? 'bad' : 'all'; renderServices(rows()); }
 });
 
 document.addEventListener('change', (ev) => {
@@ -339,6 +441,7 @@ async function testForm(btn: HTMLButtonElement) {
   const r = await api('test-formularza', {}).catch((err) => ({ ok: false, error: String(err), ms: 0 }));
   btn.disabled = false;
   out.classList.add(r.ok ? 'is-ok' : 'is-bad');
+  toast(r.ok ? 'Formularz działa.' : 'Formularz NIE działa. Szczegóły w zakładce Strona.');
   out.textContent = r.ok
     ? `Formularz działa: zapytanie przyjęte w ${r.ms} ms. W arkuszu ma status „Test”, w panelu go nie widać.`
     : `Formularz NIE działa: ${r.error || 'kod ' + r.status}. Sprawdź arkusz i zmienne na Vercelu.`;

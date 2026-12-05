@@ -62,6 +62,27 @@ export async function deployments(): Promise<{ source: 'api' | 'env' | 'error'; 
 export type Setting = { group: string; label: string; on: boolean; todo: string };
 
 /** Which parts are switched on. Booleans only: the panel never shows a secret. */
+/** What is switched on, as plain flags for the panel's service table (never the values). */
+export function flags() {
+  const has = (k: Parameters<typeof getSecret>[0]) => !!getSecret(k);
+  const aws = has('LEAD_AWS_REGION') && has('LEAD_AWS_KEY_ID') && has('LEAD_AWS_SECRET');
+  const key = (getSecret('LEAD_INTERNAL_KEY') || '').length >= 24;
+  const stripeKey = getSecret('STRIPE_SECRET_KEY') || '';
+  return {
+    sheet: has('LEAD_WEBHOOK_URL'),
+    ses: aws && has('LEAD_MAIL_FROM'),
+    notify: aws && has('LEAD_NOTIFY_TO'),
+    sms: aws && has('LEAD_SMS_FROM') && key,
+    ownReview: aws && !!ENQUIRY.reviewUrl && key,
+    cron: (getSecret('CRON_SECRET') || '').length >= 16,
+    stripe: /^(sk|rk)_(test|live)_/.test(stripeKey) ? (stripeKey.includes('_live_') ? 'live' : 'test') : '',
+    stripeWebhook: has('STRIPE_WEBHOOK_SECRET'),
+    whatsapp: false,
+    indexable: BUSINESS.indexable,
+  };
+}
+export type Flags = ReturnType<typeof flags>;
+
 export function settings(): Setting[] {
   const has = (k: Parameters<typeof getSecret>[0]) => !!getSecret(k);
   const aws = has('LEAD_AWS_REGION') && has('LEAD_AWS_KEY_ID') && has('LEAD_AWS_SECRET');
