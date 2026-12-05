@@ -45,6 +45,8 @@ export const BUSINESS = {
     gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
     // English only: the "local seo services" search, no Polish pair.
     localSeo: { en: '/en/local-seo-services/' },
+    // English only: a price guide for the "website cost uk" searches, no Polish pair.
+    websiteCost: { en: '/en/website-cost-uk/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
     about: { pl: '/o-mnie/', en: '/en/about/' },

@@ -8,6 +8,7 @@
 // can pay for a better local ranking. Market numbers only with a source.
 import { PRICES, PLAN_IDS, planPrice, gbp, type PlanId } from './pricing';
 import { TM } from './tradesmen';
+import { BUSINESS } from './business';
 
 const P = {
   start: gbp(planPrice('start', false)),
@@ -32,7 +33,7 @@ type Cell = boolean | string;
 
 export const LS = {
   meta: {
-    title: `Local SEO Services for UK Trades, from ${P.start}/month | Siteownia`,
+    title: `Local SEO Services for UK Trades, from ${P.start}/month | ${BUSINESS.shortName}`,
     description: `Local SEO for UK trades and small firms: your Google Business Profile, reviews, Maps positions and a monthly report, from ${P.start} a month with ${P.notice} days' notice. No promised rankings, no lock-in.`,
     ogLocale: 'en_GB',
   },

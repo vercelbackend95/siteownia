@@ -1,0 +1,108 @@
+/* /en/website-cost-uk/: only what tradesmen.css and site.css do not cover. Lime is a fill or a mark only. */
+
+/* Hero */
+.wc .tm-hero .h1{font-size:clamp(2.6rem,4.8vw,4.6rem);max-width:13ch}
+.wc-upd{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--ink2);letter-spacing:.02em}
+.wc-upd .ic{width:14px;height:14px}
+.wc-upd a{color:inherit}
+
+/* Hero chart: sourced ranges as bars, my price as the last row */
+.wc-chart{position:relative;width:min(540px,100%);margin:0;padding:clamp(24px,3vw,34px);border-radius:32px;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;gap:20px;box-shadow:0 60px 90px -50px rgba(0,0,0,.7)}
+.wc-chart-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark2)}
+.wc-bars{display:flex;flex-direction:column;gap:18px}
+.wc-bars li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline}
+.wc-bk{font-size:15px;font-weight:620}
+.wc-bv{font-size:14px;color:var(--on-dark2);font-variant-numeric:tabular-nums}
+.wc-track{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:#1C1C1C;overflow:hidden}
+.wc-track i{position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);border-radius:6px;background:var(--on-dark2);transform-origin:left center}
+.wc-bars li.me{padding-top:16px;border-top:1px solid var(--rule-dark)}
+.wc-bars li.me .wc-bk{color:var(--accent)}
+.wc-bars li.me .wc-bv{color:var(--accent);font-weight:700;font-size:1.25rem}
+.wc-bars li.me .wc-track i{background:var(--accent)}
+.m-enter .wc-track i{animation:wcBar 1.3s var(--expo) both}
+.m-enter .wc-bars li:nth-child(2) i{animation-delay:.1s}
+.m-enter .wc-bars li:nth-child(3) i{animation-delay:.2s}
+.m-enter .wc-bars li:nth-child(4) i{animation-delay:.3s}
+.m-enter .wc-bars li.me i{animation-delay:.6s}
+@keyframes wcBar{from{transform:scaleX(0)}}
+.wc-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--on-dark2);margin-top:-8px}
+.wc-chart figcaption{font-size:10.5px;line-height:1.5;color:var(--on-dark2);letter-spacing:.02em}
+.wc-chart figcaption a{color:inherit}
+
+/* Routes table */
+.wc-tbl-wrap{border-radius:24px;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+.wc-tbl{width:100%;border-collapse:collapse}
+.wc-tbl thead th{text-align:left;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:20px;border-bottom:1.5px solid var(--ink)}
+.wc-tbl tbody th{text-align:left;font-weight:680;font-size:15.5px;padding:18px 20px;width:20%}
+.wc-tbl tbody td{padding:18px 20px;font-size:14.5px;color:var(--ink2);vertical-align:top}
+.wc-tbl tbody td b{color:var(--ink);font-weight:680}
+.wc-tbl tbody tr{border-bottom:1px solid var(--rule)}
+.wc-tbl tbody tr:last-child{border:0}
+.wc-tbl tbody tr.me{background:var(--ink)}
+.wc-tbl tbody tr.me th{color:var(--accent)}
+.wc-tbl tbody tr.me td,.wc-tbl tbody tr.me td b,.wc-tbl tbody tr.me a{color:var(--on-dark)}
+.wc-tbl tbody tr.me td:first-of-type b{color:var(--accent)}
+.wc-tbl a.mono{font-size:12px}
+@media (hover:hover){.wc-tbl tbody tr:not(.me):hover{background:var(--paper2)}}
+
+/* Running costs */
+.wc-run{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wc-run .tm-card-top a{font-size:11.5px;color:var(--ink2)}
+.wc-run-v{display:flex;flex-direction:column;gap:2px}
+.wc-run-v b{font-size:clamp(1.9rem,2.6vw,2.4rem);font-weight:780;letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.wc-run-v span{font-size:13px;color:var(--ink2)}
+
+/* What moves the price (ink) */
+.wc-dr{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wc-dr li{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.4vw,30px);border-radius:24px;background:#111;box-shadow:inset 0 0 0 1px var(--rule-dark);transition:box-shadow .3s,transform .45s var(--ease)}
+@media (hover:hover){.wc-dr li:hover{box-shadow:inset 0 0 0 1px var(--accent);transform:translateY(-3px)}}
+.wc-dr .mono{font-size:12px;color:var(--accent)}
+.wc-dr h3{font-size:clamp(1.3rem,1.8vw,1.6rem);font-weight:720;letter-spacing:-.03em;color:var(--on-dark)}
+.wc-dr p{color:var(--on-dark2);font-size:15.5px}
+
+/* Calculator */
+.wc-calc .tm-calc-l{gap:24px}
+.wc-row{display:flex;flex-direction:column;gap:10px}
+.wc-row[hidden]{display:none}
+.wc-row .tm-seg{flex-wrap:wrap}
+.tm-calc-lb small{font-size:11px;font-weight:400;margin-left:6px;letter-spacing:.02em}
+.wc-add{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wc-add legend{margin-bottom:10px;padding:0}
+.wc-add label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--paper2);cursor:pointer;font-size:14.5px;font-weight:560;transition:background-color .25s,box-shadow .25s}
+.wc-add label:has(input:checked){background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wc-add input{width:18px;height:18px;accent-color:var(--ink)}
+.wc-add b{font-weight:700;font-variant-numeric:tabular-nums}
+.wc-o-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark2)}
+.wc-calc .tm-calc-n b{display:inline-block;font-size:clamp(3.6rem,6.4vw,5.4rem)}
+.wc-o{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule-dark);margin-top:6px}
+.wc-o>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule-dark);font-size:14.5px}
+.wc-o>div[hidden]{display:none}
+.wc-o dt{color:var(--on-dark2)}
+.wc-o dd{margin:0;text-align:right;font-weight:680;font-variant-numeric:tabular-nums}
+.wc-o-btn{align-self:flex-start;margin-top:auto}
+
+/* Six questions */
+.wc-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--rule)}
+.wc-q li{display:flex;flex-direction:column;gap:10px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.wc-q .mono{font-size:12px;color:var(--ink2)}
+.wc-q h3{font-size:1.2rem;font-weight:680;letter-spacing:-.014em}
+.wc-q p{color:var(--ink2);font-size:15.5px}
+
+@media (max-width:1100px){
+.wc-run,.wc-dr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wc-q{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wc-chart{margin:12px auto 0}
+}
+@media (max-width:700px){
+.wc-run,.wc-dr,.wc-q{grid-template-columns:1fr}
+.wc-tbl thead{display:none}
+.wc-tbl,.wc-tbl tbody,.wc-tbl tr,.wc-tbl th,.wc-tbl td{display:block;width:auto}
+.wc-tbl tbody tr{padding:16px 18px}
+.wc-tbl tbody th{padding:0 0 10px;width:auto;font-size:16.5px}
+.wc-tbl tbody td{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:6px 0;font-size:14px}
+.wc-tbl tbody td::before{content:attr(data-k);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding-top:2px}
+.wc-tbl tbody tr.me td::before{color:var(--on-dark2)}
+.wc-o>div{flex-direction:column;gap:4px}
+.wc-o dd{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.m-enter .wc-track i{animation:none}.wc-dr li{transition:none}}

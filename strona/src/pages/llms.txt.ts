@@ -32,6 +32,7 @@ export const GET: APIRoute = () => {
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
     `- [Local SEO services: Google Business Profile, reviews, Maps positions on 5 searches and a monthly report for UK trades, from ${gbp(PRICES.plans.start)} a month without a website, no promised rankings](${site}${B.pages.localSeo.en})`,
+    `- [How much does a website cost in the UK: a 2026 price guide comparing DIY builders, freelancers, studios and agencies, with running costs and sources, plus a calculator for ${gbp(PRICES.website)} one-off or ${gbp(fromMonthly)} a month](${site}${B.pages.websiteCost.en})`,
     `- [Wizytówka Google (Polski)](${site}${B.pages.gbp.pl})`,
     `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.webDesign.pl})`,
     `- [Web design for tradesmen: websites, Google Business Profiles and enquiry handling for plumbers, builders, electricians and roofers](${site}${B.pages.tradesmen.en})`,
