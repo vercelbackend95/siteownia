@@ -19,6 +19,7 @@ const SERVICES: [PageKey, Label][] = [
   }],
   ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
+  ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];
 
 /** Trade pages, in menu order. */

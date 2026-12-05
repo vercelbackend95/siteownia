@@ -47,6 +47,8 @@ export const BUSINESS = {
     localSeo: { en: '/en/local-seo-services/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
     websiteCost: { en: '/en/website-cost-uk/' },
+    // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
+    reviewLink: { en: '/en/free-google-review-link-qr-code/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/tworzenie-stron-internetowych/' },
     about: { pl: '/o-mnie/', en: '/en/about/' },
