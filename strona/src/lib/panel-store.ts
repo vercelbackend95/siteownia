@@ -1,6 +1,6 @@
 // Where the panel reads and writes its data. Today: the lead sheet through its Apps Script (LEAD_WEBHOOK_URL,
 // actions "panel-list", "panel-update", "panel-client" in Code.gs). Without the sheet: sample data, marked as such.
-// Every record carries a client id (OWN_CLIENT for Siteownia), so moving to a database later replaces only this file.
+// Every record carries a client id (OWN_CLIENT for Tradesbury), so moving to a database later replaces only this file.
 import { getSecret } from 'astro:env/server';
 import { OWN_CLIENT } from '../data/panel';
 

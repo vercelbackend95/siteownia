@@ -340,9 +340,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 48. Jesteście agencją? Ile osób nad tym pracuje?
 
-**PL:** Nie, pracuję sam, jako Bartek, pod nazwą Siteownia. Masz ze mną bezpośredni kontakt, bez handlowców i przekazywania sprawy dalej. Ten sam człowiek pisze z Tobą, buduje stronę i ją potem utrzymuje.
+**PL:** Nie, pracuję sam, jako Bartek, pod nazwą Tradesbury. Masz ze mną bezpośredni kontakt, bez handlowców i przekazywania sprawy dalej. Ten sam człowiek pisze z Tobą, buduje stronę i ją potem utrzymuje.
 
-**EN:** No, it's just me, Bartek, trading as Siteownia. You deal with me directly, with no salespeople and no being passed around. The person you talk to is the one who builds your site and looks after it.
+**EN:** No, it's just me, Bartek, trading as Tradesbury. You deal with me directly, with no salespeople and no being passed around. The person you talk to is the one who builds your site and looks after it.
 
 ### 49. Rozmawiasz po polsku?
 

@@ -82,7 +82,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
   }, 'ses');
 }
 
-/** Sends one transactional SMS through AWS End User Messaging. Needs LEAD_SMS_FROM (sender ID like "Siteownia" or a number). */
+/** Sends one transactional SMS through AWS End User Messaging. Needs LEAD_SMS_FROM (sender ID like "Tradesbury" or a number). */
 export async function sendSms(to: string, text: string): Promise<boolean> {
   const c = awsCreds();
   const origin = getSecret('LEAD_SMS_FROM');

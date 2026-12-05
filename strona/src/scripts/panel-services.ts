@@ -1,4 +1,4 @@
-// The panel's service table: one row per business (Siteownia first, then every client), one column per service.
+// The panel's service table: one row per business (Tradesbury first, then every client), one column per service.
 // Every cell is worked out here from what the panel already loads (sheet, monitoring, live checks, switched-on flags),
 // so adding a service = one column below. States: ok (works), bad (broken), todo (to set up), off (not in the plan),
 // wait (not checked yet). Colour is never the only signal: each state also has a word.
@@ -84,7 +84,7 @@ function ownRow(ctx: Ctx): Row {
     : test && !test.ok ? C('bad', 'test nie przeszedł', `Ostatni test formularza: ${test.note}. ${ago(test.checked)}.`, test.checked)
     : C('ok', test ? `test ${ago(test.checked)}` : 'działa', test ? `API odpowiada, cotygodniowy test przeszedł ${ago(test.checked)}.` : 'API odpowiada. Cotygodniowy test (poniedziałek 7:00) ruszy z monitoringiem.', test?.checked);
   return {
-    id: ctx.ownId, name: 'Siteownia', sub: 'Twoja strona', own: true,
+    id: ctx.ownId, name: 'Tradesbury', sub: 'Twoja strona', own: true,
     cells: [
       site, domain, form, leadsCell(ctx, ctx.ownId),
       f?.ses && f.notify ? C('ok', 'SES', 'Powiadomienie do Ciebie i potwierdzenie dla klienta idą przez Amazon SES.') : C('todo', 'po domenie', 'Maile przez Amazon SES ruszą po kupnie domeny (README, krok 2). Do tego czasu zapytania są w arkuszu i w panelu.'),

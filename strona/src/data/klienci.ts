@@ -1,5 +1,5 @@
 // Words the shared enquiry backend sends for a client's website (client sites are always in English).
-// The client's own name signs every email; Siteownia appears only in the small print.
+// The client's own name signs every email; Tradesbury appears only in the small print.
 import { BUSINESS } from './business';
 
 export type ClientConfig = { id: string; name: string; site: string; status: string; notifyEmail: string; reviewUrl?: string; lang?: string; plan?: string };

@@ -1,58 +1,46 @@
-# 07. Nazwa marki: Siteownia
+# 07. Nazwa marki: Tradesbury
 
-Stan na 2026-12-02 (wersja 5, **decyzja podjęta**). Domeny sprawdzone: Nominet RDAP (.co.uk, .uk), Verisign RDAP (.com). Dla `.pl` sprawdziłem tylko DNS (brak serwerów nazw), bo rejestr NASK blokował zapytania, więc dostępność `.pl` trzeba potwierdzić u rejestratora przy zakupie. Domena wolna dziś może być zajęta jutro, więc kupujemy od razu.
+Stan na 2026-12-05 (wersja 6, **decyzja Bartka 5.12: Tradesbury** zamiast Siteowni). Domeny sprawdzone 5.12 o 19:22: Nominet RDAP (`.co.uk`, `.uk`) i Vercel (`.com`). Kolizje: Companies House (0 firm), TMview z rejestrem UK i EU (0 znaków), Google (0 wyników). Wolna domena dziś może być zajęta jutro, więc kupujemy od razu.
 
 ## Decyzja
 
-**Siteownia**, na wizytówce i w materiałach **Siteownia Web Design**, domena główna **`siteownia.co.uk`**.
+**Tradesbury**, na wizytówce i w materiałach **Tradesbury Web Design**, domena główna **`tradesbury.co.uk`**.
 
-- **Anglik widzi „site”**, czyli stronę internetową. Od razu wie, czym się zajmujesz, i nie pomyli tego z inną branżą.
-- **Polak słyszy pracownię**: końcówka „-ownia” jak w *pracownia*, a całość czyta jak „sajtownia”, czyli miejsce, w którym robi się strony.
-- **To nie nazwisko.** Runda 4 (Klikowski, Stronowski i inne nazwy na -owski/-owicz) odpadła, bo brzmiały jak nazwiska.
-- **Unikalna encja:** nazwa wymyślona, więc wyniki w Google i odpowiedzi AI na „Siteownia” będą nasze, a nazwę da się zastrzec w UK IPO (klasa 42).
+- **Brzmi jak angielskie miasteczko** (Salisbury, Shaftesbury, Tewkesbury), więc w UK jest swojska i budzi zaufanie.
+- **Mówi, dla kogo jest:** „trades” to fachowcy, czyli nasz główny klient.
+- **Unikalna encja:** zero wyników w Google, rejestrze firm i znakach towarowych, więc Google i AI połączą nazwę tylko z nami. Google (John Mueller, 2025) radzi małym firmom markę zamiast ogólnej frazy w domenie.
+- **Jedna wymowa** dla Anglika i Polaka, bez problemu „site-ownia / sajtownia”. W polskich zdaniach nazwy nie odmieniamy („prowadzę Tradesbury”, „w Tradesbury”).
 
-## Jedyne ryzyko: dwie wymowy
-
-Polak powie i wpisze **„sajtownia”**, Anglik powie „site-OWN-ya”. Rozwiązanie:
-
-- kupujemy `sajtownia.pl` i `sajtownia.co.uk` i przekierowujemy (301) na `siteownia.co.uk`,
-- przez telefon: „Siteownia, pisane *site* jak po angielsku, plus *ownia*”,
-- w logo rozdzielamy człony, np. **Site**ownia, żeby zbitka „eo” nie raziła.
-
-Sajtownię jako główną nazwę odrzuciliśmy: Anglik czyta ją „SADGE-town-ya” i nie widzi w niej słowa „site”, a rynek EN (Bournemouth, Poole, Southampton) jest dla nas za ważny.
+Dlaczego nie Siteownia: dla rynku UK to słowo bez znaczenia z trudną wymową. Dlaczego nie Emblemat (pomysł Bartka): po angielsku to nie słowo, „emblem” kojarzy się z logo i ma ponad 3000 znaków towarowych na świecie.
 
 ## Ustawienie marki
 
 | Element | Wartość |
 |---|---|
-| Nazwa handlowa sole tradera | Siteownia Web Design |
-| Wizytówka Google | „Siteownia Web Design”, dokładnie tak, bez dopisków |
-| Domena główna | `siteownia.co.uk` (PL w katalogu głównym, EN pod `/en/`) |
-| Przekierowania 301 | `siteownia.uk`, `sajtownia.co.uk`, `sajtownia.pl` → `siteownia.co.uk` |
-| Zabezpieczenie na przyszłość | `siteownia.pl`, `siteownia.com` (na razie przekierowanie) |
-| Schema `WebSite` | `name: "Siteownia"`, `alternateName: ["Siteownia Web Design", "Sajtownia"]` |
-| Schema `ProfessionalService` | `name: "Siteownia Web Design"`, `description` zaczyna się od „One-person web design studio in Bournemouth”, `founder` (Person), `areaServed`: United Kingdom + Bournemouth, Poole, Christchurch, Southampton, `sameAs`: wszystkie profile |
-| E-mail | `bartek@siteownia.co.uk`, `hello@siteownia.co.uk` |
-| Profile | `@siteownia` wszędzie: YouTube, Instagram, Facebook, LinkedIn, Clutch, Sortlist, Yell, Bing Places, Apple Business Connect |
+| Nazwa handlowa sole tradera | Tradesbury Web Design |
+| Wizytówka Google | „Tradesbury Web Design”, dokładnie tak, bez dopisków |
+| Domena główna | `tradesbury.co.uk` (PL w katalogu głównym, EN pod `/en/`) |
+| Przekierowania 301 | `tradesbury.uk`, `tradesbury.com` → `tradesbury.co.uk` |
+| Schema | `name: "Tradesbury Web Design"`, `alternateName: "Tradesbury"` |
+| E-mail | `bartek@tradesbury.co.uk`, `hello@tradesbury.co.uk` |
+| Profile | `@tradesbury` wszędzie (sprawdzić wolne nazwy przy zakładaniu) |
 
-Hasło: trzy filary **Strona · Google · Zapytania** (EN: *Website · Google · Enquiries*), wg [09](09-katalog-uslug.md). Wcześniejsze hasła z „Polish-run” / „polska pracownia” nie obowiązują: angielska strona mówi do wszystkich fachowców, a polskość to obsługa po polsku, nie nazwa.
+Koszt domen: ok. £18 w pierwszym roku (`.co.uk` i `.uk` ok. $5.30 w Cloudflare, `.com` $11.90 w Vercel).
 
-| Gdzie | Przykład |
-|---|---|
-| Google, PL | `Strony internetowe w UK od £49/mies. \| Siteownia Web Design` |
-| Google, EN | `Websites for Trades & Small Businesses from £49/mo \| Siteownia` |
-| Mapy | **Siteownia Web Design** · Web designer · Bournemouth |
+## Do zrobienia
 
-Koszt domen: ok. £60–£80 w pierwszym roku (6 domen).
+- [ ] Kupić `tradesbury.co.uk`, `tradesbury.uk`, `tradesbury.com` (Bartek)
+- [ ] Wolne nazwy `@tradesbury` na Facebooku, Instagramie, YouTube, LinkedIn
+- [ ] Zgłoszenie znaku w UK IPO (klasy 35 i 42), gdy pojawią się pierwsi klienci
+- [ ] Nowe obrazki OG (`npm run og` na PC Bartka, skrypt szuka Chrome w ścieżkach Windows)
 
-## Do zrobienia przed zakupem (10 minut)
+## Kandydaci z 5.12 (wolne `.co.uk`, `.uk`, `.com`)
 
-- [ ] U rejestratora potwierdzić, że `siteownia.pl` i `sajtownia.pl` są wolne.
-- [ ] Google UK i Companies House: brak firmy „Siteownia” / „Sajtownia”.
-- [ ] Wyszukiwarka znaków towarowych UK IPO: brak „SITEOWNIA”.
-- [ ] Wolne nazwy kont `@siteownia` na YouTube, Instagramie i Facebooku.
+Sitebury (szersza, dla każdej małej firmy), Tradesford, Graftsworth, Leadsbury, Quotesbury. Vanpage: wolne `.co.uk` i `.uk`, `.com` zajęta. Prawie wszystkie prawdziwe angielskie słowa i nazwy typu Booksy (Fettle, Sorted, Grafter, Plumbline, Fixsy, Tradely, Foundly, Vanly) mają zajęte `.com` i `.co.uk`.
 
 ## Historia rund (żeby nie wracać)
+
+- **Wersja 5 (2.12):** Siteownia / Sajtownia, zastąpiona 5.12 przez Tradesbury.
 
 - **Odrzucone, bo opisowe:** Polish Web Design, Polonia Web Design, PL Web Studio.
 - **Odrzucone, bo inna branża lub zajęte:** Konkret (konkret.pl), Solidnia i Murowano (budowlanka).

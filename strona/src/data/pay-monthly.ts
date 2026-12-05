@@ -30,7 +30,7 @@ const monthsEn: [number, string, string][] = [
 
 const en = {
   meta: {
-    title: `Pay Monthly Website for Tradespeople, from ${P.start}/month | Siteownia`,
+    title: `Pay Monthly Website for Tradespeople, from ${P.start}/month | Tradesbury`,
     description: `A pay monthly website for UK trades: from ${P.start} a month plus ${P.setup} to start, with hosting, your Google Business Profile and monthly changes. Yours after ${P.code} payments. No VAT.`,
     ogLocale: 'en_GB',
   },
@@ -167,7 +167,7 @@ const monthsPl: [number, string, string][] = [
 
 const pl: PmCopy = {
   meta: {
-    title: `Strona internetowa w abonamencie od ${P.start}/mies. | Siteownia`,
+    title: `Strona internetowa w abonamencie od ${P.start}/mies. | Tradesbury`,
     description: `Strona internetowa w abonamencie dla fachowców w UK: od ${P.start} miesięcznie i ${P.setup} na start, z hostingiem, wizytówką Google i zmianami co miesiąc. Po ${P.code} ratach strona jest Twoja. Bez VAT.`,
     ogLocale: 'pl_PL',
   },

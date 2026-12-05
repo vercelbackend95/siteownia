@@ -1,6 +1,6 @@
 // POST /api/review: asks a finished customer for a Google review by email (Amazon SES). Called by the lead sheet's
 // script when a row's status becomes "Zakończone" (from the sheet, the panel or a client's inbox), and once more
-// 5 days later as a reminder. For Siteownia's own customers it uses my texts and review link; for a client's
+// 5 days later as a reminder. For Tradesbury's own customers it uses my texts and review link; for a client's
 // customer, the client's name and review link (Klienci tab). Every finished job gets the same request: no filtering
 // by how happy they are and no reward (DMCC). Guarded by LEAD_INTERNAL_KEY.
 // Body (JSON): { email, name?, lang?: 'pl' | 'en', client?: id, reminder?: boolean }.

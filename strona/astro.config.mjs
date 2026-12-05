@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Static pages (PL at /, EN at /en/), on-demand routes only under /api/ (lead, missed-call, review) and /panel/ (the owner's panel). No automatic redirects between languages.
 export default defineConfig({
-  site: 'https://siteownia.co.uk',
+  site: 'https://tradesbury.co.uk',
   output: 'static',
   adapter: vercel({ webAnalytics: { enabled: false } }),
   trailingSlash: 'ignore',
@@ -31,7 +31,7 @@ export default defineConfig({
       // Sender of every email (an address on the SES-verified domain) and where Bartek's notifications go.
       LEAD_MAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       LEAD_NOTIFY_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
-      // SMS sender: the registered sender ID (e.g. Siteownia) or an AWS phone number in E.164.
+      // SMS sender: the registered sender ID (e.g. Tradesbury) or an AWS phone number in E.164.
       LEAD_SMS_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Shared key for /api/missed-call and /api/review (at least 24 characters).
       LEAD_INTERNAL_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
