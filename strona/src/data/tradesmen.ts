@@ -19,7 +19,7 @@ const P = {
 
 export const TM = {
   meta: {
-    title: `Web Design for Tradesmen, from ${P.from}/month | Siteownia`,
+    title: `Web Design for Tradesmen, from ${P.from}/month | Tradesbury`,
     description: `Websites for UK tradesmen with a Google Business Profile and a form that catches every enquiry. ${P.website} one-off or from ${P.from} a month, live 7 days after your content. No 12-month contract.`,
     ogLocale: 'en_GB',
   },

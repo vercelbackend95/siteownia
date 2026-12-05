@@ -22,7 +22,7 @@ export const CHECK_START: CheckKey[] = ['verified', 'website'];
 
 const pl = {
   meta: {
-    title: `Wizytówka Google w UK: założenie i weryfikacja za ${gbp(P.listing)} | Siteownia`,
+    title: `Wizytówka Google w UK: założenie i weryfikacja za ${gbp(P.listing)} | Tradesbury`,
     description: `Zakładam, weryfikuję i ustawiam wizytówkę Google dla firm w UK: kategorie, usługi, zdjęcia, obszar, Bing i Apple. ${gbp(P.listing)} jednorazowo, w cenie każdej strony. Obsługa po polsku.`,
     ogLocale: 'pl_PL',
   },
@@ -186,7 +186,7 @@ type Gbp = typeof pl;
 
 const en: Gbp = {
   meta: {
-    title: `Google Business Profile Setup for UK Trades, ${gbp(P.listing)} | Siteownia`,
+    title: `Google Business Profile Setup for UK Trades, ${gbp(P.listing)} | Tradesbury`,
     description: `Google Business Profile setup and optimisation for UK trades: verification, categories, services, photos, service area, Bing and Apple. ${gbp(P.listing)} one-off, included with every website.`,
     ogLocale: 'en_GB',
   },

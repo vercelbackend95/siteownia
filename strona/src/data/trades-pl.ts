@@ -8,7 +8,7 @@
 // - /strony-dla-hydraulikow/ and /strony-dla-fachowcow/: no measurable searches for the site phrases, so these pages
 //   work for AI answers and for links from the other pages. Customers do search in Polish for the trade itself:
 //   "polski hydraulik" ~50, "polski hydraulik londyn" ~30 (CPC ~$10), "polski elektryk londyn" ~10 (CPC ~$25).
-// Bartek 4.12: Polish firms get a Polish subpage on their site for free (only on the Polish Siteownia pages, never in
+// Bartek 4.12: Polish firms get a Polish subpage on their site for free (only on the Polish Tradesbury pages, never in
 // English). Prices come from pricing.ts, never typed. First person singular. No in-person meetings. Numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import type { TradeCopy } from './tradesmen';
@@ -35,7 +35,7 @@ const PRICE_A = `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, 
 /** /strony-dla-fachowcow/: the general Polish trade page; the other two spread it. */
 export const FACHOWCY: TradeCopy = {
   meta: {
-    title: `Strona internetowa dla fachowca w UK od ${P.website} | Siteownia`,
+    title: `Strona internetowa dla fachowca w UK od ${P.website} | Tradesbury`,
     description: `Strony dla polskich fachowców w UK: strona po angielsku dla Twoich klientów, wizytówka Google i formularz, który łapie każde zapytanie. Obsługa po polsku. ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
     ogLocale: 'pl_PL',
   },
@@ -218,7 +218,7 @@ export const FACHOWCY: TradeCopy = {
 export const HYDRAULICY: TradeCopy = {
   ...FACHOWCY,
   meta: {
-    title: `Strona internetowa dla hydraulika w UK od ${P.website} | Siteownia`,
+    title: `Strona internetowa dla hydraulika w UK od ${P.website} | Tradesbury`,
     description: `Strony dla polskich hydraulików w UK: szybka strona po angielsku, wizytówka Google pod „plumber near me” i formularz, który łapie zgłoszenia awarii. Obsługa po polsku, ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
     ogLocale: 'pl_PL',
   },
@@ -300,7 +300,7 @@ export const HYDRAULICY: TradeCopy = {
 export const BUDOWLANKA: TradeCopy = {
   ...FACHOWCY,
   meta: {
-    title: `Strona internetowa dla firmy budowlanej w UK od ${P.website} | Siteownia`,
+    title: `Strona internetowa dla firmy budowlanej w UK od ${P.website} | Tradesbury`,
     description: `Strona internetowa dla polskiej firmy budowlanej w UK: realizacje ze zdjęciami, formularz wyceny z przypomnieniami i wizytówka Google. Strona po angielsku, obsługa po polsku. ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
     ogLocale: 'pl_PL',
   },

@@ -2,8 +2,8 @@
 // placeholder number, address or surname here. `npm run build` prints every empty field (see emptyFields()).
 
 export const BUSINESS = {
-  name: 'Siteownia Web Design',
-  shortName: 'Siteownia',
+  name: 'Tradesbury Web Design',
+  shortName: 'Tradesbury',
   firstName: 'Bartek',
   fullName: 'Bartosz Jasiński',            // [Imię Nazwisko] for "a trading name of …", the Person schema and the privacy policy
   email: '',               // e.g. on the domain, once it exists
@@ -13,8 +13,8 @@ export const BUSINESS = {
   calcom: '',              // Cal.com booking link for the 15-minute call
   ico: '',                 // ICO registration number
   photo: '',               // path in /public, e.g. /img/bartek.jpg: the about section shows it when set
-  domain: 'siteownia.co.uk',
-  siteUrl: 'https://siteownia.co.uk',
+  domain: 'tradesbury.co.uk',
+  siteUrl: 'https://tradesbury.co.uk',
   // Until D0 (domain and number bought) the site runs on a Vercel preview only, with noindex.
   indexable: false,
   locality: 'Bournemouth',

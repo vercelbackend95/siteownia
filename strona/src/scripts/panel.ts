@@ -50,7 +50,7 @@ const isActive = (e: Enquiry) => (ACTIVE as readonly string[]).includes(e.status
 const isDue = (e: Enquiry) => isActive(e) && (!e.next || +new Date(e.next) <= +endOfToday());
 const isLate = (e: Enquiry) => isActive(e) && !!e.next && +new Date(e.next) < +startOfToday();
 const visible = (e: Enquiry) => !(HIDDEN as readonly string[]).includes(e.status);
-/** Siteownia's own enquiries (the ones Bartek answers); the rest came from clients' websites. */
+/** Tradesbury's own enquiries (the ones Bartek answers); the rest came from clients' websites. */
 const own = (e: Enquiry) => !e.client || e.client === OWN_CLIENT;
 const clientName = (id: string) => state.clients.find((c) => c.id === id)?.name || 'klient';
 

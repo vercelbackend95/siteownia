@@ -43,7 +43,7 @@ const locked = !devOpen() && !passwordSet();
 {!ok ? (
   <main class="pn-login">
     <form class="pn-login-card" method="post" action="/panel/api/logowanie">
-      <span class="pre"><span class="dot" aria-hidden="true"></span>Panel Siteowni</span>
+      <span class="pre"><span class="dot" aria-hidden="true"></span>Panel Tradesbury</span>
       <h1>Zaloguj się</h1>
       {locked ? (
         <p class="pn-muted">Panel jest zablokowany, bo na Vercelu nie ma hasła. Dodaj zmienną <code>PANEL_PASSWORD</code> (min. 12 znaków) i zrób redeploy.</p>
@@ -60,7 +60,7 @@ const locked = !devOpen() && !passwordSet();
   <>
   <header class="pn-top">
     <div class="pn-top-in">
-      <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Siteownia <span>panel</span></a>
+      <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Tradesbury <span>panel</span></a>
       <nav class="pn-nav" aria-label="Widoki panelu">
         {TABS.map((t) => <a href={`#${t.id}`} data-tab={t.id}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{t.label}</span><b class="pn-badge" data-badge={t.id} hidden></b></a>)}
       </nav>

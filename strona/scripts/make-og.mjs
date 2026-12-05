@@ -68,7 +68,7 @@ try {
       .tag span{display:block;font-weight:400;font-size:15px;color:#8C8C8C}
     </style></head><body>
       <div class="l">
-        <div class="logo"><svg width="38" height="38" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#000000"/><path d="M1 10h28" stroke="#FFFFFF" stroke-width="2"/><circle cx="20" cy="19.5" r="3.6" fill="#DFFE02"/></svg>Siteownia</div>
+        <div class="logo"><svg width="38" height="38" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#000000"/><path d="M1 10h28" stroke="#FFFFFF" stroke-width="2"/><circle cx="20" cy="19.5" r="3.6" fill="#DFFE02"/></svg>Tradesbury</div>
         <p class="pre"><i></i>${pre}</p>
         <h1>${h1}</h1>
         <p class="price">${price.replace(/(\/\S+)$/, '<small>$1</small>')}</p>

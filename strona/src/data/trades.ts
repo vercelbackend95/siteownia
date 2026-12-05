@@ -20,7 +20,7 @@ const CENSUS = {
 export const PLUMBERS: TradeCopy = {
   ...TM,
   meta: {
-    title: `Websites for Plumbers, from ${P.from}/month | Siteownia`,
+    title: `Websites for Plumbers, from ${P.from}/month | Tradesbury`,
     description: `Plumbing website design for UK plumbers: a fast site for phones, your Google Business Profile and a form that catches emergency enquiries. ${P.website} one-off or from ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
@@ -99,7 +99,7 @@ export const PLUMBERS: TradeCopy = {
 export const CONSTRUCTION: TradeCopy = {
   ...TM,
   meta: {
-    title: `Construction Website Design, from ${P.website} | Siteownia`,
+    title: `Construction Website Design, from ${P.website} | Tradesbury`,
     description: `Website design for UK construction companies and builders: projects with photos, a quote form with follow-ups and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
@@ -184,7 +184,7 @@ export const CONSTRUCTION: TradeCopy = {
 export const ELECTRICIANS: TradeCopy = {
   ...TM,
   meta: {
-    title: `Websites for Electricians, from ${P.from}/month | Siteownia`,
+    title: `Websites for Electricians, from ${P.from}/month | Tradesbury`,
     description: `Electrician website design for UK electricians: a fast site for phones, your Google Business Profile and a form that catches enquiries while you're on a job. ${P.website} one-off or from ${P.from} a month.`,
     ogLocale: 'en_GB',
   },

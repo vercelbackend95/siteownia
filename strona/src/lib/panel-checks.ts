@@ -10,7 +10,7 @@ export type Probe = { label: string; url: string; status: number; ms: number; ok
 async function probe(label: string, url: string, expect = 200): Promise<Probe> {
   const t = Date.now();
   try {
-    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'SiteowniaPanel/1.0' } });
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'TradesburyPanel/1.0' } });
     const type = res.headers.get('content-type') || '';
     const body = type.includes('text/html') ? await res.text() : (await res.arrayBuffer(), '');
     const noindex = type.includes('text/html') ? /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(body) : undefined;

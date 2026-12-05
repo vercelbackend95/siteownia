@@ -27,7 +27,7 @@ export const BILLING = {
   cancelled: 'Anulowane',
 } as const;
 
-/** The client id of Siteownia's own enquiries. Every record carries a client id, so one store serves every client. */
+/** The client id of Tradesbury's own enquiries. Every record carries a client id, so one store serves every client. */
 export const OWN_CLIENT = 'siteownia';
 
 /** Vercel project the panel reads deployments from (PANEL_VERCEL_TOKEN must be able to read it). */

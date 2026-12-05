@@ -13,7 +13,7 @@ const P = {
 
 export const WB = {
   meta: {
-    title: `Web Design Bournemouth | Websites from ${P.website} | Siteownia`,
+    title: `Web Design Bournemouth | Websites from ${P.website} | Tradesbury`,
     description: `Web designer in Bournemouth building websites, Google Business Profiles and enquiry forms for local trades and small firms. ${P.website} one-off or from ${P.from} a month. Live in 7 days.`,
     ogLocale: 'en_GB',
   },

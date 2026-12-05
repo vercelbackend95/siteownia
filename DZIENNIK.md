@@ -1,4 +1,4 @@
-# Dziennik budowy Siteowni
+# Dziennik budowy Tradesbury (dawniej Siteownia)
 
 Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzasadnienia są w [strategia/STRATEGIA.md](strategia/STRATEGIA.md) (rozdział 7), tutaj tylko stan.
 
@@ -19,12 +19,13 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 ## Etap 0: Formalności (Bartek, do D0)
 
 - [ ] Sole trader w HMRC (Self Assessment)
-- [ ] Domena `siteownia.co.uk` + przekierowania (`siteownia.uk`, `sajtownia.co.uk`, `sajtownia.pl`), zabezpieczone `.pl` i `.com`
+- [x] Nowa nazwa: **Tradesbury** (5.12, Bartek; research Claude, `strategia/07-nazwa-marki.md`)
+- [ ] Domena `tradesbury.co.uk` + przekierowania (`tradesbury.uk`, `tradesbury.com`)
 - [ ] Brytyjski numer + WhatsApp Business
 - [ ] Poczta na domenie (SPF, DKIM, DMARC)
 - [ ] Opłata ICO Tier 1
 - [ ] Wydruki z nazwą firmy do weryfikacji wizytówki
-- [ ] Konta `@siteownia`: Facebook, Instagram, YouTube, LinkedIn
+- [ ] Konta `@tradesbury`: Facebook, Instagram, YouTube, LinkedIn
 - [ ] Arkusz „Dane firmy” (PL i EN, opis 750 znaków)
 - [x] Ceny startowe (3.12)
 
@@ -161,3 +162,4 @@ Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 
 - **4.12.2026 (Claude), cd. 22:** decyzja Bartka: strona jednorazowa płatna pół na pół, pierwsza połowa bezzwrotna (zwrot tylko, gdy nie dostarczę z mojej winy): `/warunki/` i `/en/terms/` pkt 5. Panel: ten sam link do płatności pobiera najpierw połowę „Jednorazowo £” (stan „Połowa opłacona”, `metadata.part` w Stripe), potem drugą (`lib/billing.ts`: `splitsInHalf`, `dueNow`; strona `/k/platnosc/` pokazuje, która to połowa). Nowa sekcja panelu „Odpowiedzi”: 51 gotowych odpowiedzi z wyszukiwarką, przełącznikiem PL/EN i „Kopiuj”; tekst przeniesiony do `strona/src/data/odpowiedzi.md` (czyta go `data/answers.ts`), `operacje/odpowiedzi.md` usunięty. Odnowienie domeny klienta płaci Siteownia, dopóki klient jest w planie.
 - **4.12.2026 (Claude), cd. 23:** strony branżowe (3 EN + 3 PL) przebudowane po uwagach Bartka: w hero przykładowa strona na telefonie (oznaczona jako przykład) z powiadomieniem o zapytaniu i kartą liczby ze źródłem; pasek branż; w „Own your enquiries” naprawiony kontrast (globalnie `.dark .mo-wh__text` w `site.css`, słowa były czarne na czarnym) i tabela „portale a własna strona”; nowa sekcja `#flow`: scenariusz nieodebranego telefonu / follow-upu po wycenie na telefonie, przewija się sam, pauza po najechaniu, klik wybiera krok, bez animacji przy reduced motion; „Co dostajesz” z małymi wizualizacjami; podstrony z podglądem w przeglądarce; kroki na linii; kontakt na czarnym tle z białą kartą formularza zamiast limonkowego tła. Nowe pola w `data/tradesmen.ts`, `trades.ts`, `trades-pl.ts` (facts, mock, strip, compare, flow, pagesUi). Inne strony z limonkowym tłem kontaktu (wizytówka Google, Tworzenie stron) bez zmian.
 - **4.12.2026 (Claude), cd. 24:** sekcje kontaktu na czarnym tle z białą kartą formularza zamiast limonkowego (wspólna klasa `.ct-dark` w `site.css`): strona główna, O mnie, Cennik, wizytówka Google, Tworzenie stron i strony branżowe. Strony branżowe dopracowane dalej: kalkulator „ile zleceń pokrywa pierwszy rok” pod planami (opłata startowa + 12 opłat z `pricing.ts` podzielone przez zysk z jednego zlecenia, podpisany jako prosty rachunek), wejścia sekcji przy przewijaniu, licznik liczby w hero, lekkie pochylenie telefonu za kursorem; skrypt w `scripts/trades.ts`. Nowa strona `/en/website-for-electricians` (`ELECTRICIANS` w `data/trades.ts`, `BUSINESS.pages.electricians`).
+- **5.12.2026 (Claude):** nowa nazwa **Tradesbury** (decyzja Bartka): research ok. 250 nazw, domeny `tradesbury.co.uk`/`.uk`/`.com` wolne, 0 kolizji (Companies House, TMview). Strona przemianowana: `business.ts` (nazwa, domena), `astro.config.mjs`, tytuły, schema, panel, SMS, Stripe, sekcja „Skąd nazwa” na `/o-mnie`. Identyfikatory techniczne (`data-siteownia`, sole HMAC, nagłówek `x-siteownia-key`, projekt Vercel) zostają bez zmian. Otwarte: zakup domen, nowe obrazki OG (`og-pl.jpg`, `og-en.jpg` wciąż z napisem Siteownia).

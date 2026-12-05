@@ -32,7 +32,7 @@ const NEED_ICONS: Record<NeedKey, string> = {
 const en = {
   lang: 'en-GB',
   meta: {
-    title: `Websites for Trades & Small Businesses from ${P.from}/mo | Siteownia`,
+    title: `Websites for Trades & Small Businesses from ${P.from}/mo | Tradesbury`,
     description: `Websites, Google Business Profiles and enquiry systems for UK trades, from ${P.from} a month or ${P.website} one-off. Web designer in Bournemouth, live in 7 days.`,
     ogLocale: 'en_GB',
   },
@@ -244,7 +244,7 @@ const en = {
     h2: ['Your', 'own', 'enquiries,', 'instead', 'of', 'paying', 'for', 'shared', 'ones.'],
     strong: [1, 3] as [number, number],
     lead: 'Lead sites and directories can bring work, but you rent your place there. With your own site and Google profile, enquiries come straight to you and the reviews stay yours.',
-    label: 'Siteownia compared with Checkatrade, Bark and Yell', q: 'Question',
+    label: 'Tradesbury compared with Checkatrade, Bark and Yell', q: 'Question',
     rows: [
       { q: 'How you pay', a: 'A monthly plan', b: 'A membership fee', c: 'Credits to contact each lead', d: 'Advertising packages' },
       { q: 'Is the enquiry shared with other firms?', a: 'No. It comes straight to you', b: 'Customers can contact several trades', c: 'Several pros can respond to the same request', d: 'Your listing sits beside other firms' },
@@ -270,7 +270,7 @@ const en = {
     lead: 'I build the site, set up Google and answer the messages myself. When you get in touch, the person who replies is the person doing the work.',
     facts: ['Based in Bournemouth', 'Help in English or Polish', 'Working online across the UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'English · Polski', cardReply: 'Replies within', cardHours: '24 hours',
-    photoAlt: 'Bartek, the web designer behind Siteownia',
+    photoAlt: 'Bartek, the web designer behind Tradesbury',
     more: 'More about me',
   },
   faq: {
@@ -316,7 +316,7 @@ type Content = typeof en;
 const pl: Content = {
   lang: 'pl-GB',
   meta: {
-    title: `Strony internetowe w UK od ${P.from}/mies. | Siteownia Web Design`,
+    title: `Strony internetowe w UK od ${P.from}/mies. | Tradesbury Web Design`,
     description: `Strony internetowe dla fachowców i małych firm w UK z wizytówką Google, od ${P.from}/mies. albo ${P.website} jednorazowo. Obsługa po polsku, Bournemouth.`,
     ogLocale: 'pl_PL',
   },
@@ -527,7 +527,7 @@ const pl: Content = {
     h2: ['Własne', 'zapytania', 'zamiast', 'kupowanych.'],
     strong: [0, 2] as [number, number],
     lead: 'Serwisy z leadami i katalogi mogą dać zlecenia, ale tam tylko wynajmujesz miejsce. Z własną stroną i wizytówką zapytania przychodzą prosto do Ciebie, a opinie zostają Twoje.',
-    label: 'Siteownia w porównaniu z Checkatrade, Bark i Yell', q: 'Pytanie',
+    label: 'Tradesbury w porównaniu z Checkatrade, Bark i Yell', q: 'Pytanie',
     rows: [
       { q: 'Jak płacisz', a: 'Abonament miesięczny', b: 'Opłata członkowska', c: 'Kredyty za kontakt z każdym leadem', d: 'Pakiety reklamowe' },
       { q: 'Czy zapytanie trafia też do innych firm?', a: 'Nie, przychodzi prosto do Ciebie', b: 'Klient może pisać do kilku fachowców', c: 'Na jedno zlecenie może odpowiedzieć kilku fachowców', d: 'Twój wpis stoi obok innych firm' },
@@ -552,7 +552,7 @@ const pl: Content = {
     lead: 'Sam robię stronę, ustawiam Google i odpowiadam na wiadomości. Kiedy piszesz, odpisuje ta sama osoba, która wykonuje pracę.',
     facts: ['Mieszkam i pracuję w Bournemouth', 'Po polsku i po angielsku', 'Zdalnie w całej UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'Polski · English', cardReply: 'Odpowiadam w ciągu', cardHours: '24 godzin',
-    photoAlt: 'Bartek, który projektuje strony w Siteowni',
+    photoAlt: 'Bartek, który projektuje strony w Tradesbury',
     more: 'Więcej o mnie',
   },
   faq: {

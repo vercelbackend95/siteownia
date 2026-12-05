@@ -18,7 +18,7 @@ const email = (s: string) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim()) ? s
 /** What the client pays, in words for the payment page and on Stripe's invoice. */
 export function planLines(c: Client, pl: boolean) {
   const plan = c.plan === 'Wzrost' ? (pl ? 'Wzrost' : 'Growth') : c.plan;
-  const monthlyName = `Siteownia ${plan}${c.withWebsite ? (pl ? ' ze stroną' : ' with website') : ''}`;
+  const monthlyName = `Tradesbury ${plan}${c.withWebsite ? (pl ? ' ze stroną' : ' with website') : ''}`;
   const oneOffName = c.monthly > 0
     ? (pl ? 'Opłata startowa' : 'Setup fee')
     : c.plan === 'Strona jednorazowo' ? (pl ? 'Strona internetowa' : 'Website')

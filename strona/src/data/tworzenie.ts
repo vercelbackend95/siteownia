@@ -23,7 +23,7 @@ export const TRADE_KEYS: TradeKey[] = ['plumber', 'builder', 'electrician', 'roo
 
 export const WD = {
   meta: {
-    title: `Tworzenie stron internetowych w UK od ${P.website} | Siteownia`,
+    title: `Tworzenie stron internetowych w UK od ${P.website} | Tradesbury`,
     description: `Tworzę strony internetowe dla polskich firm i fachowców w UK: po angielsku, pod telefon, z wizytówką Google w cenie. ${P.website} jednorazowo albo od ${P.from}/mies. Gotowe 7 dni od otrzymania treści.`,
     ogLocale: 'pl_PL',
   },
