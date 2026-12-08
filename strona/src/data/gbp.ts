@@ -179,7 +179,7 @@ const pl = {
     send: 'Wyślij zamówienie',
   },
   footerDesc: 'Wizytówki Google, strony i obsługa zapytań dla fachowców i małych firm w UK.',
-  links: { pricing: 'Cennik', payMonthly: 'Strona w abonamencie' },
+  links: { pricing: 'Cennik', payMonthly: 'Strona w abonamencie', gbpSuspended: 'Zawieszona wizytówka Google' },
 };
 
 type Gbp = typeof pl;
@@ -343,7 +343,7 @@ const en: Gbp = {
     send: 'Send my order',
   },
   footerDesc: 'Google Business Profiles, websites and enquiry systems for UK trades and small businesses.',
-  links: { pricing: 'Pricing', payMonthly: 'Pay monthly website' },
+  links: { pricing: 'Pricing', payMonthly: 'Pay monthly website', gbpSuspended: 'Suspended Google profile' },
 };
 
 export const GB_COPY = { pl, en } as const;

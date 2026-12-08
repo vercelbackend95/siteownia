@@ -12,22 +12,30 @@ import Ic from './Ic.astro';
 import SiteHeader from './SiteHeader.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
-import { GS as W, SRC, TRIGGERS, EVIDENCE, APPEALS_TOOL, type SrcId } from '../data/gbp-suspended';
+import { EN } from '../data/gbp-suspended';
+import { PL } from '../data/gbp-suspended-pl';
 import { PRICES, gbp } from '../data/pricing';
 import { BUSINESS, type Lang } from '../data/business';
 
+interface Props { lang?: Lang }
 type PageKey = keyof typeof BUSINESS.pages;
-const lang: Lang = 'en';
-const other: Lang = 'pl';
+const { lang = 'en' } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const page: PageKey = 'gbpSuspended';
 const c = CONTENT[lang];
 const B = BUSINESS;
-const isPl = false;
+const isPl = lang === 'pl';
+const W: any = isPl ? PL : EN;
+const SRC: Record<string, { name: string; short: string; url: string }> = W.src;
+const TRIGGERS: any[] = W.triggers;
+const EVIDENCE = W.docs;
+const U = W.ui;
+type SrcId = string;
 const home = B.pages.home[lang];
 const privacy = B.pages.privacy[lang];
 const url = (k: PageKey) => (B.pages[k] as Partial<Record<Lang, string>>)[lang];
 const num = (n: number) => String(n).padStart(2, '0');
-const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = (d: Date) => d.toLocaleDateString(U.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
 const H = W.hero;
 const K = W.checker;
@@ -46,8 +54,9 @@ const t = {
 // The checker's words for the script (functions don't survive JSON, so the count is built there).
 const ck = {
   triggers: TRIGGERS.map((x) => ({ id: x.id, t: x.t, fix: x.fix })),
-  ev: EVIDENCE.rows.map((r) => ({ g: r.g, ltd: r.ltd, sole: r.sole })),
-  out: { none: K.out.none, fixH: K.out.fixH, evH: K.out.evH, travelEv: K.out.travelEv, premisesEv: K.out.premisesEv },
+  ev: EVIDENCE.rows.map((r: any) => ({ g: r.g, ltd: r.ltd, sole: r.sole })),
+  out: { none: K.out.none, fixH: K.out.fixH, evH: K.out.evH, travelEv: K.out.travelEv, premisesEv: K.out.premisesEv, one: K.out.one, many: K.out.many },
+  ck: U.ck,
 };
 const siteLinks = [
   { href: home, t: W.crumbs.home },
@@ -132,7 +141,7 @@ const siteLinks = [
 </div>
 <div class="tm-calc-r gs-out" aria-live="polite">
 <div class="gs-stick">
-<p class="wc-o-k mono" data-o-count>{K.out.count(0)}</p>
+<p class="wc-o-k mono" data-o-count>0 {K.out.many}</p>
 <div data-o-body><p class="gs-none">{K.out.none}</p></div>
 <a class="btn btn-primary wc-o-btn" href="#contact" data-o-send><span>{K.out.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>
 </div>
@@ -153,12 +162,12 @@ const siteLinks = [
 <thead><tr>{W.kinds.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
 <tbody>
 {W.kinds.rows.map((r) => (
-  <tr class:list={[{ hot: r.k === 'Suspended' }]}><th scope="row">{r.k}</th><td data-k={W.kinds.cols[1]}><b>{r.see}</b></td><td data-k={W.kinds.cols[2]}>{r.edit}</td><td data-k={W.kinds.cols[3]}>{r.why}</td><td data-k={W.kinds.cols[4]}>{r.todo}</td></tr>
+  <tr class:list={[{ hot: r.hot }]}><th scope="row">{r.k}</th><td data-k={W.kinds.cols[1]}><b>{r.see}</b></td><td data-k={W.kinds.cols[2]}>{r.edit}</td><td data-k={W.kinds.cols[3]}>{r.why}</td><td data-k={W.kinds.cols[4]}>{r.todo}</td></tr>
 ))}
 </tbody>
 </table>
 </div>
-<p class="tm-fine">Source: <a class="lnk" href={src(W.kinds.src).url} rel="nofollow noopener">{src(W.kinds.src).name}</a>.</p>
+<p class="tm-fine">{U.source}: <a class="lnk" href={src(W.kinds.src).url} rel="nofollow noopener">{src(W.kinds.src).name}</a>.</p>
 </div>
 </section>
 
@@ -205,7 +214,7 @@ const siteLinks = [
 </tbody>
 </table>
 </div>
-<p class="tm-fine">Google’s words: “{EVIDENCE.google}” (<a class="lnk" href={SRC.fix.url} rel="nofollow noopener">{SRC.fix.name}</a>). {EVIDENCE.note}</p>
+<p class="tm-fine">{U.googleWords}: „{EVIDENCE.google}” (<a class="lnk" href={SRC.fix.url} rel="nofollow noopener">{SRC.fix.name}</a>). {EVIDENCE.note}</p>
 </div>
 </section>
 
@@ -221,7 +230,7 @@ const siteLinks = [
   <h3>{s.h}</h3><p>{s.p}</p></li>
 ))}</ul>
 <div class="gs-pay" data-rv>
-<p class="gs-pay-n"><b>{gbp(PRICES.addons.gbpRecovery)}</b><span class="mono">only if reinstated</span></p>
+<p class="gs-pay-n"><b>{gbp(PRICES.addons.gbpRecovery)}</b><span class="mono">{U.payTag}</span></p>
 <div><p>{W.service.pay}</p><p class="gs-pay-no">{W.service.no}</p></div>
 <a class="btn btn-primary" href="#contact" data-mag><span>{W.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>
 </div>
@@ -240,7 +249,7 @@ const siteLinks = [
 <thead><tr>{W.market.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
 <tbody>
 {W.market.rows.map((r) => (
-  <tr><th scope="row"><a class="lnk" href={r.url} rel="nofollow noopener">{r.k}</a></th><td data-k={W.market.cols[1]}><b>{r.v}</b></td><td data-k={W.market.cols[2]}>{r.n}</td><td data-k={W.market.cols[3]} class="mono">8 Dec 2026</td></tr>
+  <tr><th scope="row"><a class="lnk" href={r.url} rel="nofollow noopener">{r.k}</a></th><td data-k={W.market.cols[1]}><b>{r.v}</b></td><td data-k={W.market.cols[2]}>{r.n}</td><td data-k={W.market.cols[3]} class="mono">{U.checkedShort}</td></tr>
 ))}
 <tr class="me"><th scope="row">{W.market.me.k}</th><td data-k={W.market.cols[1]}><b>{W.market.me.v}</b></td><td data-k={W.market.cols[2]}>{W.market.me.n}</td><td data-k={W.market.cols[3]}><a class="lnk mono" href={B.pages.pricing[lang]}>{W.links.pricing}</a></td></tr>
 </tbody>
@@ -327,11 +336,11 @@ const siteLinks = [
 </ul></div>
 <div><p class="ft-h">{c.footer.siteH}</p><ul>
 {siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
-<li><a class="draw" href={B.pages.home[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
+<li><a class="draw" href={B.pages.gbpSuspended[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>
 </ul></div>
 </div>
 <div class="ft-b">
-{(B.fullName || B.ico) && <p>{B.fullName && <span>{`${B.name} is a trading name of ${B.fullName}.`}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{U.trading(B.name, B.fullName)}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
 <p>{c.footer.updated}: {fmtDate(new Date())}</p>
 </div>
 </div>
@@ -351,7 +360,7 @@ init();
 trades();
 
 // Checker: ticked causes become fixes in Google's order, plus the UK documents for the business type.
-type Ck = { triggers: { id: string; t: string; fix: string }[]; ev: { g: string; ltd: string; sole: string }[]; out: Record<string, string> };
+type Ck = { triggers: { id: string; t: string; fix: string }[]; ev: { g: string; ltd: string; sole: string }[]; out: Record<string, string>; ck: { kind: Record<string, string>; where: Record<string, string>; head: string; ticked: string } };
 const root = document.querySelector<HTMLElement>('[data-gs-check]');
 const T = JSON.parse(document.getElementById('gs-text')?.textContent || '{}') as Ck;
 if (root && T.triggers) {
@@ -369,7 +378,7 @@ if (root && T.triggers) {
 
   const render = () => {
     const on = ticked();
-    count.textContent = `${on.length} likely cause${on.length === 1 ? '' : 's'}`;
+    count.textContent = `${on.length} ${on.length === 1 ? T.out.one : T.out.many}`;
     body.replaceChildren();
     if (!on.length) body.append(Object.assign(el('p', T.out.none), { className: 'gs-none' }));
     else {
@@ -395,9 +404,9 @@ if (root && T.triggers) {
   send.addEventListener('click', () => {
     if (!msg) return;
     const on = ticked();
-    const lines = [`Checker: ${kind === 'ltd' ? 'limited company' : 'sole trader'}, ${where === 'travel' ? 'goes to customers' : 'customers come to them'}.`];
-    if (on.length) lines.push('Ticked: ' + on.map((x) => x.t).join('; ') + '.');
-    if (!msg.value.includes('Checker:')) msg.value = (lines.join(' ') + (msg.value ? '\n\n' + msg.value : '')).slice(0, 1500);
+    const lines = [`${T.ck.head}: ${T.ck.kind[kind]}, ${T.ck.where[where]}.`];
+    if (on.length) lines.push(`${T.ck.ticked}: ` + on.map((x) => x.t).join('; ') + '.');
+    if (!msg.value.includes(`${T.ck.head}:`)) msg.value = (lines.join(' ') + (msg.value ? '\n\n' + msg.value : '')).slice(0, 1500);
   });
   render();
 }

@@ -51,8 +51,8 @@ export const BUSINESS = {
     websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
     reviewLink: { en: '/free-google-review-link-qr-code/' },
-    // English only: a guide and service for the "google business profile suspended" searches, no Polish pair.
-    gbpSuspended: { en: '/google-business-profile-suspended/' },
+    // A guide and service for the "google business profile suspended" searches, with a Polish pair (8.12.2026).
+    gbpSuspended: { pl: '/pl/zawieszona-wizytowka-google/', en: '/google-business-profile-suspended/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/pl/tworzenie-stron-internetowych/' },
     about: { pl: '/pl/o-mnie/', en: '/about/' },

@@ -11,22 +11,22 @@ import { PRICES, gbp } from './pricing';
 import { BUSINESS } from './business';
 import { TM } from './tradesmen';
 
-export const SRC = {
+const SRC = {
   fix: { name: 'Google Business Profile Help: Fix suspended or disabled profiles', short: 'Google Help', url: 'https://support.google.com/business/answer/4569145?hl=en-GB' },
   appeal: { name: 'Google Business Profile Help: Appeal Business Profile content and profile restrictions', short: 'Google Help', url: 'https://support.google.com/business/answer/13597551?hl=en-GB' },
   rules: { name: 'Google Business Profile Help: Guidelines for representing your business on Google', short: 'Google guidelines', url: 'https://support.google.com/business/answer/3038177?hl=en-GB' },
-  reviews: { name: 'Google Maps Help: Prohibited and restricted content (fake engagement)', short: 'Google policy', url: 'https://support.google.com/contributionpolicy/answer/7400114?hl=en-GB' },
+  reviews: { name: 'Google Business Profile Help: Tips to get more reviews', short: 'Google Help', url: 'https://support.google.com/business/answer/3474122?hl=en-GB' },
   ws: { name: 'Whitespark: Unverified vs disabled vs suspended GBPs, what is the difference (Miriam Ellis, October 2024)', short: 'Whitespark', url: 'https://whitespark.ca/blog/unverified-vs-disabled-vs-suspended-gbps-whats-the-difference/' },
 } as const;
-export type SrcId = keyof typeof SRC;
+type SrcId = keyof typeof SRC;
 
 export const APPEALS_TOOL = 'https://support.google.com/business/?p=manage_appeals';
 export const CHECKED = '8 December 2026';
 
-const P = { fee: gbp(PRICES.addons.gbpRecovery), listing: gbp(PRICES.googleListing), website: gbp(PRICES.website) };
+export const P = { fee: gbp(PRICES.addons.gbpRecovery), listing: gbp(PRICES.googleListing), website: gbp(PRICES.website) };
 
 /** Things that commonly get a profile suspended. Each one names Google's rule and the fix. Order = fix order. */
-export const TRIGGERS = [
+const TRIGGERS = [
   { id: 'name', t: 'My name on Google has extra words in it', e: 'A town, a service, “24/7”, “cheap”, “best”', rule: 'Including unnecessary information in your business name isn’t permitted.', s: 'rules' as SrcId,
     fix: 'Change the name back to your real trading name, exactly as it is on your van, invoices and (for a limited company) Companies House.' },
   { id: 'home', t: 'I go to customers, but my home address shows', e: 'A plumber, electrician or cleaner with the street address visible', rule: 'If you’re a service-area business, you should hide your business address from customers.', s: 'rules' as SrcId,
@@ -44,10 +44,9 @@ export const TRIGGERS = [
   { id: 'reviews', t: 'I paid, swapped or gave a discount for reviews', e: 'Even a small discount counts', rule: 'Offering incentives, like free of cost or discounted goods or services, in exchange for customers to post reviews is strictly prohibited.', s: 'reviews' as SrcId,
     fix: 'Stop it today. Say so honestly in the appeal and ask real customers for reviews from now on.' },
 ] as const;
-export type TriggerId = (typeof TRIGGERS)[number]['id'];
 
 /** Google's list of evidence (Fix suspended or disabled profiles), and what that means for a UK business. */
-export const EVIDENCE = {
+const EVIDENCE = {
   google: 'Official business registration, a business licence, tax certificates and utility bills. The business name and address on each one should match the profile.',
   rows: [
     { g: 'Business registration', ltd: 'Certificate of incorporation from Companies House', sole: 'There isn’t one for a sole trader: lean on the rows below' },
@@ -58,7 +57,7 @@ export const EVIDENCE = {
   note: 'The left column is Google’s list. The two on the right are my reading of it for UK firms: Google doesn’t name UK documents. Whatever you send, the name and address must match the profile letter for letter.',
 };
 
-export const GS = {
+const GS = {
   meta: {
     title: 'Google Business Profile Suspended? How to Fix It (UK)',
     description: `Why Google suspends business profiles, what to fix first, which UK documents to send and how to appeal. Or I do it for ${P.fee}, paid only if reinstated.`,
@@ -107,7 +106,7 @@ export const GS = {
       evH: 'Then attach',
       travelEv: 'Keep your street address hidden on the profile, even though the documents show it.',
       premisesEv: 'If you have a sign, a photo of it with the street in view can help.',
-      count: (n: number) => `${n} likely cause${n === 1 ? '' : 's'}`,
+      one: 'likely cause', many: 'likely causes',
       send: 'Send me this, I’ll check it free',
     },
   },
@@ -117,9 +116,9 @@ export const GS = {
     lead: 'Google itself doesn’t define the difference in its help pages. This is how Whitespark, a local search firm, describes the three, and it matches what owners see.',
     cols: ['Status', 'Can customers see it?', 'Can you edit it?', 'Usual cause', 'What to do'],
     rows: [
-      { k: 'Unverified', see: 'Yes', edit: 'Limited: no replies, photos or posts', why: 'Edits to the name, address or phone; a moved pin; no edits for a long time', todo: 'Verify again, usually by video' },
-      { k: 'Disabled', see: 'Yes', edit: 'No, until the appeal is granted', why: 'Keywords in the name, false 24-hour opening, too many edits, overlapping areas', todo: 'Fix the cause, then appeal' },
-      { k: 'Suspended', see: 'No, it’s gone from Search and Maps', edit: 'You can still edit and appeal', why: 'Not eligible, repeated breaches, clean-ups in heavily spammed trades', todo: 'Fix the cause, then appeal with evidence' },
+      { k: 'Unverified', see: 'Yes', edit: 'Limited: no replies, photos or posts', why: 'Edits to the name, address or phone; a moved pin; no edits for a long time', todo: 'Verify again, usually by video', hot: false },
+      { k: 'Disabled', see: 'Yes', edit: 'No, until the appeal is granted', why: 'Keywords in the name, false 24-hour opening, too many edits, overlapping areas', todo: 'Fix the cause, then appeal', hot: false },
+      { k: 'Suspended', see: 'No, it’s gone from Search and Maps', edit: 'You can still edit and appeal', why: 'Not eligible, repeated breaches, clean-ups in heavily spammed trades', todo: 'Fix the cause, then appeal with evidence', hot: true },
     ],
     src: 'ws' as SrcId,
   },
@@ -224,3 +223,12 @@ export const GS = {
   },
   footerDesc: TM.footerDesc,
 };
+
+/** Small words the component needs around the copy. */
+const UI = {
+  source: 'Source', googleWords: 'Google’s words', payTag: 'only if reinstated', checkedShort: '8 Dec 2026', dateLocale: 'en-GB',
+  ck: { kind: { sole: 'sole trader', ltd: 'limited company' }, where: { travel: 'goes to customers', premises: 'customers come to them' }, head: 'Checker', ticked: 'Ticked' },
+  trading: (name: string, full: string) => `${name} is a trading name of ${full}.`,
+};
+
+export const EN = { ...GS, src: SRC, triggers: TRIGGERS, docs: EVIDENCE, ui: UI };
