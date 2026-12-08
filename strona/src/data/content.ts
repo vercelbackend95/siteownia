@@ -98,7 +98,12 @@ const en = {
     okEmail: 'A confirmation is on its way to your email.',
     okMore: 'Add details (optional)',
   },
-  facts: ['Based in Bournemouth, working UK-wide', 'Help in English or Polish', 'Live 7 days after your content', 'Clear prices, no VAT'],
+  facts: [
+    { b: 'Bournemouth', s: 'Based here, working online across the UK' },
+    { b: 'EN · PL', s: 'Help in English or Polish, your choice' },
+    { b: '7 days', s: 'From your content to a live website' },
+    { b: 'No VAT', s: 'The price you see is the price you pay' },
+  ],
   problems: {
     eyebrow: 'The problem', h2: "What's going wrong?",
     lead: "Pick the one that sounds like you. You'll see what I do about it and which plan covers it.",
@@ -255,15 +260,21 @@ const en = {
     checked: 'checked',
   },
   terms: {
-    eyebrow: 'No catches', h2: 'No catches, in plain English',
-    lead: "Everything you'd normally find in the small print, on one screen.",
-    items: [
-      'Your domain, Google profile and analytics are in your name from day one.',
-      `No 12-month contract: ${P.minMonths} months minimum with a website, ${P.notice} days' notice without one.`,
-      `After ${P.code} payments the site is yours, and your plan drops by ${P.extra} a month.`,
-      'The price you see is the price you pay. No VAT on top.',
-      'I don\'t promise “#1 on Google” or a number of enquiries. I promise work you can see in your monthly report.',
+    eyebrow: 'No catches', h2: 'A fair deal you can check before you pay',
+    lead: "No year-long lock-in, no domain held hostage, no VAT on top. Everything you'd normally dig out of the small print is right here.",
+    stats: [
+      { b: `${P.minMonths}`, s: 'months minimum, not 12' },
+      { b: `${P.notice}`, s: "days' notice without a website" },
+      { b: '£0', s: 'VAT or hidden fees' },
     ],
+    items: [
+      { t: 'Everything is in your name', p: 'Your domain, Google profile and analytics are yours from day one. If you ever leave, they leave with you.' },
+      { t: 'No 12-month lock-in', p: `${P.minMonths} months minimum with a website, ${P.notice} days' notice without one. Stay because it works, not because you have to.` },
+      { t: 'The website becomes yours', p: `After ${P.code} payments the site is yours, and your plan drops by ${P.extra} a month.` },
+      { t: 'One price, no surprises', p: "The price you see is the price you pay. I'm not VAT registered, so nothing gets added at the end." },
+      { t: 'Results you can see', p: 'I don\'t promise “#1 on Google”. You get a monthly report that shows what I did and what came in.' },
+    ],
+    cta: 'Get my free quote', ctaNote: 'I reply within 24 hours. No sales calls.',
   },
   about: {
     eyebrow: 'About me', h2: 'You talk to me, not a salesperson',
@@ -381,7 +392,12 @@ const pl: Content = {
     okEmail: 'Potwierdzenie wysłałem na Twój e-mail.',
     okMore: 'Dopisz szczegóły (opcjonalnie)',
   },
-  facts: ['Bournemouth, zdalnie w całej UK', 'Obsługa po polsku i po angielsku', 'Strona gotowa 7 dni od otrzymania treści', 'Jawne ceny, bez VAT'],
+  facts: [
+    { b: 'Bournemouth', s: 'Stąd pracuję, zdalnie w całej UK' },
+    { b: 'PL · EN', s: 'Obsługa po polsku i po angielsku' },
+    { b: '7 dni', s: 'Od Twoich treści do gotowej strony' },
+    { b: 'Bez VAT', s: 'Cena, którą widzisz, jest ceną końcową' },
+  ],
   problems: {
     eyebrow: 'Problem', h2: 'Z czym przychodzisz?',
     lead: 'Wybierz to, co brzmi znajomo. Zobaczysz, co z tym robię i który plan to obejmuje.',
@@ -537,15 +553,21 @@ const pl: Content = {
     checked: 'sprawdzono',
   },
   terms: {
-    eyebrow: 'Bez haczyków', h2: 'Bez haczyków, po ludzku',
-    lead: 'Wszystko, co zwykle stoi drobnym drukiem, na jednym ekranie.',
-    items: [
-      'Domena, wizytówka Google i analityka są na Ciebie od pierwszego dnia.',
-      `Bez umowy na 12 miesięcy: minimum ${P.minMonths} miesięcy ze stroną, ${P.notice} dni wypowiedzenia bez strony.`,
-      `Po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.extra} miesięcznie.`,
-      'Cena, którą widzisz, jest ceną końcową. Bez VAT.',
-      'Nie obiecuję „#1 w Google” ani liczby zapytań. Obiecuję robotę, którą widać w raporcie co miesiąc.',
+    eyebrow: 'Bez haczyków', h2: 'Uczciwe warunki, które sprawdzisz przed zapłatą',
+    lead: 'Bez umowy na rok, bez domeny trzymanej jako zakładnik, bez VAT doliczanego na końcu. Wszystko, co zwykle stoi drobnym drukiem, masz tutaj.',
+    stats: [
+      { b: `${P.minMonths}`, s: 'miesięcy minimum, nie 12' },
+      { b: `${P.notice}`, s: 'dni wypowiedzenia bez strony' },
+      { b: '£0', s: 'VAT i ukrytych opłat' },
     ],
+    items: [
+      { t: 'Wszystko jest na Ciebie', p: 'Domena, wizytówka Google i analityka są Twoje od pierwszego dnia. Jeśli kiedyś odejdziesz, zabierasz je ze sobą.' },
+      { t: 'Bez umowy na 12 miesięcy', p: `Minimum ${P.minMonths} miesięcy ze stroną, ${P.notice} dni wypowiedzenia bez strony. Zostajesz, bo to działa, a nie dlatego, że musisz.` },
+      { t: 'Strona staje się Twoja', p: `Po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.extra} miesięcznie.` },
+      { t: 'Jedna cena, bez niespodzianek', p: 'Cena, którą widzisz, jest ceną końcową. Nie jestem płatnikiem VAT, więc nic nie dochodzi na końcu.' },
+      { t: 'Wyniki, które widać', p: 'Nie obiecuję „#1 w Google”. Co miesiąc dostajesz raport: co zrobiłem i ile przyszło zapytań.' },
+    ],
+    cta: 'Chcę darmową wycenę', ctaNote: 'Odpowiadam w ciągu 24 godzin. Bez telefonów sprzedażowych.',
   },
   about: {
     eyebrow: 'O mnie', h2: 'Rozmawiasz ze mną, nie z handlowcem',
