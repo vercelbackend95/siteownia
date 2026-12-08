@@ -1,4 +1,4 @@
-// Every word on /en/web-design-for-tradesmen/ (English only, no Polish pair; the Polish trade pages in trades-pl.ts
+// Every word on /web-design-for-tradesmen/ (English only, no Polish pair; the Polish trade pages in trades-pl.ts
 // are written for a different reader). Search: "web design for tradesmen"
 // (320/month, avg 1.9 linking domains in the top 10; strategia/03). Not "website for tradesmen" or "tradesman website":
 // those are directory searches (Checkatrade). Prices come from pricing.ts, never typed. First person singular.
@@ -20,7 +20,7 @@ const P = {
 export const TM = {
   meta: {
     title: `Web Design for Tradesmen, from ${P.from}/month | Tradesbury`,
-    description: `Websites for UK tradesmen with a Google Business Profile and a form that catches every enquiry. ${P.website} one-off or from ${P.from} a month, live 7 days after your content. No 12-month contract.`,
+    description: `Websites for UK tradesmen that win jobs: fast on phones, your Google Business Profile set up and a form that catches every enquiry. ${P.website} or ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
   cta: 'Get a free check-up',

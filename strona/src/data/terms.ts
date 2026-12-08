@@ -1,4 +1,4 @@
-// /warunki/ and /en/terms/: the terms of business, in Polish and in British English, written separately.
+// /pl/warunki/ and /terms/: the terms of business, in Polish and in British English, written separately.
 // Every price and period comes from pricing.ts, the trader's name from business.ts. First person singular only.
 // The structured data for the page lives here too (termsSchema), so the page needs no change to schema.ts.
 
@@ -23,8 +23,8 @@ export type Clause = { id: string; h: string; p: string[]; list?: string[] };
 
 const pl = {
   meta: {
-    title: `Warunki współpracy: minimum ${P.minMonths} mies., domena na Ciebie | ${B.shortName}`,
-    description: `Warunki współpracy z ${B.name}: zakres, płatności, minimum ${P.minMonths} miesięcy ze stroną albo ${P.notice} dni wypowiedzenia bez strony, strona Twoja po ${P.code} opłatach. Prawo Anglii i Walii.`,
+    title: `Warunki współpracy | ${B.shortName}`,
+    description: `Warunki współpracy z ${B.shortName}: zakres, płatności, minimum ${P.minMonths} miesięcy ze stroną albo ${P.notice} dni wypowiedzenia bez strony, strona Twoja po ${P.code} opłatach.`,
     ogLocale: 'pl_PL',
   },
   crumbLabel: 'Ścieżka',
@@ -151,8 +151,8 @@ type TermsCopy = typeof pl;
 
 const en: TermsCopy = {
   meta: {
-    title: `Terms of business: ${P.minMonths}-month minimum, your domain | ${B.shortName}`,
-    description: `Terms of business for ${B.name}: scope, payments, a ${P.minMonths}-month minimum with a website or ${P.notice} days' notice without one, and the site is yours after ${P.code} payments. Laws of England and Wales.`,
+    title: `Terms of Business | ${B.shortName}`,
+    description: `${B.shortName} terms: scope, payments, a ${P.minMonths}-month minimum with a website or ${P.notice} days' notice without one, and the site is yours after ${P.code} payments.`,
     ogLocale: 'en_GB',
   },
   crumbLabel: 'Breadcrumb',

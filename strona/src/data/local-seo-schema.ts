@@ -1,4 +1,4 @@
-// Structured data for /en/local-seo-services/: WebPage, BreadcrumbList, Service with the three plans (without a
+// Structured data for /local-seo-services/: WebPage, BreadcrumbList, Service with the three plans (without a
 // website) as monthly offers, FAQPage.
 import { BUSINESS } from './business';
 import { PLAN_IDS, planPrice } from './pricing';

@@ -1,4 +1,4 @@
-// Every word on the pricing page (/cennik/ and /en/pricing/), written separately in British English and Polish.
+// Every word on the pricing page (/pl/cennik/ and /pricing/), written separately in British English and Polish.
 // Prices come from pricing.ts only; plan names, plan features, the comparison table and add-on names come from
 // content.ts, so the homepage and this page can never disagree. First person singular throughout.
 
@@ -28,8 +28,8 @@ export type GroupId = (typeof TABLE_GROUPS)[number]['id'];
 
 const en = {
   meta: {
-    title: `Website Prices: from ${P.from}/mo or ${P.website} One-off | Tradesbury`,
-    description: `Website, Google Business Profile and enquiry plans for UK trades: from ${P.from} a month, ${P.website} one-off or ${P.gbp} for a Google profile. No VAT, no 12-month contract.`,
+    title: `Web Design Prices UK: from ${P.from}/mo or ${P.website} | Tradesbury`,
+    description: `Clear UK web design prices: a website from ${P.from} a month or ${P.website} one-off, a Google Business Profile for ${P.gbp}. No VAT, no 12-month contract.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pricing' },
@@ -137,7 +137,7 @@ type PricingCopy = typeof en;
 const pl: PricingCopy = {
   meta: {
     title: `Cennik stron internetowych w UK: od ${P.from}/mies. | Tradesbury`,
-    description: `Cennik: strona internetowa, wizytówka Google i obsługa zapytań dla firm w UK. Od ${P.from} miesięcznie, ${P.website} jednorazowo albo ${P.gbp} za wizytówkę. Bez VAT i bez umowy na 12 miesięcy.`,
+    description: `Ile kosztuje strona internetowa w UK: od ${P.from} miesięcznie, ${P.website} jednorazowo albo ${P.gbp} za wizytówkę Google. Bez VAT i bez umowy na 12 miesięcy.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Cennik' },

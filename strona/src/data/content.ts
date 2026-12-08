@@ -1,4 +1,4 @@
-// Every word on the homepage, in natural British English (/en/) and Polish (/), written separately.
+// Every word on the homepage, in natural British English (/) and Polish (/pl/), written separately.
 // Prices come from pricing.ts only. First person singular throughout: never "we", "our team" or "agency".
 
 import { PRICES, planPrice, fromMonthly, gbp } from './pricing';
@@ -32,8 +32,8 @@ const NEED_ICONS: Record<NeedKey, string> = {
 const en = {
   lang: 'en-GB',
   meta: {
-    title: `Websites for Trades & Small Businesses from ${P.from}/mo | Tradesbury`,
-    description: `Websites, Google Business Profiles and enquiry systems for UK trades, from ${P.from} a month or ${P.website} one-off. Web designer in Bournemouth, live in 7 days.`,
+    title: `Small Business Web Design UK, from ${P.from}/mo | Tradesbury`,
+    description: `Websites for UK small businesses and trades, from ${P.from} a month or ${P.website} one-off, with your Google Business Profile set up. Live in 7 days.`,
     ogLocale: 'en_GB',
   },
   skip: 'Skip to content',
@@ -316,8 +316,8 @@ type Content = typeof en;
 const pl: Content = {
   lang: 'pl-GB',
   meta: {
-    title: `Strony internetowe w UK od ${P.from}/mies. | Tradesbury Web Design`,
-    description: `Strony internetowe dla fachowców i małych firm w UK z wizytówką Google, od ${P.from}/mies. albo ${P.website} jednorazowo. Obsługa po polsku, Bournemouth.`,
+    title: `Strony internetowe UK od ${P.from}/mies., po polsku | Tradesbury`,
+    description: `Strony internetowe dla polskich fachowców i firm w UK: po angielsku dla klientów, z wizytówką Google. Od ${P.from}/mies. albo ${P.website}. Obsługa po polsku.`,
     ogLocale: 'pl_PL',
   },
   skip: 'Przejdź do treści',

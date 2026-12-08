@@ -1,9 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import TradePage from '../../components/TradePage.astro';
-import { TM } from '../../data/tradesmen';
-import { BUSINESS } from '../../data/business';
-import { tradeSchema } from '../../data/trades-schema';
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { TM } from '../data/tradesmen';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
 ---
 <Base lang="en" title={TM.meta.title} description={TM.meta.description} path={BUSINESS.pages.tradesmen.en} ogImage="/og-en.jpg" ogLocale={TM.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(TM, 'tradesmen', { name: 'Web design for tradesmen', type: 'Website design with Google Business Profile setup for trades', audience: 'Tradespeople: plumbers, builders, electricians, roofers' })}>
   <TradePage d={TM} page="tradesmen" source="tradesmen" />

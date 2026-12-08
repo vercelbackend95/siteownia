@@ -1,4 +1,4 @@
-// The pay monthly page (/strona-w-abonamencie/, /en/pay-monthly-website/): the first-year scrubber, the plan toggle and the page's motion (GSAP, ScrollTrigger,
+// The pay monthly page (/pl/strona-w-abonamencie/, /pay-monthly-website/): the first-year scrubber, the plan toggle and the page's motion (GSAP, ScrollTrigger,
 // SplitText). The page reads fine without this file; the scrubber and toggle then show their first state.
 // Reduced motion: no entrance, no scroll effects; the scrubber jumps straight to payment 12.
 import { gsap } from 'gsap';

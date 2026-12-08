@@ -1,4 +1,4 @@
-// /tworzenie-stron-internetowych/: the build frame that assembles a site stage by stage, the trade and device preview,
+// /pl/tworzenie-stron-internetowych/: the build frame that assembles a site stage by stage, the trade and device preview,
 // the Polish-to-English demo, the price odometers and the page's motion (GSAP: ScrollTrigger, SplitText, Flip,
 // ScrambleText, Text), plus the three.js stack of sheets in the hero (layers.ts, loaded after the text has painted).
 // The page reads fine without this file. Reduced motion: no entrance, no pinning or scrubbing; the sheets draw one

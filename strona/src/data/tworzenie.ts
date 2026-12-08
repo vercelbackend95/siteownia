@@ -1,4 +1,4 @@
-// Every word on /tworzenie-stron-internetowych/ (Polish only, no English pair: the EN service pages target their own
+// Every word on /pl/tworzenie-stron-internetowych/ (Polish only, no English pair: the EN service pages target their own
 // searches). Search: "tworzenie stron internetowych uk" (KD 4, no Polish service page from the UK in the top 10).
 // Prices come from pricing.ts, never typed. First person singular: Bartek works alone. No in-person meetings.
 // The client websites shown in the mocks are in English, because every client site is (strategia/09, rule 1).
@@ -23,8 +23,8 @@ export const TRADE_KEYS: TradeKey[] = ['plumber', 'builder', 'electrician', 'roo
 
 export const WD = {
   meta: {
-    title: `Tworzenie stron internetowych w UK od ${P.website} | Tradesbury`,
-    description: `Tworzę strony internetowe dla polskich firm i fachowców w UK: po angielsku, pod telefon, z wizytówką Google w cenie. ${P.website} jednorazowo albo od ${P.from}/mies. Gotowe 7 dni od otrzymania treści.`,
+    title: `Tworzenie stron internetowych UK od ${P.website} | Tradesbury`,
+    description: `Tworzę strony internetowe dla polskich firm w UK: po angielsku, szybkie na telefonie, z wizytówką Google w cenie. ${P.website} albo od ${P.from}/mies., gotowe w 7 dni.`,
     ogLocale: 'pl_PL',
   },
   cta: 'Zamów wycenę strony',

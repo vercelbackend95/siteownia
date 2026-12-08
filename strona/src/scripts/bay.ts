@@ -1,4 +1,4 @@
-// The hero map of the bay on /en/web-design-bournemouth/: a field of dots from Poole Harbour to Southampton Water,
+// The hero map of the bay on /web-design-bournemouth/: a field of dots from Poole Harbour to Southampton Water,
 // land lit, the sea breathing, a lime ring travelling out from Bournemouth to the towns around it, and dots that rise
 // under the pointer. Brand colours only (#000, #2B2B2B, #4D4D4D, #8C8C8C, #E8E8E8, #DFFE02), written straight into the
 // shader as sRGB. The outline is drawn by hand from the shape of the coast: it is a picture of the area, not a map

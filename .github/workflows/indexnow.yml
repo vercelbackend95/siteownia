@@ -1,0 +1,24 @@
+# After every successful production deploy on Vercel, tell Bing through IndexNow which pages to recrawl.
+# Vercel reports each deploy to GitHub as a deployment status, which starts this job. It can also be run by hand
+# (Actions → IndexNow → Run workflow), optionally with paths such as "/pricing/ /pl/cennik/".
+name: IndexNow
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Paths to send, separated by spaces (empty = every page in the sitemap)'
+        required: false
+        default: ''
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node strona/scripts/indexnow.mjs $PATHS
+        env:
+          PATHS: ${{ github.event.inputs.paths }}

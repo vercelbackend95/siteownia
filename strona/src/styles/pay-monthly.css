@@ -1,4 +1,4 @@
-/* /en/pay-monthly-website/. The brand palette only: #DFFE02 (lime, a fill or on ink), #000000, #E8E8E8, #FFFFFF, with
+/* /pay-monthly-website/. The brand palette only: #DFFE02 (lime, a fill or on ink), #000000, #E8E8E8, #FFFFFF, with
    the site's neutral greys for secondary text. Archivo (wdth axis not self-hosted: numerals use weight, not width). */
 
 .pm{--pm-ease:cubic-bezier(.2,.8,.2,1);--pm-expo:cubic-bezier(.16,1,.3,1);--pm-io:cubic-bezier(.7,0,.2,1)}

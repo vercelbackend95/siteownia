@@ -1,4 +1,4 @@
-// Every word on /en/web-design-bournemouth/ (English only: no Polish pair). Prices come from pricing.ts, never typed.
+// Every word on /web-design-bournemouth/ (English only: no Polish pair). Prices come from pricing.ts, never typed.
 // First person singular: Bartek works alone. No in-person meetings on the site (only on the Google profile).
 import { PRICES, planPrice, gbp } from './pricing';
 
@@ -13,8 +13,8 @@ const P = {
 
 export const WB = {
   meta: {
-    title: `Web Design Bournemouth | Websites from ${P.website} | Tradesbury`,
-    description: `Web designer in Bournemouth building websites, Google Business Profiles and enquiry forms for local trades and small firms. ${P.website} one-off or from ${P.from} a month. Live in 7 days.`,
+    title: `Web Design Bournemouth: Websites from ${P.website} | Tradesbury`,
+    description: `Bournemouth web designer for trades and small firms in Bournemouth, Poole and Christchurch. Websites from ${P.website} or ${P.from} a month, live in 7 days.`,
     ogLocale: 'en_GB',
   },
   cta: 'Get a free check-up',
