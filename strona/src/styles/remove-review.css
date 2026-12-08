@@ -1,0 +1,50 @@
+/* /how-to-remove-a-google-review/: only what gbp-suspended.css, tradesmen.css and website-cost.css do not cover.
+   Lime is a fill or a mark only; on light backgrounds text and icons stay black. */
+
+.rr .tm-hero .h1{max-width:16ch}
+
+/* Hero: an example review on the dark card */
+.rr-rev{padding:16px 18px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px var(--rule-dark);display:flex;flex-direction:column;gap:8px}
+.rr-who{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--on-dark)}
+.rr-who b{color:var(--on-dark);font-weight:650}
+.rr-who .mono{margin-left:auto;font-size:11px;color:var(--on-dark2)}
+.rr-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2A2A2A;font-size:13px;font-weight:700;color:var(--on-dark)}
+.rr-stars{display:flex;gap:3px}
+.rr-stars .ic{width:15px;height:15px;color:#3A3A3A;fill:#3A3A3A}
+.rr-stars .ic.on{color:var(--on-dark);fill:var(--on-dark)}
+.rr-txt{font-size:15px;line-height:1.45;color:var(--on-dark)}
+.rr-case .gs-tl li:first-child .gs-k{text-decoration:none;color:var(--on-dark)}
+
+/* Checker */
+.rr-kinds label{grid-template-columns:auto 1fr}
+.rr-kinds input{accent-color:var(--ink)}
+.rr-sign{margin-top:18px;max-width:420px}
+.rr-odds{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:#1C1C1C;color:var(--on-dark)}
+.rr-odds::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--on-dark2)}
+.rr-odds[data-odds="good"]{background:var(--accent);color:var(--ink)}
+.rr-odds[data-odds="good"]::before{background:var(--ink)}
+.rr-odds[data-odds="maybe"]::before{background:var(--accent)}
+.rr-odds:empty{display:none}
+.rr-pol{font-size:15px;line-height:1.5;color:var(--on-dark2)}
+.rr-pol b{color:var(--on-dark);font-weight:650}
+.rr-pol a{color:var(--on-dark);font-size:11.5px}
+.rr-keep{font-size:14px;line-height:1.5;color:var(--on-dark2)}
+.rr-reply{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141414;box-shadow:inset 0 0 0 1px var(--rule-dark)}
+.rr-reply p{font-size:14.5px;line-height:1.55;color:var(--on-dark);white-space:pre-line;user-select:all}
+.rr-copy{align-self:flex-start;padding:8px 14px;border:0;border-radius:999px;background:var(--on-dark);color:var(--ink);font-size:12px;cursor:pointer;transition:transform .2s var(--expo)}
+.rr-copy:active{transform:scale(.96)}
+.rr-pol,.rr-keep,.rr-reply p{overflow-wrap:anywhere}
+
+/* Rules table */
+.rr-rules tbody th{width:26%}
+.rr-yn{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ink)}
+.rr-yn .ic{width:16px;height:16px;flex:none;padding:3px;border-radius:50%;background:var(--accent);color:var(--ink);box-sizing:content-box}
+.rr-rules tr.no .rr-yn .ic{background:var(--paper2)}
+.rr-rules tr.no th,.rr-rules tr.no td{color:var(--ink2)}
+
+/* Own review and law cards */
+.rr-own{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rr-law .gs-src{margin-top:auto}
+@media (max-width:1100px){.rr-own{grid-template-columns:1fr}}
+.rr-law{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.rr-law{grid-template-columns:1fr}}

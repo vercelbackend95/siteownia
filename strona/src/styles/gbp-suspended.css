@@ -1,0 +1,97 @@
+/* /google-business-profile-suspended/: only what tradesmen.css, website-cost.css and site.css do not cover.
+   Lime is a fill or a mark only; on light backgrounds text and icons stay black. */
+
+.gs .tm-hero .h1{font-size:clamp(2.5rem,4.3vw,4.1rem);max-width:15ch}
+
+/* Hero: an example case moving from suspended to reinstated (labelled as an example) */
+.gs-case{position:relative;width:min(500px,100%);margin:0;padding:clamp(24px,3vw,34px);border-radius:32px;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;gap:20px;box-shadow:0 60px 90px -50px rgba(0,0,0,.7)}
+.gs-case-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark2)}
+.gs-biz{color:var(--on-dark);display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.gs-av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#1C1C1C}
+.gs-av .ic{width:20px;height:20px;color:var(--on-dark)}
+.gs-tl{position:relative;display:flex;flex-direction:column;gap:0}
+.gs-tl::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:#262626}
+.gs-tl li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:2px 14px;padding:10px 0}
+.gs-dot{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1C1C1C;box-shadow:inset 0 0 0 1px var(--rule-dark);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;color:var(--on-dark2);z-index:1}
+.gs-k{font-size:15.5px;font-weight:680}
+.gs-d{font-size:13.5px;color:var(--on-dark2)}
+.gs-tl li:first-child .gs-k{color:var(--on-dark2);text-decoration:line-through;text-decoration-thickness:1.5px}
+.gs-tl li.end .gs-dot{background:var(--accent);box-shadow:none}
+.gs-tl li.end .gs-dot .ic{width:18px;height:18px;color:var(--ink)}
+.gs-tl li.end .gs-k{color:var(--accent)}
+.gs-case figcaption{font-size:10.5px;line-height:1.5;color:var(--on-dark2);letter-spacing:.02em}
+.m-enter .gs-tl li{animation:gsStep .8s var(--expo) both;animation-delay:calc(.5s + var(--i) * .32s)}
+.m-enter .gs-tl li.end .gs-dot{animation:gsPop .6s var(--expo) both;animation-delay:1.7s}
+@keyframes gsStep{from{opacity:0;transform:translateY(12px)}}
+@keyframes gsPop{from{transform:scale(.4)}}
+
+/* Checker */
+.gs-row{display:flex;flex-wrap:wrap;gap:20px 32px}
+.gs-tr{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gs-tr legend{padding:0;margin-bottom:14px}
+.gs-tr label{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 16px;border-radius:16px;background:var(--paper2);cursor:pointer;transition:background-color .25s,box-shadow .25s}
+.gs-tr label:has(input:checked){background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.gs-tr input{width:19px;height:19px;margin-top:2px;accent-color:var(--ink)}
+.gs-tr b{display:block;font-size:15px;font-weight:650;line-height:1.35}
+.gs-tr small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.gs-rule{grid-column:2;display:none;font-size:13px;line-height:1.5;color:var(--ink2);font-style:italic;padding-top:6px}
+.gs-rule a{font-style:normal;font-size:11.5px;margin-left:4px;color:var(--ink)}
+.gs-tr label:has(input:checked) .gs-rule{display:block}
+.gs-ck{overflow:clip}
+.gs-out{gap:12px}
+.gs-stick{position:sticky;top:110px;display:flex;flex-direction:column;gap:12px}
+.gs-out [data-o-body]{display:flex;flex-direction:column;gap:12px}
+.gs-none{color:var(--on-dark2);font-size:15px}
+.gs-oh{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+.gs-fix{counter-reset:f;display:flex;flex-direction:column;gap:10px}
+.gs-fix li{counter-increment:f;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;line-height:1.45}
+.gs-fix li::before{content:counter(f);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-size:12px;font-weight:700}
+.gs-evl{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--on-dark2);line-height:1.45}
+.gs-evl b{color:var(--on-dark);font-weight:650}
+.gs-out .wc-o-btn{margin-top:14px;background:var(--on-dark);color:var(--ink);padding-left:22px}
+
+/* Tables */
+.gs-kinds tbody tr.hot th{position:relative}
+.gs-kinds tbody tr.hot th::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 3px var(--accent)}
+.gs-ev tbody th{width:24%}
+.gs-ev tbody td{color:var(--ink)}
+.gs-mk tbody th a{font-weight:680}
+.gs-mk tbody tr.me th{color:var(--accent)}
+
+/* Steps */
+.gs-steps .go{margin-top:auto;font-weight:650}
+.gs-src{font-size:11.5px;color:var(--ink2);margin-top:auto}
+
+/* The one rule (ink) */
+.gs-q{margin-top:20px;font-size:12.5px;color:var(--on-dark2);letter-spacing:.02em}
+.gs-q a{color:inherit}
+#once .wc-dr{grid-template-columns:repeat(4,minmax(0,1fr))}
+#once .wc-dr .mono .ic{width:18px;height:18px;color:var(--accent)}
+
+/* Service */
+.gs-sv .tm-card-top .mono{font-size:12px}
+.gs-pay{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--accent);color:var(--ink)}
+.gs-pay-n{display:flex;flex-direction:column;gap:4px}
+.gs-pay-n b{font-size:clamp(3rem,5.4vw,4.6rem);font-weight:780;letter-spacing:-.06em;line-height:.9}
+.gs-pay-n .mono{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.gs-pay p,.gs-pay b,.gs-pay .mono{color:var(--ink)}
+.gs-pay p{font-size:16px;line-height:1.5;max-width:60ch}
+.gs-pay .gs-pay-no{margin-top:8px;font-size:14px}
+.gs-pay .btn-primary{background:var(--ink);color:var(--paper)}
+
+@media (max-width:1100px){
+#once .wc-dr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gs-case{margin:12px auto 0}
+.gs-pay{grid-template-columns:1fr}
+.gs-pay .btn{justify-self:start}
+}
+@media (max-width:700px){
+#once .wc-dr{grid-template-columns:1fr}
+.gs-ev tbody td{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion:reduce){.m-enter .gs-tl li,.m-enter .gs-tl li.end .gs-dot{animation:none}}
+.gs-case .gs-biz b{color:var(--on-dark)}
+.gs-ck>*,.gs-tr label>span{min-width:0}
+.gs-tr b,.gs-tr small,.gs-rule,.gs-fix li,.gs-evl li{overflow-wrap:anywhere}
+@media (max-width:1100px){.gs-stick{position:static}}
+.gs-out .wc-o-btn{max-width:100%;white-space:normal}

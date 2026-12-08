@@ -146,7 +146,7 @@ const pl = {
     ],
     addH: 'Dodatki',
     adds: [
-      { n: 'Przywrócenie zawieszonej wizytówki', p: P.recovery, x: 'bez gwarancji, decyduje Google' },
+      { n: 'Przywrócenie zawieszonej wizytówki', p: P.recovery, x: 'płacisz tylko, jeśli Google ją przywróci' },
       { n: 'Karty i stojak z kodem QR do opinii', p: P.cards, x: 'projekt, druk płacisz drukarni' },
       { n: 'Porządki w katalogach UK', p: P.citations, x: 'te same dane w 10–15 katalogach' },
     ],
@@ -161,7 +161,7 @@ const pl = {
       { q: 'Czy potrzebuję strony, żeby mieć wizytówkę?', a: `Nie. Sama wizytówka kosztuje ${gbp(P.listing)}. Ze stroną działa lepiej, bo Google i asystenci AI sprawdzają jedno i drugie, ale decyzja należy do Ciebie.` },
       { q: 'Pracuję z domu. Czy mój adres będzie widoczny?', a: 'Nie. Ustawiam profil obszaru usług: klienci widzą miasta, w których pracujesz, a Twój adres zna tylko Google.' },
       { q: 'Do kogo należy wizytówka?', a: 'Do Ciebie. Profil jest na Twoim koncie Google od pierwszego dnia, a ja mam dostęp menedżera, który możesz odebrać w każdej chwili.' },
-      { q: 'Moja wizytówka jest zawieszona. Co wtedy?', a: `Sprawdzam przyczynę, poprawiam dane i składam odwołanie. Kosztuje to ${P.recovery} i nie ma gwarancji, bo decyzję podejmuje Google.` },
+      { q: 'Moja wizytówka jest zawieszona. Co wtedy?', a: `Sprawdzam przyczynę, poprawiam dane i składam odwołanie. Kosztuje to ${P.recovery}, ale płacisz tylko wtedy, gdy Google przywróci wizytówkę. Gwarancji wyniku nie daję, bo decyzję podejmuje Google.` },
       { q: 'Czy gwarantujesz pierwsze miejsce w Mapach?', a: 'Nie. Na pozycję wpływa też odległość osoby, która szuka, i konkurencja w okolicy, a tego nie ustawi nikt. Ustawiam wszystko, na co masz wpływ.' },
       { q: 'Wizytówka będzie po polsku?', a: 'Wizytówka jest po angielsku, bo szukają Cię wszyscy w okolicy. Rozmawiamy po polsku, a opis i usługi piszę po angielsku.' },
     ],
@@ -179,7 +179,7 @@ const pl = {
     send: 'Wyślij zamówienie',
   },
   footerDesc: 'Wizytówki Google, strony i obsługa zapytań dla fachowców i małych firm w UK.',
-  links: { pricing: 'Cennik', payMonthly: 'Strona w abonamencie' },
+  links: { pricing: 'Cennik', payMonthly: 'Strona w abonamencie', gbpSuspended: 'Zawieszona wizytówka Google' },
 };
 
 type Gbp = typeof pl;
@@ -310,7 +310,7 @@ const en: Gbp = {
     ],
     addH: 'Add-ons',
     adds: [
-      { n: 'Suspended profile recovery', p: P.recovery, x: 'no guarantee, Google decides' },
+      { n: 'Suspended profile recovery', p: P.recovery, x: 'paid only if Google reinstates it' },
       { n: 'Review cards and a QR stand', p: P.cards, x: 'the design; you pay the printer' },
       { n: 'UK directory clean-up', p: P.citations, x: 'the same details in 10–15 directories' },
     ],
@@ -325,7 +325,7 @@ const en: Gbp = {
       { q: 'Do I need a website to have a profile?', a: `No. The profile on its own costs ${gbp(P.listing)}. It works better with a website, because Google and AI assistants check both, but that is your call.` },
       { q: 'I work from home. Will my address show?', a: 'No. I set up a service-area profile: customers see the towns you cover, and only Google knows your address.' },
       { q: 'Who owns the profile?', a: 'You do. It sits in your own Google account from day one, and I have manager access that you can remove at any time.' },
-      { q: 'My profile is suspended. What then?', a: `I find the cause, fix the details and send the appeal. It costs ${P.recovery}, with no guarantee, because Google makes the decision.` },
+      { q: 'My profile is suspended. What then?', a: `I find the cause, fix the details and send the appeal. It costs ${P.recovery}, and you pay only if Google reinstates the profile. I can't guarantee the outcome, because Google makes the decision.` },
       { q: 'Can you guarantee the top spot in Maps?', a: 'No. Your position also depends on how far away the person searching is and on the firms near you, and nobody can set those. I set everything you can influence.' },
       { q: 'Can we talk in Polish?', a: 'Yes. The profile itself is in English, because everyone around you searches in English, but we can work together in Polish.' },
     ],
@@ -343,7 +343,7 @@ const en: Gbp = {
     send: 'Send my order',
   },
   footerDesc: 'Google Business Profiles, websites and enquiry systems for UK trades and small businesses.',
-  links: { pricing: 'Pricing', payMonthly: 'Pay monthly website' },
+  links: { pricing: 'Pricing', payMonthly: 'Pay monthly website', gbpSuspended: 'Suspended Google profile' },
 };
 
 export const GB_COPY = { pl, en } as const;

@@ -130,7 +130,7 @@ export const LS = {
     items: [
       { ic: 'pin', h: 'Google Business Profile only', p: 'Set up or tidied, verified, categories, services, photos, Bing and Apple, plus a review link and QR code.', price: P.listing },
       { ic: 'globe', h: 'Directory clean-up', p: 'The same name, address and phone across 10 to 15 UK directories, including Yell, Thomson Local and Yelp.', price: P.citations },
-      { ic: 'alert', h: 'Suspended profile recovery', p: 'I prepare the appeal and the evidence Google asks for. Google decides, so I can\'t promise the outcome.', price: P.recovery },
+      { ic: 'alert', h: 'Suspended profile recovery', p: 'I prepare the appeal and the evidence Google asks for. Google decides, so you pay only if the profile comes back.', price: P.recovery },
       { ic: 'star', h: 'Review cards and QR stand', p: 'Designs for cards, stickers and a stand that send customers straight to your review form. You pay for printing.', price: P.cards },
     ],
   },
@@ -170,7 +170,7 @@ export const LS = {
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
   cta: TM.cta,
   links: {
-    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', webDesignBournemouth: 'Web design in Bournemouth',
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', gbpSuspended: 'Suspended Google profile', webDesignBournemouth: 'Web design in Bournemouth',
     tradesmen: 'Web design for tradesmen', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
   footerDesc: TM.footerDesc,

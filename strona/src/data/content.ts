@@ -201,7 +201,7 @@ const en = {
     items: {
       extraPage: { n: 'Extra page', x: '' },
       businessEmail: { n: 'Business email setup', x: 'You pay the email provider for the licence' },
-      gbpRecovery: { n: 'Suspended Google profile recovery', x: 'No guarantee: Google makes the decision' },
+      gbpRecovery: { n: 'Suspended Google profile recovery', x: 'Paid only if Google reinstates it' },
       citations: { n: 'Directory clean-up', x: 'Included in Pro' },
       reviewCards: { n: 'Review cards, stickers and a QR stand', x: 'Design only; you pay for printing' },
       quoteForm: { n: 'Quote form', x: 'Built to order' },
@@ -484,7 +484,7 @@ const pl: Content = {
     items: {
       extraPage: { n: 'Dodatkowa podstrona', x: '' },
       businessEmail: { n: 'Poczta firmowa na domenie', x: 'Licencję płacisz dostawcy poczty' },
-      gbpRecovery: { n: 'Przywrócenie zawieszonej wizytówki', x: 'Bez gwarancji: decyduje Google' },
+      gbpRecovery: { n: 'Przywrócenie zawieszonej wizytówki', x: 'Płacisz tylko, jeśli Google ją przywróci' },
       citations: { n: 'Porządki w katalogach', x: 'W planie Pro w cenie' },
       reviewCards: { n: 'Karty, naklejki i stojak z kodem QR do opinii', x: 'Projekt; druk płacisz Ty' },
       quoteForm: { n: 'Rozbudowany formularz wyceny', x: 'Na zamówienie' },

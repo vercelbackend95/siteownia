@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import RemoveReview from '../../components/RemoveReview.astro';
+import { PL } from '../../data/remove-review-pl';
+import { BUSINESS } from '../../data/business';
+import { removeReviewSchema } from '../../data/remove-review-schema';
+---
+<Base lang="pl" title={PL.meta.title} description={PL.meta.description} path={BUSINESS.pages.removeReview.pl} pair={BUSINESS.pages.removeReview} ogImage="/og-pl.jpg" ogLocale={PL.meta.ogLocale} moments={['word-highlight']} schema={removeReviewSchema('pl')}>
+  <RemoveReview lang="pl" />
+</Base>

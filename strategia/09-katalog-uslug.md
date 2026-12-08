@@ -95,7 +95,7 @@ Do każdego planu i każdej usługi jednorazowej. Na stronie jako lista do zazna
 |---|---|---|---|
 | Dodatkowa podstrona (usługa lub miasto) | £75 | — | teraz |
 | Poczta firmowa na domenie (Google Workspace albo Microsoft 365, SPF, DKIM, DMARC, ustawienie na telefonie; licencję klient płaci dostawcy) | £79 | business email setup 720, professional email address 590 | teraz |
-| Przywrócenie zawieszonej albo przejętej wizytówki Google (bez gwarancji, decyduje Google) | £149 | google business profile suspended 1,300 | teraz |
+| Przywrócenie zawieszonej albo przejętej wizytówki Google (bez gwarancji, decyduje Google; płatne tylko po przywróceniu, decyzja 8.12) | £149 | google business profile suspended 1,300 | teraz |
 | Porządki w katalogach (Yell, Thomson Local, Scoot, 192.com, Yelp, Hotfrog, Cylex, Facebook, bezpłatne profile Checkatrade, Bark, MyBuilder) | £99 | — | teraz |
 | Karty, naklejki i stojak z kodem QR do opinii (projekt; druk płaci klient) | £49 | google review cards 5,400, review stand 260 | teraz |
 | Rozbudowany formularz wyceny | £149 | quote form 210 | na zamówienie |
