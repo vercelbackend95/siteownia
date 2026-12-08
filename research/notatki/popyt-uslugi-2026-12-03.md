@@ -84,3 +84,80 @@ Wniosek: ludzie **nie wpisują** problemów typu „nikt do mnie nie pisze” an
 | tworzenie stron internetowych uk | 50 | 4 |
 | wizytówka google | 40 | — |
 | strony internetowe londyn | 20 | 80 |
+
+---
+
+## 7. Aktualizacja 5.12.2026: luki, trendy i popyt w AI
+
+Źródło: Porter Metrics (`seo.dataforseo_labs_google_keyword_overview`, United Kingdom, en, dane do października 2026) oraz `seo.ai_optimization_keyword_data_search_volume` (ile razy frazę wpisano w asystentach AI, UK). „r/r” to zmiana rok do roku według DataForSEO. „DL” to średnia liczba domen linkujących do stron z top 10 (im mniej, tym łatwiej).
+
+### 7.1 Nowe i odświeżone frazy
+
+| Fraza | Wyszuk./mies. | KD | DL | r/r | Uwagi |
+|---|---|---|---|---|---|
+| pay monthly websites | 880 | 10 | 59 | **+39%** | szczyt sty–lut (1,300), dołek cze–sie (390) |
+| pay monthly websites uk / pay monthly website uk | 90 | 13 / 6 | 51–54 | −50% | CPC £17 |
+| website rental | 1,300 | 47 | 5 | +60% | niejednoznaczne (wynajem stron, „rank and rent”); nie celujemy |
+| how much should a website cost | 720 | 20 | 92 | −33% | poradnik, klaster z *website cost uk* |
+| website design prices uk / website design cost uk | 480 / 480 | 13 / 13 | 10–16 | −33% | **ta sama grupa co *website cost uk* (480, KD 5); nie sumować** |
+| how much does a website cost uk | 210 | 14 | 15 | — | j.w. |
+| small business website design uk | 140 | **4** | 55 | — | łatwa, intencja zakupowa |
+| web design for electricians | 170 | — | 6 | −18% | prawie bez linków w top 10 |
+| website for handyman | 140 | 32 | — | — | intencja częściowo katalogowa |
+| website for carpenters | 70 | 12 | 33 | — | długi ogon |
+| web design for roofers | 40 | — | 2 | **+50%** | rośnie; CPC £13 |
+| tradesman website / tradesman websites | 260 / 260 | 91 / 63 | ~500 | — | ❌ za trudne (Checkatrade, platformy) |
+| website for builders | 40 | 47 | — | −56% | w Google mało; w AI dużo (niżej, ostrożnie) |
+| website for gas engineers, website for cleaners, website for sole trader | 0–10 | — | — | — | brak popytu |
+
+**Lokalnie (Dorset):**
+
+| Fraza | Wyszuk./mies. | KD | r/r |
+|---|---|---|---|
+| web design bournemouth / website design bournemouth | 720 / 720 | 22 / 51 | **−52%** |
+| web designer bournemouth | 110 | 22 | −82% |
+| web design poole / website design poole | 320 / 320 | 22 / 12 | **−81%** |
+| web designer poole | 70 | **5** | −71% |
+| web design dorset | 210 | 35 | −84% |
+| seo bournemouth | 210 | **9** | — |
+| seo agency bournemouth | 110 | **8** | −64% |
+| seo dorset | 70 | 8 | −55% |
+| web design weymouth / dorchester | 50 / 50 | 20 / 21 | −56 do −80% |
+| web design wimborne / ringwood / christchurch / ferndown | 20 / 20 / 20 / 10 | 9–14 | — |
+| web design southampton | 480 | 31 | −68% |
+| web design salisbury | 140 | 86 | −76% |
+
+Wniosek: lokalne frazy „web design + miasto” w Dorset spadły rok do roku o połowę i więcej, a frazy ogólnokrajowe (*pay monthly websites* +39%, *google business profile* +50–90%) rosną. Część lokalnych pytań przechodzi do Map i asystentów AI (zob. 04-geo.md, test 5.12). Bournemouth nadal warto mieć (720/mies., KD 22), ale ciężar idzie na frazy ogólnokrajowe.
+
+**Wizytówka Google:**
+
+| Fraza | Wyszuk./mies. | KD | r/r | Uwagi |
+|---|---|---|---|---|
+| google business profile manager | 2,900 | 16 | +89% | głównie logowanie do panelu (nawigacyjna); nie celujemy wprost |
+| google business profile help / support | 260 / 260 | 43 / 35 | +50% | nawigacyjne (szukają pomocy Google), ale strona z odpowiedzią może łapać część |
+| google my business help | 170 | 41 | — | j.w. |
+| google business profile verification | 50 | **7** | +40% | łatwa, pasuje do poradnika o weryfikacji |
+| google my business optimisation | 70 | 52 | −57% | |
+| google business profile agency / expert / setup service / optimisation service | po 10 | — | — | ludzie nie szukają „agencji od wizytówki”; szukają rozwiązania problemu (*suspended* 1,300, *not showing*) |
+
+### 7.2 Popyt w asystentach AI (UK, listopad 2026)
+
+| Fraza | W AI / mies. | W Google / mies. | Trend w AI |
+|---|---|---|---|
+| **website cost uk** | **960** | 480 | szczyt gru–mar ok. 1,800 |
+| **how much does a website cost uk** | **862** | 210 | j.w. |
+| how much should a website cost | 193 | 720 | szczyt gru–sty ok. 700–800 |
+| website for builders | 2,234 | 40 | ⚠️ prawie na pewno miesza się z „website builders” (Wix, Squarespace); nie planujemy na tej liczbie |
+| website for plumbers | 90 | 390 | skok od września (z ok. 15) |
+| best web designer uk | 82 | — | nowe od sierpnia |
+| is checkatrade worth it | 50 | 210 | stabilnie |
+| google review link | 44 | 1,600 | spada |
+| local seo services | 33 | 1,000 | |
+| pay monthly website(s) | 27 | 880 | spada od stycznia (76 → 27) |
+| how to get my business on google maps | 26 | 320 | |
+| best website builder for tradesmen | 17 | 10 | nowe |
+| website for electricians, construction website design | po 15 | 210 / 390 | |
+| google business profile suspended | 12 | 1,300 | ten problem ludzie wpisują w Google, nie w AI |
+| checkatrade alternative | 4 | 210 | spadek z ok. 30 |
+
+**Najważniejszy wniosek:** pytanie o koszt strony w UK jest **częściej zadawane asystentom AI niż Google**: dwie główne frazy (*website cost uk*, *how much does a website cost uk*) to ok. 1,800 zapytań miesięcznie w AI wobec ok. 700 w Google, a w grudniu–marcu ok. 3,500 w AI. To czyni `/en/website-cost-uk` najważniejszą stroną GEO w planie. Pozostałe frazy zakupowe („website for plumbers”, „pay monthly”) wciąż są przede wszystkim w Google.

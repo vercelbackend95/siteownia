@@ -20,7 +20,7 @@ Rozmawiaj z Bartkiem po polsku. Mapa repo jest w [README.md](README.md).
 - Bez spotkań na miejscu: żadnych „spotkania”, „meet in person”, „by appointment”, „BCP” na stronie, w `llms.txt` i w schemacie. Zamiast tego: z Bournemouth, online w całym UK.
 - Kontakt przede wszystkim przez formularz, bez przycisku „Zadzwoń”.
 - Ceny czytaj z `strona/src/data/pricing.ts`, bez przekreślonych cen.
-- Zdobywanie klientów tylko przez SEO i GEO.
+- Zdobywanie klientów przez SEO i GEO. Jedyny wyjątek: pilot cold mailingu B2B do spółek (`strategia/11-cold-mailing.md`, decyzja z 5.12.2026). Żadnych telefonów, wizyt ani innego outreachu.
 
 ## Praca z kodem
 

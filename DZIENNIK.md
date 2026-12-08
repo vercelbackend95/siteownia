@@ -63,6 +63,7 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 - [ ] WCAG 2.2 AA sprawdzone
 - [x] Minimalny `strona/CLAUDE.md` (4.12, Claude)
 - [ ] Publikacja na Vercel → sitemap w Search Console i Bing → IndexNow → ręczne zgłoszenie adresów
+- [ ] Co kwartał (najbliżej 6.03.2027): sprawdzić 5 firm w tabeli cen na `/en/pay-monthly-website/` (`PM_MARKET` i `PM_CHECKED` w `data/pay-monthly.ts`); firmę, która zmieniła ofertę, poprawić albo usunąć
 
 ## Etap 3: Gotowość sprzedażowa (równolegle z 2)
 
@@ -75,6 +76,16 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 - [ ] Program do faktur zgodny z MTD
 - [x] Checklisty: start, publikacja, przekazanie, prośba o opinię (4.12, Claude): `operacje/checklisty.md`
 - [x] Gotowe odpowiedzi na 10 pytań (PL i EN) (4.12, Claude): 51 pytań w `operacje/odpowiedzi.md`
+
+## Pilot: cold mailing B2B (decyzja 5.12; plan w `strategia/11-cold-mailing.md`)
+
+- [x] Plan, prawo (PECR, GDPR), źródła kontaktów, maile EN/PL, ocena oferty, skrypt `operacje/cold-mailing/Code.gs` (5.12, Claude)
+- [ ] Decyzja: wysyłka z Workspace (`bartek@tradesbury.uk`) czy z nowego, osobnego Gmaila (Bartek)
+- [ ] Klucz API Companies House, arkusz „Tradesbury: cold mailing”, skrypt w trybie testowym, `pobierzFirmy` (Bartek)
+- [ ] Opłata ICO (ta sama co w etapie 0) + adres do stopki maili
+- [ ] Dopisek o kontaktach z firmami w polityce prywatności PL/EN; zdanie o promocji „pierwszy miesiąc gratis, bez opłaty startowej” w `/warunki` i `/en/terms` (Claude, po decyzji)
+- [ ] DNS `tradesbury.uk`: SPF, DKIM, DMARC; start rozgrzewania (`START`)
+- [ ] Przegląd po 4 tygodniach (STOP: skarga, zwroty >3%, 0 rozmów po 600 mailach)
 
 ## Etap 4: Dowody i system zapytań (od D0+2)
 
@@ -168,3 +179,4 @@ Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 
 - **5.12.2026 (Claude), cd. 28:** `/en/free-google-review-link-qr-code`: `ReviewLink.astro`, `styles/review-link.css` (druk kart przez `@media print`), słowa w `data/review-link.ts`, schema w `data/review-link-schema.ts` (WebApplication za £0, HowTo z cytatem z pomocy Google, FAQPage), `BUSINESS.pages.reviewLink`, w menu Usługi, llms.txt. Nowa zależność `qrcode-generator` 2.0.4 (MIT): po pull trzeba `npm install` w `strona/`. Adres z Place ID (`search.google.com/local/writereview?placeid=`) nie jest opisany w pomocy Google, więc strona mówi wprost, że link z profilu jest pewniejszy.
 - **5.12.2026 (Claude):** nowa nazwa **Tradesbury** (decyzja Bartka): research ok. 250 nazw, domeny `tradesbury.co.uk`/`.uk`/`.com` wolne, 0 kolizji (Companies House, TMview). Strona przemianowana: `business.ts` (nazwa, domena), `astro.config.mjs`, tytuły, schema, panel, SMS, Stripe, sekcja „Skąd nazwa” na `/o-mnie`. Identyfikatory techniczne (`data-siteownia`, sole HMAC, nagłówek `x-siteownia-key`, projekt Vercel) zostają bez zmian. Otwarte: zakup domen, nowe obrazki OG (`og-pl.jpg`, `og-en.jpg` wciąż z napisem Siteownia).
 - **5.12.2026 (Claude), cd.:** domeny tradesbury.co.uk/.uk/.com podpięte (Cloudflare DNS + Vercel, 301 na .co.uk, SSL). Decyzja Bartka: indeksowanie włączone od razu, bez czekania na D0 (`indexable: true`).
+- **5.12.2026 (Claude), cd. 29:** pilot cold mailingu B2B (decyzja Bartka): `strategia/11-cold-mailing.md` (tylko spółki Ltd/LLP, bo do sole traderów PECR wymaga zgody; lista z Companies House, adres tylko z domeny firmy; Gmail vs Workspace na `tradesbury.uk`; rozgrzewanie 5→20 dziennie; 4 warianty EN + 1 PL z dwoma follow-upami; oferta „nic nie płacisz, dopóki strona nie działa miesiąc”, bez opłaty startowej, minimum 6 mies.), `operacje/cold-mailing/Code.gs` (Apps Script: `pobierzFirmy`, `uzupelnijZeStron` z hakiem ze strony, `wyslijPartie` z follow-upami w wątku przez Gmail API, `sprawdzOdpowiedzi`, „Wypisani”, tryb testowy domyślnie). STRATEGIA: zasada 1, rozdz. 1, „Czego nie robimy”, decyzja 3, mapa dokumentów; `CLAUDE.md`: wyjątek od „tylko SEO i GEO”. Nic nie wysłane.

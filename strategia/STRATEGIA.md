@@ -16,7 +16,7 @@ Powstał z naszej strategii z 1–3 grudnia (research, dane z Porter Metrics) i 
 
 - **Trzy filary:** Strona · Google · Zapytania.
 - **Dwie grupy klientów, jedna marka:** polskie firmy w UK (obsługa po polsku) oraz brytyjscy fachowcy i małe firmy, także lokalnie w BCP.
-- **Jeden kanał pozyskiwania:** wyłącznie SEO i GEO, czyli Google, Mapy Google, katalogi, YouTube i odpowiedzi AI. Bez reklam, zimnych maili, telefonów i postów w grupach.
+- **Jeden kanał pozyskiwania:** SEO i GEO, czyli Google, Mapy Google, katalogi, YouTube i odpowiedzi AI. Bez reklam, telefonów i postów w grupach. Wyjątek od 5.12.2026: pilot krótkiego cold mailingu do spółek (Ltd, LLP), opisany w [11-cold-mailing.md](11-cold-mailing.md).
 
 ## 2. Cel i matematyka
 
@@ -30,9 +30,52 @@ Powstał z naszej strategii z 1–3 grudnia (research, dane z Porter Metrics) i 
 
 Dlatego cała strategia stoi na jednej zasadzie: **najpierw rzeczy, które zaczynają „dojrzewać” w Google, dopiero potem wszystko inne.** Każdy dzień między gotową stroną a kupnem domeny to dzień, w którym zegar Google jeszcze nie ruszył.
 
+### Droga do £3,000 miesięcznie (policzone 5.12.2026)
+
+Cel Bartka z 5.12 to **£3,000 miesięcznie**. Tabela wyżej (£1,000 w maju 2027) to pierwszy przystanek, nie meta. Ceny z `strona/src/data/pricing.ts`.
+
+**Ile klientów:**
+
+| Pozycja | Założenie | Kwota |
+|---|---|---|
+| Średni abonament | mieszanka 35% Start, 50% Wzrost, 15% Pro (ze stroną); pierwsi klienci na cenach startowych (£49 / £89 / £149, średnio ok. £84), kolejni na docelowych (£59 / £119 / £179, średnio ok. £107); po 12 opłatach −£20 | **ok. £95** |
+| Abonamenty | **26 klientów** × £95 | £2,470 |
+| Jednorazowe | ok. 3 nowe abonamenty × opłata startowa £99 + 1–2 sprzedaże jednorazowe miesięcznie (przywrócenie wizytówki £149, sama wizytówka £99, dodatki) | ok. £500 |
+| **Razem** | | **ok. £3,000** |
+
+**Ile zapytań i ruchu:**
+
+| Etap lejka | Założenie | Miesięcznie |
+|---|---|---|
+| Nowi klienci | 26 klientów w ok. 12 miesięcy przy odejściach 2%/mies. | **ok. 3** |
+| Zapytania | sprzedaż w 30% zapytań | **ok. 10** |
+| Wejścia na strony ofertowe | 3% wejść kończy się zapytaniem (poradniki: 0.5–1%) | **ok. 300** ofertowych + ruch z poradników |
+| Pozycje | średnio ok. 8% kliknięć z wyświetleń (miks pozycji 1–10, AI Overviews zabierają część) | top 5 na ok. połowie fraz ofertowych |
+
+**Czy popyt wystarczy?** Frazy ofertowe, na które celujemy (pay monthly, branże, *local seo services*, Bournemouth i Poole, zawieszona wizytówka), to razem ok. **8,000 wyszukiwań miesięcznie w Google UK** (research, rozdz. 1–7). Przy 8% kliknięć to ok. 640 wejść i ok. 19 zapytań, czyli dwa razy tyle, ile trzeba. Popyt jest; ograniczeniem jest czas dojrzewania nowej domeny i liczba opinii.
+
+**Skąd 10 zapytań (szacunek docelowy):**
+
+| Źródło | Zapytania / mies. |
+|---|---|
+| Strony usług i branż EN (pay monthly, plumbers, construction, electricians, local SEO) | 4–5 |
+| Wizytówka Google i Mapy (Bournemouth, Poole) + ChatGPT na pytania lokalne | 2–3 |
+| Poradniki i narzędzia (koszt strony, zawieszona wizytówka, link do opinii) | 1–2 |
+| Polskie strony | 1–2 |
+
+**Kiedy (szacunek, przy D0 w grudniu 2026):**
+
+| Koniec | Klienci w abonamencie | Przychód / mies. |
+|---|---|---|
+| maja 2027 | 10–12 | £1,000–£1,400 (tabela rozdz. 9) |
+| września 2027 | 17–20 | £1,800–£2,300 |
+| grudnia 2027 | 24–28 | **£2,600–£3,200** |
+
+Realnie £3,000 to **koniec 2027**, nie wiosna. Szybciej da się tylko przez sprzedaże jednorazowe ogólnokrajowe (przywrócenie zawieszonej wizytówki: 1,300 wyszukiwań/mies., konkurencja bierze £250, my £149, bez spotkania) i przez wcześniejsze przejście na ceny docelowe. Dwa sezony do wykorzystania: *pay monthly* ma szczyt w styczniu i lutym (1,300/mies.), pytania o koszt strony w AI w grudniu–marcu (ok. 3,500/mies. na dwóch głównych frazach).
+
 ## 3. Zasady, których nie zmieniamy
 
-1. **Pozyskujemy klientów tylko przez SEO i GEO.** Katalogi, profile, opinie, YouTube i odpowiedzi dla dziennikarzy (Featured, Qwoted) to część SEO i GEO, nie osobny kanał sprzedaży.
+1. **Pozyskujemy klientów przez SEO i GEO.** Katalogi, profile, opinie, YouTube i odpowiedzi dla dziennikarzy (Featured, Qwoted) to część SEO i GEO, nie osobny kanał sprzedaży. Jedyny wyjątek to pilot cold mailingu B2B (decyzja 3 w rozdz. 11): tylko spółki, tylko adresy firmowe ze stron firm, do 20 maili dziennie, z wypisaniem.
 2. **Najpierw widoczność, potem zaplecze.** Kolejność każdego tygodnia: to, co przynosi zapytania (strony, wizytówka, profile, filmy, odpowiedzi na zapytania), potem cała reszta.
 3. **Nie budujemy produktów.** Żadnego kreatora stron, własnego CRM, panelu klienta, systemu SMS ani platformy automatyzacji. Używamy gotowych narzędzi (Stripe, Cal.com, Tally, AWS SES i SMS, n8n lub Make, Google Sheets, Tradify, Jobber). Wewnętrzne zaplecze (szablon Astro, komponenty, checklisty) jest dozwolone, bo przyspiesza dostarczanie.
 4. **Maksymalnie 1 dzień w tygodniu na infrastrukturę.** Każda godzina ponad to wymaga odpowiedzi na pytanie: „który klient za to zapłaci w tym miesiącu?”.
@@ -85,6 +128,24 @@ Siedem źródeł zapytań, w kolejności, w jakiej zaczynają działać:
 - Wizytówka i opinie: *google business profile suspended* 1,300 (KD 7), *google review link* 1,600 (KD 5), *google review qr code* 1,000 (KD 8).
 - Platformy z leadami: *checkatrade cost* 590, *checkatrade alternative* 210.
 - Po polsku: *strony internetowe uk* 320.
+
+### Kanały tylko internetowe poza samymi stronami (priorytet, 5.12.2026)
+
+Wszystkie są przychodzące: klient znajduje Tradesbury sam. Żadnych telefonów, wizyt, zimnych wiadomości ani reklam.
+
+| Priorytet | Kanał | Co konkretnie | Dlaczego | Koszt |
+|---|---|---|---|---|
+| **1** | **Darmowe narzędzia jako magnes** | generator linku do opinii Google + kod QR (już #7 w etapie 5); później kalkulator „ile kosztuje moja strona” wbudowany w `/en/website-cost-uk` i kalkulator „Checkatrade vs własna strona” | frazy narzędziowe mają duży popyt i niską trudność (*google review link* 1,600 KD 5, *google review qr code* 1,000 KD 8); narzędzie zbiera linki i cytaty w AI; użytkownik to fachowiec, czyli klient | 1 dzień na narzędzie |
+| **2** | **Własne dane, które inni cytują** | „UK trades website prices 2026”: jawne ceny ok. 30 firm robiących strony dla fachowców, tabela, aktualizacja co kwartał | ChatGPT jako pierwsze źródło cytuje właśnie „survey” cen (5.12); dane zdobywają linki bez proszenia o nie | 1 dzień + 1 h na kwartał |
+| **3** | **Katalogi i porównywarki agencji** | Clutch, Sortlist, DesignRush, GoodFirms, Bark (sam profil, bez kupowania leadów), Yell, FreeIndex, Trustpilot; identyczne dane firmy | AI czyta te profile (ChatGPT pobiera dane m.in. z katalogów i Binga); dają opinie poza Google | £0, 1 dzień |
+| **4** | **Programy partnerskie programów dla fachowców** | Tradify (programy „Consultants & Implementers” i „Affiliates”, formularz online, nagroda za poleconego), katalog partnerów Jobbera (sekcja „Digital Marketing”), ServiceM8 | to wpis w katalogu, w którym fachowcy sami szukają pomocy; to nie sprzedaż bezpośrednia. Pasuje do planu Pro (połączenie z programem do zleceń) | £0, formularze |
+| **5** | **YouTube** | krótkie nagrania ekranu: „wizytówka zawieszona: co zrobić”, „ile kosztuje strona w 2026”, „jak dodać link do opinii” | YouTube to 4. najczęściej cytowane źródło w brytyjskich AI Overviews dla fachowców; film osadzony na stronie wzmacnia obie | 2–3 h na film |
+| **6** | **Odpowiedzi dla dziennikarzy** | Featured, Qwoted: 1–2 odpowiedzi tygodniowo na pytania o strony, Google, małe firmy | wzmianki o marce w mediach mają najsilniejszą korelację z cytowaniami w AI | 30 min tygodniowo |
+| **7** | **Strony z danych zamiast masowych** | nowe branże i miasta tylko, gdy Search Console pokaże wyświetlenia (etap 8); każda z własnym przykładem i ceną | masowe strony „branża × miasto” Google karze (*scaled content abuse*); dane z 5.12 pokazują, że małe miasta mają 10–50 wyszukiwań | w ramach etapu 7–8 |
+| 8 | Fora i Reddit (decyzja Bartka) | odpowiedzi na pytania o strony i Google na forach dla fachowców i małych firm, z podpisem, bez linków w treści | AI cytuje fora, ale w teście 5.12 ChatGPT nie zacytował żadnego; zasada 1 wyklucza posty w grupach, więc to tylko za zgodą | 1 h tygodniowo |
+| 9 | Program poleceń klientów | miesiąc gratis za poleconego (etap 9) | najtańszy klient, ale dopiero od 5–10 zadowolonych klientów | £ za miesiąc abonamentu |
+
+**Czego nie robimy mimo pokusy:** kupowanie leadów (Bark, Checkatrade), reklamy Google, zimne maile poza pilotem z [11-cold-mailing.md](11-cold-mailing.md) (żadnych do sole traderów, kupionych baz ani adresów ze skraperów), posty w grupach na Facebooku, kupowanie linków, masowe strony miast.
 
 ## 6. Praca w pojedynkę
 
@@ -227,10 +288,10 @@ Stan na 3.12: w `strona/` jest wcześniejsza koncepcja strony głównej (Astro, 
 | 3 | `/en/construction-website-design` | 390 + 390 + 210 (przesunięte z kwietnia: dane pokazują wysoki popyt) |
 | 4 | `/en/website-for-electricians` | 210 + 170 |
 | 5 | `/en/local-seo-services` | 1,000 (KD 7), seo bournemouth 210 |
-| 6 | `/en/website-cost-uk` (poradnik) | 480 (KD 5) + 720 + 210 |
-| 7 | `/en/checkatrade-vs-own-website` (poradnik) | 590 + 210 + 210 + 170 |
-| 8 | `/en/free-google-review-link-qr-code` (darmowe narzędzie, maks. 1 dzień) | 1,600 + 1,000 + 590 + 170 |
-| 9 | `/en/google-business-profile-suspended` (poradnik) | 1,300 (KD 7) |
+| 6 | `/en/website-cost-uk` (poradnik) | 480 (KD 5) + 720 + 210; **w AI ok. 1,800/mies. na dwóch głównych frazach, ponad dwa razy więcej niż w Google** (5.12): najważniejsza strona GEO |
+| 7 | `/en/free-google-review-link-qr-code` (darmowe narzędzie, maks. 1 dzień) | 1,600 + 1,000 + 590 + 170 |
+| 8 | `/en/google-business-profile-suspended` (usługa ogólnokrajowa £149 + poradnik) | 1,300 (KD 7); ChatGPT poleca tu firmy z ceną (5.12) |
+| 9 | `/en/checkatrade-vs-own-website` (poradnik) | 590 + 210 + 210 + 170; w AI odpowiada sam Checkatrade, więc niżej |
 | 10 | `/strony-dla-firm-budowlanych` | jedyna polska branża z mierzalnym popytem |
 | 11 | `/poradniki/wizytowka-google-w-uk` | warianty po ok. 10 |
 | 12 | `/poradniki/ile-kosztuje-strona-internetowa-w-uk` | cel: cytaty w AI |
@@ -391,6 +452,7 @@ To szacunki. Szybka budowa przyspiesza liczbę stron i profili, ale nie indeksac
 | — | Przykładowe strony | ✅ na stronie głównej na razie karty zastępcze; same strony fikcyjnych firm powstają później, w etapie 4 (3.12) |
 | — | Wizytówka Google | ✅ w cenie każdej strony; sama wizytówka bez strony £99, bez podwyżki w cenach docelowych (3.12) |
 | 1 | **Polska podstrona na stronie klienta** dla polskich firm obsługujących też Polaków | ✅ **tak, w cenie** (4.12, Bartek): główna strona po angielsku, do tego podstrona po polsku z usługami, obszarem i formularzem, bez dopłaty. Piszemy o tym **tylko na polskich stronach Siteowni**, ani słowa w wersji angielskiej. Dane (Porter, 4.12): „polski hydraulik” ok. 50/mies., „polski hydraulik londyn” ok. 30 (CPC ok. $10), „polski elektryk londyn” ok. 10 (CPC ok. $25), „polski dentysta londyn” 590 |
+| 3 | **Cold mailing B2B** | ✅ **pilot** (5.12, Bartek): krótkie maile „od Bartka” do spółek z branż budowlanych, lista z Companies House, adres ze strony firmy, skrypt w arkuszu Google z follow-upami, oferta „nic nie płacisz, dopóki strona nie działa miesiąc”. Plan, prawo i maile: [11-cold-mailing.md](11-cold-mailing.md). Otwarte: adres wysyłki (rekomendacja: Workspace i `bartek@tradesbury.uk`) |
 | 2 | Strona dla polskiej organizacji społecznej | otwarta; wymaga jednej wiadomości, czyli szarej strefy reguły „tylko inbound”. Decyzja do lutego |
 
 ## 12. Co zmieniłem w planie z ChatGPT
@@ -442,5 +504,6 @@ Nie wydajemy na reklamy, kupione linki, płatne katalogi, leady z Bark ani płat
 | [02-konkurencja-i-porter.md](02-konkurencja-i-porter.md) | konkurencja i pięć sił |
 | [07-nazwa-marki.md](07-nazwa-marki.md) | nazwa i domeny |
 | [08-mapa-fraz-seo.md](08-mapa-fraz-seo.md) | pierwsza mapa fraz |
+| [11-cold-mailing.md](11-cold-mailing.md) | pilot cold mailingu B2B: prawo (PECR, GDPR), źródła kontaktów, dostarczalność, skrypt, maile, oferta |
 | [archiwum/](../archiwum/) | rzeczy nieaktualne: plan 90 dni z 2.12, plik startowy z 2.12, wymagania strony z 2.12, plan ChatGPT, analiza nisz |
 | [research/notatki/popyt-uslugi-2026-12-03.md](../research/notatki/popyt-uslugi-2026-12-03.md) | dane z Portera o popycie na usługi |

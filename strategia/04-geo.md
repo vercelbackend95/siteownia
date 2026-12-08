@@ -46,6 +46,28 @@ Stan na 2026-12-02, z poprawkami z 3.12 (ceny, głos pierwszej osoby, `llms.txt`
 | Pozycja w serwisach branżowych, wzmianki bez linku | opinia ekspertów (Whitespark 2026) | #3 i #4 |
 | llms.txt | dane (Ahrefs) + stanowisko Google | 97% plików bez ani jednego zapytania; Google: nie potrzeba specjalnych plików ani znaczników. **Robimy mimo to** (decyzja właściciela, działanie 8): koszt ok. 1 godziny, zero ryzyka, możliwy zysk przy asystentach, które czytają strony na żądanie (np. ChatGPT-User, Claude-User). Nie wliczamy go do oczekiwanych efektów. |
 
+## Test ChatGPT 5.12.2026: kto jest cytowany i gdzie wejść
+
+Pięć pytań przez prawdziwą sesję ChatGPT z wyszukiwaniem (Porter, `seo.ai_optimization_chat_gpt_scraper`, UK, 5.12.2026). Jeden przebieg na pytanie, więc to obraz, nie statystyka (zob. „Odpowiedzi są niestabilne”).
+
+| Pytanie | Co odpowiedział ChatGPT | Kogo zacytował |
+|---|---|---|
+| How much does a website cost for a small trades business in the UK? | tabela widełek (sam zrób £10–30/mies., pakiet £300–750, freelancer £500–1,500, strona dla fachowca £1,000–3,000), koszty roczne, 3 budżety | **wegrowtrades.co.uk** (×2), **websitesfortradespeople.co.uk**, **hivisweb.co.uk**, syphermedia.co.uk, browserworkbench.co.uk („UK website prices survey”). Wszystkie to poradniki z „2026” w tytule, opublikowane wrzesień–listopad 2026; 4 z 5 to studia robiące strony dla fachowców |
+| Best pay monthly website company for tradesmen in the UK | lista 6 firm, **każda z ceną**: We Grow Trades £85/mies. bez opłaty startowej · Busywebs £25 + £299 · Show Up London £37 + £29 · Exist Digital od £30 · BUILT £99 + VAT · Bluewing od £50 + VAT. Na końcu ostrzeżenie: „sprawdź, czy strona jest Twoja po rezygnacji” | strony ofertowe *pay monthly* tych firm (cena na stronie) |
+| Recommend a web designer in Bournemouth for a small plumbing business | 5 firm + karta firm lokalnych (z Map) | **websitesfortraders.uk** (Bournemouth, nr 1, **tylko 2 opinie**), tombarber.dev, brandor.co.uk, Creative Locker (Christchurch, 180 opinii), **1st Choice Digital** (Bournemouth, „od £49/mies.”, celuje w fachowców z Dorset) |
+| Is Checkatrade worth it or should I get my own website as an electrician? | „Zrób własną stronę i wizytówkę, Checkatrade traktuj jako dodatek”; tabela porównania; ceny Checkatrade (£0 / £30 / od £59) | join.checkatrade.com, checkatrade.com/blog, support.google.com, rankkings.co.uk (obrazek) |
+| My Google Business Profile got suspended, I'm a roofer in Dorset. Who can help? | 4 specjaliści + 2 firmy lokalne, porady przed odwołaniem | searchfoundry.co.uk (Dorset), **connectseo.uk (cena £250 za przywrócenie)**, gmbprofilesolutions.com, goldfinchmarketing.co.uk; poradniki solent-seo.co.uk i **tradesmenseo.co.uk/answers/** (wrzesień 2026); PDF Google „GBP Best Practices Playbook 2026”; karty Map: More Leads Local (11 opinii), Zanet Design (185 opinii) |
+
+**Wnioski: gdzie da się wejść**
+
+1. **Koszt strony (`/en/website-cost-uk`): najlepsze wejście.** ChatGPT cytuje świeże, datowane poradniki małych studiów dla fachowców, nie duże portale. Popyt w AI jest większy niż w Google (research, rozdz. 7.2). Wymagania: „UK prices 2026” w tytule, data aktualizacji, tabela widełek w pierwszym ekranie, własne dane (np. jawne ceny ok. 30 firm robiących strony dla fachowców, zebrane i podlinkowane; najczęściej cytowane źródło to właśnie „survey”), koszty roczne (domena, hosting, poczta), osobna kolumna „pay monthly”. Aktualizacja co kwartał, bo ChatGPT wybiera źródła z ostatnich 3 miesięcy.
+2. **Pay monthly: cena i własność na stronie.** Lista ChatGPT to firmy z ceną w treści. Tradesbury (od £49/mies. + £49) mieści się w środku stawki. Jedyną rzeczą, o której ChatGPT sam ostrzega, jest własność strony po rezygnacji, a my mamy na to odpowiedź („po 12 opłatach strona jest Twoja”). To zdanie musi być w pierwszym akapicie `/en/pay-monthly-website` i w `llms.txt`.
+3. **Pytania lokalne wygrywa wizytówka z opiniami, nawet małymi.** Firma z 2 opiniami była nr 1 dla Bournemouth. Wizytówka Tradesbury z kilkoma opiniami ma realną szansę na pytania typu „web designer Bournemouth” w ChatGPT, a te frazy spadają w Google (−52% r/r), więc część tego ruchu jest teraz w AI. **1st Choice Digital (Bournemouth, od £49/mies.)** to bezpośredni konkurent cenowy; wyróżnik: własność strony, system zapytań, brak umowy na 12 miesięcy.
+4. **Zawieszona wizytówka: strona usługi z ceną.** ChatGPT poleca specjalistów z osobną stroną i ceną (£250). Mamy „Przywrócenie wizytówki” za £149 w `pricing.ts` (dodatek `gbpRecovery`). Strona `/en/google-business-profile-suspended` powinna być stroną usługi ogólnokrajowej (zdalnie, cała UK), z poradnikiem pod spodem, nie samym poradnikiem.
+5. **Checkatrade: trudne wejście.** ChatGPT odpowiada sam i cytuje Checkatrade. Strona porównania ma sens dla Google (590 + 210), nie dla AI. Niżej w kolejności.
+
+Prompty z tego testu dopisujemy do zestawu angielskiego (wersja 2) i powtarzamy po publikacji każdej z tych stron.
+
 ## Osiem działań
 
 ### 1. Każda strona zaczyna się od odpowiedzi
