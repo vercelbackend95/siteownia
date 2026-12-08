@@ -11,50 +11,186 @@ export function trades() {
   tilt();
 }
 
-/* Missed-call scenario: tabs that play on their own while in view, pause on hover, stop for good once a visitor
-   picks a step. The phone keeps earlier messages above the newest one. Reduced motion: no autoplay. */
+/* The scenario in #flow (trade pages and local SEO): a phone thread that plays step by step while in view.
+   It never pauses on hover (that froze it whenever the pointer sat on the page); it waits while off screen or in a
+   background tab, and the visitor can pause it with the button. Picking a step jumps there and playing carries on.
+   Autoplay tells the whole story (banner, typing, then the message); a picked step just lands. Reduced motion:
+   starts paused, and steps fade instead of moving. */
+const EASE_SHEET = 'cubic-bezier(.32,.72,0,1)';
+const EASE_OUT = 'cubic-bezier(.23,1,.32,1)';
+const BANNER = new Set(['call', 'enq', 'review', 'post', 'rank', 'report']);
+
 function flow() {
-  const flow = document.querySelector<HTMLElement>('[data-tm-flow]');
-  if (flow) {
-    const tabs = Array.from(flow.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const panels = Array.from(flow.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-    const STEP = 4200;
-    let cur = 0, timer = 0, picked = false, inView = false, paused = false;
-    const show = (n: number, focus = false) => {
-      cur = (n + tabs.length) % tabs.length;
-      tabs.forEach((t, i) => {
-        const on = i === cur;
-        t.classList.toggle('is-on', on);
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        t.classList.remove('is-run');
-      });
-      // The phone keeps the earlier messages above the newest one, like a real thread.
-      panels.forEach((p, i) => { p.hidden = i > cur; p.classList.toggle('is-on', i === cur); });
-      if (focus) tabs[cur].focus();
-      plan();
+  document.querySelectorAll<HTMLElement>('[data-tm-flow]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const stage = root.querySelector<HTMLElement>('.tm-fl-stage');
+    const thread = root.querySelector<HTMLElement>('[data-thread]');
+    const typing = root.querySelector<HTMLElement>('.tm-typing');
+    const nt = root.querySelector<HTMLElement>('.tm-nt');
+    const ntK = root.querySelector<HTMLElement>('[data-nt-k]');
+    const ntV = root.querySelector<HTMLElement>('[data-nt-v]');
+    const clock = root.querySelector<HTMLElement>('[data-ph-time]');
+    const pp = root.querySelector<HTMLButtonElement>('[data-fl-pp]');
+    if (!tabs.length || !panels.length) return;
+    const durs = (stage?.dataset.dur || '').split(',').map(Number);
+    const dur = (n: number) => durs[n] || 4200;
+    tabs.forEach((t, i) => t.style.setProperty('--dur', dur(i) + 'ms'));
+
+    let cur = 0, timer = 0, left = dur(0), startedAt = 0, inView = false;
+    let userPaused = still, gen = 0;
+    const later: number[] = [];
+    const wait = (ms: number, fn: () => void) => { later.push(window.setTimeout(fn, ms)); };
+    const cancelLater = () => { later.splice(0).forEach(clearTimeout); };
+    const running = () => !userPaused && inView && !document.hidden;
+
+    const setTabs = () => tabs.forEach((t, i) => {
+      const on = i === cur;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      t.classList.remove('is-run');
+    });
+    const setClock = (txt?: string) => {
+      if (!clock || !txt || clock.textContent === txt) return;
+      if (still) { clock.textContent = txt; return; }
+      clock.classList.add('is-swap');
+      wait(180, () => { clock.textContent = txt; clock.classList.remove('is-swap'); });
     };
-    const plan = () => {
+    const banner = (p: HTMLElement) => {
+      if (!nt || !ntK || !ntV || !p.dataset.nk) return false;
+      ntK.textContent = p.dataset.nk;
+      ntV.textContent = p.dataset.nv || '';
+      nt.classList.add('is-in');
+      wait(2300, () => nt.classList.remove('is-in'));
+      return true;
+    };
+    // The thread is bottom-anchored: a new message pushes the earlier ones up. FLIP: the list starts where it was
+    // (offset by the new message's height) and slides to rest while the message itself rises in.
+    let lift = 0;
+    const setLift = (px: number) => {
+      if (!thread || still) return;
+      const from = `translateY(${-lift}px)`, to = `translateY(${-px}px)`;
+      lift = px;
+      thread.style.transform = to;
+      thread.animate([{ transform: from }, { transform: to }], { duration: 380, easing: EASE_OUT });
+    };
+    const land = (p: HTMLElement, quick: boolean) => {
+      p.hidden = false;
+      p.classList.add('is-on', 'is-new');
+      if (!thread || still) {
+        p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+        return;
+      }
+      const gap = parseFloat(getComputedStyle(thread).rowGap) || 0;
+      const h = p.offsetHeight + gap;
+      const d = quick ? 420 : 620;
+      thread.style.transform = '';
+      thread.animate([{ transform: `translateY(${h - lift}px)` }, { transform: 'translateY(0)' }], { duration: d, easing: EASE_SHEET });
+      lift = 0;
+      p.animate([
+        { opacity: 0, transform: 'translateY(16px) scale(.96)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: d, easing: EASE_SHEET, delay: quick ? 0 : 60, fill: 'backwards' });
+    };
+    const clearNew = () => panels.forEach((x) => x.classList.remove('is-new'));
+
+    // Runs step n. `quick`: a visitor picked it, so it lands at once without the banner or typing.
+    const play = (n: number, quick: boolean) => {
+      const my = ++gen;
+      cancelLater();
+      cur = n;
+      setTabs();
+      clearNew();
+      nt?.classList.remove('is-in');
+      typing?.classList.remove('is-on');
+      const p = panels[cur];
+      if (quick) {
+        panels.forEach((x, i) => { x.hidden = i >= cur; x.classList.toggle('is-on', false); });
+        if (thread) { thread.getAnimations().forEach((a) => a.cancel()); thread.style.transform = ''; lift = 0; }
+      } else {
+        panels.forEach((x) => x.classList.remove('is-on'));
+      }
+      setClock(p.dataset.t);
+      const k = [...p.classList].find((c) => c.startsWith('k-'))?.slice(2) || '';
+      if (quick || still) land(p, true);
+      else if (k === 'reply' && typing) {
+        typing.classList.add('is-on');
+        setLift(typing.offsetHeight + 18);
+        wait(1150, () => { if (my !== gen) return; typing.classList.remove('is-on'); land(p, false); });
+      } else if (BANNER.has(k) && banner(p)) wait(420, () => { if (my === gen) land(p, false); });
+      else land(p, false);
+      left = dur(cur);
+      arm();
+    };
+    // From the last step back to the first: the thread lifts away, then the story starts again.
+    const restart = () => {
+      const my = ++gen;
+      cancelLater();
+      nt?.classList.remove('is-in');
+      if (!thread || still) { panels.forEach((x) => (x.hidden = true)); play(0, false); return; }
+      const a = thread.animate([{ opacity: 1, transform: `translateY(${-lift}px)` }, { opacity: 0, transform: `translateY(${-lift - 24}px)` }], { duration: 420, easing: EASE_OUT, fill: 'forwards' });
+      a.onfinish = () => {
+        if (my !== gen) return;
+        panels.forEach((x) => (x.hidden = true));
+        a.cancel();
+        thread.style.transform = '';
+        lift = 0;
+        play(0, false);
+      };
+    };
+    const next = () => (cur + 1 >= panels.length ? restart() : play(cur + 1, false));
+
+    // The advance timer and the tab's progress bar pause and resume together.
+    const arm = () => {
       clearTimeout(timer);
-      if (still || picked || !inView || paused) return;
-      void tabs[cur].offsetWidth;
-      tabs[cur].classList.add('is-run');
-      timer = window.setTimeout(() => show(cur + 1), STEP);
+      timer = 0;
+      const t = tabs[cur];
+      if (!t.classList.contains('is-run')) { void t.offsetWidth; t.classList.add('is-run'); }
+      if (!running()) return;
+      startedAt = performance.now();
+      timer = window.setTimeout(next, left);
     };
+    const hold = () => {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      left = Math.max(0, left - (performance.now() - startedAt));
+    };
+    const sync = () => {
+      root.classList.toggle('is-paused', !running());
+      if (running()) { if (!timer) arm(); } else hold();
+    };
+    const setPaused = (v: boolean) => {
+      userPaused = v;
+      if (pp) {
+        pp.setAttribute('aria-label', (v ? pp.dataset.lPlay : pp.dataset.lPause) || '');
+        pp.setAttribute('aria-pressed', String(v));
+      }
+      sync();
+    };
+
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => { picked = true; flow.classList.add('is-picked'); show(i); });
+      t.addEventListener('click', () => { play(i, true); sync(); });
       t.addEventListener('keydown', (e) => {
         const k = e.key;
-        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); picked = true; show(cur + 1, true); }
-        if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); picked = true; show(cur - 1, true); }
+        const step = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        play((cur + step + tabs.length) % tabs.length, true);
+        tabs[cur].focus();
+        sync();
       });
     });
-    flow.addEventListener('pointerenter', () => { paused = true; tabs[cur].classList.remove('is-run'); clearTimeout(timer); });
-    flow.addEventListener('pointerleave', () => { paused = false; plan(); });
+    pp?.addEventListener('click', () => setPaused(!userPaused));
+    document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) plan(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(flow);
-    }
-  }
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(stage || root);
+    } else inView = true;
+    setPaused(userPaused);
+    setTabs();
+    tabs[0].classList.add('is-run');
+  });
 }
 
 /* Page preview: hovering, focusing or tapping a page type shows its first screen in the browser frame. */
@@ -142,15 +278,25 @@ function countUp() {
   requestAnimationFrame(step);
 }
 
-/* Hero phone leans a little towards the pointer (fine pointers only). */
+/* Hero phone leans a little towards the pointer and eases back (fine pointers only). A spring-like lerp on a
+   wrapper, so it never fights the entrance animation on the phone itself. */
 function tilt() {
   const stage = document.querySelector<HTMLElement>('.tm-stage');
-  const ph = stage?.querySelector<HTMLElement>('.tm-ph');
-  if (!stage || !ph || still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const el = stage?.querySelector<HTMLElement>('.tm-tilt');
+  if (!stage || !el || still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const tick = () => {
+    x += (tx - x) * 0.09;
+    y += (ty - y) * 0.09;
+    el.style.transform = `perspective(1400px) rotateY(${(x * 7).toFixed(3)}deg) rotateX(${(-y * 5).toFixed(3)}deg)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.0005 ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
   stage.addEventListener('pointermove', (e) => {
     const b = stage.getBoundingClientRect();
-    const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-    ph.style.transform = `perspective(1200px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`;
+    tx = (e.clientX - b.left) / b.width - 0.5;
+    ty = (e.clientY - b.top) / b.height - 0.5;
+    go();
   });
-  stage.addEventListener('pointerleave', () => { ph.style.transform = ''; });
+  stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
 }

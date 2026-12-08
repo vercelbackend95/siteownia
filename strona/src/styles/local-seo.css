@@ -1,7 +1,8 @@
 /* /local-seo-services/: only what tradesmen.css and site.css do not cover. */
 
 /* Hero: an example Google search on the phone */
-.ls-serp{padding:48px 0 0;gap:0;background:#FFFFFF}
+.ls-serp{background:#FFFFFF}
+.ls-serp-in{flex:1;display:flex;flex-direction:column;min-height:0}
 .ls-q{display:flex;align-items:center;gap:10px;margin:6px 14px 12px;padding:11px 14px;border-radius:22px;box-shadow:0 0 0 1px var(--rule),0 6px 14px -10px rgba(0,0,0,.3);font-size:13px}
 .ls-q .ic{width:15px;height:15px;color:var(--ink2)}
 .ls-map{position:relative;height:150px;background:#ECECEC;background-image:linear-gradient(#F7F7F7 1px,transparent 1px),linear-gradient(90deg,#F7F7F7 1px,transparent 1px);background-size:26px 26px;overflow:hidden}
