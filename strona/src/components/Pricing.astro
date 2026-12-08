@@ -140,7 +140,7 @@ const growthName = c.prices.plans.growth.name;
   const pl = c.prices.plans[id];
   return (
   <article class:list={['plan', { 'plan--rec': id === recommended }]} id={'plan-' + id} data-plan-card={id}>
-  <div class="plan-top"><h3 class="h3">{pl.name}</h3>{id === recommended && <span class="rec">{c.prices.rec}</span>}</div>
+  <div class="plan-top"><h3 class="h3"><span class="tier" aria-hidden="true">{[0, 1, 2].map((n) => <i class:list={{ on: n <= PLAN_IDS.indexOf(id) }}></i>)}</span>{pl.name}</h3>{id === recommended && <span class="rec">{c.prices.rec}</span>}</div>
   <p class="plan-q">“{pl.q}”</p>
   <p class="amt"><span class="cur" aria-hidden="true">£</span><span aria-hidden="true">{planPrice(id, true)}</span><span class="per" aria-hidden="true">{c.prices.per}</span><span class="sr">{gbp(planPrice(id, true))} {c.prices.perSr} {p.plans.withLabel}</span></p>
   <p class="plan-sub"><span aria-hidden="true">{p.plans.withLabel} · + {gbp(PRICES.setup)}</span></p>
@@ -375,6 +375,8 @@ const growthName = c.prices.plans.growth.name;
 <script>
 import { init } from '../scripts/site';
 import { initPricing } from '../scripts/pricing';
+import { spot } from '../scripts/spot';
 init();
 initPricing();
+spot();
 </script>
