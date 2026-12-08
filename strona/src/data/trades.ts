@@ -2,6 +2,11 @@
 // /website-for-plumbers/: "website for plumbers" 390 + "plumbing website design" 260 (strategia/03).
 // /construction-website-design/: "web design for construction companies" 390, "construction website design" 390 + 210.
 // /website-for-electricians/: "website for electricians" 210 + "electrician website design" 170 (strategia/03).
+// /roofing-website-design/ (Porter, UK, en, checked 8.12.2026): "roofing web design" 90 (CPC £12.97), "roofing websites" 70
+//   (KD 5), "roofer website" 70, "roofing website" 50, "web design for roofers" 40 (CPC £13.31), "roofing website design" 10.
+//   About 320 a month with the highest CPC of any trade checked. "website for roofers" is left out: Google reads it as
+//   "find a roofer" (directories only, research/notatki/rynek_en_i_konkurencja_uk.md). Top 10: Pinterest, US studios,
+//   Dribbble and one London local pack; no UK page with a price. ChatGPT answers £1,500–£2,500 for a UK roofer's site.
 // Prices from pricing.ts, never typed. First person singular. No in-person meetings. Market numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import { TM, type TradeCopy } from './tradesmen';
@@ -259,4 +264,85 @@ export const ELECTRICIANS: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. electrician, Southampton' },
+};
+
+export const ROOFERS: TradeCopy = {
+  ...TM,
+  meta: {
+    title: `Roofing Website Design UK, from ${P.from}/month | Tradesbury`,
+    description: `Roofing website design for UK roofers: repairs, flat roofs and fascias on their own pages, photo quotes and Google set up. ${P.website} one-off or ${P.from}/month.`,
+    ogLocale: 'en_GB',
+  },
+  crumbs: { home: 'Home', here: 'Roofing website design' },
+  hero: {
+    ...TM.hero,
+    pre: 'Roofing website design · UK',
+    h1: ['Roofing', 'website', 'design'],
+    mark: 0,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for roofers across the UK: repairs, new roofs and flat roofing on their own pages, a quote form that asks for photos of the roof, and the Google Business Profile behind “roofer near me”. ${P.website} one-off or from ${P.from} a month, and the site is yours.`,
+    stat: {
+      n: '35%',
+      t: 'of UK trades on Google Maps have no working website',
+      rows: [{ k: 'Plumbers', v: '41%' }, { k: 'Electricians', v: '38%' }, { k: 'All trades', v: '35%' }],
+      ...CENSUS,
+    },
+  },
+  leads: {
+    ...TM.leads,
+    before: 'After a storm, everyone with a slipped tile rings round at once.',
+    strong: 'A site that takes the job in writing, with photos,',
+    after: 'keeps it yours while you are up a ladder.',
+  },
+  get: {
+    ...TM.get,
+    h2: 'A roofing website that brings in quotes, not just visits',
+    items: [
+      { k: 'site', h: 'Your roofs, not stock photos', p: 'Finished jobs with before and after photos, the guarantees you give and the areas you cover, on a site that loads fast on a phone.' },
+      { k: 'google', h: 'Found for “roofer near me”', p: 'Your Google Business Profile set up and verified, with roofing categories, every service you offer and your service area, plus a review link and QR code.' },
+      { k: 'enq', h: 'Quote requests with photos of the roof', p: 'A form that asks what the problem is, the type of roof and for a few photos, so you can tell a repair from a re-roof before you climb up.' },
+    ],
+  },
+  trades: {
+    eyebrow: 'Pages',
+    h2: 'A page for every kind of roofing job you want more of',
+    lead: 'Homeowners search for the job: “roof leak repair”, “flat roof replacement”, “new fascias”. Each service gets its own page, so Google can match you to the search.',
+    items: [
+      { k: 'repairs', ic: 'roof', h: 'Roof repairs and leaks', p: 'Slipped tiles, leaks and storm damage, with how quickly you can come out and what a repair usually involves.' },
+      { k: 'flat', ic: 'bricks', h: 'Flat roofs', p: 'EPDM, GRP fibreglass or felt: the systems you fit, the guarantee you give and photos of finished jobs.' },
+      { k: 'fascias', ic: 'wrench', h: 'Fascias, soffits and guttering', p: 'Smaller jobs that keep the diary full, with a form that asks for the length of the house and a photo.' },
+      { k: 'areas', ic: 'pin', h: 'Towns you cover', p: 'The towns you work in, written for people there, not copied page after page.' },
+    ],
+  },
+  faq: {
+    ...TM.faq,
+    h2: 'Questions roofers ask me',
+    items: [
+      { q: 'How much does a roofing website cost in the UK?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'Do I own the website?', a: `Yes. Your domain, Google Business Profile and analytics are in your name from day one. If you pay once, the site's code is yours straight away; on a plan, it's yours after ${PRICES.codeAfterPayments} payments, and the plan then drops by ${gbp(PRICES.withWebsiteExtra)} a month.` },
+      { q: 'Can you show my guarantees and memberships?', a: 'Yes. Insurance-backed guarantees, manufacturer warranties and trade bodies such as the NFRC go on the site, with a link to check you where one exists. I only add memberships and guarantees you actually hold.' },
+      { q: 'Do I need separate pages for repairs, flat roofs and fascias?', a: 'If you want more of that work, yes. Someone with a leak and someone replacing a flat roof on an extension search differently, and one page for each lets Google match you to both.' },
+      { q: 'How quickly will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
+    ],
+  },
+  mock: {
+    ...TM.mock,
+    ic: 'roof',
+    h: 'Roofer in Bristol, repairs this week',
+    p: 'Leaks, flat roofs and fascias. Free quotes from photos within a day.',
+    s: [{ ic: 'roof', t: 'Repairs' }, { ic: 'bricks', t: 'Flat roofs' }, { ic: 'wrench', t: 'Fascias' }],
+    area: 'Covering Bristol & Bath',
+    toastV: 'Leak after the storm · Bristol',
+  },
+  calc: { ...TM.calc, value: 400 },
+  strip: ['Roof repairs', 'Storm damage', 'New roofs', 'Flat roofs', 'EPDM and GRP', 'Fascias and soffits', 'Guttering', 'Chimneys'],
+  flow: {
+    ...TM.flow,
+    steps: [
+      { t: '10:15', h: "A call you can't take", p: "You're on a roof two streets away. The customer has water coming through the bedroom ceiling after last night's wind.", k: 'call', a: 'Missed call', b: '07700 900321' },
+      { t: '10:16', h: 'They get a text straight away', p: 'A text with a link goes out on its own, so they send photos instead of ringing the next roofer.', k: 'sms', a: "Sorry I missed your call. Send me a few photos of the roof here and I'll call you back today.", b: 'Send photos' },
+      { t: '10:31', h: 'The enquiry lands with photos', p: 'The address, the type of roof and three photos arrive in one inbox and on your phone, so you can price before you go.', k: 'enq', a: 'New enquiry', b: 'Leak over the bay window after the storm. 3 photos attached.' },
+      { t: 'Next week', h: 'A review, asked for you', p: 'After the job a polite review request goes out by itself, so your Google rating keeps growing.', k: 'review', a: 'Leave a review', b: 'Came out the same day and found the slipped tiles.' },
+    ],
+  },
+  contact: { ...TM.contact, tradePh: 'e.g. roofer, Bristol' },
 };

@@ -199,6 +199,7 @@ export const TM = {
     plumbers: 'Websites for plumbers',
     electricians: 'Websites for electricians',
     construction: 'Construction website design',
+    roofers: 'Roofing website design',
   } as TradeLinks,
   footerDesc: 'Websites, Google Business Profiles and enquiry systems for UK trades and small businesses.',
 };

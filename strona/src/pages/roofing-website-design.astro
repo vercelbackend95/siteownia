@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { ROOFERS } from '../data/trades';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
+
+const d = ROOFERS;
+---
+<Base lang="en" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.roofers.en} ogImage="/og-en.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'roofers', { name: 'Roofing website design', type: 'Roofer website design with Google Business Profile setup', audience: 'Roofers and roofing contractors' })}>
+  <TradePage d={d} page="roofers" source="roofers" />
+</Base>

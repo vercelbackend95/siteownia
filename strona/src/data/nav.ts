@@ -31,9 +31,11 @@ const TRADES: [PageKey, Label][] = [
   ['plumbers', { en: { t: 'Plumbers', d: 'Websites for plumbers' } }],
   ['electricians', { en: { t: 'Electricians', d: 'Websites for electricians' } }],
   ['construction', { en: { t: 'Construction', d: 'Builders and construction firms' } }],
+  ['roofers', { en: { t: 'Roofers', d: 'Roofing website design' } }],
   ['tradesmenPl', { pl: { t: 'Fachowcy', d: 'Elektrycy, dekarze, malarze i złote rączki' } }],
   ['plumbersPl', { pl: { t: 'Hydraulicy', d: 'Awarie, bojlery i łazienki na pierwszym ekranie' } }],
   ['constructionPl', { pl: { t: 'Firmy budowlane', d: 'Strona, która zdobywa zlecenia na budowy i remonty' } }],
+  ['roofersPl', { pl: { t: 'Dekarze', d: 'Naprawy, płaskie dachy i wyceny ze zdjęć' } }],
 ];
 
 const NAV_TEXT = {
