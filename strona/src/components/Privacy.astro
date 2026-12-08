@@ -12,7 +12,7 @@ const home = B.pages.home[lang];
 const updated = new Date().toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const who = B.fullName
   ? (isPl ? `${B.fullName}, jednoosobowa działalność (sole trader) prowadzona pod nazwą ${B.name}, ${B.locality}, ${B.region}.` : `${B.fullName}, a sole trader trading as ${B.name}, ${B.locality}, ${B.region}.`)
-  : (isPl ? `${B.firstName}, jednoosobowa działalność (sole trader) prowadzona pod nazwą ${B.name}, ${B.locality}, ${B.region}.` : `${B.firstName}, a sole trader trading as ${B.name}, ${B.locality}, ${B.region}.`);
+  : (isPl ? `${B.firstName}, jednoosobowa działalność (sole trader) prowadzona pod nazwą ${B.name}, ${B.locality}, ${B.region}.` : `${B.firstNameEn}, a sole trader trading as ${B.name}, ${B.locality}, ${B.region}.`);
 const reach = B.email
   ? (isPl ? `Napisz na ${B.email}.` : `Email me at ${B.email}.`)
   : (isPl ? 'Napisz przez formularz na stronie głównej.' : 'Send me a message through the form on the homepage.');

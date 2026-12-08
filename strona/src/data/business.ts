@@ -4,7 +4,8 @@
 export const BUSINESS = {
   name: 'Tradesbury Web Design',
   shortName: 'Tradesbury',
-  firstName: 'Bartek',
+  firstName: 'Bartek',                    // Polish pages
+  firstNameEn: 'Bart',                     // English pages (Bartek's decision 8.12.2026)
   fullName: 'Bartosz Jasiński',            // [Imię Nazwisko] for "a trading name of …", the Person schema and the privacy policy
   email: '',               // e.g. on the domain, once it exists
   phone: '',               // shown in the footer as plain text only, never as a button

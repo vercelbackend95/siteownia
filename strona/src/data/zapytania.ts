@@ -12,7 +12,7 @@ export const ENQUIRY = {
 const site = BUSINESS.siteUrl.replace(/^https?:\/\//, '');
 const sign = {
   pl: `Bartek\n${BUSINESS.name} · z Bournemouth, online w całym UK\n${site}`,
-  en: `Bartek\n${BUSINESS.name} · Bournemouth, online across the UK\n${site}`,
+  en: `Bart\n${BUSINESS.name} · Bournemouth, online across the UK\n${site}`,
 };
 
 export const MAIL = {
@@ -36,7 +36,7 @@ export const MAIL = {
 
 // One SMS segment (160 GSM characters, no Polish letters): longer texts cost double.
 export const SMS = {
-  missedCall: `Sorry I missed your call, I'm on a job. Tell me what you need and I'll reply within 24h: ${site}${ENQUIRY.formPath.en} - Bartek, Tradesbury`,
+  missedCall: `Sorry I missed your call, I'm on a job. Tell me what you need and I'll reply within 24h: ${site}${ENQUIRY.formPath.en} - Bart, Tradesbury`,
 };
 
 const NEED_PL: Record<string, string> = { website: 'strona', gbp: 'wizytówka Google', enquiries: 'system zapytań', checkup: 'bezpłatna diagnoza', other: 'inne' };

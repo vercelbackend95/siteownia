@@ -49,7 +49,7 @@ const en = {
     pre: 'Web design · Bournemouth · UK-wide',
     h1: ['Websites,', 'Google', 'Maps', 'and', 'enquiries', 'for', 'UK', 'trades', 'and', 'small', 'businesses'],
     mark: 4,
-    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for UK tradespeople and small businesses, set up their Google Business Profile and make sure no enquiry gets lost. Plans start at ${P.from} a month, or ${P.website} one-off with your Google Business Profile included. Your site is live 7 days after I get your content.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for UK tradespeople and small businesses, set up their Google Business Profile and make sure no enquiry gets lost. Plans start at ${P.from} a month, or ${P.website} one-off with your Google Business Profile included. Your site is live 7 days after I get your content.`,
     priceBig: `from ${P.from}`,
     per: '/month',
     priceNote: `+ ${P.setup} to start · or ${P.website} one-off · Google Business Profile included · no VAT`,
@@ -270,7 +270,7 @@ const en = {
     lead: 'I build the site, set up Google and answer the messages myself. When you get in touch, the person who replies is the person doing the work.',
     facts: ['Based in Bournemouth', 'Help in English or Polish', 'Working online across the UK'],
     cardPlace: 'Bournemouth, Dorset', cardLangs: 'English · Polski', cardReply: 'Replies within', cardHours: '24 hours',
-    photoAlt: 'Bartek, the web designer behind Tradesbury',
+    photoAlt: 'Bart, the web designer behind Tradesbury',
     more: 'More about me',
   },
   faq: {

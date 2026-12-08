@@ -86,7 +86,7 @@ export function buildReport(c: Client, ym: string, d: ReportData, prev: ReportDa
   const outro = lang === 'pl'
     ? 'Jeśli chcesz coś zmienić na stronie, po prostu odpowiedz na tego maila.'
     : "If you'd like anything changed on the site, just reply to this email.";
-  const sign = `Bartek\n${BUSINESS.name}`;
+  const sign = `${lang === 'pl' ? BUSINESS.firstName : BUSINESS.firstNameEn}\n${BUSINESS.name}`;
   const diff = (a: number, b: number | null) => (b === null ? '' : a === b ? '=' : a > b ? `+${a - b}` : `${a - b}`);
 
   const text = [
@@ -108,7 +108,7 @@ ${rows.map(([k, v, p]) => `<tr><td style="${td}">${esc(k)}</td><td align="right"
 <tr><td style="${td}">${esc(t.up)}</td><td colspan="2" align="right" style="${td};font-weight:bold">${esc(uptime)}</td></tr>
 </table></td></tr>
 ${sources.length ? `<tr><td style="padding:16px 28px 0"><p style="margin:0 0 6px;font-weight:bold;font-size:15px">${esc(t.src)}</p>${sources.map(([s, n]) => `<p style="margin:0;color:#4D4D4D;font-size:14px">${esc(s)}: ${n}</p>`).join('')}</td></tr>` : ''}
-<tr><td style="padding:20px 28px 28px;font-size:15px"><p style="margin:0 0 14px">${esc(outro)}</p><p style="margin:0">Bartek<br><span style="color:#4D4D4D">${esc(BUSINESS.name)}</span></p></td></tr>
+<tr><td style="padding:20px 28px 28px;font-size:15px"><p style="margin:0 0 14px">${esc(outro)}</p><p style="margin:0">${esc(lang === 'pl' ? BUSINESS.firstName : BUSINESS.firstNameEn)}<br><span style="color:#4D4D4D">${esc(BUSINESS.name)}</span></p></td></tr>
 </table></td></tr></table></body></html>`;
 
   return { subject, text, html, lang, month };

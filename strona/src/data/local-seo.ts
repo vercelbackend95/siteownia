@@ -42,7 +42,7 @@ export const LS = {
     pre: 'Local SEO · UK trades and small firms',
     h1: ['Local', 'SEO', 'services'],
     mark: 1,
-    answer: `I'm Bartek, a web designer in Bournemouth. I look after the things Google uses to rank local firms: your Business Profile, reviews and website basics. From ${P.start} a month for the site you already have, ${P.growth} for weekly work on Google, ${P.notice} days' notice.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I look after the things Google uses to rank local firms: your Business Profile, reviews and website basics. From ${P.start} a month for the site you already have, ${P.growth} for weekly work on Google, ${P.notice} days' notice.`,
     cta2: 'See what each plan covers',
   },
   facts: [
