@@ -10,7 +10,7 @@ Kod strony Siteowni. Ogólne zasady (język, design, treść, git) są w [../CLA
 
 ## Struktura
 
-- `src/pages/`: PL w katalogu głównym, EN w `en/`. Plik strony to cienka owijka: `Base` + jeden komponent z `lang`.
+- `src/pages/`: EN w katalogu głównym, PL w `pl/` (od 8.12.2026). Plik strony to cienka owijka: `Base` + jeden komponent z `lang`.
 - `src/components/`: jeden komponent na podstronę, wspólny dla PL i EN.
 - `src/data/`: słowa i dane. Teksty podstron w osobnych plikach (`contact.ts`, `about.ts`…), wspólne w `content.ts`.
 - `src/styles/`, `src/scripts/`: CSS i skrypty per podstrona; wspólne w `site.css` i `site.ts`.
