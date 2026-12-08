@@ -1,0 +1,24 @@
+---
+// The phone mock-up shared by the trade pages (hero and the scenario in #flow) and the local SEO page. One frame:
+// side buttons, a status bar with the time, the island, a home bar and a soft screen glare. The screen's content goes
+// in the slot. `time` is the status-bar clock; the scenario script swaps it per step (data-ph-time).
+interface Props { class?: string; scr?: string; time?: string; tag?: string; label?: string; role?: string }
+const { class: cls, scr, time = '09:41', tag, label, role } = Astro.props;
+---
+<div class:list={['tm-ph', cls]} role={role} aria-label={label}>
+<span class="tm-ph-k k1" aria-hidden="true"></span><span class="tm-ph-k k2" aria-hidden="true"></span><span class="tm-ph-k k3" aria-hidden="true"></span>
+<div class:list={['tm-scr', scr]}>
+<div class="tm-sb" aria-hidden="true">
+<span class="tm-sb-t" data-ph-time>{time}</span>
+<span class="tm-ph-isl"></span>
+<span class="tm-sb-i">
+<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+<svg viewBox="0 0 16 12"><path d="M8 11.6 10.3 9a3.3 3.3 0 0 0-4.6 0zM3.6 6.9l1.4 1.5a4.3 4.3 0 0 1 6 0l1.4-1.5a6.3 6.3 0 0 0-8.8 0zM.9 4.1l1.4 1.5a8.2 8.2 0 0 1 11.4 0l1.4-1.5a10.2 10.2 0 0 0-14.2 0z"/></svg>
+<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".45"/></svg>
+</span>
+</div>
+<slot />
+<span class="tm-ph-home" aria-hidden="true"></span>
+</div>
+{tag && <span class="tm-ph-tag mono" aria-hidden="true">{tag}</span>}
+</div>

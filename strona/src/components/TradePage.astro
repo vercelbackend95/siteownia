@@ -8,6 +8,7 @@
 import '../styles/tradesmen.css';
 import Ic from './Ic.astro';
 import SiteHeader from './SiteHeader.astro';
+import Phone from './Phone.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
 import type { TradeCopy } from '../data/tradesmen';
@@ -104,20 +105,20 @@ const siteLinks = [
 </div>
 <div class="hero-side tm-side">
 <div class="tm-stage">
-<div class="tm-ph" aria-label={M.label} role="img">
-<span class="tm-ph-isl" aria-hidden="true"></span>
-<div class="tm-scr" aria-hidden="true">
+<div class="tm-tilt">
+<Phone class="tm-ph--hero" scr="tm-scr--site" tag={M.label} label={M.label} role="img">
+<div class="tm-site" aria-hidden="true">
 <div class="tm-ms-nav"><span class="tm-ms-logo"><i><Ic d={tradeIc[M.ic]} /></i>{M.brand}</span><Ic d={I.bars} /></div>
 <p class="tm-ms-rate"><span class="st">{stars.map(() => <Ic d={I.star} />)}</span><span class="mono">{M.rating}</span></p>
 <p class="tm-ms-h">{M.h}</p>
 <p class="tm-ms-p">{M.p}</p>
-<p class="tm-ms-btn"><span>{M.btn}</span><Ic d={I.arrow} /></p>
+<p class="tm-ms-btn"><span>{M.btn}</span><Ic d={I.arrow} /><span class="tm-tap"></span></p>
 <div class="tm-ms-s">{M.s.map((x) => <span><i><Ic d={tradeIc[x.ic]} /></i>{x.t}</span>)}</div>
 <p class="tm-ms-area mono"><Ic d={I.pin} />{M.area}</p>
 </div>
-<span class="tm-ph-tag mono" aria-hidden="true">{M.label}</span>
+<div class="tm-nt tm-nt--hero" aria-hidden="true"><span class="tm-nt-i"><Ic d={I.inbox} /></span><span class="tm-nt-b"><span class="tm-nt-top"><b>{M.toastK}</b><small>{isPl ? 'teraz' : 'now'}</small></span><span class="tm-nt-v">{M.toastV}</span></span></div>
+</Phone>
 </div>
-<div class="tm-toast" aria-hidden="true"><span class="i"><Ic d={I.inbox} /></span><span><b>{M.toastK}</b><small>{M.toastV}</small></span></div>
 <figure class="tm-stat">
 <p class:list={["tm-stat-n", { long: H.stat.n.length > 4 }]}>{H.stat.n}</p>
 <p class="tm-stat-t">{H.stat.t}</p>
@@ -167,22 +168,25 @@ const siteLinks = [
   </button>
 ))}
 </div>
-<div class="tm-fl-stage">
+<div class="tm-fl-stage" data-dur={F.steps.map((st) => Math.min(4200, 2400 + (st.a.length + st.b.length) * 12)).join(',')}>
+<div class="tm-fl-top">
 <p class="tm-fl-label mono"><span class="dot" aria-hidden="true"></span>{F.label}</p>
-<div class="tm-ph tm-ph--flow">
-<span class="tm-ph-isl" aria-hidden="true"></span>
-<div class="tm-scr">
+<button type="button" class="tm-fl-pp" data-fl-pp aria-label={isPl ? 'Wstrzymaj' : 'Pause'} data-l-pause={isPl ? 'Wstrzymaj' : 'Pause'} data-l-play={isPl ? 'Odtwórz' : 'Play'}><svg class="pp-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+</div>
+<div class="tm-fl-feed">
+<div class="tm-thread"><div class="tm-thread-in" data-thread>
 {F.steps.map((st, i) => (
-  <div class:list={['tm-fs', 'k-' + st.k, { 'is-on': i === 0 }]} id={`fl-p${i}`} role="tabpanel" aria-labelledby={`fl-t${i}`} hidden={i !== 0}>
+  <div class:list={['tm-fs', 'k-' + st.k, { 'is-on': i === 0 }]} id={`fl-p${i}`} role="tabpanel" aria-labelledby={`fl-t${i}`} hidden={i !== 0} data-nk={st.a} data-nv={st.b} data-t={st.t.split(' ').pop()}>
   <p class="tm-fs-time mono">{st.t}</p>
-  {st.k === 'call' && <div class="tm-fs-call"><span class="ring"><Ic d={I.missed} /></span><b>{st.a}</b><span class="mono">{st.b}</span></div>}
-  {st.k === 'sms' && <div class="tm-fs-chat"><p class="bub out">{st.a}</p><p class="tm-fs-link"><span>{st.b}</span><Ic d={I.arrow} /></p></div>}
-  {st.k === 'enq' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.inbox} />{st.a}</p><p class="tm-fs-v">{st.b}</p><span class="tm-fs-img"><Ic d={I.search} /></span></div>}
+  {st.k === 'call' && <div class="tm-fs-call"><span class="ring"><Ic d={I.missed} /></span><span><b>{st.a}</b><span class="mono">{st.b}</span></span></div>}
+  {st.k === 'sms' && <div class="tm-fs-chat"><p class="bub out">{st.a}</p><p class="tm-fs-link"><span>{st.b}</span><Ic d={I.arrow} /></p><p class="tm-fs-rd mono">{isPl ? 'Dostarczono' : 'Delivered'}</p></div>}
+  {st.k === 'enq' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.inbox} />{st.a}</p><p class="tm-fs-v">{st.b}</p><span class="tm-fs-img"><i></i><i></i><i></i></span></div>}
   {st.k === 'review' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.star} />{st.a}</p><p class="tm-fs-stars">{stars.map(() => <Ic d={I.star} />)}</p><p class="tm-fs-v">“{st.b}”</p></div>}
   {st.k === 'reply' && <div class="tm-fs-chat"><p class="tm-fs-k"><Ic d={I.chat} />{st.a}</p><p class="bub in">{st.b}</p></div>}
   </div>
 ))}
-</div>
+</div></div>
+<p class="tm-typing" aria-hidden="true"><i></i><i></i><i></i></p>
 </div>
 </div>
 </div>
