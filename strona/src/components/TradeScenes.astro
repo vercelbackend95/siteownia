@@ -1,6 +1,6 @@
 ---
-// Trades section as a browser: each trade is a browser tab, and the page inside is that trade's site, led by an
-// illustration of the trade (data/trade-scenes.ts) with the headline and button a visitor would see. One sentence per
+// Trades section as a browser: each trade is a browser tab, and the page inside is that trade's site, led by a
+// 3D diorama of the trade (data/trade-scenes.ts) with the headline and button a visitor would see. One sentence per
 // trade sits under the frame. Tabs play on their own while in view and stop once a visitor picks one
 // (scripts/trade-scenes.ts). Reduced motion: no autoplay, no looping parts. Used by TradePage.astro when every item
 // of the section has a scene; other pages keep the page preview.
@@ -29,7 +29,11 @@ const id = (i: number) => `ts-${i}`;
 <div class="ts-body">
 {items.map((it, i) => (
   <div role="tabpanel" id={id(i)} aria-labelledby={`${id(i)}-t`} class:list={['ts-pg', `ts-pg--${it.k}`, { 'is-on': i === 0 }]} hidden={i !== 0}>
-  <svg class="ts-scene" viewBox="0 0 960 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" set:html={SCENES[it.k]()} />
+  <div class="ts-scene" aria-hidden="true">
+  <img src={`/img/trades/${SCENES[it.k]}.webp`} srcset={`/img/trades/${SCENES[it.k]}-720.webp 720w, /img/trades/${SCENES[it.k]}.webp 1200w`} sizes="(max-width: 820px) 100vw, 860px" width="1200" height="896" alt="" loading="lazy" decoding="async" />
+  <svg class="ts-spark" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0z" /></svg>
+  <svg class="ts-spark ts-spark--2" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0z" /></svg>
+  </div>
   <div class="ts-site" aria-hidden="true">
   <p class="ts-h">{it.h}</p>
   <span class="ts-lines"><i></i><i></i></span>
