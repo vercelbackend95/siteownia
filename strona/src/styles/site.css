@@ -30,31 +30,36 @@ body{margin:0}
 .sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:22px;margin-bottom:clamp(40px,5vw,72px);align-items:end}
 .sec-head .h2{grid-column:1/span 7}
 .sec-head .lead{grid-column:8/span 5}
-/* Kickers: one tag for every section label (.eyebrow, with its number in .n) and the hero label (.pre, with a
-   live dot). A raised face held by two black clamps, one on each end, like the corner guards on a crate: the
-   spine sits outside the edge, the arms fold over the face and cast a small shadow on it. On ink grounds the face
-   goes dark and the clamps light; on the lime section the number cell turns ink. Where scroll timelines exist,
-   the clamps close on the tag as it comes into view and the lime cell fills in. */
-.eyebrow,.pre{--k-face:var(--paper);--k-edge:#C4C4C4;--k-clamp:#000;--k-clamp-hi:#3A3A3A;--k-shadow:rgba(0,0,0,.28);--k-cell:var(--lime);--k-cell-fg:var(--ink);position:relative;justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:30px;margin:6px 10px;padding:0 24px 0 22px;border-radius:5px;background:linear-gradient(180deg,var(--k-face),color-mix(in srgb,var(--k-face) 94%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k-edge) 70%,transparent),0 3px 0 -.5px var(--k-edge),0 8px 14px -8px rgba(0,0,0,.35);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);isolation:isolate}
+/* Kickers: one tag for every section label (.eyebrow, number in .n) and the hero label (.pre, live dot in .dot).
+   A lockout tag, the kind a trade hangs on a switched-off machine: a steel plate with a black border, a rivet and a
+   hazard-striped end; a padlock holds it, its shackle hooked over the top edge of the plate. On ink grounds the
+   plate goes dark and the padlock turns lime. Where scroll timelines exist, the padlock swings in and the shackle
+   snaps shut as the tag comes into view; the stripes run once. */
+.eyebrow,.pre{--k-face:#FFFFFF;--k-face2:#E8E8E8;--k-ring:var(--ink);--k-lock:var(--ink);--k-lock-hi:#3A3A3A;--k-lock-fg:var(--lime);--k-shackle:#8C8C8C;--k-shackle-hi:#E8E8E8;--k-stripe-a:var(--ink);--k-stripe-b:var(--lime);position:relative;justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:32px;margin:10px 0 2px;padding:0 40px 0 5px;border-radius:6px;background:linear-gradient(180deg,var(--k-face),var(--k-face2));box-shadow:inset 0 0 0 1.5px var(--k-ring),inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 -1px var(--k-ring),0 10px 18px -10px rgba(0,0,0,.4);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);isolation:isolate}
 .eyebrow,.pre{grid-column:1/-1}
-.eyebrow::before,.eyebrow::after,.pre::before,.pre::after{content:"";position:absolute;top:-6px;bottom:-8px;width:22px;z-index:1;pointer-events:none;border-radius:7px 3px 3px 7px;background:linear-gradient(90deg,var(--k-clamp) 0,var(--k-clamp-hi) 2px,var(--k-clamp) 6px) 0 0/7px 100% no-repeat,linear-gradient(180deg,var(--k-clamp-hi),var(--k-clamp) 70%) 0 0/100% 6px no-repeat,linear-gradient(180deg,var(--k-clamp),var(--k-clamp-hi)) 0 100%/100% 6px no-repeat;filter:drop-shadow(1.5px 2px 0 var(--k-shadow))}
-.eyebrow::before,.pre::before{left:-10px}
-.eyebrow::after,.pre::after{right:-10px;transform:scaleX(-1);filter:drop-shadow(-1.5px 2px 0 var(--k-shadow))}
-.eyebrow .n,.pre .dot{display:grid;place-items:center;min-width:30px;height:20px;padding:0 6px;border-radius:4px;font-weight:650;letter-spacing:.04em;color:var(--k-cell-fg);background:linear-gradient(var(--k-cell),var(--k-cell)) 0 0/100% 100% no-repeat,color-mix(in srgb,var(--k-cell) 26%,transparent);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.14)}
-.pre .dot{min-width:20px;width:20px;padding:0;border-radius:50%}
-.pre .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--k-cell-fg);animation:kPing 2.4s var(--ease) infinite}
-@keyframes kPing{0%{box-shadow:0 0 0 0 rgba(0,0,0,.45)}70%,100%{box-shadow:0 0 0 7px rgba(0,0,0,0)}}
-.dark .eyebrow,.dark .pre,.mnav .pre{--k-face:#1C1C1C;--k-edge:#3A3A3A;--k-clamp:#E8E8E8;--k-clamp-hi:#FFFFFF;--k-shadow:rgba(0,0,0,.6);color:var(--on-dark)}
-.on-accent .eyebrow{--k-cell:var(--ink);--k-cell-fg:var(--accent)}
+/* Hazard-striped end */
+.eyebrow::before,.pre::before{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(-45deg,var(--k-stripe-a) 0 4px,var(--k-stripe-b) 4px 8px);box-shadow:inset 1.5px 0 0 var(--k-ring),inset 0 0 0 1.5px var(--k-ring)}
+/* Rivet just before the stripes */
+.eyebrow::after,.pre::after{content:"";position:absolute;top:50%;right:29px;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFFFF 0 18%,#8C8C8C 45%,#4D4D4D 100%);box-shadow:0 1px 0 rgba(255,255,255,.8),inset 0 -1px 1px rgba(0,0,0,.35)}
+/* The padlock: a body (the number) and a shackle hooked over the plate's top edge */
+.eyebrow .n,.pre .dot{position:relative;display:grid;place-items:center;min-width:32px;height:22px;margin-top:3px;padding:0 7px;border-radius:5px 5px 6px 6px;font-weight:700;letter-spacing:.04em;color:var(--k-lock-fg);background:linear-gradient(180deg,var(--k-lock-hi),var(--k-lock) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 6px -2px rgba(0,0,0,.5);transform-origin:50% -9px}
+.eyebrow .n::before,.pre .dot::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:14px;height:13px;margin-left:-7px;z-index:-1;border:3px solid var(--k-shackle);border-bottom:0;border-radius:8px 8px 0 0;background:none;box-shadow:inset 1px 1px 0 var(--k-shackle-hi);filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.pre .dot{min-width:24px;width:24px;padding:0}
+.pre .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--k-lock-fg);animation:kPing 2.4s var(--ease) infinite}
+@keyframes kPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.dark .eyebrow,.dark .pre,.mnav .pre{--k-face:#232323;--k-face2:#141414;--k-ring:#5C5C5C;--k-lock:var(--lime);--k-lock-hi:#F2FF8A;--k-lock-fg:var(--ink);--k-shackle:#8C8C8C;--k-shackle-hi:#FFFFFF;--k-stripe-a:#141414;color:var(--on-dark)}
+.dark .eyebrow,.dark .pre,.mnav .pre{box-shadow:inset 0 0 0 1.5px var(--k-ring),inset 0 1px 0 rgba(255,255,255,.08),0 3px 0 -1px #000,0 10px 18px -10px rgba(0,0,0,.8)}
+.dark .pre .dot::after{background:var(--ink)}
+.on-accent .eyebrow{--k-stripe-b:#FFFFFF}
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
 .eyebrow,.pre{view-timeline:--kv block}
-.eyebrow .n{animation:kFill linear both;animation-timeline:--kv;animation-range:entry 30% entry 100%}
-.eyebrow::before,.pre::before{animation:kGripL linear both;animation-timeline:--kv;animation-range:entry 0% entry 80%}
-.eyebrow::after,.pre::after{animation:kGripR linear both;animation-timeline:--kv;animation-range:entry 0% entry 80%}
-@keyframes kFill{from{background-size:0% 100%}}
-@keyframes kGripL{0%{transform:translateX(-9px);opacity:0}55%{opacity:1}80%{transform:translateX(1.5px)}100%{transform:none}}
-@keyframes kGripR{0%{transform:scaleX(-1) translateX(-9px);opacity:0}55%{opacity:1}80%{transform:scaleX(-1) translateX(1.5px)}100%{transform:scaleX(-1)}}
+.eyebrow .n,.pre .dot{animation:kSwing linear both;animation-timeline:--kv;animation-range:entry 10% entry 90%}
+.eyebrow .n::before,.pre .dot::before{animation:kShut linear both;animation-timeline:--kv;animation-range:entry 40% entry 100%}
+.eyebrow::before,.pre::before{animation:kRun linear both;animation-timeline:--kv;animation-range:entry 0% entry 100%}
+@keyframes kSwing{0%{transform:rotate(-24deg) translateY(-4px);opacity:0}30%{opacity:1}60%{transform:rotate(9deg)}80%{transform:rotate(-3deg)}100%{transform:none}}
+@keyframes kShut{0%,40%{transform:translateY(-6px)}85%{transform:translateY(1px)}100%{transform:none}}
+@keyframes kRun{from{background-position:-34px 0}}
 }}
 .h1{font-size:clamp(2.5rem,4.7vw,4.6rem);line-height:.98;letter-spacing:-.042em;font-weight:720;text-wrap:balance}
 .h2{font-size:var(--t-h2);line-height:1.01;letter-spacing:-.036em;font-weight:700;text-wrap:balance}
