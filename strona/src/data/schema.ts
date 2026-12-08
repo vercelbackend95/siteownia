@@ -4,7 +4,7 @@
 import { BUSINESS, profileLinks, type Lang } from './business';
 import { PRICES, PLAN_IDS, planPrice } from './pricing';
 import { CONTENT } from './content';
-import { PM_COPY } from './pay-monthly';
+import { PM_COPY, PM_MODIFIED } from './pay-monthly';
 import { WB } from './bournemouth';
 import { GB_COPY } from './gbp';
 import { WD } from './tworzenie';
@@ -117,7 +117,7 @@ export function payMonthlySchema(lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': url + '#page', url, name: PM.meta.title, inLanguage: isPl ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
+      { '@type': 'WebPage', '@id': url + '#page', url, name: PM.meta.title, description: PM.meta.description, dateModified: PM_MODIFIED, inLanguage: isPl ? 'pl-GB' : 'en-GB', isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#business' } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: PM.crumbs.home, item: site + B.pages.home[lang] },
         { '@type': 'ListItem', position: 2, name: PM.crumbs.here, item: url },

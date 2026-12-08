@@ -3,6 +3,7 @@
 // singular throughout. Mock-ups of a client's site (demo, chat bubbles) stay in English: client sites are English.
 
 import { PRICES, planPrice, gbp } from './pricing';
+import { BUSINESS } from './business';
 
 const W = PRICES.withWebsiteExtra;
 const P = {
@@ -15,7 +16,29 @@ const P = {
   notice: PRICES.noticeDaysWithoutWebsite,
   code: PRICES.codeAfterPayments,
   ai: PRICES.proAiMinutes,
+  // What Start with a website costs over 24 months: setup, the payments until the site is yours, then the lower plan.
+  total24: gbp(PRICES.setup + PRICES.codeAfterPayments * planPrice('start', true) + (24 - PRICES.codeAfterPayments) * planPrice('start', false)),
 };
+const NAME = BUSINESS.shortName;
+
+/** The day the market table below was checked. Change it whenever a row is checked again. */
+export const PM_CHECKED = { en: '6 December 2026', pl: '6 grudnia 2026' };
+/** The same day for the page's JSON-LD dateModified. */
+export const PM_MODIFIED = '2026-12-06';
+
+/** Entry plans of UK providers that sell pay monthly websites to trades, as each one publishes them on its own page
+ *  (fetched 6.12.2026). "—" in a cell means the page does not say. Names are those providers' own; keep every cell
+ *  to what their page says, and check again before changing a word. These five are the firms ChatGPT listed for
+ *  "best pay monthly website company for tradesmen" on 5.12.2026 (strategia/04-geo.md), less one whose page we
+ *  could not read. */
+export const PM_MARKET = [
+  { name: 'We Grow Trades', url: 'https://wegrowtrades.co.uk/pay-monthly-websites/', month: { en: '£85, VAT not stated', pl: '£85, VAT nie podany' }, start: '£0', term: { en: 'None, cancel any month', pl: 'Brak, rezygnacja w każdym miesiącu' }, leave: { en: 'Domain and Google profile stay yours; the site itself not stated', pl: 'Domena i wizytówka zostają Twoje; o samej stronie nie piszą' } },
+  { name: 'Busywebs', url: 'https://www.busywebs.co.uk/tradesmen-websites/', month: { en: '£25 "all in"', pl: '£25 „all in”' }, start: '£299', term: { en: 'Not stated', pl: 'Nie podają' }, leave: { en: 'Not stated', pl: 'Nie podają' } },
+  { name: 'Show Up London', url: 'https://showuplondon.co.uk/websites-for-trades', month: { en: '£49, no VAT', pl: '£49, bez VAT' }, start: '£99', term: { en: 'None', pl: 'Brak' }, leave: { en: 'Not stated', pl: 'Nie podają' } },
+  { name: 'Exist Digital', url: 'https://existdigital.co.uk/pay-monthly-websites/', month: { en: 'From £30, VAT not stated', pl: 'Od £30, VAT nie podany' }, start: '£0', term: { en: "None, 30 days' notice", pl: 'Brak, 30 dni wypowiedzenia' }, leave: { en: 'Hosted only by them for 12 months, then you can ask for your files', pl: 'Przez 12 miesięcy tylko u nich, potem możesz poprosić o pliki' } },
+  { name: 'Bluewing Digital', url: 'https://www.bluewing.digital/web-design-for-tradesmen/', month: { en: '£50 + VAT', pl: '£50 + VAT' }, start: '£0', term: { en: "None, 30 days' notice", pl: 'Brak, 30 dni wypowiedzenia' }, leave: { en: 'The site is removed; the domain stays yours', pl: 'Strona jest usuwana; domena zostaje Twoja' } },
+] as const;
+
 
 /** Month-by-month story for the "first year" scrubber: [from month, title, text]. The last row runs to month 18. */
 const monthsEn: [number, string, string][] = [
@@ -30,17 +53,17 @@ const monthsEn: [number, string, string][] = [
 
 const en = {
   meta: {
-    title: `Pay Monthly Website for Tradespeople, from ${P.start}/month | Tradesbury`,
-    description: `A pay monthly website for UK trades: from ${P.start} a month plus ${P.setup} to start, with hosting, your Google Business Profile and monthly changes. Yours after ${P.code} payments. No VAT.`,
+    title: `Pay Monthly Websites for Tradespeople, from ${P.start}/month | ${NAME}`,
+    description: `Pay monthly websites for UK trades: from ${P.start} a month plus ${P.setup} to start, no VAT. Hosting, your Google Business Profile and monthly changes included, live in 7 days, and the site is yours after ${P.code} payments.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pay monthly website' },
   cta: 'Free check-up',
   hero: {
-    pre: 'Pay monthly website · for UK tradespeople',
-    h1a: 'A website for your trade, from',
+    pre: 'Pay monthly websites · for UK tradespeople',
+    h1a: 'Pay monthly websites for trades, from',
     h1b: `${P.start} a month.`,
-    lead: `Website, hosting, your Google Business Profile and monthly changes in one plan. Live 7 days after I get your content, and after ${P.code} payments the site is yours.`,
+    lead: `A website you pay for monthly and own after ${P.code} payments. Hosting, your Google Business Profile and monthly changes are in the price, and it's live 7 days after I get your content.`,
     cta: 'Get a free check-up',
     cta2: 'See your first year',
     ticks: [`${P.setup} to start`, 'No VAT on top', 'Domain in your name'],
@@ -51,6 +74,20 @@ const en = {
     tileK: 'Start plan · with a website',
     tileSub: `+ ${P.setup} to start · ${P.min}-month minimum`,
     per: '/month',
+  },
+  answer: {
+    eyebrow: 'In short',
+    h2: 'What is a pay monthly website?',
+    p: `A pay monthly website is a website you pay for in monthly instalments instead of one upfront bill. The monthly price usually covers the design, hosting, security and small changes. The question that matters is who owns the site when you stop paying. With me, it's ${P.start} a month plus ${P.setup} to start, no VAT, a ${P.min}-month minimum, and the site's code is yours after ${P.code} payments. Over 24 months on Start that's ${P.total24} in total.`,
+    updated: `Prices checked ${'{date}'}`,
+    facts: [
+      { n: P.start, k: 'a month on Start, with a website' },
+      { n: P.setup, k: 'to start, once' },
+      { n: `${P.min} mo`, k: 'minimum term' },
+      { n: String(P.code), k: 'payments, then the site is yours' },
+      { n: '7 days', k: 'from your content to live' },
+      { n: '£0', k: "VAT: I'm not VAT registered" },
+    ],
   },
   marquee: ['Website', 'Hosting and SSL', 'Backups', 'Google Business Profile', 'Review QR code', 'A form that replies for you', 'Monthly report'],
   year: {
@@ -94,6 +131,50 @@ const en = {
     fine: `After ${P.code} payments the site is yours and your plan drops by ${P.extra} · Prefer to pay once? ${P.website} for the site, Google Business Profile included · Prices without VAT: I'm not VAT registered`,
     more: 'Full pricing: estimate, plan comparison and add-ons',
   },
+  market: {
+    eyebrow: 'UK prices',
+    h2: 'What pay monthly websites cost in the UK',
+    lead: 'Entry plans from five UK firms that sell pay monthly websites to trades, as each one publishes them on its own page. Where a cell says "not stated", their page doesn\'t say: ask before you sign.',
+    cols: ['Provider', 'A month', 'To start', 'Minimum term', 'If you leave'],
+    me: { name: `${NAME} (me)`, month: `${P.start}, no VAT`, start: P.setup, term: `${P.min} months`, leave: `Domain and Google profile yours from day one; the site's code is yours after ${P.code} payments` },
+    sum: [
+      { n: '£25–£85', k: 'a month for an entry plan' },
+      { n: '£0–£299', k: 'to start' },
+      { n: '2 of 5', k: 'say what happens to the site if you leave' },
+    ],
+    note: `Most firms here have no minimum term; I ask for ${P.min} months, because I build the site for you and it becomes yours. Checked ${'{date}'}. Prices change, so open each link before you decide.`,
+  },
+  fit: {
+    eyebrow: 'Is it for you?',
+    h2: 'Who a pay monthly website suits, and who should pay once',
+    yesH: 'It suits you if',
+    yes: [
+      "You'd rather spread the cost than pay a few hundred pounds upfront.",
+      'You want hosting, Google and small changes handled without chasing anyone.',
+      "You're a sole trader or a small team in a trade, covering a few towns.",
+      "You want to own the site in the end, not rent it for ever.",
+    ],
+    noH: 'Pay once, or choose something else, if',
+    no: [
+      `You'd rather pay one bill: the site is ${P.website}, with your Google Business Profile included.`,
+      `You already have a site you're happy with: plans without a website start at ${P.startNo} a month.`,
+      'You need an online shop with many products: I don\'t build big shops.',
+      "You want guaranteed Google rankings: nobody honest can promise those.",
+    ],
+  },
+  trades: {
+    eyebrow: 'By trade',
+    h2: 'Pay monthly websites for your trade',
+    lead: 'The same plans, with pages written for the work you do and the searches your customers make.',
+    items: [
+      { key: 'tradesmen', t: 'Tradesmen', p: 'Any trade, one clear site' },
+      { key: 'plumbers', t: 'Plumbers', p: 'Emergency calls and boiler work' },
+      { key: 'electricians', t: 'Electricians', p: 'EICRs, rewires and EV chargers' },
+      { key: 'construction', t: 'Builders', p: 'Extensions, lofts and projects' },
+      { key: 'localSeo', t: 'Local SEO', p: 'Already have a site? Get found' },
+      { key: 'websiteCost', t: 'Website cost', p: 'UK prices, side by side' },
+    ],
+  },
   terms: {
     eyebrow: 'The small print, in big print',
     h2: 'Six questions to ask any pay-monthly web designer.',
@@ -124,6 +205,11 @@ const en = {
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
     ask: 'Ask a question',
     items: [
+      { q: 'What is a pay monthly website?', a: `A website you pay for in monthly instalments instead of one upfront bill, usually with hosting, security and small changes included. With me it's ${P.start} a month plus ${P.setup} to start, and the site is yours after ${P.code} payments.` },
+      { q: 'Are pay monthly websites worth it?', a: `They are if you'd rather spread the cost and want hosting, Google and changes looked after. They're poor value if you never own the site: some firms remove it when you leave. Ask who owns the site and the domain before you sign.` },
+      { q: "What's the catch with pay monthly websites?", a: `Usually ownership. On many plans you rent the site, so it goes when you stop paying. Check the minimum term, the setup fee, whether VAT is added and what you keep if you leave. My answers are in the table above: ${P.min} months minimum, ${P.setup} to start, no VAT, and the site's code is yours after ${P.code} payments.` },
+      { q: 'Can I take my website with me if I leave?', a: `Your domain, Google Business Profile and analytics are in your name from day one, so they always go with you. The site's code is yours after ${P.code} payments; if you leave before that, you can buy the site for the one-off price (${P.website}) minus ${P.extra} for each month you've paid.` },
+      { q: 'Will a pay monthly website get me on Google?', a: 'It gives you what Google needs: a fast site built for phones, a page for each main service, and your Google Business Profile set up and verified. Nobody honest can guarantee rankings; reviews and time do the rest.' },
       { q: 'Is paying monthly cheaper than paying once?', a: `Over a year, monthly costs more: ${P.setup} to start plus ${P.code} payments of ${P.start}. Paying once is ${P.website} for the site, with your Google Business Profile included. The plan spreads the cost and keeps hosting, changes, Google and a monthly report in one price.` },
       { q: 'Are the website and domain mine?', a: `Yes. The domain, your Google Business Profile and your analytics are in your name from day one. The site's code is yours after ${P.code} payments, or straight away if you pay once.` },
       { q: 'What happens if I cancel?', a: `On a plan with a website the minimum is ${P.min} months; without a website it's ${P.notice} days' notice. Your domain, Google profile and analytics stay yours whatever you decide.` },
@@ -167,7 +253,7 @@ const monthsPl: [number, string, string][] = [
 
 const pl: PmCopy = {
   meta: {
-    title: `Strona internetowa w abonamencie od ${P.start}/mies. | Tradesbury`,
+    title: `Strona internetowa w abonamencie od ${P.start}/mies. | ${NAME}`,
     description: `Strona internetowa w abonamencie dla fachowców w UK: od ${P.start} miesięcznie i ${P.setup} na start, z hostingiem, wizytówką Google i zmianami co miesiąc. Po ${P.code} ratach strona jest Twoja. Bez VAT.`,
     ogLocale: 'pl_PL',
   },
@@ -188,6 +274,20 @@ const pl: PmCopy = {
     tileK: 'Plan Start · ze stroną',
     tileSub: `+ ${P.setup} na start · minimum ${P.min} mies.`,
     per: '/mies.',
+  },
+  answer: {
+    eyebrow: 'W skrócie',
+    h2: 'Czym jest strona internetowa w abonamencie?',
+    p: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry. W cenie zwykle jest projekt, hosting, bezpieczeństwo i drobne zmiany. Najważniejsze pytanie: do kogo należy strona, gdy przestajesz płacić. U mnie to ${P.start} miesięcznie i ${P.setup} na start, bez VAT, minimum ${P.min} miesięcy, a kod strony jest Twój po ${P.code} ratach. Przez 24 miesiące w planie Start płacisz łącznie ${P.total24}.`,
+    updated: `Ceny sprawdzone ${'{date}'}`,
+    facts: [
+      { n: P.start, k: 'miesięcznie w planie Start ze stroną' },
+      { n: P.setup, k: 'na start, jednorazowo' },
+      { n: `${P.min} mies.`, k: 'minimalny okres' },
+      { n: String(P.code), k: 'rat, potem strona jest Twoja' },
+      { n: '7 dni', k: 'od treści do startu' },
+      { n: '£0', k: 'VAT: nie jestem płatnikiem VAT' },
+    ],
   },
   marquee: ['Strona', 'Hosting i SSL', 'Kopie zapasowe', 'Wizytówka Google', 'Kod QR do opinii', 'Formularz, który odpowiada', 'Raport co miesiąc'],
   year: {
@@ -231,6 +331,50 @@ const pl: PmCopy = {
     fine: `Po ${P.code} ratach strona jest Twoja, a abonament spada o ${P.extra} · Wolisz zapłacić raz? ${P.website} za stronę, wizytówka Google w cenie · Ceny bez VAT: nie jestem płatnikiem VAT`,
     more: 'Pełny cennik: kalkulator, porównanie planów i dodatki',
   },
+  market: {
+    eyebrow: 'Ceny w UK',
+    h2: 'Ile kosztuje strona w abonamencie w UK',
+    lead: 'Najtańsze plany pięciu brytyjskich firm, które sprzedają fachowcom strony w abonamencie, tak jak każda z nich podaje je na swojej stronie. „Nie podają” znaczy, że ich strona o tym milczy: zapytaj, zanim podpiszesz.',
+    cols: ['Firma', 'Miesięcznie', 'Na start', 'Minimalny okres', 'Gdy odchodzisz'],
+    me: { name: `${NAME} (ja)`, month: `${P.start}, bez VAT`, start: P.setup, term: `${P.min} miesięcy`, leave: `Domena i wizytówka Twoje od pierwszego dnia; kod strony Twój po ${P.code} ratach` },
+    sum: [
+      { n: '£25–£85', k: 'miesięcznie za najtańszy plan' },
+      { n: '£0–£299', k: 'na start' },
+      { n: '2 z 5', k: 'piszą, co się dzieje ze stroną, gdy odchodzisz' },
+    ],
+    note: `Większość tych firm nie ma minimalnego okresu; ja proszę o ${P.min} miesięcy, bo buduję stronę dla Ciebie i ona staje się Twoja. Sprawdzone ${'{date}'}. Ceny się zmieniają, więc otwórz każdy link przed decyzją.`,
+  },
+  fit: {
+    eyebrow: 'Czy to dla Ciebie?',
+    h2: 'Komu pasuje strona w abonamencie, a kto powinien zapłacić raz',
+    yesH: 'Pasuje Ci, jeśli',
+    yes: [
+      'Wolisz rozłożyć koszt, niż płacić kilkaset funtów z góry.',
+      'Chcesz, żeby hosting, Google i drobne zmiany działy się bez pilnowania.',
+      'Prowadzisz jednoosobową firmę albo mały zespół i obsługujesz kilka miejscowości.',
+      'Chcesz, żeby strona w końcu była Twoja, a nie wynajmowana bez końca.',
+    ],
+    noH: 'Zapłać raz albo wybierz coś innego, jeśli',
+    no: [
+      `Wolisz jedną fakturę: strona kosztuje ${P.website}, z wizytówką Google w cenie.`,
+      `Masz już stronę, z której jesteś zadowolony: plany bez strony od ${P.startNo} miesięcznie.`,
+      'Potrzebujesz sklepu z wieloma produktami: dużych sklepów nie robię.',
+      'Chcesz gwarancji pozycji w Google: nikt uczciwy jej nie da.',
+    ],
+  },
+  trades: {
+    eyebrow: 'Dla Twojej branży',
+    h2: 'Strony w abonamencie dla Twojej branży',
+    lead: 'Te same plany, z podstronami pisanymi pod Twoją pracę i to, czego szukają Twoi klienci.',
+    items: [
+      { key: 'tradesmenPl', t: 'Fachowcy', p: 'Każda branża, jedna czytelna strona' },
+      { key: 'plumbersPl', t: 'Hydraulicy', p: 'Awarie, kotły, łazienki' },
+      { key: 'constructionPl', t: 'Firmy budowlane', p: 'Remonty, rozbudowy, projekty' },
+      { key: 'gbp', t: 'Wizytówka Google', p: 'Masz stronę? Bądź widoczny w Mapach' },
+      { key: 'webDesign', t: 'Tworzenie stron', p: 'Strona jednorazowo, bez abonamentu' },
+      { key: 'pricing', t: 'Cennik', p: 'Wszystkie plany i dodatki' },
+    ],
+  },
   terms: {
     eyebrow: 'Drobny druk, dużymi literami',
     h2: 'Sześć pytań do każdego, kto robi strony w abonamencie.',
@@ -261,6 +405,9 @@ const pl: PmCopy = {
     lead: 'Nie ma Twojego pytania? Wyślij je w formularzu, odpowiem w ciągu 24 godzin.',
     ask: 'Zadaj pytanie',
     items: [
+      { q: 'Czym jest strona internetowa w abonamencie?', a: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry, zwykle z hostingiem, bezpieczeństwem i drobnymi zmianami w cenie. U mnie to ${P.start} miesięcznie i ${P.setup} na start, a po ${P.code} ratach strona jest Twoja.` },
+      { q: 'Gdzie jest haczyk w stronach w abonamencie?', a: `Zwykle we własności. W wielu planach stronę tylko wynajmujesz, więc znika, gdy przestajesz płacić. Sprawdź minimalny okres, opłatę na start, czy doliczają VAT i co zostaje Ci po odejściu. Moje odpowiedzi są w tabeli wyżej: minimum ${P.min} miesięcy, ${P.setup} na start, bez VAT, a kod strony jest Twój po ${P.code} ratach.` },
+      { q: 'Czy mogę zabrać stronę, jeśli zrezygnuję?', a: `Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia, więc zawsze idą z Tobą. Kod strony jest Twój po ${P.code} ratach; jeśli odchodzisz wcześniej, możesz wykupić stronę za cenę jednorazową (${P.website}) pomniejszoną o ${P.extra} za każdy opłacony miesiąc.` },
       { q: 'Czy abonament wychodzi taniej niż płatność jednorazowa?', a: `W skali roku abonament kosztuje więcej: ${P.setup} na start i ${P.code} rat po ${P.start}. Jednorazowo płacisz ${P.website} za stronę, z wizytówką Google w cenie. Abonament rozkłada koszt i łączy hosting, zmiany, Google i raport w jednej cenie.` },
       { q: 'Czy strona i domena są moje?', a: `Tak. Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia. Kod strony jest Twój po ${P.code} ratach albo od razu, jeśli płacisz jednorazowo.` },
       { q: 'Co, jeśli zrezygnuję?', a: `W planie ze stroną minimum to ${P.min} miesięcy, bez strony ${P.notice} dni wypowiedzenia. Domena, wizytówka Google i statystyki zostają Twoje, cokolwiek zdecydujesz.` },
