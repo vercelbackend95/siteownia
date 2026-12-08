@@ -1,6 +1,7 @@
 // Renders the share images (1200x630) public/og-en.jpg and public/og-pl.jpg from the built pages, so the headline
 // and price always match the site. Run after a build, then build again:  npm run build && npm run og && npm run build
-// Needs Chrome or Edge installed (CHROME_PATH overrides the default locations).
+// Needs Chrome, Edge or Chromium installed (CHROME_PATH overrides the default locations; in the cloud it finds
+// the preinstalled Playwright Chromium in /opt/pw-browsers).
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -15,6 +16,8 @@ const candidates = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/opt/pw-browsers/chromium',
 ].filter(Boolean);
 const executablePath = candidates.find((p) => existsSync(p));
 if (!executablePath) throw new Error('No Chrome or Edge found: set CHROME_PATH');
@@ -32,12 +35,12 @@ const fonts = {
 const photo = await dataUrl(join(root, 'public/img/electrician-980.webp'), 'image/webp');
 
 const pages = [
-  { lang: 'en', file: 'dist/client/en/index.html', out: 'public/og-en.jpg' },
-  { lang: 'pl', file: 'dist/client/index.html', out: 'public/og-pl.jpg' },
+  { lang: 'en', file: 'dist/client/index.html', out: 'public/og-en.jpg' },
+  { lang: 'pl', file: 'dist/client/pl/index.html', out: 'public/og-pl.jpg' },
 ];
 
 const profile = await mkdtemp(join(tmpdir(), 'siteownia-og-'));
-const browser = await puppeteer.launch({ executablePath, headless: true, userDataDir: profile, args: ['--allow-file-access-from-files'] });
+const browser = await puppeteer.launch({ executablePath, headless: true, userDataDir: profile, args: ['--allow-file-access-from-files', '--no-sandbox'] });
 try {
   for (const p of pages) {
     const html = await readFile(p.file, 'utf8');
