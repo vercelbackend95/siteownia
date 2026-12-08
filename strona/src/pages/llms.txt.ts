@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     `- [Strona główna (Polski)](${site}${B.pages.home.pl})`,
     `- [Pricing: every plan, one-off price and add-on](${site}${B.pages.pricing.en})`,
     `- [Cennik (Polski)](${site}${B.pages.pricing.pl})`,
-    `- [Pay monthly website: what ${gbp(fromMonthly)} a month covers, month by month](${site}${B.pages.payMonthly.en})`,
+    `- [Pay monthly websites for UK trades: from ${gbp(fromMonthly)} a month, no VAT, the site is yours after ${PRICES.codeAfterPayments} payments; UK prices compared](${site}${B.pages.payMonthly.en})`,
     `- [Strona w abonamencie (Polski)](${site}${B.pages.payMonthly.pl})`,
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
