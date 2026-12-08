@@ -1,4 +1,4 @@
-/* /en/web-design-bournemouth/. The brand palette only: #DFFE02 (lime, a fill or on ink), #000000, #E8E8E8, #FFFFFF,
+/* /web-design-bournemouth/. The brand palette only: #DFFE02 (lime, a fill or on ink), #000000, #E8E8E8, #FFFFFF,
    with the site's neutral greys (#D4D4D4, #8C8C8C, #4D4D4D, #2B2B2B). Built on site.css; page parts are prefixed wb-. */
 
 .wb{--wb-expo:cubic-bezier(.16,1,.3,1);--wb-io:cubic-bezier(.7,0,.2,1);--wb-ease:cubic-bezier(.2,.8,.2,1)}

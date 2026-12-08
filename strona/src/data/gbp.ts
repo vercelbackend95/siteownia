@@ -1,4 +1,4 @@
-// Every word on /wizytowka-google/ (PL) and /en/google-business-profile-setup/ (EN), written separately, not translated.
+// Every word on /pl/wizytowka-google/ (PL) and /google-business-profile-setup/ (EN), written separately, not translated.
 // Prices come from pricing.ts, never typed. First person singular: Bartek works alone. No in-person meetings on the site.
 // Facts about Maps ranking: Whitespark Local Search Ranking Factors 2026 (strategia/03-seo.md). No promised positions.
 import { PRICES, planPrice, gbp } from './pricing';
@@ -22,8 +22,8 @@ export const CHECK_START: CheckKey[] = ['verified', 'website'];
 
 const pl = {
   meta: {
-    title: `Wizytówka Google w UK: założenie i weryfikacja za ${gbp(P.listing)} | Tradesbury`,
-    description: `Zakładam, weryfikuję i ustawiam wizytówkę Google dla firm w UK: kategorie, usługi, zdjęcia, obszar, Bing i Apple. ${gbp(P.listing)} jednorazowo, w cenie każdej strony. Obsługa po polsku.`,
+    title: `Wizytówka Google w UK: założenie za ${gbp(P.listing)} | Tradesbury`,
+    description: `Zakładam i weryfikuję wizytówkę Google (Google Moja Firma) dla firm w UK: kategorie, usługi, zdjęcia, obszar działania. ${gbp(P.listing)}, w cenie każdej strony.`,
     ogLocale: 'pl_PL',
   },
   cta: 'Zamów wizytówkę',
@@ -186,8 +186,8 @@ type Gbp = typeof pl;
 
 const en: Gbp = {
   meta: {
-    title: `Google Business Profile Setup for UK Trades, ${gbp(P.listing)} | Tradesbury`,
-    description: `Google Business Profile setup and optimisation for UK trades: verification, categories, services, photos, service area, Bing and Apple. ${gbp(P.listing)} one-off, included with every website.`,
+    title: `Google Business Profile Setup UK, ${gbp(P.listing)} | Tradesbury`,
+    description: `Google Business Profile setup and optimisation for UK firms: verification, categories, services, photos and area. ${gbp(P.listing)} one-off or free with a website.`,
     ogLocale: 'en_GB',
   },
   cta: 'Get your profile set up',

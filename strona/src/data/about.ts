@@ -1,4 +1,4 @@
-// Every word on /o-mnie/ and /en/about/ (a page pair, hreflang). PL and EN are written separately, not translated.
+// Every word on /pl/o-mnie/ and /about/ (a page pair, hreflang). PL and EN are written separately, not translated.
 // First person singular: Bartek works alone. No in-person meetings anywhere on the page: Bournemouth, online across
 // the UK. Prices come from pricing.ts, never typed. Facts only: nothing here about Bartek's past that he has not given.
 //
@@ -17,8 +17,8 @@ const P = {
 
 const pl = {
   meta: {
-    title: 'O mnie: Bartek, web designer z Bournemouth | Tradesbury',
-    description: 'Jestem Bartek i sam prowadzę Tradesbury: robię małym firmom w UK stronę, wizytówkę Google i system zapytań. Po polsku albo po angielsku, z Bournemouth, zdalnie w całej UK.',
+    title: 'O mnie: Bartek, twórca stron z Bournemouth | Tradesbury',
+    description: 'Jestem Bartek i sam prowadzę Tradesbury: robię polskim firmom w UK strony i wizytówki Google. Z Bournemouth, online w całej UK, po polsku i po angielsku.',
     ogLocale: 'pl_PL',
   },
   cta: 'Napisz do mnie',
@@ -120,8 +120,8 @@ type About = typeof pl;
 
 const en: About = {
   meta: {
-    title: 'About me: Bart, web designer in Bournemouth | Tradesbury',
-    description: "I'm Bart and I run Tradesbury on my own: websites, Google Business Profiles and enquiry systems for small UK businesses. Based in Bournemouth, working online across the UK.",
+    title: 'About Bart: Bournemouth Web Designer | Tradesbury',
+    description: "I'm Bart, a sole-trader web designer in Bournemouth. I build websites and Google Business Profiles for small UK firms and trades, online across the UK.",
     ogLocale: 'en_GB',
   },
   cta: 'Message me',

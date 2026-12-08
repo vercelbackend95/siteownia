@@ -1,4 +1,4 @@
-// Every word on /en/website-cost-uk/ (English only, no Polish pair). Rendered by WebsiteCost.astro.
+// Every word on /website-cost-uk/ (English only, no Polish pair). Rendered by WebsiteCost.astro.
 // Search (Porter, Google UK, 5.12.2026): "how much does a website cost" 720 (KD 20), "website cost" 480 (KD 20), the
 // "website cost uk / website design cost uk / web design prices uk" cluster 480 (KD 5–13), "how much does a website
 // cost uk" 210 (KD 14), "how much does it cost to build a website uk" 90, "website cost per month" 90, "ecommerce
@@ -33,8 +33,8 @@ export const INCLUDED_PAGES = 5;
 
 export const WC = {
   meta: {
-    title: `How Much Does a Website Cost? UK Prices 2026 | ${BUSINESS.shortName}`,
-    description: `What a website costs in the UK in 2026: DIY builders, freelancers, studios and agencies side by side, running costs per year, and a calculator. Sourced ranges, plus my own prices: ${P.website} one-off or ${P.from} a month.`,
+    title: `How Much Does a Website Cost in the UK? (2026) | ${BUSINESS.shortName}`,
+    description: `UK website costs in 2026: DIY builders, freelancers and agencies compared, with yearly running costs and a free calculator. Real price ranges with sources.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Website cost in the UK' },

@@ -1,4 +1,4 @@
-// /en/web-design-bournemouth/: the local search demo, the price odometers and the page's motion (GSAP, ScrollTrigger,
+// /web-design-bournemouth/: the local search demo, the price odometers and the page's motion (GSAP, ScrollTrigger,
 // SplitText), plus the three.js map of the bay in the hero (bay.ts, loaded after the text has painted).
 // The page reads fine without this file. Reduced motion: no entrance, no pinning or scrubbing; the map draws one still
 // frame and the demo switches state without the typing.

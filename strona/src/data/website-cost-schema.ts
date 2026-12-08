@@ -1,4 +1,4 @@
-// Structured data for /en/website-cost-uk/: WebPage, BreadcrumbList, Article (the price guide, citing its two
+// Structured data for /website-cost-uk/: WebPage, BreadcrumbList, Article (the price guide, citing its two
 // sources), Offer for the one-off website and the cheapest plan with a website, FAQPage.
 import { BUSINESS } from './business';
 import { PRICES, planPrice } from './pricing';

@@ -1,4 +1,4 @@
-// /wizytowka-google/ and /en/google-business-profile-setup/: the profile check, the ranking-factor filter, the video
+// /pl/wizytowka-google/ and /google-business-profile-setup/: the profile check, the ranking-factor filter, the video
 // verification viewfinder, the price odometers and the page's motion (GSAP, ScrollTrigger, SplitText, Flip), plus the
 // three.js field of pins in the hero (pins.ts, loaded after the text has painted).
 // The page reads fine without this file. Reduced motion: no entrance, no pinning or scrubbing; the pins draw one still

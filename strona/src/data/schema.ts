@@ -145,7 +145,7 @@ export function payMonthlySchema(lang: Lang) {
   };
 }
 
-/** /en/web-design-bournemouth/: the page, its breadcrumb, a web design Service for the local area with its Offers,
+/** /web-design-bournemouth/: the page, its breadcrumb, a web design Service for the local area with its Offers,
  *  and the page's FAQ. Prices from pricing.ts, words from bournemouth.ts. */
 export function bournemouthSchema() {
   const B = BUSINESS;
@@ -182,7 +182,7 @@ export function bournemouthSchema() {
   };
 }
 
-/** /wizytowka-google/ and /en/google-business-profile-setup/: the page, its breadcrumb, the Google Business Profile
+/** /pl/wizytowka-google/ and /google-business-profile-setup/: the page, its breadcrumb, the Google Business Profile
  *  Service with its one-off Offer and the add-on for a suspended profile, and the page's FAQ. Words from gbp.ts. */
 export function gbpSchema(lang: Lang) {
   const B = BUSINESS;
@@ -218,7 +218,7 @@ export function gbpSchema(lang: Lang) {
   };
 }
 
-/** /tworzenie-stron-internetowych/ (Polish only): WebPage, BreadcrumbList, Service with its two offers, FAQPage. */
+/** /pl/tworzenie-stron-internetowych/ (Polish only): WebPage, BreadcrumbList, Service with its two offers, FAQPage. */
 export function webDesignSchema() {
   const B = BUSINESS;
   const site = B.siteUrl;
@@ -253,7 +253,7 @@ export function webDesignSchema() {
   };
 }
 
-/** /o-mnie/ and /en/about/: an AboutPage about the business, its breadcrumb, the Person behind it (the full name once
+/** /pl/o-mnie/ and /about/: an AboutPage about the business, its breadcrumb, the Person behind it (the full name once
  *  business.ts has it, the first name until then) and the page's FAQ. Words from about.ts. */
 export function aboutSchema(lang: Lang) {
   const B = BUSINESS;
@@ -287,7 +287,7 @@ export function aboutSchema(lang: Lang) {
   };
 }
 
-/** /kontakt/ and /en/contact/: a ContactPage about the business, its breadcrumb, the business with a ContactPoint
+/** /pl/kontakt/ and /contact/: a ContactPage about the business, its breadcrumb, the business with a ContactPoint
  *  (email and phone only once business.ts has them) and the page's FAQ. Words from contact.ts. */
 export function contactSchema(lang: Lang) {
   const B = BUSINESS;

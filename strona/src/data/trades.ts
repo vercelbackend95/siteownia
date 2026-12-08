@@ -1,7 +1,7 @@
 // Words for the per-trade English pages, in the same shape as tradesmen.ts (TradeCopy), rendered by TradePage.astro.
-// /en/website-for-plumbers/: "website for plumbers" 390 + "plumbing website design" 260 (strategia/03).
-// /en/construction-website-design/: "web design for construction companies" 390, "construction website design" 390 + 210.
-// /en/website-for-electricians/: "website for electricians" 210 + "electrician website design" 170 (strategia/03).
+// /website-for-plumbers/: "website for plumbers" 390 + "plumbing website design" 260 (strategia/03).
+// /construction-website-design/: "web design for construction companies" 390, "construction website design" 390 + 210.
+// /website-for-electricians/: "website for electricians" 210 + "electrician website design" 170 (strategia/03).
 // Prices from pricing.ts, never typed. First person singular. No in-person meetings. Market numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import { TM, type TradeCopy } from './tradesmen';
@@ -20,8 +20,8 @@ const CENSUS = {
 export const PLUMBERS: TradeCopy = {
   ...TM,
   meta: {
-    title: `Websites for Plumbers, from ${P.from}/month | Tradesbury`,
-    description: `Plumbing website design for UK plumbers: a fast site for phones, your Google Business Profile and a form that catches emergency enquiries. ${P.website} one-off or from ${P.from} a month.`,
+    title: `Websites for Plumbers UK, from ${P.from}/month | Tradesbury`,
+    description: `Plumber website design that brings in emergency calls: fast on phones, your Google Business Profile set up and a form for every job. ${P.website} or ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Websites for plumbers' },
@@ -99,8 +99,8 @@ export const PLUMBERS: TradeCopy = {
 export const CONSTRUCTION: TradeCopy = {
   ...TM,
   meta: {
-    title: `Construction Website Design, from ${P.website} | Tradesbury`,
-    description: `Website design for UK construction companies and builders: projects with photos, a quote form with follow-ups and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
+    title: `Construction Website Design UK, from ${P.website} | Tradesbury`,
+    description: `Construction website design for UK builders: project galleries, a quote form with follow-ups and a Google Business Profile. ${P.website} one-off or ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Construction website design' },
@@ -184,8 +184,8 @@ export const CONSTRUCTION: TradeCopy = {
 export const ELECTRICIANS: TradeCopy = {
   ...TM,
   meta: {
-    title: `Websites for Electricians, from ${P.from}/month | Tradesbury`,
-    description: `Electrician website design for UK electricians: a fast site for phones, your Google Business Profile and a form that catches enquiries while you're on a job. ${P.website} one-off or from ${P.from} a month.`,
+    title: `Websites for Electricians UK, from ${P.from}/month | Tradesbury`,
+    description: `Electrician website design for UK sparkies: fast on phones, registrations, EICR and EV charger pages, Google profile set up. ${P.website} one-off or ${P.from} a month.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Websites for electricians' },

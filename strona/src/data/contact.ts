@@ -1,12 +1,12 @@
-// Every word on /kontakt/ and /en/contact/ (a page pair, hreflang). PL and EN written separately.
+// Every word on /pl/kontakt/ and /contact/ (a page pair, hreflang). PL and EN written separately.
 // The form comes first (strategia: "formularz na pierwszym miejscu"); WhatsApp (EN) / Messenger (PL), email and
 // Cal.com show only once business.ts has them; the phone only as plain text, never a button. No in-person meetings.
 import type { Lang } from './business';
 
 const pl = {
   meta: {
-    title: 'Kontakt: napisz do mnie, odpowiedź w 24 godziny | Tradesbury',
-    description: 'Napisz, czego potrzebujesz: strona, wizytówka Google albo bezpłatna diagnoza. Zapytanie zapisuje się od razu, a odpowiadam w ciągu 24 godzin. Bournemouth, zdalnie w całej UK, po polsku i po angielsku.',
+    title: 'Kontakt: wycena strony w 24 godziny | Tradesbury',
+    description: 'Napisz, czego potrzebujesz: strona, wizytówka Google albo bezpłatna diagnoza. Wypełnij krótki formularz, a odpowiem w ciągu 24 godzin, po polsku.',
     ogLocale: 'pl_PL',
   },
   cta: 'Wyślij zapytanie',
@@ -66,8 +66,8 @@ type Contact = typeof pl;
 
 const en: Contact = {
   meta: {
-    title: 'Contact: message me, reply within 24 hours | Tradesbury',
-    description: 'Tell me what you need: a website, a Google Business Profile or a free check-up. Your enquiry is saved as soon as you send it and I reply within 24 hours. Bournemouth, online across the UK.',
+    title: 'Contact: Website Quote Within 24 Hours | Tradesbury',
+    description: "Tell me what you need: a website, a Google Business Profile or a free check-up. Fill in the short form and I'll reply within 24 hours.",
     ogLocale: 'en_GB',
   },
   cta: 'Send an enquiry',

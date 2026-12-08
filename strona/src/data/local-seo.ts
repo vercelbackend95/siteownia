@@ -1,4 +1,4 @@
-// Every word on /en/local-seo-services/ (English only, no Polish pair). Rendered by LocalSeo.astro.
+// Every word on /local-seo-services/ (English only, no Polish pair). Rendered by LocalSeo.astro.
 // Search (Porter, Google UK, 5.12.2026): "local seo services" 1,000 (KD 7), "local seo company" 390 (KD 5),
 // "local seo agency" 590, "local seo for small business" 170, "local seo expert" 170 (KD 4), "seo for tradesmen" 110,
 // "local seo packages" 70 (KD 9), "local seo pricing" 30 (KD 3); "seo bournemouth" 210 (KD 9) gets a line, not a page.
@@ -33,8 +33,8 @@ type Cell = boolean | string;
 
 export const LS = {
   meta: {
-    title: `Local SEO Services for UK Trades, from ${P.start}/month | ${BUSINESS.shortName}`,
-    description: `Local SEO for UK trades and small firms: your Google Business Profile, reviews, Maps positions and a monthly report, from ${P.start} a month with ${P.notice} days' notice. No promised rankings, no lock-in.`,
+    title: `Local SEO Services UK, from ${P.start}/month | ${BUSINESS.shortName}`,
+    description: `Local SEO for UK trades: I manage your Google Business Profile, reviews and Maps positions, with a monthly report. From ${P.start} a month, ${P.notice} days' notice.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Local SEO services' },

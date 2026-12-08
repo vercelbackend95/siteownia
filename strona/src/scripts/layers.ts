@@ -1,4 +1,4 @@
-// The hero of /tworzenie-stron-internetowych/: one client website taken apart into five sheets lying one above the
+// The hero of /pl/tworzenie-stron-internetowych/: one client website taken apart into five sheets lying one above the
 // other, seen from above at an angle. Bottom to top: the layout (dashed boxes), the design (colour fills), the words and
 // the photograph, Google (a search result and its tags) and enquiries (a new-enquiry card and the chat button). Each
 // sheet carries only its own part, so when the scroll presses them together they make the whole page. The sheets drop

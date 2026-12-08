@@ -35,35 +35,36 @@ export const BUSINESS = {
     bark: { url: '', checked: '' },
     yell: { url: '', checked: '' },
   },
-  // Pages that exist. Add a page here when it is built, and the links follow.
+  // Pages that exist. English at the root, Polish under /pl/ (Bartek's decision 8.12.2026; old addresses 301 in vercel.json).
+  // Add a page here when it is built, and the links follow.
   pages: {
-    home: { pl: '/', en: '/en/' },
-    pricing: { pl: '/cennik/', en: '/en/pricing/' },
-    privacy: { pl: '/polityka-prywatnosci/', en: '/en/privacy/' },
-    payMonthly: { pl: '/strona-w-abonamencie/', en: '/en/pay-monthly-website/' },
+    home: { pl: '/pl/', en: '/' },
+    pricing: { pl: '/pl/cennik/', en: '/pricing/' },
+    privacy: { pl: '/pl/polityka-prywatnosci/', en: '/privacy/' },
+    payMonthly: { pl: '/pl/strona-w-abonamencie/', en: '/pay-monthly-website/' },
     // English only: a local page for the Bournemouth search, no Polish pair.
-    webDesignBournemouth: { en: '/en/web-design-bournemouth/' },
-    gbp: { pl: '/wizytowka-google/', en: '/en/google-business-profile-setup/' },
+    webDesignBournemouth: { en: '/web-design-bournemouth/' },
+    gbp: { pl: '/pl/wizytowka-google/', en: '/google-business-profile-setup/' },
     // English only: the "local seo services" search, no Polish pair.
-    localSeo: { en: '/en/local-seo-services/' },
+    localSeo: { en: '/local-seo-services/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
-    websiteCost: { en: '/en/website-cost-uk/' },
+    websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
-    reviewLink: { en: '/en/free-google-review-link-qr-code/' },
+    reviewLink: { en: '/free-google-review-link-qr-code/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
-    webDesign: { pl: '/tworzenie-stron-internetowych/' },
-    about: { pl: '/o-mnie/', en: '/en/about/' },
-    contact: { pl: '/kontakt/', en: '/en/contact/' },
-    terms: { pl: '/warunki/', en: '/en/terms/' },
+    webDesign: { pl: '/pl/tworzenie-stron-internetowych/' },
+    about: { pl: '/pl/o-mnie/', en: '/about/' },
+    contact: { pl: '/pl/kontakt/', en: '/contact/' },
+    terms: { pl: '/pl/warunki/', en: '/terms/' },
     // English only, one search each, no Polish pair.
-    tradesmen: { en: '/en/web-design-for-tradesmen/' },
-    plumbers: { en: '/en/website-for-plumbers/' },
-    electricians: { en: '/en/website-for-electricians/' },
-    construction: { en: '/en/construction-website-design/' },
+    tradesmen: { en: '/web-design-for-tradesmen/' },
+    plumbers: { en: '/website-for-plumbers/' },
+    electricians: { en: '/website-for-electricians/' },
+    construction: { en: '/construction-website-design/' },
     // Polish only, written for Polish firms in the UK, not translations of the English trade pages (no hreflang).
-    tradesmenPl: { pl: '/strony-dla-fachowcow/' },
-    plumbersPl: { pl: '/strony-dla-hydraulikow/' },
-    constructionPl: { pl: '/strony-dla-firm-budowlanych/' },
+    tradesmenPl: { pl: '/pl/strony-dla-fachowcow/' },
+    plumbersPl: { pl: '/pl/strony-dla-hydraulikow/' },
+    constructionPl: { pl: '/pl/strony-dla-firm-budowlanych/' },
   },
 } as const;
 

@@ -6,7 +6,7 @@ export const ENQUIRY = {
   // Google review link ("Ask for reviews" in the Business Profile, g.page/r/…/review). Empty: /api/review refuses.
   reviewUrl: '',
   // Where the missed-call SMS sends people: the contact page with the form.
-  formPath: { pl: '/kontakt/', en: '/en/contact/' },
+  formPath: { pl: '/pl/kontakt/', en: '/contact/' },
 } as const;
 
 const site = BUSINESS.siteUrl.replace(/^https?:\/\//, '');

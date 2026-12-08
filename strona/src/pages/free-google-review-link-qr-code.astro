@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewLink from '../components/ReviewLink.astro';
+import { RL } from '../data/review-link';
+import { BUSINESS } from '../data/business';
+import { reviewLinkSchema } from '../data/review-link-schema';
+---
+<Base lang="en" title={RL.meta.title} description={RL.meta.description} path={BUSINESS.pages.reviewLink.en} ogImage="/og-en.jpg" ogLocale={RL.meta.ogLocale} moments={['word-highlight']} schema={reviewLinkSchema()}>
+  <ReviewLink />
+</Base>

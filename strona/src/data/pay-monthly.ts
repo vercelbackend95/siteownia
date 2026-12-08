@@ -1,4 +1,4 @@
-// Every word on the pay monthly page: /en/pay-monthly-website/ and /strona-w-abonamencie/. Prices come from
+// Every word on the pay monthly page: /pay-monthly-website/ and /pl/strona-w-abonamencie/. Prices come from
 // pricing.ts only, so the page, its JSON-LD and llms.txt can never disagree with the pricing page. First person
 // singular throughout. Mock-ups of a client's site (demo, chat bubbles) stay in English: client sites are English.
 
@@ -53,8 +53,8 @@ const monthsEn: [number, string, string][] = [
 
 const en = {
   meta: {
-    title: `Pay Monthly Websites for Tradespeople, from ${P.start}/month | ${NAME}`,
-    description: `Pay monthly websites for UK trades: from ${P.start} a month plus ${P.setup} to start, no VAT. Hosting, your Google Business Profile and monthly changes included, live in 7 days, and the site is yours after ${P.code} payments.`,
+    title: `Pay Monthly Websites UK, from ${P.start}/month | ${NAME}`,
+    description: `Pay monthly websites for UK trades: from ${P.start} a month + ${P.setup} setup, no VAT. Hosting and changes included, and the site is yours after ${P.code} payments.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pay monthly website' },
@@ -254,7 +254,7 @@ const monthsPl: [number, string, string][] = [
 const pl: PmCopy = {
   meta: {
     title: `Strona internetowa w abonamencie od ${P.start}/mies. | ${NAME}`,
-    description: `Strona internetowa w abonamencie dla fachowców w UK: od ${P.start} miesięcznie i ${P.setup} na start, z hostingiem, wizytówką Google i zmianami co miesiąc. Po ${P.code} ratach strona jest Twoja. Bez VAT.`,
+    description: `Strona internetowa w abonamencie dla firm w UK: od ${P.start}/mies. + ${P.setup} na start, z hostingiem, wizytówką Google i zmianami. Po ${P.code} ratach jest Twoja.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strona w abonamencie' },

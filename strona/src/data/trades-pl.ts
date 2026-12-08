@@ -2,10 +2,10 @@
 // Same shape as TM in tradesmen.ts (TradeCopy), rendered by TradePage.astro with lang="pl". Not paired with the English
 // trade pages, so no hreflang. Client sites are always in English (strategia/09); the service is in Polish.
 // Searches (Porter, Google Ads UK, language pl, checked 4.12.2026):
-// - /strony-dla-firm-budowlanych/: "strona internetowa dla firmy budowlanej" ~10, "strona internetowa firmy budowlanej"
+// - /pl/strony-dla-firm-budowlanych/: "strona internetowa dla firmy budowlanej" ~10, "strona internetowa firmy budowlanej"
 //   ~10 (CPC $2.75), "polska firma budowlana uk" ~10. The only Polish trade with measurable demand (strategia/08).
 //   Top 10 in the UK: 8 Pinterest pins and pictures from Polish agencies with prices in złoty; no UK service page.
-// - /strony-dla-hydraulikow/ and /strony-dla-fachowcow/: no measurable searches for the site phrases, so these pages
+// - /pl/strony-dla-hydraulikow/ and /pl/strony-dla-fachowcow/: no measurable searches for the site phrases, so these pages
 //   work for AI answers and for links from the other pages. Customers do search in Polish for the trade itself:
 //   "polski hydraulik" ~50, "polski hydraulik londyn" ~30 (CPC ~$10), "polski elektryk londyn" ~10 (CPC ~$25).
 // Bartek 4.12: Polish firms get a Polish subpage on their site for free (only on the Polish Tradesbury pages, never in
@@ -32,11 +32,11 @@ const CENSUS = {
 
 const PRICE_A = `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie plus ${P.setup} na start w planie, w którym są też hosting, poprawki i obsługa zapytań. Nie jestem płatnikiem VAT, więc to ceny końcowe.`;
 
-/** /strony-dla-fachowcow/: the general Polish trade page; the other two spread it. */
+/** /pl/strony-dla-fachowcow/: the general Polish trade page; the other two spread it. */
 export const FACHOWCY: TradeCopy = {
   meta: {
     title: `Strona internetowa dla fachowca w UK od ${P.website} | Tradesbury`,
-    description: `Strony dla polskich fachowców w UK: strona po angielsku dla Twoich klientów, wizytówka Google i formularz, który łapie każde zapytanie. Obsługa po polsku. ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
+    description: `Strona dla polskiego fachowca w UK: po angielsku dla klientów, z wizytówką Google i formularzem na każde zapytanie. Obsługa po polsku, ${P.website} albo ${P.from}/mies.`,
     ogLocale: 'pl_PL',
   },
   cta: 'Zamów bezpłatną diagnozę',
@@ -214,12 +214,12 @@ export const FACHOWCY: TradeCopy = {
   footerDesc: 'Strony, wizytówki Google i obsługa zapytań dla polskich fachowców i małych firm w UK.',
 };
 
-/** /strony-dla-hydraulikow/ */
+/** /pl/strony-dla-hydraulikow/ */
 export const HYDRAULICY: TradeCopy = {
   ...FACHOWCY,
   meta: {
     title: `Strona internetowa dla hydraulika w UK od ${P.website} | Tradesbury`,
-    description: `Strony dla polskich hydraulików w UK: szybka strona po angielsku, wizytówka Google pod „plumber near me” i formularz, który łapie zgłoszenia awarii. Obsługa po polsku, ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
+    description: `Strona dla polskiego hydraulika w UK: po angielsku, z wizytówką Google pod „plumber near me” i formularzem na awarie. Obsługa po polsku, od ${P.from}/mies.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strony dla hydraulików' },
@@ -296,12 +296,12 @@ export const HYDRAULICY: TradeCopy = {
   contact: { ...FACHOWCY.contact, tradePh: 'np. hydraulik, Poole' },
 };
 
-/** /strony-dla-firm-budowlanych/: the one Polish trade with measurable searches. */
+/** /pl/strony-dla-firm-budowlanych/: the one Polish trade with measurable searches. */
 export const BUDOWLANKA: TradeCopy = {
   ...FACHOWCY,
   meta: {
-    title: `Strona internetowa dla firmy budowlanej w UK od ${P.website} | Tradesbury`,
-    description: `Strona internetowa dla polskiej firmy budowlanej w UK: realizacje ze zdjęciami, formularz wyceny z przypomnieniami i wizytówka Google. Strona po angielsku, obsługa po polsku. ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
+    title: `Strona dla firmy budowlanej w UK od ${P.website} | Tradesbury`,
+    description: `Strona dla polskiej firmy budowlanej w UK: realizacje ze zdjęciami, formularz wyceny i wizytówka Google. Obsługa po polsku. ${P.website} albo ${P.from}/mies.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strony dla firm budowlanych' },

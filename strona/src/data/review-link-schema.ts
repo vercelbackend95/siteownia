@@ -1,4 +1,4 @@
-// Structured data for /en/free-google-review-link-qr-code/: WebPage, BreadcrumbList, WebApplication (free, runs in
+// Structured data for /free-google-review-link-qr-code/: WebPage, BreadcrumbList, WebApplication (free, runs in
 // the browser), HowTo for finding the link in a Business Profile, FAQPage.
 import { BUSINESS } from './business';
 import { RL, SRC } from './review-link';

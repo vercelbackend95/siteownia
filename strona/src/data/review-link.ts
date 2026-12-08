@@ -1,4 +1,4 @@
-// Every word on /en/free-google-review-link-qr-code/ (English only, no Polish pair). Rendered by ReviewLink.astro.
+// Every word on /free-google-review-link-qr-code/ (English only, no Polish pair). Rendered by ReviewLink.astro.
 // Search (Porter, Google UK, 5.12.2026): "google review link" 1,600 (KD 5), "google review qr code" 1,000 (KD 8),
 // "google review link generator" 590 (KD 18, up from ~140 a month in spring), "qr code for google reviews" 320 (KD 6),
 // "place id finder" 320, "how to get google review link" 170 (KD 2), "google business review link" 110,
@@ -19,8 +19,8 @@ const P = { gbp: gbp(PRICES.googleListing), cards: gbp(PRICES.addons.reviewCards
 
 export const RL = {
   meta: {
-    title: `Free Google Review Link & QR Code Generator (UK) | ${BUSINESS.shortName}`,
-    description: 'Make your Google review link and a QR code in seconds: paste the link from your Business Profile or your Place ID, then download the QR code, print review cards or copy a ready text for WhatsApp. Free, no sign-up.',
+    title: `Free Google Review Link & QR Code Generator | ${BUSINESS.shortName}`,
+    description: 'Get your Google review link and QR code in seconds: paste your Business Profile link or Place ID, download the QR code or print cards. Free, no sign-up.',
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Google review link and QR code' },

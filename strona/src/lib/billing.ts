@@ -27,7 +27,7 @@ export function planLines(c: Client, pl: boolean) {
   return { monthlyName, oneOffName };
 }
 
-/** Terms (/warunki/, clause 5): a one-off website is paid in two halves, the first before I start (non-refundable),
+/** Terms (/pl/warunki/, clause 5): a one-off website is paid in two halves, the first before I start (non-refundable),
  *  the second before publication. The same payment link takes the first half, then, once it is paid, the second. */
 export const splitsInHalf = (c: Client) => !(c.monthly > 0) && c.plan === 'Strona jednorazowo' && c.oneOff > 0;
 
@@ -45,7 +45,7 @@ export function canStart(c: Client): boolean {
   return (c.monthly > 0 || c.oneOff > 0) && ![BILLING.mandate, BILLING.pending, BILLING.paid, BILLING.failed].includes((c.billing || '') as never);
 }
 
-/** Terms (/warunki/): on a plan with a website the setup fee is paid on order and the monthly payments start when the
+/** Terms (/pl/warunki/): on a plan with a website the setup fee is paid on order and the monthly payments start when the
  *  website is published. So while the client is "Wdrożenie", Checkout takes only the setup fee and saves the Direct
  *  Debit mandate; "Uruchom abonament" in the panel starts the monthly plan on publication (startSubscription). */
 export const waitsForLaunch = (c: Client) => c.monthly > 0 && c.withWebsite && c.status === 'Wdrożenie' && !c.stripeSubscription;

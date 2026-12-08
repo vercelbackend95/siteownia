@@ -3,12 +3,45 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
-// Static pages (PL at /, EN at /en/), on-demand routes only under /api/ (lead, missed-call, review) and /panel/ (the owner's panel). No automatic redirects between languages.
+// Old addresses (before 8.12.2026 Polish was at the root and English under /en/): 301 to the new ones, so links and
+// indexed pages keep working.
+const moved = {
+  '/en': '/',
+  '/en/about': '/about/',
+  '/en/construction-website-design': '/construction-website-design/',
+  '/en/contact': '/contact/',
+  '/en/free-google-review-link-qr-code': '/free-google-review-link-qr-code/',
+  '/en/google-business-profile-setup': '/google-business-profile-setup/',
+  '/en/local-seo-services': '/local-seo-services/',
+  '/en/pay-monthly-website': '/pay-monthly-website/',
+  '/en/pricing': '/pricing/',
+  '/en/privacy': '/privacy/',
+  '/en/terms': '/terms/',
+  '/en/web-design-bournemouth': '/web-design-bournemouth/',
+  '/en/web-design-for-tradesmen': '/web-design-for-tradesmen/',
+  '/en/website-cost-uk': '/website-cost-uk/',
+  '/en/website-for-electricians': '/website-for-electricians/',
+  '/en/website-for-plumbers': '/website-for-plumbers/',
+  '/cennik': '/pl/cennik/',
+  '/kontakt': '/pl/kontakt/',
+  '/o-mnie': '/pl/o-mnie/',
+  '/polityka-prywatnosci': '/pl/polityka-prywatnosci/',
+  '/strona-w-abonamencie': '/pl/strona-w-abonamencie/',
+  '/strony-dla-fachowcow': '/pl/strony-dla-fachowcow/',
+  '/strony-dla-firm-budowlanych': '/pl/strony-dla-firm-budowlanych/',
+  '/strony-dla-hydraulikow': '/pl/strony-dla-hydraulikow/',
+  '/tworzenie-stron-internetowych': '/pl/tworzenie-stron-internetowych/',
+  '/warunki': '/pl/warunki/',
+  '/wizytowka-google': '/pl/wizytowka-google/',
+};
+
+// Static pages (EN at /, PL at /pl/), on-demand routes only under /api/ (lead, missed-call, review) and /panel/ (the owner's panel). No automatic redirects between languages.
 export default defineConfig({
   site: 'https://tradesbury.co.uk',
   output: 'static',
   adapter: vercel({ webAnalytics: { enabled: false } }),
   trailingSlash: 'ignore',
+  redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from, { status: 301, destination: to }])),
   build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   // Clients' websites post their forms and counters here from other domains (/api/k/*, a plain HTML form
@@ -50,7 +83,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/api/') && !page.endsWith('/404/') && !page.endsWith('/system/') && !page.includes('/panel') && !page.includes('/k/'),
-      i18n: { defaultLocale: 'pl', locales: { pl: 'pl-GB', en: 'en-GB' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en-GB', pl: 'pl-GB' } },
     }),
   ],
 });
