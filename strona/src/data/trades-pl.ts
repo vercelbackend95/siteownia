@@ -8,6 +8,9 @@
 // - /pl/strony-dla-hydraulikow/ and /pl/strony-dla-fachowcow/: no measurable searches for the site phrases, so these pages
 //   work for AI answers and for links from the other pages. Customers do search in Polish for the trade itself:
 //   "polski hydraulik" ~50, "polski hydraulik londyn" ~30 (CPC ~$10), "polski elektryk londyn" ~10 (CPC ~$25).
+// - /pl/strony-dla-dekarzy/ (Porter 8.12.2026, pl, UK and Poland): "strona internetowa dla dekarza", "strona dla dekarza",
+//   "polski dekarz", "dekarz uk", "dekarz londyn" all show no measurable searches. Built anyway as the Polish half of
+//   /roofing-website-design/ (not paired: the audiences differ), for AI answers and links from /pl/strony-dla-fachowcow/.
 // Bartek 4.12: Polish firms get a Polish subpage on their site for free (only on the Polish Tradesbury pages, never in
 // English). Prices come from pricing.ts, never typed. First person singular. No in-person meetings. Numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
@@ -210,6 +213,7 @@ export const FACHOWCY: TradeCopy = {
     tradesmenPl: 'Strony dla fachowców',
     plumbersPl: 'Strony dla hydraulików',
     constructionPl: 'Strony dla firm budowlanych',
+    roofersPl: 'Strony dla dekarzy',
   } as TradeLinks,
   footerDesc: 'Strony, wizytówki Google i obsługa zapytań dla polskich fachowców i małych firm w UK.',
 };
@@ -381,4 +385,85 @@ export const BUDOWLANKA: TradeCopy = {
     ],
   },
   contact: { ...FACHOWCY.contact, tradePh: 'np. remonty, Bournemouth' },
+};
+
+/** /pl/strony-dla-dekarzy/: no measurable Polish searches (Porter 8.12); works for AI answers and internal links. */
+export const DEKARZE: TradeCopy = {
+  ...FACHOWCY,
+  meta: {
+    title: `Strona internetowa dla dekarza w UK od ${P.website} | Tradesbury`,
+    description: `Strona dla polskiego dekarza w UK: po angielsku, z podstronami na naprawy, płaskie dachy i rynny, wycena ze zdjęć i wizytówka Google. Od ${P.from}/mies.`,
+    ogLocale: 'pl_PL',
+  },
+  crumbs: { home: 'Strona główna', here: 'Strony dla dekarzy' },
+  hero: {
+    ...FACHOWCY.hero,
+    pre: 'Strony dla dekarzy · cała UK',
+    h1: ['Strona', 'internetowa', 'dla', 'dekarza', 'w', 'UK'],
+    mark: 3,
+    answer: `Jestem Bartek z Bournemouth. Robię strony dla polskich dekarzy w całej UK: po angielsku, z osobnymi podstronami na naprawy, nowe dachy i płaskie dachy, z formularzem, który prosi klienta o zdjęcia dachu, i z wizytówką Google pod „roofer near me”. Obsługa po polsku, ${P.website} jednorazowo albo od ${P.from} miesięcznie.`,
+    stat: {
+      n: '35%',
+      t: 'fachowców z wizytówką w Mapach Google nie ma działającej strony',
+      rows: [{ k: 'Hydraulicy', v: '41%' }, { k: 'Elektrycy', v: '38%' }, { k: 'Wszystkie branże', v: '35%' }],
+      ...CENSUS,
+    },
+  },
+  leads: {
+    ...FACHOWCY.leads,
+    before: 'Po wichurze wszyscy z obsuniętą dachówką dzwonią naraz.',
+    strong: 'Strona, która przyjmuje zgłoszenie na piśmie i ze zdjęciami,',
+    after: 'trzyma to zlecenie przy Tobie, gdy jesteś na dachu.',
+  },
+  get: {
+    ...FACHOWCY.get,
+    h2: 'Strona dekarza, która przynosi wyceny, a nie tylko odwiedziny',
+    items: [
+      { k: 'site', h: 'Twoje dachy, nie zdjęcia z banku', p: 'Skończone realizacje ze zdjęciami przed i po, gwarancje, które dajesz, i obszar, w którym pracujesz. Szybka na telefonie.' },
+      { k: 'google', h: 'Widoczność na „roofer near me”', p: 'Wizytówka Google założona i zweryfikowana, z kategoriami dekarskimi, wszystkimi usługami i obszarem, do tego link i kod QR do opinii.' },
+      { k: 'enq', h: 'Zapytania ze zdjęciami dachu', p: 'Formularz pyta o problem, rodzaj dachu i prosi o kilka zdjęć, więc odróżnisz naprawę od wymiany, zanim wejdziesz na drabinę.' },
+    ],
+  },
+  trades: {
+    eyebrow: 'Podstrony',
+    h2: 'Osobna podstrona na każdy rodzaj prac dekarskich',
+    lead: 'Klienci w UK wpisują konkretną robotę: „roof leak repair”, „flat roof replacement”, „new fascias”. Każda usługa ma swoją podstronę, żeby Google mógł Cię do niej dopasować.',
+    items: [
+      { k: 'repairs', ic: 'roof', h: 'Naprawy i przecieki', p: 'Obsunięte dachówki, przecieki i szkody po wichurze, z informacją, jak szybko przyjeżdżasz.' },
+      { k: 'flat', ic: 'bricks', h: 'Płaskie dachy', p: 'EPDM, GRP albo papa: systemy, które kładziesz, gwarancja i zdjęcia skończonych robót.' },
+      { k: 'fascias', ic: 'wrench', h: 'Podbitki, deski czołowe i rynny', p: 'Mniejsze zlecenia, które wypełniają kalendarz, z formularzem pytającym o długość domu i zdjęcie.' },
+      { k: 'areas', ic: 'pin', h: 'Miejscowości', p: 'Miasta, w których pracujesz, opisane dla ludzi stamtąd, a nie kopiowane strona po stronie.' },
+    ],
+  },
+  faq: {
+    ...FACHOWCY.faq,
+    h2: 'O to pytają mnie dekarze',
+    items: [
+      { q: 'Ile kosztuje strona internetowa dla dekarza w UK?', a: PRICE_A },
+      { q: 'Czy strona będzie moja?', a: `Tak. Domena, wizytówka Google i analityka są na Ciebie od pierwszego dnia. Przy zakupie jednorazowym kod strony jest Twój od razu, a w abonamencie po ${P.code} opłatach, po których abonament spada o ${P.drop} miesięcznie.` },
+      { q: 'Czy możesz pokazać moje gwarancje i członkostwa?', a: 'Tak. Gwarancje ubezpieczeniowe, gwarancje producentów i organizacje branżowe, np. NFRC, trafiają na stronę z linkiem do sprawdzenia, jeśli taki istnieje. Wpisuję tylko to, co naprawdę masz.' },
+      { q: 'Słabo mówię po angielsku. Czy to problem?', a: FACHOWCY.faq.items[1].a },
+      { q: 'Jak szybko pojawię się w Mapach Google?', a: 'Weryfikacja wizytówki trwa zwykle od kilku dni do kilku tygodni i decyduje o niej Google. Wspinanie się w wynikach to tygodnie albo miesiące. Nie obiecuję miejsca w pierwszej trójce, a postępy widzisz w miesięcznym raporcie.' },
+    ],
+  },
+  mock: {
+    ...FACHOWCY.mock,
+    ic: 'roof',
+    h: 'Roofer in Bristol, repairs this week',
+    p: 'Leaks, flat roofs and fascias. Free quotes from photos within a day.',
+    s: [{ ic: 'roof', t: 'Repairs' }, { ic: 'bricks', t: 'Flat roofs' }, { ic: 'wrench', t: 'Fascias' }],
+    toastV: 'Przeciek po wichurze · Bristol',
+  },
+  calc: { ...FACHOWCY.calc, value: 400 },
+  strip: ['Naprawy dachów', 'Szkody po wichurze', 'Nowe dachy', 'Płaskie dachy', 'EPDM i GRP', 'Podbitki', 'Rynny', 'Kominy'],
+  flow: {
+    ...FACHOWCY.flow,
+    steps: [
+      { t: '10:15', h: 'Telefon, którego nie odbierzesz', p: 'Jesteś na dachu dwie ulice dalej. Klientowi po nocnej wichurze cieknie przez sufit w sypialni.', k: 'call', a: 'Missed call', b: '07700 900321' },
+      { t: '10:16', h: 'Klient od razu dostaje SMS', p: 'SMS z linkiem wychodzi sam, więc klient wysyła zdjęcia, zamiast dzwonić do następnego dekarza.', k: 'sms', a: "Sorry I missed your call. Send me a few photos of the roof here and I'll call you back today.", b: 'Send photos' },
+      { t: '10:31', h: 'Zgłoszenie przychodzi ze zdjęciami', p: 'Adres, rodzaj dachu i trzy zdjęcia trafiają do jednej skrzynki i na Twój telefon, więc wyceniasz, zanim pojedziesz.', k: 'enq', a: 'New enquiry', b: 'Leak over the bay window after the storm. 3 photos attached.' },
+      { t: 'Za tydzień', h: 'Prośba o opinię wychodzi sama', p: 'Po zleceniu klient dostaje uprzejmą prośbę o opinię, więc Twoja ocena w Google rośnie.', k: 'review', a: 'Leave a review', b: 'Came out the same day and found the slipped tiles.' },
+    ],
+  },
+  contact: { ...FACHOWCY.contact, tradePh: 'np. dekarz, Bristol' },
 };

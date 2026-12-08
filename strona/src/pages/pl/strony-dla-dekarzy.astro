@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import TradePage from '../../components/TradePage.astro';
+import { DEKARZE } from '../../data/trades-pl';
+import { BUSINESS } from '../../data/business';
+import { tradeSchema } from '../../data/trades-schema';
+
+const d = DEKARZE;
+---
+<Base lang="pl" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.roofersPl.pl} ogImage="/og-pl.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'roofersPl', { name: 'Strony internetowe dla dekarzy', type: 'Strona internetowa po angielsku z wizytówką Google i wyceną ze zdjęć, dla polskich dekarzy w UK', audience: 'Polscy dekarze i firmy dekarskie w UK' }, 'pl')}>
+  <TradePage d={d} page="roofersPl" source="pl-dekarze" lang="pl" />
+</Base>
