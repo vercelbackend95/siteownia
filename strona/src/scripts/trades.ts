@@ -73,7 +73,7 @@ function flow() {
       const from = `translateY(${-lift}px)`, to = `translateY(${-px}px)`;
       lift = px;
       thread.style.transform = to;
-      thread.animate([{ transform: from }, { transform: to }], { duration: 380, easing: EASE_OUT });
+      thread.animate([{ transform: from }, { transform: to }], { duration: 260, easing: EASE_OUT });
     };
     const land = (p: HTMLElement, quick: boolean) => {
       p.hidden = false;
@@ -84,14 +84,14 @@ function flow() {
       }
       const gap = parseFloat(getComputedStyle(thread).rowGap) || 0;
       const h = p.offsetHeight + gap;
-      const d = quick ? 420 : 620;
+      const d = quick ? 320 : 460;
       thread.style.transform = '';
       thread.animate([{ transform: `translateY(${h - lift}px)` }, { transform: 'translateY(0)' }], { duration: d, easing: EASE_SHEET });
       lift = 0;
       p.animate([
-        { opacity: 0, transform: 'translateY(16px) scale(.96)' },
+        { opacity: 0, transform: 'translateY(14px) scale(.97)' },
         { opacity: 1, transform: 'none' },
-      ], { duration: d, easing: EASE_SHEET, delay: quick ? 0 : 60, fill: 'backwards' });
+      ], { duration: d, easing: EASE_SHEET, delay: quick ? 0 : 30, fill: 'backwards' });
     };
     const clearNew = () => panels.forEach((x) => x.classList.remove('is-new'));
 
@@ -117,8 +117,8 @@ function flow() {
       else if (k === 'reply' && typing) {
         typing.classList.add('is-on');
         setLift(typing.offsetHeight + 18);
-        wait(1150, () => { if (my !== gen) return; typing.classList.remove('is-on'); land(p, false); });
-      } else if (BANNER.has(k) && banner(p)) wait(420, () => { if (my === gen) land(p, false); });
+        wait(700, () => { if (my !== gen) return; typing.classList.remove('is-on'); land(p, false); });
+      } else if (BANNER.has(k) && banner(p)) wait(260, () => { if (my === gen) land(p, false); });
       else land(p, false);
       left = dur(cur);
       arm();
@@ -129,7 +129,7 @@ function flow() {
       cancelLater();
       nt?.classList.remove('is-in');
       if (!thread || still) { panels.forEach((x) => (x.hidden = true)); play(0, false); return; }
-      const a = thread.animate([{ opacity: 1, transform: `translateY(${-lift}px)` }, { opacity: 0, transform: `translateY(${-lift - 24}px)` }], { duration: 420, easing: EASE_OUT, fill: 'forwards' });
+      const a = thread.animate([{ opacity: 1, transform: `translateY(${-lift}px)` }, { opacity: 0, transform: `translateY(${-lift - 24}px)` }], { duration: 300, easing: EASE_OUT, fill: 'forwards' });
       a.onfinish = () => {
         if (my !== gen) return;
         panels.forEach((x) => (x.hidden = true));

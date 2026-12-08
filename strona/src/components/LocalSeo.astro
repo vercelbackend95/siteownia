@@ -141,13 +141,12 @@ const siteLinks = [
   </button>
 ))}
 </div>
-<div class="tm-fl-stage" data-dur={M.steps.map((st) => Math.min(6400, 3800 + (st.a.length + st.b.length) * 18)).join(',')}>
+<div class="tm-fl-stage" data-dur={M.steps.map((st) => Math.min(4200, 2400 + (st.a.length + st.b.length) * 12)).join(',')}>
 <div class="tm-fl-top">
 <p class="tm-fl-label mono"><span class="dot" aria-hidden="true"></span>{M.label}</p>
 <button type="button" class="tm-fl-pp" data-fl-pp aria-label="Pause" data-l-pause="Pause" data-l-play="Play"><svg class="pp-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
 </div>
-<Phone class="tm-ph--flow" scr="tm-scr--app">
-<div class="tm-app-h" aria-hidden="true"><span class="tm-app-av"><Ic d={I.pin} /></span><span><b>Google Business Profile</b><small>Example month</small></span></div>
+<div class="tm-fl-feed">
 <div class="tm-thread"><div class="tm-thread-in" data-thread>
 {M.steps.map((st, i) => (
   <div class:list={['tm-fs', 'k-' + st.k, { 'is-on': i === 0 }]} id={`mo-p${i}`} role="tabpanel" aria-labelledby={`mo-t${i}`} hidden={i !== 0} data-nk={st.a} data-nv={st.b}>
@@ -159,8 +158,8 @@ const siteLinks = [
   </div>
 ))}
 </div></div>
-<div class="tm-nt" aria-hidden="true"><span class="tm-nt-i"><Ic d={I.pin} /></span><span class="tm-nt-b"><span class="tm-nt-top"><b data-nt-k></b><small>now</small></span><span class="tm-nt-v" data-nt-v></span></span></div>
-</Phone>
+<p class="tm-typing" aria-hidden="true"><i></i><i></i><i></i></p>
+</div>
 </div>
 </div>
 </div>
