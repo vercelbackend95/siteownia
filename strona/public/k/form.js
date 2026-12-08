@@ -1,24 +1,24 @@
-/* Siteownia enquiry form for client websites. Paste on the client's site:
+/* Tradesbury enquiry form for client websites. Paste on the client's site:
  *
- *   <form data-siteownia="CLIENT_ID" method="post" action="https://siteownia.co.uk/api/k/lead">
+ *   <form data-siteownia="CLIENT_ID" method="post" action="https://tradesbury.co.uk/api/k/lead">
  *     <input name="name" autocomplete="name">
  *     <input name="contact" required placeholder="Phone or email">
  *     <textarea name="message"></textarea>
  *     <button type="submit">Send</button>
  *     <p data-siteownia-status role="status"></p>
  *   </form>
- *   <script src="https://siteownia.co.uk/k/form.js" defer></script>
+ *   <script src="https://tradesbury.co.uk/k/form.js" defer></script>
  *
  * Optional fields: service, town or postcode, and up to 8 of your own (any name): they all reach the enquiry.
  * Optional attributes on the form: data-thanks="..." (message after sending), data-error="...".
  * Without JavaScript the form still posts and shows a plain thank-you page.
  *
  * The script also counts page views and taps on tel:, mailto: and WhatsApp links for the monthly report.
- * On pages without the form, add it with the client id:  <script src="https://siteownia.co.uk/k/form.js" data-client="CLIENT_ID" defer></script>
+ * On pages without the form, add it with the client id:  <script src="https://tradesbury.co.uk/k/form.js" data-client="CLIENT_ID" defer></script>
  */
 (function () {
   var me = document.currentScript;
-  var base = me && me.src ? new URL(me.src).origin : 'https://siteownia.co.uk';
+  var base = me && me.src ? new URL(me.src).origin : 'https://tradesbury.co.uk';
   function setup(form) {
     if (form.__so) return;
     form.__so = true;

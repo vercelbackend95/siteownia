@@ -1,4 +1,4 @@
-# Dziennik budowy Siteowni
+# Dziennik budowy Tradesbury (dawniej Siteownia)
 
 Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzasadnienia są w [strategia/STRATEGIA.md](strategia/STRATEGIA.md) (rozdział 7), tutaj tylko stan.
 
@@ -19,12 +19,13 @@ Tu odhaczamy, co zrobione, a co nie: Ty i Claude, w tym samym pliku. Plan i uzas
 ## Etap 0: Formalności (Bartek, do D0)
 
 - [ ] Sole trader w HMRC (Self Assessment)
-- [ ] Domena `siteownia.co.uk` + przekierowania (`siteownia.uk`, `sajtownia.co.uk`, `sajtownia.pl`), zabezpieczone `.pl` i `.com`
+- [x] Nowa nazwa: **Tradesbury** (5.12, Bartek; research Claude, `strategia/07-nazwa-marki.md`)
+- [ ] Domena `tradesbury.co.uk` + przekierowania (`tradesbury.uk`, `tradesbury.com`)
 - [ ] Brytyjski numer + WhatsApp Business
 - [ ] Poczta na domenie (SPF, DKIM, DMARC)
 - [ ] Opłata ICO Tier 1
 - [ ] Wydruki z nazwą firmy do weryfikacji wizytówki
-- [ ] Konta `@siteownia`: Facebook, Instagram, YouTube, LinkedIn
+- [ ] Konta `@tradesbury`: Facebook, Instagram, YouTube, LinkedIn
 - [ ] Arkusz „Dane firmy” (PL i EN, opis 750 znaków)
 - [x] Ceny startowe (3.12)
 
@@ -165,3 +166,5 @@ Dopiero po 10 klientach w abonamencie albo w maju. Lista w STRATEGIA, etapy 9 i 
 - **5.12.2026 (Claude), cd. 26:** badanie popytu (Porter: ok. 100 fraz w Google UK + popyt w asystentach AI; 5 pytań przez ChatGPT z wyszukiwaniem). Wyniki dopisane: `research/notatki/popyt-uslugi-2026-12-03.md` (rozdz. 7), `strategia/04-geo.md` (test ChatGPT 5.12: kto jest cytowany i gdzie wejść), `strategia/STRATEGIA.md` (rozdz. 2: droga do £3,000, ok. 26 abonamentów, ok. 10 zapytań/mies., realnie koniec 2027; rozdz. 5: kanały tylko internetowe z priorytetem; etap 5: narzędzie i zawieszona wizytówka przed Checkatrade). Najważniejsze: frazy lokalne Dorset spadły r/r o 50–80%, *pay monthly websites* +39%; Bournemouth w ChatGPT wygrywa firma z 2 opiniami; 1st Choice Digital (Bournemouth, od £49/mies.) to bezpośredni konkurent cenowy.
 - **5.12.2026 (Claude), cd. 27:** `/en/website-cost-uk`: `WebsiteCost.astro` (wygląd stron branżowych), `styles/website-cost.css`, słowa w `data/website-cost.ts` (źródła w `SRC`, ceny rynkowe tylko stamtąd), schema w `data/website-cost-schema.ts` (Article z `citation`, oferty, FAQPage), `BUSINESS.pages.websiteCost`, w menu Usługi, llms.txt. Tytuł `/en/local-seo-services` bierze teraz nazwę z `BUSINESS.shortName` (był wpisany „Siteownia”). **Pytanie do Bartka:** przy stronie jednorazowej hosting i domena nie są nigdzie wycenione; kalkulator pisze „Hosting and domain, quoted with your site”. Podaj kwotę, a wpiszę ją do pricing.ts.
 - **5.12.2026 (Claude), cd. 28:** `/en/free-google-review-link-qr-code`: `ReviewLink.astro`, `styles/review-link.css` (druk kart przez `@media print`), słowa w `data/review-link.ts`, schema w `data/review-link-schema.ts` (WebApplication za £0, HowTo z cytatem z pomocy Google, FAQPage), `BUSINESS.pages.reviewLink`, w menu Usługi, llms.txt. Nowa zależność `qrcode-generator` 2.0.4 (MIT): po pull trzeba `npm install` w `strona/`. Adres z Place ID (`search.google.com/local/writereview?placeid=`) nie jest opisany w pomocy Google, więc strona mówi wprost, że link z profilu jest pewniejszy.
+- **5.12.2026 (Claude):** nowa nazwa **Tradesbury** (decyzja Bartka): research ok. 250 nazw, domeny `tradesbury.co.uk`/`.uk`/`.com` wolne, 0 kolizji (Companies House, TMview). Strona przemianowana: `business.ts` (nazwa, domena), `astro.config.mjs`, tytuły, schema, panel, SMS, Stripe, sekcja „Skąd nazwa” na `/o-mnie`. Identyfikatory techniczne (`data-siteownia`, sole HMAC, nagłówek `x-siteownia-key`, projekt Vercel) zostają bez zmian. Otwarte: zakup domen, nowe obrazki OG (`og-pl.jpg`, `og-en.jpg` wciąż z napisem Siteownia).
+- **5.12.2026 (Claude), cd.:** domeny tradesbury.co.uk/.uk/.com podpięte (Cloudflare DNS + Vercel, 301 na .co.uk, SSL). Decyzja Bartka: indeksowanie włączone od razu, bez czekania na D0 (`indexable: true`).

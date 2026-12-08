@@ -20,7 +20,7 @@ async function checkClient(c: Client): Promise<MonitorResult[]> {
   let status = 0;
   let error = '';
   try {
-    const res = await fetch(c.site, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'SiteowniaMonitor/1.0' } });
+    const res = await fetch(c.site, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'TradesburyMonitor/1.0' } });
     status = res.status;
     html = (res.headers.get('content-type') || '').includes('text/html') ? await res.text() : '';
   } catch (err) {
@@ -55,9 +55,9 @@ export async function formTest(origin: string): Promise<MonitorResult> {
     });
     const a = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     const ok = res.ok && a.ok === true;
-    return { key: 'form-test', label: 'Test formularza Siteowni', url: `${origin}/api/lead`, ok, status: res.status, ms: Date.now() - t, note: ok ? 'zapytanie przyjęte' : String(a.error || `kod ${res.status}`) };
+    return { key: 'form-test', label: 'Test formularza Tradesbury', url: `${origin}/api/lead`, ok, status: res.status, ms: Date.now() - t, note: ok ? 'zapytanie przyjęte' : String(a.error || `kod ${res.status}`) };
   } catch (err) {
-    return { key: 'form-test', label: 'Test formularza Siteowni', url: `${origin}/api/lead`, ok: false, status: 0, ms: Date.now() - t, note: err instanceof Error ? err.message : String(err) };
+    return { key: 'form-test', label: 'Test formularza Tradesbury', url: `${origin}/api/lead`, ok: false, status: 0, ms: Date.now() - t, note: err instanceof Error ? err.message : String(err) };
   }
 }
 

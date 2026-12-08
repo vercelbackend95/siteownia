@@ -28,7 +28,7 @@ export type GroupId = (typeof TABLE_GROUPS)[number]['id'];
 
 const en = {
   meta: {
-    title: `Website Prices: from ${P.from}/mo or ${P.website} One-off | Siteownia`,
+    title: `Website Prices: from ${P.from}/mo or ${P.website} One-off | Tradesbury`,
     description: `Website, Google Business Profile and enquiry plans for UK trades: from ${P.from} a month, ${P.website} one-off or ${P.gbp} for a Google profile. No VAT, no 12-month contract.`,
     ogLocale: 'en_GB',
   },
@@ -136,7 +136,7 @@ type PricingCopy = typeof en;
 
 const pl: PricingCopy = {
   meta: {
-    title: `Cennik stron internetowych w UK: od ${P.from}/mies. | Siteownia`,
+    title: `Cennik stron internetowych w UK: od ${P.from}/mies. | Tradesbury`,
     description: `Cennik: strona internetowa, wizytówka Google i obsługa zapytań dla firm w UK. Od ${P.from} miesięcznie, ${P.website} jednorazowo albo ${P.gbp} za wizytówkę. Bez VAT i bez umowy na 12 miesięcy.`,
     ogLocale: 'pl_PL',
   },

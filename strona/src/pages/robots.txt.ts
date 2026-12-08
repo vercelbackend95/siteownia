@@ -1,5 +1,5 @@
-// robots.txt: everything open to search and AI crawlers (brief), the API and the owner's panel closed. Until D0 every page still
-// carries a noindex meta tag (business.ts: indexable), which is what keeps the preview out of the index.
+// robots.txt: everything open to search and AI crawlers (brief), the API and the owner's panel closed. Every page carries a noindex meta tag
+// only while business.ts indexable is false.
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
 

@@ -3,7 +3,7 @@
 // the UK. Prices come from pricing.ts, never typed. Facts only: nothing here about Bartek's past that he has not given.
 //
 // `story` is Bartek's own story, written from what he gave on 4.12 (from Poland, lives in Bournemouth, built websites
-// before, started Siteownia because he enjoys the work) (strategia: "imię, nazwisko, historia, dlaczego to studio"). While it is
+// before, started Tradesbury because he enjoys the work) (strategia: "imię, nazwisko, historia, dlaczego to studio"). While it is
 // empty the "Moja historia" section does not render. Fill it with 2–4 short paragraphs, nothing invented.
 import { PRICES, gbp } from './pricing';
 import type { Lang } from './business';
@@ -17,8 +17,8 @@ const P = {
 
 const pl = {
   meta: {
-    title: 'O mnie: Bartek, web designer z Bournemouth | Siteownia',
-    description: 'Jestem Bartek i sam prowadzę Siteownię: robię małym firmom w UK stronę, wizytówkę Google i system zapytań. Po polsku albo po angielsku, z Bournemouth, zdalnie w całej UK.',
+    title: 'O mnie: Bartek, web designer z Bournemouth | Tradesbury',
+    description: 'Jestem Bartek i sam prowadzę Tradesburyę: robię małym firmom w UK stronę, wizytówkę Google i system zapytań. Po polsku albo po angielsku, z Bournemouth, zdalnie w całej UK.',
     ogLocale: 'pl_PL',
   },
   cta: 'Napisz do mnie',
@@ -26,16 +26,16 @@ const pl = {
   crumbs: { home: 'Strona główna', here: 'O mnie' },
 
   hero: {
-    pre: 'O mnie · Siteownia Web Design',
+    pre: 'O mnie · Tradesbury Web Design',
     h1: ['Jestem', 'Bartek.', 'Każdą', 'stronę', 'robię', 'sam.'],
     mark: 5,
-    answer: 'Prowadzę Siteownię w Bournemouth jako jednoosobowa firma. Robię małym firmom w UK stronę, wizytówkę Google i system, który łapie każde zapytanie. Kiedy do mnie piszesz, odpisuje ta sama osoba, która potem wykonuje pracę.',
+    answer: 'Prowadzę Tradesburyę w Bournemouth jako jednoosobowa firma. Robię małym firmom w UK stronę, wizytówkę Google i system, który łapie każde zapytanie. Kiedy do mnie piszesz, odpisuje ta sama osoba, która potem wykonuje pracę.',
     cta2: 'Zobacz cennik',
     facts: ['Mieszkam i pracuję w Bournemouth', 'Po polsku i po angielsku', 'Zdalnie w całej UK'],
   },
 
   why: {
-    eyebrow: 'Dlaczego Siteownia',
+    eyebrow: 'Dlaczego Tradesbury',
     before: 'Chcę, żeby mała firma wiedziała, za co płaci, a wszystko, co ma w internecie,',
     strong: 'należało do niej.',
     after: '',
@@ -62,17 +62,17 @@ const pl = {
 
   name: {
     eyebrow: 'Skąd nazwa',
-    h2: 'Siteownia, czyli pracownia stron',
-    lead: 'Anglik widzi w niej „site”, czyli stronę internetową. Polak słyszy końcówkę jak w słowie „pracownia”. Czytaj „sajtownia”.',
-    a: 'Site', aK: 'po angielsku: strona internetowa',
-    b: 'ownia', bK: 'jak w słowie „pracownia”',
+    h2: 'Tradesbury, czyli miasteczko fachowców',
+    lead: 'Brzmi jak angielskie miasteczko, takie jak Salisbury czy Shaftesbury. „Trades” to po angielsku fachowcy, a „-bury” to dawna końcówka nazw angielskich miejscowości. Czyli miejsce, w którym fachowcy mają swoje strony.',
+    a: 'Trades', aK: 'po angielsku: fachowcy',
+    b: 'bury', bK: 'jak w Salisbury czy Shaftesbury',
   },
 
   story: {
     eyebrow: 'Moja historia',
     h2: 'Jak to się zaczęło',
     paras: [
-      'Pochodzę z Polski, a mieszkam i pracuję w Bournemouth. Strony internetowe robiłem już wcześniej, a Siteownię założyłem z prostego powodu: lubię tę robotę. Lubię wziąć firmę, której w internecie prawie nie widać, i poukładać jej stronę, wizytówkę Google i zapytania tak, żeby klient mógł ją znaleźć i od razu napisać.',
+      'Pochodzę z Polski, a mieszkam i pracuję w Bournemouth. Strony internetowe robiłem już wcześniej, a Tradesburyę założyłem z prostego powodu: lubię tę robotę. Lubię wziąć firmę, której w internecie prawie nie widać, i poukładać jej stronę, wizytówkę Google i zapytania tak, żeby klient mógł ją znaleźć i od razu napisać.',
       'Na co dzień żyję między dwoma językami i to widać w tym, co robię. Z Tobą mogę rozmawiać po polsku, a stronę piszę po angielsku, dla Twoich klientów w okolicy. Stąd też nazwa: angielskie „site” i polska „pracownia” w jednym słowie.',
       'Pracuję sam, więc nie obiecuję więcej, niż sam zrobię. Za to każdą stronę, którą oddaję, znam od pierwszej linijki, i to do mnie piszesz, kiedy trzeba coś zmienić.',
     ] as string[],
@@ -84,7 +84,7 @@ const pl = {
     lead: 'Nie widzisz swojego? Napisz w formularzu, a odpowiem w ciągu 24 godzin.',
     ask: 'Zadaj pytanie',
     items: [
-      { q: 'Czy naprawdę pracujesz sam?', a: 'Tak. Siteownia to jednoosobowa firma: rozmowę, projekt, teksty, wizytówkę Google i comiesięczny raport robię ja. Dlatego w budowie mam jednocześnie najwyżej dwie strony, a odpowiedź na nowe zapytanie ma pierwszeństwo.' },
+      { q: 'Czy naprawdę pracujesz sam?', a: 'Tak. Tradesbury to jednoosobowa firma: rozmowę, projekt, teksty, wizytówkę Google i comiesięczny raport robię ja. Dlatego w budowie mam jednocześnie najwyżej dwie strony, a odpowiedź na nowe zapytanie ma pierwszeństwo.' },
       { q: 'Gdzie jesteś i czy pracujesz z firmami spoza Bournemouth?', a: 'Mieszkam i pracuję w Bournemouth w Dorset. Pracuję zdalnie z firmami w całej UK: brief, projekt i poprawki idą online, więc odległość nie ma znaczenia.' },
       { q: 'Dlaczego wolisz wiadomości od telefonu?', a: 'Żeby żadne zapytanie nie zginęło. Wszystko jest zapisane, od razu dostajesz automatyczne potwierdzenie, a moją odpowiedź w ciągu 24 godzin.' },
       { q: 'Co będzie ze stroną, jeśli przestaniemy współpracować?', a: `Domena, wizytówka Google i analityka są na Ciebie od pierwszego dnia, więc zostają Twoje. Kod strony jest Twój po ${P.code} opłatach albo od razu przy zakupie jednorazowym.` },
@@ -120,8 +120,8 @@ type About = typeof pl;
 
 const en: About = {
   meta: {
-    title: 'About me: Bartek, web designer in Bournemouth | Siteownia',
-    description: "I'm Bartek and I run Siteownia on my own: websites, Google Business Profiles and enquiry systems for small UK businesses. Based in Bournemouth, working online across the UK.",
+    title: 'About me: Bartek, web designer in Bournemouth | Tradesbury',
+    description: "I'm Bartek and I run Tradesbury on my own: websites, Google Business Profiles and enquiry systems for small UK businesses. Based in Bournemouth, working online across the UK.",
     ogLocale: 'en_GB',
   },
   cta: 'Message me',
@@ -129,16 +129,16 @@ const en: About = {
   crumbs: { home: 'Home', here: 'About' },
 
   hero: {
-    pre: 'About · Siteownia Web Design',
+    pre: 'About · Tradesbury Web Design',
     h1: ["I'm", 'Bartek.', 'I', 'build', 'every', 'site', 'myself.'],
     mark: 6,
-    answer: "I run Siteownia from Bournemouth as a one-person business. I give small UK firms a website, a Google Business Profile and a system that catches every enquiry. When you message me, the person who replies is the person who does the work.",
+    answer: "I run Tradesbury from Bournemouth as a one-person business. I give small UK firms a website, a Google Business Profile and a system that catches every enquiry. When you message me, the person who replies is the person who does the work.",
     cta2: 'See the prices',
     facts: ['Based in Bournemouth', 'Help in English or Polish', 'Working online across the UK'],
   },
 
   why: {
-    eyebrow: 'Why Siteownia',
+    eyebrow: 'Why Tradesbury',
     before: 'A small business should know what it pays for, and everything it has online',
     strong: 'should belong to it.',
     after: '',
@@ -165,17 +165,17 @@ const en: About = {
 
   name: {
     eyebrow: 'The name',
-    h2: 'Siteownia: a workshop for websites',
-    lead: "In English you see “site”. In Polish, “-ownia” is the ending of “pracownia”, a workshop. Say it “site-OWN-ya”.",
-    a: 'Site', aK: 'a website',
-    b: 'ownia', bK: 'Polish for a workshop, as in “pracownia”',
+    h2: 'Tradesbury: a town for the trades',
+    lead: "It sounds like an English market town, like Salisbury or Shaftesbury. “Trades” is who I build for, and “-bury” is the old English ending for a town. A place where trades get found.",
+    a: 'Trades', aK: 'who I build for',
+    b: 'bury', bK: 'as in Salisbury or Shaftesbury',
   },
 
   story: {
     eyebrow: 'My story',
     h2: 'How it started',
     paras: [
-      "I'm from Poland and I live and work in Bournemouth. I built websites before, and I started Siteownia for a simple reason: I enjoy the work. I like taking a business that barely shows up online and sorting out its website, Google profile and enquiries, so customers can find it and get in touch straight away.",
+      "I'm from Poland and I live and work in Bournemouth. I built websites before, and I started Tradesbury for a simple reason: I enjoy the work. I like taking a business that barely shows up online and sorting out its website, Google profile and enquiries, so customers can find it and get in touch straight away.",
       "I live between two languages every day, and it shows in what I do. I can talk to you in English or Polish, and your website is written in English for the customers around you. That's where the name comes from too: the English “site” and the Polish “pracownia”, a workshop, in one word.",
       "I work alone, so I don't promise more than I can do myself. In return, I know every site I hand over from the first line, and I'm the one you message when something needs changing.",
     ] as string[],
@@ -187,7 +187,7 @@ const en: About = {
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
     ask: 'Ask a question',
     items: [
-      { q: 'Do you really work alone?', a: "Yes. Siteownia is a one-person business: the conversation, design, words, Google profile and monthly report are all mine. That's why I build at most two sites at a time, and a new enquiry always comes first." },
+      { q: 'Do you really work alone?', a: "Yes. Tradesbury is a one-person business: the conversation, design, words, Google profile and monthly report are all mine. That's why I build at most two sites at a time, and a new enquiry always comes first." },
       { q: 'Where are you, and do you work with firms outside Bournemouth?', a: "I'm based in Bournemouth, Dorset. I work online with businesses across the UK: the brief, design and changes all happen online, so distance doesn't matter." },
       { q: 'Why do you prefer messages to phone calls?', a: 'So no enquiry gets lost. Everything is written down, you get an automatic confirmation straight away and my reply within 24 hours.' },
       { q: 'What happens to my site if we stop working together?', a: `Your domain, Google Business Profile and analytics are in your name from day one, so they stay yours. The site's code is yours after ${P.code} payments, or straight away if you pay once.` },

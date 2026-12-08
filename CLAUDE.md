@@ -1,4 +1,4 @@
-# Siteownia: zasady dla Claude
+# Tradesbury (dawniej Siteownia): zasady dla Claude
 
 Rozmawiaj z Bartkiem po polsku. Mapa repo jest w [README.md](README.md).
 
@@ -11,7 +11,7 @@ Rozmawiaj z Bartkiem po polsku. Mapa repo jest w [README.md](README.md).
 ## Design i frontend
 
 - Używaj wyłącznie skilli: design-taste-frontend, animate, choreograph, impeccable, review-animations, animation-performance. Są w `.claude/skills/`. Nie używaj innych skilli związanych z designem ani UI.
-- Jeden styl Siteowni, katalog na `/system/`: `SiteHeader.astro`, `.btn-primary` / `.btn-line` / `.btn-lime`, kickery `.eyebrow` / `.pre`, `.seg`, `.opt`. Nowe podstrony tylko z tych klocków.
+- Jeden styl Tradesbury, katalog na `/system/`: `SiteHeader.astro`, `.btn-primary` / `.btn-line` / `.btn-lime`, kickery `.eyebrow` / `.pre`, `.seg`, `.opt`. Nowe podstrony tylko z tych klocków.
 - Paleta: #DFFE02, #000000, #E8E8E8, #FFFFFF i neutralne szarości. Żadnej oliwki; na jasnym tle tekst i ikony są czarne.
 
 ## Treść strony

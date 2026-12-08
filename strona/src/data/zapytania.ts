@@ -36,7 +36,7 @@ export const MAIL = {
 
 // One SMS segment (160 GSM characters, no Polish letters): longer texts cost double.
 export const SMS = {
-  missedCall: `Sorry I missed your call, I'm on a job. Tell me what you need and I'll reply within 24h: ${site}${ENQUIRY.formPath.en} - Bartek, Siteownia`,
+  missedCall: `Sorry I missed your call, I'm on a job. Tell me what you need and I'll reply within 24h: ${site}${ENQUIRY.formPath.en} - Bartek, Tradesbury`,
 };
 
 const NEED_PL: Record<string, string> = { website: 'strona', gbp: 'wizytówka Google', enquiries: 'system zapytań', checkup: 'bezpłatna diagnoza', other: 'inne' };

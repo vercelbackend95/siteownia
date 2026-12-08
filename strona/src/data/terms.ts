@@ -120,7 +120,7 @@ const pl = {
         'Jak traktuję dane osób, które piszą do mnie przez tę stronę, opisuje polityka prywatności.',
       ] },
       { id: 'podpis', h: 'Podpis na Twojej stronie', p: [
-        'W stopce Twojej strony może być mały podpis z linkiem do Siteowni, oznaczony dla Google jako nofollow, albo link na podstronie „O nas”. Jeśli go nie chcesz, napisz, a usunę go.',
+        'W stopce Twojej strony może być mały podpis z linkiem do Tradesbury, oznaczony dla Google jako nofollow, albo link na podstronie „O nas”. Jeśli go nie chcesz, napisz, a usunę go.',
       ] },
       { id: 'odpowiedzialnosc', h: 'Odpowiedzialność', p: [
         'Moja odpowiedzialność wobec Ciebie jest ograniczona do sumy Twoich płatności z ostatnich 12 miesięcy. Nie odpowiadam za utracone zyski ani zlecenia. Nic w tych warunkach nie ogranicza odpowiedzialności, której prawo nie pozwala ograniczyć.',
@@ -248,7 +248,7 @@ const en: TermsCopy = {
         'How I handle the details of people who contact me through this site is set out in the privacy policy.',
       ] },
       { id: 'credit', h: 'A credit on your site', p: [
-        "Your site's footer may carry a small credit linking to Siteownia, marked nofollow for Google, or a link on your About page. If you'd rather not have it, tell me and I'll take it off.",
+        "Your site's footer may carry a small credit linking to Tradesbury, marked nofollow for Google, or a link on your About page. If you'd rather not have it, tell me and I'll take it off.",
       ] },
       { id: 'liability', h: 'Liability', p: [
         "My liability to you is limited to the total you've paid me in the previous 12 months. I'm not liable for lost profits or lost jobs. Nothing in these terms limits any liability the law doesn't allow to be limited.",

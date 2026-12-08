@@ -5,7 +5,7 @@ import type { Lang } from './business';
 
 const pl = {
   meta: {
-    title: 'Kontakt: napisz do Siteowni, odpowiedź w 24 godziny | Siteownia',
+    title: 'Kontakt: napisz do mnie, odpowiedź w 24 godziny | Tradesbury',
     description: 'Napisz, czego potrzebujesz: strona, wizytówka Google albo bezpłatna diagnoza. Zapytanie zapisuje się od razu, a odpowiadam w ciągu 24 godzin. Bournemouth, zdalnie w całej UK, po polsku i po angielsku.',
     ogLocale: 'pl_PL',
   },
@@ -66,7 +66,7 @@ type Contact = typeof pl;
 
 const en: Contact = {
   meta: {
-    title: 'Contact: message Siteownia, reply within 24 hours | Siteownia',
+    title: 'Contact: message me, reply within 24 hours | Tradesbury',
     description: 'Tell me what you need: a website, a Google Business Profile or a free check-up. Your enquiry is saved as soon as you send it and I reply within 24 hours. Bournemouth, online across the UK.',
     ogLocale: 'en_GB',
   },
