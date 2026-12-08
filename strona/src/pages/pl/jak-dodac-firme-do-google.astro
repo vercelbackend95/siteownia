@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import GetOnGoogle from '../../components/GetOnGoogle.astro';
+import { PL } from '../../data/get-on-google-pl';
+import { BUSINESS } from '../../data/business';
+import { getOnGoogleSchema } from '../../data/get-on-google-schema';
+---
+<Base lang="pl" title={PL.meta.title} description={PL.meta.description} path={BUSINESS.pages.getOnGoogle.pl} pair={BUSINESS.pages.getOnGoogle} ogImage="/og-pl.jpg" ogLocale={PL.meta.ogLocale} moments={['word-highlight']} schema={getOnGoogleSchema('pl')}>
+  <GetOnGoogle lang="pl" />
+</Base>
