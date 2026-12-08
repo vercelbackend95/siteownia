@@ -1,0 +1,346 @@
+---
+// /how-to-get-your-business-on-google/ and /pl/jak-dodac-firme-do-google/. Words in data/get-on-google.ts (EN) and
+// get-on-google-pl.ts (PL, own Polish keyword research), prices from pricing.ts, facts about Google only from Google's
+// help. Kind: guide that answers first, a path-finder by situation, where you show up, then the setup for a fixed
+// price. Builds on the suspended-profile look (gbp-suspended.css, tradesmen.css, website-cost.css).
+// Moment: word-highlight (#once). Interactive: the path-finder (#path) builds the steps for the visitor's situation;
+// nothing leaves the page, the summary only goes into the form's message if the visitor sends it.
+import '../styles/tradesmen.css';
+import '../styles/website-cost.css';
+import '../styles/gbp-suspended.css';
+import '../styles/remove-review.css';
+import '../styles/get-on-google.css';
+import Ic from './Ic.astro';
+import SiteHeader from './SiteHeader.astro';
+import { I } from '../data/icons';
+import { CONTENT } from '../data/content';
+import { EN } from '../data/get-on-google';
+import { PL } from '../data/get-on-google-pl';
+import { BUSINESS, type Lang } from '../data/business';
+
+interface Props { lang?: Lang }
+type PageKey = keyof typeof BUSINESS.pages;
+const { lang = 'en' } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const page: PageKey = 'getOnGoogle';
+const c = CONTENT[lang];
+const B = BUSINESS;
+const isPl = lang === 'pl';
+const W: any = isPl ? PL : EN;
+const SRC: Record<string, { name: string; short: string; url: string }> = W.src;
+const F = W.flow;
+const U = W.ui;
+const home = B.pages.home[lang];
+const privacy = B.pages.privacy[lang];
+const url = (k: PageKey) => (B.pages[k] as Partial<Record<Lang, string>>)[lang];
+const num = (n: number) => String(n).padStart(2, '0');
+const fmtDate = (d: Date) => d.toLocaleDateString(U.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
+const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
+const H = W.hero;
+const src = (id: string) => SRC[id];
+const t = {
+  errBoth: c.form.errBoth, errName: c.form.errName, errContact: c.form.errContact,
+  errNetwork: c.form.errNetwork, errNetworkOr: c.form.errNetworkOr,
+  okTitle: c.form.okTitle, banner: c.contact.banner, ok2: c.contact.ok2,
+  sendMore: c.contact.sendMore, sending: c.form.sending,
+  subWith: c.prices.subWith, subWithout: c.prices.subWithout,
+  planChip: c.contact.planChip, withSite: c.contact.withSite, forSite: c.contact.forSite,
+  plans: {}, menu: c.menu, close: c.close,
+  fallback: [B.whatsapp && { href: B.whatsapp, t: 'WhatsApp' }, B.email && { href: 'mailto:' + B.email, t: B.email }].filter(Boolean),
+};
+const ck = { steps: F.steps, film: F.film, ready: F.ready, out: F.out, q: F.q, ck: U.ck };
+const siteLinks = [
+  { href: home, t: W.crumbs.home },
+  ...(Object.keys(W.links) as PageKey[]).flatMap((key) => {
+    const href = url(key);
+    const label = (W.links as Record<string, string>)[key];
+    return href && label ? [{ href, t: label }] : [];
+  }),
+];
+const pair = B.pages.getOnGoogle as Partial<Record<Lang, string>>;
+const qs = Object.entries(F.q) as [string, { label: string; opts: Record<string, string> }][];
+const qSrc = src(W.once.quoteSrc || 'elig');
+---
+<SiteHeader lang={lang} page={page} />
+
+<main id="main" class="tm wc gs rr gg">
+
+<section class="hero tm-hero" id="top" data-enter aria-labelledby="gg-h1">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="tm-hero-top">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a class="draw" href={home}>{W.crumbs.home}</a></li><li aria-current="page">{W.crumbs.here}</li></ol></nav>
+<p class="pre"><span class="dot" aria-hidden="true"></span>{H.pre}</p>
+<h1 class="h1" id="gg-h1">{H.h1.map((w: string, i: number) => (
+  <span class:list={['wd', { u: i === H.mark }]}><span class="wi" style={`--i: ${i}`}>{w}{i < H.h1.length - 1 ? ' ' : ''}</span></span>
+))}</h1>
+<p class="answer">{H.answer}</p>
+<p class="wc-upd mono"><Ic d={I.cal} />{W.updated} · <a class="lnk" href={SRC.add.url} rel="nofollow noopener">{SRC.add.short}</a></p>
+</div>
+<div class="tm-hero-f">
+<div class="cta-row">
+<a class="btn btn-primary" href="#path" data-mag><span>{H.cta1}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+<a class="btn btn-line" href="#contact" data-mag><span>{H.cta2}</span></a>
+</div>
+<dl class="tm-facts">{W.facts.map((f: any) => <div><dt>{f.n}</dt><dd class="mono">{f.k}</dd></div>)}</dl>
+</div>
+</div>
+<div class="hero-side tm-side">
+<figure class="gs-case gg-case">
+<p class="gs-case-h mono">{W.card.label}</p>
+<p class="gs-biz"><span class="gs-av" aria-hidden="true"><Ic d={I.pin} /></span><b>{W.card.biz}</b></p>
+<ol class="gs-tl">
+{W.card.status.map((s: any, i: number) => (
+  <li class:list={[{ end: i === W.card.status.length - 1 }]} style={`--i: ${i}`}><span class="gs-dot" aria-hidden="true">{i === W.card.status.length - 1 ? <Ic d={I.check} /> : num(i + 1)}</span>
+  <span class="gs-k">{s.k}</span><span class="gs-d">{s.d}</span></li>
+))}
+</ol>
+<figcaption class="mono">{W.card.note}</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<div class="tm-strip" aria-hidden="true"><div class="tm-strip-in">{[0, 1].map(() => <span class="tm-strip-g">{W.strip.map((x: string) => <span>{x}<i></i></span>)}</span>)}</div></div>
+
+<section class="sec" id="path" aria-labelledby="pt-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">01</span>{W.path.eyebrow}</p>
+<h2 class="h2" id="pt-h">{W.path.h2}</h2>
+<p class="lead">{W.path.lead}</p>
+</div>
+<div class="tm-calc gs-ck" data-rv data-gg-path>
+<div class="tm-calc-l gg-qs">
+{qs.map(([key, q]) => (
+  <div class="wc-row"><span class="tm-calc-lb">{q.label}</span>
+  <div class="tm-seg gg-seg" role="group" aria-label={q.label}>
+  {Object.entries(q.opts).map(([v, label], i) => <button type="button" aria-pressed={String(i === 0)} data-q={key} data-v={v}>{label}</button>)}
+  </div></div>
+))}
+<div class="gg-ready">
+<p class="tm-calc-lb">{F.ready.h}</p>
+<ul>{F.ready.items.map((x: string) => <li><Ic d={I.check} />{x}</li>)}</ul>
+</div>
+</div>
+<div class="tm-calc-r gs-out" aria-live="polite">
+<div class="gs-stick">
+<p class="gs-oh">{F.out.h}</p>
+<ol class="gs-fix" data-o-steps></ol>
+<p class="gs-oh" data-o-film-h>{F.film.h}</p>
+<ul class="gs-evl" data-o-film></ul>
+<a class="btn btn-primary wc-o-btn" href="#contact" data-o-send><span>{F.out.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="steps" aria-labelledby="st-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">02</span>{W.steps.eyebrow}</p>
+<h2 class="h2" id="st-h">{W.steps.h2}</h2>
+</div>
+<ol class="wc-q gs-steps" data-rv>{W.steps.items.map((s: any, i: number) => (
+  <li><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p>
+  {s.link ? <a class="go lnk" href={s.link.href} rel="nofollow noopener">{s.link.t}<Ic d={I.arrow} /></a> : s.s && <a class="lnk mono gs-src" href={src(s.s).url} rel="nofollow noopener">{src(s.s).short}</a>}</li>
+))}</ol>
+</div>
+</section>
+
+<section class="sec dark tm-own" id="once" aria-labelledby="on-h" data-moment="word-highlight">
+<div class="wrap">
+<div class="sec-head" style="margin-bottom: 32px">
+<p class="eyebrow"><span class="n">03</span>{W.once.eyebrow}</p>
+</div>
+<h2 class="big mo-wh__text tm-big" id="on-h">{W.once.before} <strong>{W.once.strong}</strong> {W.once.after}</h2>
+<p class="gs-q mono">“{W.once.quote}” · <a class="lnk" href={qSrc.url} rel="nofollow noopener">{qSrc.short}</a>{W.once.quoteNote && ` (${W.once.quoteNote})`}</p>
+<ol class="wc-dr" data-rv>{W.once.dont.map((d: any) => (
+  <li><span class="mono"><Ic d={I.close} /></span><h3>{d.h}</h3><p>{d.p}</p></li>
+))}</ol>
+<a class="go lnk gg-sus" href={url('gbpSuspended')}>{W.links.gbpSuspended}<Ic d={I.arrow} /></a>
+</div>
+</section>
+
+<section class="sec tight" id="where" aria-labelledby="wh-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">04</span>{W.where.eyebrow}</p>
+<h2 class="h2" id="wh-h">{W.where.h2}</h2>
+<p class="lead">{W.where.lead}</p>
+</div>
+<div class="wc-tbl-wrap" data-rv>
+<table class="wc-tbl gg-where">
+<thead><tr>{W.where.cols.map((x: string) => <th scope="col">{x}</th>)}</tr></thead>
+<tbody>
+{W.where.rows.map((r: any, i: number) => (
+  <tr class:list={[{ hot: i < 2 }]}><th scope="row">{r.k}</th><td data-k={W.where.cols[1]}>{r.v}</td><td data-k={W.where.cols[2]}>{r.t}</td></tr>
+))}
+</tbody>
+</table>
+</div>
+<p class="tm-fine">{W.where.note}</p>
+</div>
+</section>
+
+<section class="sec tight" id="cost" aria-labelledby="co-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">05</span>{W.cost.eyebrow}</p>
+<h2 class="h2" id="co-h">{W.cost.h2}</h2>
+<p class="lead">{W.cost.lead}</p>
+</div>
+<ul class="gg-cost" data-rv>{W.cost.items.map((s: any) => (
+  <li class:list={['tm-card', { me: s.cta }]}><p class="mono gg-k">{s.k}</p><p class="gg-n">{s.n}</p><p>{s.p}</p>
+  {s.cta && <a class="btn btn-primary" href="#contact" data-mag><span>{W.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></a>}
+  {s.link && <a class="go lnk" href={s.link.href} rel="nofollow noopener">{s.link.t}<Ic d={I.arrow} /></a>}
+  {s.to && url(s.to) && <a class="go lnk" href={url(s.to)}>{W.links[s.to]}<Ic d={I.arrow} /></a>}</li>
+))}</ul>
+<p class="tm-fine">{W.cost.note} <a class="lnk" href={url('gbp')}>{W.links.gbp}</a>.</p>
+</div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="fq-h">
+<div class="wrap">
+<div class="faq-g">
+<div class="faq-l">
+<p class="eyebrow"><span class="n">06</span>{W.faq.eyebrow}</p>
+<h2 class="h2" id="fq-h">{W.faq.h2}</h2>
+<p class="lead">{W.faq.lead}</p>
+<a class="go lnk" href="#contact">{W.cta}<Ic d={I.arrow} /></a>
+</div>
+<div class="faq-list">
+{W.faq.items.map((f: any) => (
+  <details class="fq">
+  <summary class="fq-b"><h3>{f.q}</h3><span class="fq-i" aria-hidden="true"><Ic d={I.plus} /></span></summary>
+  <p class="fq-a">{f.a}</p>
+  </details>
+))}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark ct-dark tm-ct" id="contact" aria-labelledby="ct-h">
+<div class="wrap">
+<div class="ct">
+<div class="ct-l">
+<p class="eyebrow"><span class="n">07</span>{W.contact.eyebrow}</p>
+<h2 class="h2 tm-ct-h" id="ct-h">{W.contact.h2}</h2>
+<p class="lead">{W.contact.lead}</p>
+<ul class="ch">
+{W.contact.ticks.map((x: string) => <li><span class="row2"><Ic d={I.check} />{x}</span></li>)}
+{chat && <li><a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.text}<Ic d={I.arrow} class="ar3" /></a></li>}
+</ul>
+</div>
+<div class="ct-f card-f">
+<form action="/api/lead" method="post" novalidate data-form="quick">
+<div class="qf-head"><p class="qf-title">{W.contact.title}</p><p class="qf-tag">{W.contact.reply}</p></div>
+<fieldset class="opts"><legend>{W.contact.legend}</legend>
+<div>{W.contact.needs.map((o: any, i: number) => <label class="opt"><input type="radio" name="need" value={o.v} checked={i === 0} data-label={o.t}><span>{o.t}</span></label>)}</div>
+</fieldset>
+<div class="fields">
+<label class="fld"><span>{c.form.name}</span><input name="name" autocomplete="given-name" required aria-describedby="tmerr" maxlength="80"></label>
+<label class="fld"><span>{c.form.contact}</span><input name="contact" autocomplete="email" required aria-describedby="tmerr" maxlength="120"></label>
+</div>
+<label class="fld"><span>{W.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={W.contact.tradePh} maxlength="120"></label>
+<label class="fld"><span>{W.contact.msg} <span class="opt">{c.contact.opt}</span></span><textarea name="message" rows="3" placeholder={W.contact.msgPh} maxlength="1500" data-gs-msg></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="get-on-google"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<p class="err" id="tmerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
+<button class="btn btn-primary" type="submit"><span>{W.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
+<p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>
+</form>
+<div class="ok" role="status" hidden data-ok="quick">
+<span class="ok-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={I.check}></path></svg></span>
+<p class="qf-title" data-ok-title></p>
+<p>{c.form.okReply}<span data-ok-email hidden> {c.form.okEmail}</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="ft">
+<div class="wrap">
+<p class="ft-word" aria-hidden="true">{B.shortName}<span>.</span></p>
+<div class="ft-g">
+<div><p class="ft-h">{B.name}</p><p>{B.locality}, {B.region}</p><p>{W.footerDesc}</p></div>
+<div><p class="ft-h">{c.footer.areaH}</p><p>{c.footer.area}</p></div>
+<div><p class="ft-h">{c.footer.contactH}</p><ul>
+{isPl && B.messenger && <li><a class="draw" href={B.messenger} rel="noopener" data-ev="messenger_click">Messenger</a></li>}
+{B.whatsapp && <li><a class="draw" href={B.whatsapp} rel="noopener" data-ev="whatsapp_click">WhatsApp</a></li>}
+{B.email && <li>{B.email}</li>}
+{B.phone && <li>{c.footer.phone}: {B.phone}</li>}
+<li><a class="draw" href="#contact">{c.footer.send}</a></li>
+</ul></div>
+<div><p class="ft-h">{c.footer.siteH}</p><ul>
+{siteLinks.map((l) => <li><a class="draw" href={l.href}>{l.t}</a></li>)}
+{pair[other] && <li><a class="draw" href={pair[other]} lang={other} hreflang={other}>{c.otherLang.name}</a></li>}
+</ul></div>
+</div>
+<div class="ft-b">
+{(B.fullName || B.ico) && <p>{B.fullName && <span>{U.trading(B.name, B.fullName)}</span>}{B.fullName && B.ico && ' '}{B.ico && <span>{c.footer.ico}: {B.ico}</span>}</p>}
+<p>{c.footer.updated}: {fmtDate(new Date())}</p>
+</div>
+</div>
+</footer>
+
+<nav class="mbar" aria-label={c.mbar.label} data-mbar>
+<a href="#contact">{W.cta}</a>
+{chat && <a href={chat.href} rel="noopener" data-ev={chat.ev}><Ic d={I.chat} />{chat.label}</a>}
+</nav>
+
+<script type="application/json" id="so-text" set:html={JSON.stringify(t)}></script>
+<script type="application/json" id="gg-text" set:html={JSON.stringify(ck)}></script>
+<script>
+import { init } from '../scripts/site';
+import { trades } from '../scripts/trades';
+init();
+trades();
+
+// Path-finder: three answers pick the steps, in the order of the work, and what to film for a video verification.
+type Ck = { steps: Record<string, string[]>; film: { h: string; home: string[]; site: string[] }; q: Record<string, { label: string; opts: Record<string, string> }>; ck: { head: string } };
+const root = document.querySelector<HTMLElement>('[data-gg-path]');
+const T = JSON.parse(document.getElementById('gg-text')?.textContent || '{}') as Ck;
+if (root && T.steps) {
+  const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-q]'));
+  const steps = root.querySelector<HTMLElement>('[data-o-steps]')!;
+  const film = root.querySelector<HTMLElement>('[data-o-film]')!;
+  const send = root.querySelector<HTMLAnchorElement>('[data-o-send]')!;
+  const msg = document.querySelector<HTMLTextAreaElement>('[data-gs-msg]');
+  const pick: Record<string, string> = {};
+  btns.forEach((b) => { if (b.getAttribute('aria-pressed') === 'true') pick[b.dataset.q!] = b.dataset.v!; });
+  const li = (text: string) => { const e = document.createElement('li'); e.textContent = text; return e; };
+  const render = () => {
+    const list = [...(T.steps[pick.listing] || []), ...(T.steps[pick.serve] || []), ...(T.steps[pick.base] || []), ...T.steps.end];
+    steps.replaceChildren(...list.map(li));
+    film.replaceChildren(...(T.film[pick.base === 'site' ? 'site' : 'home']).map(li));
+    steps.parentElement?.animate?.([{ opacity: 0.5 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    pick[b.dataset.q!] = b.dataset.v!;
+    btns.filter((x) => x.dataset.q === b.dataset.q).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  // "Send me this": the three answers go into the form's message, so I see the situation with the enquiry.
+  send.addEventListener('click', () => {
+    if (!msg) return;
+    const line = `${T.ck.head}: ` + Object.entries(T.q).map(([k, q]) => q.opts[pick[k]]).join('; ') + '.';
+    if (!msg.value.includes(`${T.ck.head}:`)) msg.value = (line + (msg.value ? '\n\n' + msg.value : '')).slice(0, 1500);
+  });
+  render();
+}
+
+// Several choices send need=gbp, so the picked label goes at the top of the message.
+document.addEventListener('submit', (e) => {
+  const f = e.target as HTMLFormElement;
+  const m = f.querySelector<HTMLTextAreaElement>('[data-gs-msg]');
+  const r = f.querySelector<HTMLInputElement>('input[name="need"]:checked');
+  if (m && r?.dataset.label && !m.value.startsWith(r.dataset.label)) m.value = (r.dataset.label + (m.value ? ': ' + m.value : '')).slice(0, 1500);
+}, true);
+</script>

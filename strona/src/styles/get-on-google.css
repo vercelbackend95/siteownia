@@ -1,0 +1,30 @@
+/* /how-to-get-your-business-on-google/: only what gbp-suspended.css, remove-review.css, tradesmen.css and
+   website-cost.css do not cover. Lime is a fill or a mark only; on light backgrounds text stays black. */
+
+.gg .tm-hero .h1{max-width:14ch}
+.gg-case .gs-tl li:first-child .gs-k{text-decoration:none;color:var(--on-dark)}
+
+/* Path-finder */
+.gg-qs{display:flex;flex-direction:column;gap:22px}
+.gg-seg{flex-wrap:wrap}
+.gg-ready{margin-top:8px;padding:20px;border-radius:20px;background:var(--paper2)}
+.gg-ready ul{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gg-ready li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.gg-ready .ic{width:16px;height:16px;margin-top:2px;color:var(--ink)}
+.gg-qs .tm-seg button,.gg-ready li{overflow-wrap:anywhere}
+
+/* Where you show up */
+.gg-where tbody th{width:28%}
+.gg-where tbody tr.hot th::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 3px var(--accent)}
+
+/* Cost */
+.gg-cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gg-cost li{display:flex;flex-direction:column;gap:12px}
+.gg-cost li p.gg-k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.gg-cost li p.gg-n{font-size:clamp(2.4rem,4vw,3.4rem);font-weight:780;letter-spacing:-.05em;line-height:.95;color:var(--ink)}
+.gg-cost li>p:not(.gg-k):not(.gg-n){font-size:15px;line-height:1.5;color:var(--ink2)}
+.gg-cost li.me{background:var(--accent)}
+.gg-cost li.me p,.gg-cost li.me .gg-k{color:var(--ink)}
+.gg-cost .btn,.gg-cost .go{margin-top:auto;align-self:flex-start}
+.gg-sus{margin-top:28px;color:var(--on-dark)}
+@media (max-width:900px){.gg-cost{grid-template-columns:1fr}}

@@ -17,6 +17,7 @@ const SERVICES: [PageKey, Label][] = [
     pl: { t: 'Wizytówka Google', d: 'Założenie i weryfikacja profilu w Mapach' },
     en: { t: 'Google Business Profile setup', d: 'Set up and verified in Google Maps' },
   }],
+  ['getOnGoogle', { pl: { t: 'Jak dodać firmę do Google', d: 'Krok po kroku, albo założę ją za Ciebie' }, en: { t: 'Get your business on Google', d: 'Step by step, or I set it up for you' } }],
   ['gbpSuspended', { pl: { t: 'Zawieszona wizytówka Google', d: 'Odwołanie z Tobą, płatne po przywróceniu' }, en: { t: 'Suspended Google profile', d: `Fixed with you, paid only if it's reinstated` } }],
   ['removeReview', { pl: { t: 'Jak usunąć opinię Google', d: 'Co Google usuwa i jak to zgłosić' }, en: { t: 'Remove a Google review', d: 'What Google removes, and how to report it' } }],
   ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
