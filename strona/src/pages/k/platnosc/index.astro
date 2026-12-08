@@ -45,7 +45,7 @@ const L = pl ? {
   half1: (t: string) => `pierwsza połowa z ${t}, przed startem, bezzwrotna`, half2: (t: string) => `druga połowa z ${t}, przed publikacją`,
   halfNote: 'Pierwsza połowa jest bezzwrotna, bo za nią zaczynam pracę. Zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy (warunki, punkt 5).',
 } : {
-  title: 'Payment', bad: 'This link does not work. Ask Bartek for a new one.', err: 'Could not load your details. Please try again in a minute.',
+  title: 'Payment', bad: 'This link does not work. Ask Bart for a new one.', err: 'Could not load your details. Please try again in a minute.',
   lead: 'Set up a Direct Debit for your plan. It takes 2 minutes: you need your account number and sort code.',
   monthly: 'a month', first: 'one-off, with the first payment', once: 'one-off', fromLaunch: 'a month, from the day your website goes live', now: 'now, with your order',
   min: `Plan with a website: ${PRICES.minMonthsWithWebsite} months minimum, then cancel any time. After ${PRICES.codeAfterPayments} payments the website is yours and the plan drops by ${gbp(PRICES.withWebsiteExtra)}.`,
@@ -54,7 +54,7 @@ const L = pl ? {
   go: 'Set up Direct Debit', card: 'You can also pick a card on the next screen.',
   ok: 'Thank you! Your Direct Debit is set up. Stripe will email you a confirmation.',
   already: 'Payments for your plan are already set up.', status: 'Status', late: 'Your last payment did not go through. Use the button below to enter your details again.',
-  none: 'There is nothing to pay here yet. Bartek will let you know when that changes.', notReady: 'Online payments are not switched on yet. Bartek will let you know.',
+  none: 'There is nothing to pay here yet. Bart will let you know when that changes.', notReady: 'Online payments are not switched on yet. Bart will let you know.',
   fail: 'Could not open the payment page. Please try again in a minute.', test: 'Test mode: no money will leave your account.',
   half1: (t: string) => `first half of ${t}, before I start, non-refundable`, half2: (t: string) => `second half of ${t}, before it goes live`,
   halfNote: 'The first half is non-refundable, as work on your site starts straight away. I only refund it if I fail to deliver the site through my own fault (terms, clause 5).',

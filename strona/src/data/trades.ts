@@ -30,7 +30,7 @@ export const PLUMBERS: TradeCopy = {
     pre: 'Plumbing website design · UK',
     h1: ['Websites', 'for', 'plumbers'],
     mark: 2,
-    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for plumbers across the UK, set up the Google Business Profile that brings “plumber near me” calls, and make sure an enquiry still reaches you when you're under a sink. ${P.website} one-off or from ${P.from} a month.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for plumbers across the UK, set up the Google Business Profile that brings “plumber near me” calls, and make sure an enquiry still reaches you when you're under a sink. ${P.website} one-off or from ${P.from} a month.`,
     stat: {
       n: '41%',
       t: 'of plumbers on Google Maps have no working website',
@@ -109,7 +109,7 @@ export const CONSTRUCTION: TradeCopy = {
     pre: 'Web design · for construction companies',
     h1: ['Construction', 'website', 'design'],
     mark: 0,
-    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for small construction companies and builders across the UK: your projects with photos, a quote form that follows up for you, and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for small construction companies and builders across the UK: your projects with photos, a quote form that follows up for you, and a Google Business Profile. ${P.website} one-off or from ${P.from} a month.`,
     cta2: 'See the plans',
     stat: {
       n: '846,000',
@@ -194,7 +194,7 @@ export const ELECTRICIANS: TradeCopy = {
     pre: 'Electrician website design · UK',
     h1: ['Websites', 'for', 'electricians'],
     mark: 2,
-    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for electricians across the UK, set up the Google Business Profile behind “electrician near me” searches, and make sure an enquiry still reaches you when you're in a loft. ${P.website} one-off or from ${P.from} a month.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for electricians across the UK, set up the Google Business Profile behind “electrician near me” searches, and make sure an enquiry still reaches you when you're in a loft. ${P.website} one-off or from ${P.from} a month.`,
     stat: {
       n: '38%',
       t: 'of electricians on Google Maps have no working website',

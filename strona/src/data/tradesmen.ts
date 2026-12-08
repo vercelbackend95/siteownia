@@ -31,7 +31,7 @@ export const TM = {
     pre: 'Web design · for UK trades',
     h1: ['Web', 'design', 'for', 'tradesmen'],
     mark: 3,
-    answer: `I'm Bartek, a web designer in Bournemouth. I build websites for plumbers, builders, electricians and roofers across the UK, set up their Google Business Profile and make sure no enquiry gets lost. ${P.website} one-off or from ${P.from} a month, live 7 days after I get your content.`,
+    answer: `I'm Bart, a web designer in Bournemouth. I build websites for plumbers, builders, electricians and roofers across the UK, set up their Google Business Profile and make sure no enquiry gets lost. ${P.website} one-off or from ${P.from} a month, live 7 days after I get your content.`,
     cta2: 'See the plans',
     stat: {
       n: '35%',

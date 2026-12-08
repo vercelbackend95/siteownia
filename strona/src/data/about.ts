@@ -18,7 +18,7 @@ const P = {
 const pl = {
   meta: {
     title: 'O mnie: Bartek, web designer z Bournemouth | Tradesbury',
-    description: 'Jestem Bartek i sam prowadzę Tradesburyę: robię małym firmom w UK stronę, wizytówkę Google i system zapytań. Po polsku albo po angielsku, z Bournemouth, zdalnie w całej UK.',
+    description: 'Jestem Bartek i sam prowadzę Tradesbury: robię małym firmom w UK stronę, wizytówkę Google i system zapytań. Po polsku albo po angielsku, z Bournemouth, zdalnie w całej UK.',
     ogLocale: 'pl_PL',
   },
   cta: 'Napisz do mnie',
@@ -120,8 +120,8 @@ type About = typeof pl;
 
 const en: About = {
   meta: {
-    title: 'About me: Bartek, web designer in Bournemouth | Tradesbury',
-    description: "I'm Bartek and I run Tradesbury on my own: websites, Google Business Profiles and enquiry systems for small UK businesses. Based in Bournemouth, working online across the UK.",
+    title: 'About me: Bart, web designer in Bournemouth | Tradesbury',
+    description: "I'm Bart and I run Tradesbury on my own: websites, Google Business Profiles and enquiry systems for small UK businesses. Based in Bournemouth, working online across the UK.",
     ogLocale: 'en_GB',
   },
   cta: 'Message me',
@@ -130,7 +130,7 @@ const en: About = {
 
   hero: {
     pre: 'About · Tradesbury Web Design',
-    h1: ["I'm", 'Bartek.', 'I', 'build', 'every', 'site', 'myself.'],
+    h1: ["I'm", 'Bart.', 'I', 'build', 'every', 'site', 'myself.'],
     mark: 6,
     answer: "I run Tradesbury from Bournemouth as a one-person business. I give small UK firms a website, a Google Business Profile and a system that catches every enquiry. When you message me, the person who replies is the person who does the work.",
     cta2: 'See the prices',

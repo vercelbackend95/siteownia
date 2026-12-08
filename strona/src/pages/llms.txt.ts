@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
   const text = [
     `# ${B.name}`,
     '',
-    `> Websites, Google Business Profiles and enquiry systems for UK tradespeople and small businesses. Run by ${B.firstName}, a web designer in ${B.locality}, ${B.region}, working alone as a sole trader. Help in English or Polish; client websites are in English. From ${gbp(fromMonthly)} a month or ${gbp(PRICES.website)} one-off. Not VAT registered.${isIntro ? ' Current prices are intro prices.' : ''}`,
+    `> Websites, Google Business Profiles and enquiry systems for UK tradespeople and small businesses. Run by ${B.firstNameEn}, a web designer in ${B.locality}, ${B.region}, working alone as a sole trader. Help in English or Polish; client websites are in English. From ${gbp(fromMonthly)} a month or ${gbp(PRICES.website)} one-off. Not VAT registered.${isIntro ? ' Current prices are intro prices.' : ''}`,
     '',
     '## Pages',
     `- [Homepage (English)](${site}${B.pages.home.en})`,
@@ -43,7 +43,7 @@ export const GET: APIRoute = () => {
     `- [Strona internetowa dla firmy budowlanej w UK (Polski): websites for Polish-run construction and renovation firms in the UK, written in English, with projects, quote follow-ups and a Google Business Profile; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.constructionPl.pl})`,
     `- [Strona internetowa dla hydraulika w UK (Polski): websites for Polish plumbers in the UK, with emergency work up front, Gas Safe details and missed-call handling; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.plumbersPl.pl})`,
     `- [Strona internetowa dla fachowca w UK (Polski): websites for Polish electricians, roofers, decorators and handymen in the UK, with help in Polish; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.tradesmenPl.pl})`,
-    `- [About: ${B.firstName}, the one person behind ${B.name}, why the studio exists and how the work is done](${site}${B.pages.about.en})`,
+    `- [About: ${B.firstNameEn}, the one person behind ${B.name}, why the studio exists and how the work is done](${site}${B.pages.about.en})`,
     `- [O mnie (Polski)](${site}${B.pages.about.pl})`,
     `- [Contact: the enquiry form, reply within 24 hours](${site}${B.pages.contact.en})`,
     `- [Kontakt (Polski)](${site}${B.pages.contact.pl})`,

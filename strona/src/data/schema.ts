@@ -261,7 +261,7 @@ export function aboutSchema(lang: Lang) {
   const site = B.siteUrl;
   const url = site + B.pages.about[lang];
   const person: Record<string, unknown> = {
-    '@type': 'Person', '@id': site + '/#person', name: B.fullName || B.firstName, givenName: B.firstName,
+    '@type': 'Person', '@id': site + '/#person', name: B.fullName || B.firstName, givenName: lang === 'pl' ? B.firstName : B.firstNameEn, alternateName: [B.firstName, B.firstNameEn],
     jobTitle: 'Web designer', worksFor: { '@id': site + '/#business' }, knowsLanguage: ['pl', 'en-GB'],
     homeLocation: { '@type': 'Place', name: `${B.locality}, ${B.region}`, address: { '@type': 'PostalAddress', addressLocality: B.locality, addressRegion: B.region, addressCountry: B.country } },
     url,
