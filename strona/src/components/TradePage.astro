@@ -7,6 +7,8 @@
 // number, never a made-up result. Interactive: the missed-call scenario (#flow, auto-plays) and the page preview (#trades).
 import '../styles/tradesmen.css';
 import Ic from './Ic.astro';
+import TradeScenes from './TradeScenes.astro';
+import { hasScenes } from '../data/trade-scenes';
 import SiteHeader from './SiteHeader.astro';
 import Phone from './Phone.astro';
 import { I } from '../data/icons';
@@ -38,6 +40,7 @@ const getIc: Record<string, string> = {
 const tradeIc = I as Record<string, string>;
 const M = TM.mock;
 const F = TM.flow;
+const scenes = hasScenes(TM.trades.items.map((it) => it.k));
 const pageSlug = (k: string) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const stars = [0, 1, 2, 3, 4];
 // Break-even sum (#plans): first year = setup + 12 monthly payments with a website; rendered here, updated by the script.
@@ -224,6 +227,7 @@ const siteLinks = [
 <h2 class="h2" id="tr-h">{TM.trades.h2}</h2>
 <p class="lead">{TM.trades.lead}</p>
 </div>
+{scenes ? <TradeScenes items={TM.trades.items} host={TM.pagesUi.browser} btn={M.btn} rating={M.rating} label={TM.trades.h2} lang={lang} /> : (
 <div class="tm-pg" data-rv>
 <ul class="tm-trades">
 {TM.trades.items.map((it, i) => (
@@ -250,6 +254,7 @@ const siteLinks = [
 </div>
 </div>
 </div>
+)}
 </div>
 </section>
 
@@ -399,6 +404,8 @@ const siteLinks = [
 <script>
 import { init } from '../scripts/site';
 import { trades } from '../scripts/trades';
+import { tradeScenes } from '../scripts/trade-scenes';
 init();
 trades();
+tradeScenes();
 </script>

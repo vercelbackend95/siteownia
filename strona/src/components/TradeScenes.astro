@@ -1,0 +1,47 @@
+---
+// Trades section as a browser: each trade is a browser tab, and the page inside is that trade's site, led by a
+// 3D diorama of the trade (data/trade-scenes.ts) with the headline and button a visitor would see. One sentence per
+// trade sits under the frame. Tabs play on their own while in view and stop once a visitor picks one
+// (scripts/trade-scenes.ts). Reduced motion: no autoplay, no looping parts. Used by TradePage.astro when every item
+// of the section has a scene; other pages keep the page preview.
+import '../styles/trade-scenes.css';
+import Ic from './Ic.astro';
+import { I } from '../data/icons';
+import { SCENES } from '../data/trade-scenes';
+
+interface Item { k: string; ic: string; h: string; p: string }
+interface Props { items: Item[]; host: string; btn: string; rating: string; label: string; lang: string }
+const { items, host, btn, rating, label, lang } = Astro.props;
+const ic = I as Record<string, string>;
+const slug = (k: string) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+const id = (i: number) => `ts-${i}`;
+---
+<div class="ts" data-ts>
+<div class="ts-frame">
+<div class="ts-tabs" role="tablist" aria-label={label}>
+{items.map((it, i) => (
+  <button type="button" role="tab" id={`${id(i)}-t`} aria-controls={id(i)} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class:list={['ts-tab', { 'is-on': i === 0 }]} data-slug={slug(it.k)}>
+  <span class="ts-tab-i"><Ic d={ic[it.ic]} /></span><span class="ts-tab-t">{it.h}</span><span class="ts-tab-bar" aria-hidden="true"></span>
+  </button>
+))}
+</div>
+<div class="ts-bar" aria-hidden="true"><span class="ts-dots"><i></i><i></i><i></i></span><span class="ts-url mono"><Ic d={I.search} /><span>{host}/<b data-ts-url>{slug(items[0].k)}</b></span></span></div>
+<div class="ts-body">
+{items.map((it, i) => (
+  <div role="tabpanel" id={id(i)} aria-labelledby={`${id(i)}-t`} class:list={['ts-pg', `ts-pg--${it.k}`, { 'is-on': i === 0 }]} hidden={i !== 0}>
+  <div class="ts-scene" aria-hidden="true">
+  <img src={`/img/trades/${SCENES[it.k]}.webp`} srcset={`/img/trades/${SCENES[it.k]}-720.webp 720w, /img/trades/${SCENES[it.k]}.webp 1200w`} sizes="(max-width: 820px) 100vw, 860px" width="1200" height="896" alt="" loading="lazy" decoding="async" />
+  <svg class="ts-spark" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0z" /></svg>
+  <svg class="ts-spark ts-spark--2" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0z" /></svg>
+  </div>
+  <div class="ts-site" aria-hidden="true">
+  <p class="ts-h">{it.h}</p>
+  <span class="ts-lines"><i></i><i></i></span>
+  <span class="ts-row"><span class="ts-btn">{btn}<Ic d={I.arrow} /></span><span class="ts-rate"><Ic d={I.star} />{rating}</span></span>
+  </div>
+  <p class="ts-cap" lang={lang}>{it.p}</p>
+  </div>
+))}
+</div>
+</div>
+</div>
