@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import GbpSuspended from '../components/GbpSuspended.astro';
+import { GS } from '../data/gbp-suspended';
+import { BUSINESS } from '../data/business';
+import { gbpSuspendedSchema } from '../data/gbp-suspended-schema';
+---
+<Base lang="en" title={GS.meta.title} description={GS.meta.description} path={BUSINESS.pages.gbpSuspended.en} ogImage="/og-en.jpg" ogLocale={GS.meta.ogLocale} moments={['word-highlight']} schema={gbpSuspendedSchema()}>
+  <GbpSuspended />
+</Base>

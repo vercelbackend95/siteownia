@@ -278,9 +278,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 39. Google zawiesił mi wizytówkę.
 
-**PL:** To się zdarza częściej, niż myślisz. Za £149 sprawdzam, co poszło nie tak, poprawiam dane i składam odwołanie z dowodami. Decyzję podejmuje Google, więc nie mogę zagwarantować wyniku, ale wiem, czego oczekują przy takim wniosku.
+**PL:** To się zdarza częściej, niż myślisz. Najpierw za darmo sprawdzam, co poszło nie tak i czy odwołanie ma szansę. Potem poprawiamy dane i składamy jedno odwołanie z dowodami. Kosztuje to £149, ale płacisz dopiero wtedy, gdy Google przywróci wizytówkę. Jeśli zostanie zawieszona, nic nie płacisz.
 
-**EN:** It happens more often than you'd think. For £149 I work out what triggered it, fix the details and put together an appeal with the evidence Google asks for. Google makes the final call, so I can't guarantee the outcome, but I know what they look for.
+**EN:** It happens more often than you'd think. First I check for free what triggered it and whether an appeal has a chance. Then we fix the details and send one appeal with the evidence Google asks for. It's £149, and you pay only once Google reinstates the profile. If it stays suspended, you pay nothing. There's a full guide here: https://tradesbury.co.uk/google-business-profile-suspended/
 
 ### 40. A ChatGPT i inne AI?
 

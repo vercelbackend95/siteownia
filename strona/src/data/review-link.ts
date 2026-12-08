@@ -128,7 +128,7 @@ export const RL = {
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
   cta: TM.cta,
   links: {
-    gbp: 'Google Business Profile setup', localSeo: 'Local SEO services', websiteCost: 'Website cost in the UK', pricing: 'Pricing',
+    gbp: 'Google Business Profile setup', gbpSuspended: 'Suspended Google profile', localSeo: 'Local SEO services', websiteCost: 'Website cost in the UK', pricing: 'Pricing',
     tradesmen: 'Web design for tradesmen', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
   footerDesc: TM.footerDesc,

@@ -81,6 +81,7 @@ const pl = {
         `Strona jednorazowa (${P.website}): połowa przed startem, druga połowa przed publikacją. Pierwsza połowa jest bezzwrotna, bo za nią zaczynam pracę nad stroną. Zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy.`,
         `Plan ze stroną: opłata na start (${P.setup}) przy zamówieniu, a opłaty miesięczne poleceniem zapłaty od dnia publikacji strony.`,
         'Plan bez strony: opłaty miesięczne poleceniem zapłaty od początku współpracy.',
+        `Przywrócenie zawieszonej wizytówki Google (${gbp(PRICES.addons.gbpRecovery)}): płacisz dopiero wtedy, gdy Google przywróci wizytówkę. Jeśli zostaje zawieszona, nic nie płacisz.`,
         'Jeśli płatność nie przejdzie, piszę do Ciebie. Gdy zaległość trwa dłużej niż 14 dni, mogę wstrzymać zmiany i prace w planie do czasu zapłaty. Strony nie wyłączam bez wcześniejszego uprzedzenia.',
       ] },
       { id: 'ceny', h: 'Ceny startowe i zmiany cen', p: [
@@ -209,6 +210,7 @@ const en: TermsCopy = {
         `One-off website (${P.website}): half before I start, half before it goes live. The first half is non-refundable, as it pays for work on your site that starts straight away. I only refund it if I fail to deliver the site through my own fault.`,
         `Plan with a website: the ${P.setup} setup fee when you order, then monthly payments by Direct Debit from the day the site goes live.`,
         'Plan without a website: monthly payments by Direct Debit from the start.',
+        `Suspended Google Business Profile recovery (${gbp(PRICES.addons.gbpRecovery)}): you pay only once Google reinstates the profile. If it stays suspended, you pay nothing.`,
         "If a payment fails, I'll get in touch. If it's still unpaid after 14 days, I may pause changes and plan work until it's settled. I never take your site down without warning you first.",
       ] },
       { id: 'prices', h: 'Intro prices and price changes', p: [
@@ -231,7 +233,7 @@ const en: TermsCopy = {
         "I rely on providers for hosting (Vercel), delivering enquiries, text messages and payments. I'm not liable for their outages, but I watch them and tell you when one affects your site. Licences in your name, such as business email, you pay to the provider directly.",
       ] },
       { id: 'google', h: "What I don't promise", p: [
-        "I don't promise first place on Google, a date for the top three in Maps, removing reviews or a number of enquiries. Google decides on verifying, suspending and reinstating a profile, so I work on a reinstatement without a guaranteed outcome.",
+        "I don't promise first place on Google, a date for the top three in Maps, removing reviews or a number of enquiries. Google decides on verifying, suspending and reinstating a profile, so I work on a reinstatement without a guaranteed outcome, and you pay for it only if the profile comes back.",
         'I promise work you can see in your monthly report.',
       ] },
       { id: 'your-part', h: 'Your part', p: [
