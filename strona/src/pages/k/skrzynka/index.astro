@@ -22,7 +22,7 @@ const included = !!c && ['Wzrost', 'Pro'].includes(c.plan) && ['Aktywny', 'Wdro�
 
 const L = pl
   ? { title: 'Zapytania', sub: 'Twoje zapytania ze strony i nieodebrane telefony', todo: 'Do odezwania się', all: 'Wszystkie', none: 'Nic nie czeka. Dobra robota.', bad: 'Ten link nie działa. Poproś Bartka o nowy.', plan: 'Skrzynka zapytań jest w planach Wzrost i Pro. Napisz do Bartka, jeśli chcesz ją włączyć.', err: 'Nie udało się wczytać zapytań. Spróbuj za chwilę.', sample: 'Przykładowe dane.' }
-  : { title: 'Enquiries', sub: 'Enquiries from your website and missed calls', todo: 'To get back to', all: 'All', none: 'Nothing waiting. Nice work.', bad: 'This link does not work. Ask Bartek for a new one.', plan: 'The enquiry inbox comes with the Growth and Pro plans. Ask Bartek to switch it on.', err: 'Could not load your enquiries. Please try again in a minute.', sample: 'Example data.' };
+  : { title: 'Enquiries', sub: 'Enquiries from your website and missed calls', todo: 'To get back to', all: 'All', none: 'Nothing waiting. Nice work.', bad: 'This link does not work. Ask Bart for a new one.', plan: 'The enquiry inbox comes with the Growth and Pro plans. Ask Bart to switch it on.', err: 'Could not load your enquiries. Please try again in a minute.', sample: 'Example data.' };
 const STATUS_EN: Record<string, string> = { 'Nowe': 'New', 'Oddzwonić': 'Call back', 'Oferta wysłana': 'Quote sent', 'Wygrane': 'Won', 'W realizacji': 'In progress', 'Zakończone': 'Job done', 'Przegrane': 'Lost', 'Spam': 'Spam' };
 const statuses = Object.keys(STATUS_EN).map((s) => ({ value: s, label: pl ? s : STATUS_EN[s] }));
 ---
