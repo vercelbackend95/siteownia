@@ -39,6 +39,7 @@ const moved = {
 export default defineConfig({
   site: 'https://tradesbury.co.uk',
   output: 'static',
+  // Web Analytics is injected by scripts/analytics.ts (only on public pages), not by the adapter, which would add it to the panel too.
   adapter: vercel({ webAnalytics: { enabled: false }, maxDuration: 300 }),
   trailingSlash: 'ignore',
   redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from, { status: 301, destination: to }])),

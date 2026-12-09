@@ -70,6 +70,7 @@ const og = ogImage ? site + ogImage : undefined;
 <body class="so">
 <slot />
 {!noindex && <script is:inline src="/k/t.js" data-client={OWN_CLIENT} defer></script>}
+{!noindex && <script>import { initAnalytics } from '../scripts/analytics'; initAnalytics();</script>}
 {moments.length > 0 && <script is:inline type="module" src="/assets/moments/moments.js"></script>}
 </body>
 </html>
