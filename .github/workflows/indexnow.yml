@@ -1,8 +1,14 @@
-# After every successful production deploy on Vercel, tell Bing through IndexNow which pages to recrawl.
-# Vercel reports each deploy to GitHub as a deployment status, which starts this job. It can also be run by hand
-# (Actions → IndexNow → Run workflow), optionally with paths such as "/pricing/ /pl/cennik/".
+# After every successful production deploy on Vercel, tell Bing through IndexNow to recrawl every page in the sitemap.
+#
+# What starts it: Vercel reports each deploy back to GitHub as a commit status named "Vercel" (it does not create
+# GitHub Deployments for this project, so `deployment_status` alone never fired). A successful "Vercel" status on a
+# commit that is on main = the production deploy is live. `deployment_status` stays as a fallback in case Vercel's
+# GitHub integration starts sending deployments. Statuses on other branches (previews) are ignored.
+#
+# By hand: Actions → IndexNow → Run workflow, optionally with paths such as "/pricing/ /pl/cennik/".
 name: IndexNow
 on:
+  status:
   deployment_status:
   workflow_dispatch:
     inputs:
@@ -10,12 +16,25 @@ on:
         description: 'Paths to send, separated by spaces (empty = every page in the sitemap)'
         required: false
         default: ''
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'status' && github.event.state == 'success' && github.event.context == 'Vercel' &&
+        contains(github.event.branches.*.name, 'main')) ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: strona
       - uses: actions/setup-node@v4
         with:
           node-version: 22
