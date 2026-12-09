@@ -14,6 +14,7 @@ interface Props { items: TradeItem[]; howK: string; setK: string; rating: string
 const { items, howK, setK, rating, toastK, label } = Astro.props;
 const ic = I as Record<string, string>;
 const img = (k: string, w = '') => `/img/trades/${SCENES[k]}${w}.webp`;
+// A service whose diorama is not made yet keeps an empty stage (same backdrop, same proofs), so the layout stays final.
 ---
 <div class="ts" data-ts>
 <ol class="ts-list" aria-label={label}>
@@ -37,6 +38,7 @@ const img = (k: string, w = '') => `/img/trades/${SCENES[k]}${w}.webp`;
 </ol>
 <div class="ts-stage" aria-hidden="true">
 {items.map((it, i) => (
+  !(it.k in SCENES) ? <span class:list={['ts-img', 'ts-none', { 'is-on': i === 0 }]}></span> :
   <img class:list={['ts-img', { 'is-on': i === 0 }]} src={img(it.k)} srcset={`${img(it.k, '-800')} 800w, ${img(it.k)} 1600w, ${img(it.k, '-2400')} 2400w`} sizes="(max-width: 820px) 130vw, 860px" width="1600" height="1195" alt="" loading="lazy" decoding="async" />
 ))}
 <div class="ts-chip ts-rate">

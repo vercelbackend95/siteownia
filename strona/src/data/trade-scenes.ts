@@ -3,7 +3,8 @@
 // series), lime corrected to #DFFE02 and the background flattened to #E8E8E8, so the picture melts into the stage.
 // Files: public/img/trades/{name}-2400.webp, {name}.webp (1600 px) and {name}-800.webp, made with
 // scripts/trade-scene-art.mjs. The left of each picture stays empty for the headline.
-// A page switches to the illustrated layout only when every item of its Trades section has a picture here.
+// Pages use the illustrated layout when every item has `how` and `job` lines; an item without a picture here shows an
+// empty stage until its diorama is added.
 export const SCENES: Record<string, string> = {
   // /web-design-for-tradesmen/ and /pl/strony-dla-fachowcow/: one per trade
   plumber: 'plumber', plumbers: 'plumber',
@@ -22,5 +23,3 @@ export const SCENES: Record<string, string> = {
   // still to make in Porter (prompts in strategia/ilustracje.md): areas, evChargers, flat, fascias
 };
 
-/** True when every item of a Trades section has a picture, so TradePage can switch to the illustrated layout. */
-export const hasScenes = (keys: string[]) => keys.every((k) => k in SCENES);

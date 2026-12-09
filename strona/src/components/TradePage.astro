@@ -8,7 +8,6 @@
 import '../styles/tradesmen.css';
 import Ic from './Ic.astro';
 import TradeScenes from './TradeScenes.astro';
-import { hasScenes } from '../data/trade-scenes';
 import SiteHeader from './SiteHeader.astro';
 import Phone from './Phone.astro';
 import { I } from '../data/icons';
@@ -40,7 +39,8 @@ const getIc: Record<string, string> = {
 const tradeIc = I as Record<string, string>;
 const M = TM.mock;
 const F = TM.flow;
-const scenes = hasScenes(TM.trades.items.map((it) => it.k)) && TM.trades.items.every((it) => it.how && it.job);
+// Illustrated Trades section when every item has its `how` and `job` lines; a picture still to come leaves the stage empty.
+const scenes = TM.trades.items.every((it) => it.how && it.job);
 const pageSlug = (k: string) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const stars = [0, 1, 2, 3, 4];
 // Break-even sum (#plans): first year = setup + 12 monthly payments with a website; rendered here, updated by the script.
