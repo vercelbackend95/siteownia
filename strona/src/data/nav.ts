@@ -21,6 +21,7 @@ const SERVICES: [PageKey, Label][] = [
   ['gbpSuspended', { pl: { t: 'Zawieszona wizytówka Google', d: 'Odwołanie z Tobą, płatne po przywróceniu' }, en: { t: 'Suspended Google profile', d: `Fixed with you, paid only if it's reinstated` } }],
   ['removeReview', { pl: { t: 'Jak usunąć opinię Google', d: 'Co Google usuwa i jak to zgłosić' }, en: { t: 'Remove a Google review', d: 'What Google removes, and how to report it' } }],
   ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
+  ['plumberSeo', { pl: { t: 'Pozycjonowanie dla hydraulików', d: 'Wizytówka, opinie i Mapy, raport po polsku' }, en: { t: 'SEO for plumbers', d: 'Found in Maps for call-outs and boiler jobs' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];

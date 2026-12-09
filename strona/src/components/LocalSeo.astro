@@ -1,32 +1,38 @@
 ---
-// /local-seo-services/ (English only, no Polish pair). Words in data/local-seo.ts, prices from pricing.ts, contact
-// details from business.ts. Kind: service. Builds on the trade pages' look (tradesmen.css) and script (scripts/trades.ts:
+// /local-seo-services/ (English only) by default; also /seo-for-plumbers/ and its Polish pair, which pass their own
+// words (data/plumber-seo.ts), lang, page key and form source. Words in data/local-seo.ts, prices from pricing.ts, contact
+// details from business.ts. An optional `market` block adds a table of competitors' published prices (#market). Kind: service. Builds on the trade pages' look (tradesmen.css) and script (scripts/trades.ts:
 // the month scenario plays like the missed-call one, reveals, phone tilt, count-up).
 // Moment: word-highlight (#factors). The hero is an example Google search (labelled), the side card quotes Google's own
 // help page. Interactive: the month scenario (#month) and the with/without-website switch on the plan table (#plans).
 import '../styles/tradesmen.css';
+import '../styles/website-cost.css';
 import '../styles/local-seo.css';
 import Ic from './Ic.astro';
 import SiteHeader from './SiteHeader.astro';
 import Phone from './Phone.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
-import { LS as L, planPrices } from '../data/local-seo';
+import { LS, planPrices } from '../data/local-seo';
 import { PLAN_IDS, gbp } from '../data/pricing';
 import { BUSINESS, type Lang } from '../data/business';
 
 type PageKey = keyof typeof BUSINESS.pages;
-const lang: Lang = 'en';
-const other: Lang = 'pl';
-const page: PageKey = 'localSeo';
+interface Props { L?: any; lang?: Lang; page?: PageKey; source?: string }
+const { L = LS as any, lang = 'en', page = 'localSeo', source = 'local-seo' } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const c = CONTENT[lang];
 const B = BUSINESS;
-const isPl = false;
+const isPl = lang === 'pl';
+const U = { bookOnline: 'Book online', replyDrafted: 'Reply drafted · waiting for you', notIncluded: 'Not included', pause: 'Pause', play: 'Play', dateLocale: 'en-GB', checked: 'Checked', mine: 'Pricing', ...(L.ui || {}) };
+const MK = L.market;
+let sec = 0;
+const n = () => num(++sec);
 const home = B.pages.home[lang];
 const privacy = B.pages.privacy[lang];
 const url = (k: PageKey) => (B.pages[k] as Partial<Record<Lang, string>>)[lang];
 const num = (n: number) => String(n).padStart(2, '0');
-const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = (d: Date) => d.toLocaleDateString(U.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 const chat = B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
 const H = L.hero;
 const M = L.month;
@@ -113,7 +119,7 @@ const siteLinks = [
 <section class="sec dark tm-own" id="factors" aria-labelledby="fa-h" data-moment="word-highlight">
 <div class="wrap">
 <div class="sec-head" style="margin-bottom: 32px">
-<p class="eyebrow"><span class="n">01</span>{L.factors.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.factors.eyebrow}</p>
 </div>
 <h2 class="big mo-wh__text tm-big" id="fa-h">{L.factors.before} <strong>{L.factors.strong}</strong> {L.factors.after}</h2>
 <blockquote class="ls-quote" cite={L.stat.url}><p>{L.factors.quote}</p><footer class="mono"><a class="lnk" href={L.stat.url} rel="nofollow noopener">{L.stat.src}</a></footer></blockquote>
@@ -123,10 +129,34 @@ const siteLinks = [
 </div>
 </section>
 
+{MK && (
+<section class="sec" id="market" aria-labelledby="mk-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">{n()}</span>{MK.eyebrow}</p>
+<h2 class="h2" id="mk-h">{MK.h2}</h2>
+<p class="lead">{MK.lead}</p>
+</div>
+<div class="wc-tbl-wrap" data-rv>
+<table class="wc-tbl ls-mk">
+<thead><tr>{MK.cols.map((x: string) => <th scope="col">{x}</th>)}</tr></thead>
+<tbody>
+{MK.rows.map((r: any) => (
+  <tr><th scope="row"><a class="lnk" href={r.url} rel="nofollow noopener">{r.k}</a></th><td data-k={MK.cols[1]}><b>{r.v}</b></td><td data-k={MK.cols[2]}>{r.vat}</td><td data-k={MK.cols[3]}>{r.t}</td></tr>
+))}
+<tr class="me"><th scope="row">{MK.me.k}</th><td data-k={MK.cols[1]}><b>{MK.me.v}</b></td><td data-k={MK.cols[2]}>{MK.me.vat}</td><td data-k={MK.cols[3]}>{MK.me.t} · <a class="lnk" href={B.pages.pricing[lang]}>{U.mine}</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tm-fine">{MK.note}</p>
+</div>
+</section>
+)}
+
 <section class="sec tm-flow" id="month" aria-labelledby="mo-h" data-tm-flow>
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">02</span>{M.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{M.eyebrow}</p>
 <h2 class="h2" id="mo-h">{M.h2}</h2>
 <p class="lead">{M.lead}</p>
 </div>
@@ -144,15 +174,15 @@ const siteLinks = [
 <div class="tm-fl-stage" data-dur={M.steps.map((st) => Math.min(4200, 2400 + (st.a.length + st.b.length) * 12)).join(',')}>
 <div class="tm-fl-top">
 <p class="tm-fl-label mono"><span class="dot" aria-hidden="true"></span>{M.label}</p>
-<button type="button" class="tm-fl-pp" data-fl-pp aria-label="Pause" data-l-pause="Pause" data-l-play="Play"><svg class="pp-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+<button type="button" class="tm-fl-pp" data-fl-pp aria-label={U.pause} data-l-pause={U.pause} data-l-play={U.play}><svg class="pp-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
 </div>
 <div class="tm-fl-feed">
 <div class="tm-thread"><div class="tm-thread-in" data-thread>
 {M.steps.map((st, i) => (
   <div class:list={['tm-fs', 'k-' + st.k, { 'is-on': i === 0 }]} id={`mo-p${i}`} role="tabpanel" aria-labelledby={`mo-t${i}`} hidden={i !== 0} data-nk={st.a} data-nv={st.b}>
   <p class="tm-fs-time mono">{st.t}</p>
-  {st.k === 'post' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.bell} />{st.a}</p><span class="tm-fs-img"><i></i><i></i><i></i></span><p class="tm-fs-v">{st.b}</p><p class="tm-fs-link ls-left"><span>Book online</span><Ic d={I.arrow} /></p></div>}
-  {st.k === 'review' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.star} />{st.a}</p><p class="tm-fs-stars">{stars.map(() => <Ic d={I.star} />)}</p><p class="tm-fs-v">“{st.b}”</p><p class="ls-reply mono">Reply drafted · waiting for you</p></div>}
+  {st.k === 'post' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.bell} />{st.a}</p><span class="tm-fs-img"><i></i><i></i><i></i></span><p class="tm-fs-v">{st.b}</p><p class="tm-fs-link ls-left"><span>{U.bookOnline}</span><Ic d={I.arrow} /></p></div>}
+  {st.k === 'review' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.star} />{st.a}</p><p class="tm-fs-stars">{stars.map(() => <Ic d={I.star} />)}</p><p class="tm-fs-v">“{st.b}”</p><p class="ls-reply mono">{U.replyDrafted}</p></div>}
   {st.k === 'rank' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.pin} />{st.a}</p><ul class="ls-ranks">{M.ranks.map((r) => <li><span>{r.q}</span><b class:list={{ top: Number(r.v) <= 3 }}>{r.v}</b></li>)}</ul></div>}
   {st.k === 'report' && <div class="tm-fs-card"><p class="tm-fs-k"><Ic d={I.cal} />{st.a}</p><ul class="ls-rep">{M.report.map((k, j) => <li><span>{k}</span><i style={`--w: ${[72, 58, 40, 30][j]}%`}></i></li>)}</ul><p class="ls-reply mono">{M.reportNote}</p></div>}
   </div>
@@ -168,7 +198,7 @@ const siteLinks = [
 <section class="sec" id="plans" aria-labelledby="pl-h" data-ls-plans data-prices={priceData}>
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">03</span>{L.plans.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.plans.eyebrow}</p>
 <h2 class="h2" id="pl-h">{L.plans.h2}</h2>
 <p class="lead">{L.plans.lead}</p>
 </div>
@@ -189,7 +219,7 @@ const siteLinks = [
 ))}</tr></thead>
 <tbody>{L.plans.rows.map((r) => (
   <tr><th scope="row">{r.k}</th>{r.v.map((v, i) => (
-    <td class:list={{ 'ls-g': i === 1 }}>{v === true ? <Ic d={I.check} /> : v === false ? <span class="ls-no" aria-label="Not included">–</span> : <span class="ls-tx">{v}</span>}</td>
+    <td class:list={{ 'ls-g': i === 1 }}>{v === true ? <Ic d={I.check} /> : v === false ? <span class="ls-no" aria-label={U.notIncluded}>–</span> : <span class="ls-tx">{v}</span>}</td>
   ))}</tr>
 ))}</tbody>
 </table>
@@ -202,7 +232,7 @@ const siteLinks = [
 <section class="sec tight" id="one-off" aria-labelledby="ad-h">
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">04</span>{L.addons.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.addons.eyebrow}</p>
 <h2 class="h2" id="ad-h">{L.addons.h2}</h2>
 </div>
 <ul class="ls-add" data-rv>{L.addons.items.map((a) => (
@@ -214,7 +244,7 @@ const siteLinks = [
 <section class="sec dark" id="wont" aria-labelledby="wo-h">
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">05</span>{L.wont.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.wont.eyebrow}</p>
 <h2 class="h2" id="wo-h">{L.wont.h2}</h2>
 </div>
 <ul class="ls-wont" data-rv>{L.wont.items.map((w) => <li><span class="ls-x" aria-hidden="true"><Ic d={I.close} /></span><h3>{w.h}</h3><p>{w.p}</p></li>)}</ul>
@@ -224,7 +254,7 @@ const siteLinks = [
 <section class="sec" id="how" aria-labelledby="how-h">
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">06</span>{L.steps.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.steps.eyebrow}</p>
 <h2 class="h2" id="how-h">{L.steps.h2}</h2>
 </div>
 <ol class="tm-steps ls-steps" data-rv>{L.steps.items.map((s, i) => <li><span class="tm-st-dot" aria-hidden="true"></span><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
@@ -235,7 +265,7 @@ const siteLinks = [
 <div class="wrap">
 <div class="faq-g">
 <div class="faq-l">
-<p class="eyebrow"><span class="n">07</span>{L.faq.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.faq.eyebrow}</p>
 <h2 class="h2" id="fq-h">{L.faq.h2}</h2>
 <p class="lead">{L.faq.lead}</p>
 <a class="go lnk" href="#contact">{L.cta}<Ic d={I.arrow} /></a>
@@ -256,7 +286,7 @@ const siteLinks = [
 <div class="wrap">
 <div class="ct">
 <div class="ct-l">
-<p class="eyebrow"><span class="n">08</span>{L.contact.eyebrow}</p>
+<p class="eyebrow"><span class="n">{n()}</span>{L.contact.eyebrow}</p>
 <h2 class="h2 tm-ct-h" id="ct-h">{L.contact.h2}</h2>
 <p class="lead">{L.contact.lead}</p>
 <ul class="ch">
@@ -276,7 +306,7 @@ const siteLinks = [
 </div>
 <label class="fld"><span>{L.contact.trade} <span class="opt">{c.contact.opt}</span></span><input name="business" placeholder={L.contact.tradePh} maxlength="120"></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
-<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value="local-seo"><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
+<input type="hidden" name="lang" value={lang}><input type="hidden" name="source" value={source}><input type="hidden" name="step" value="1"><input type="hidden" name="ts" value="">
 <p class="err" id="tmerr" role="alert" hidden><Ic d={I.alert} /><span data-err></span></p>
 <button class="btn btn-primary" type="submit"><span>{L.contact.send}</span><span class="ar"><Ic d={I.arrow} /></span></button>
 <p class="consent">{c.form.consentFull} <a class="lnk" href={privacy}>{c.form.privacy}</a></p>

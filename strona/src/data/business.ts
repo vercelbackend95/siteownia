@@ -47,6 +47,8 @@ export const BUSINESS = {
     gbp: { pl: '/pl/wizytowka-google/', en: '/google-business-profile-setup/' },
     // English only: the "local seo services" search, no Polish pair.
     localSeo: { en: '/local-seo-services/' },
+    // The "seo for plumbers" searches, with a Polish pair led by "pozycjonowanie lokalne" (9.12.2026).
+    plumberSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-hydraulikow/', en: '/seo-for-plumbers/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
     websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
