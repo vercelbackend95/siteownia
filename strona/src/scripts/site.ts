@@ -13,7 +13,11 @@ type Text = {
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ev = (name: string, data?: Record<string, string>) => { try { track(name, data); } catch { /* analytics is optional */ } };
+const ev = (name: string, data?: Record<string, string>) => {
+  try { track(name, data); } catch { /* analytics is optional */ }
+  // The Tradesbury counter (public/k/t.js) counts a sent form on this event.
+  if (name === 'lead_step1') document.dispatchEvent(new CustomEvent('tb:lead'));
+};
 
 let T: Text;
 const state = { mode: 'with' as 'with' | 'without', chosen: '', leadId: '', name: '', contact: '' };

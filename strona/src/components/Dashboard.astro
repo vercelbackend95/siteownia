@@ -1,0 +1,66 @@
+---
+// The client panel's overview: the AI quote on top, the period switch, eight tiles, a drawer with the details of each.
+// Rendered by /k/panel/ (the client) and /panel/klient/ (Bartek's preview of any client, Tradesbury included).
+// The page passes the whole model for 7, 30 and 90 days, so switching periods is instant and needs no request.
+import type { Dashboard } from '../lib/dashboard';
+import type { Insight } from '../lib/insights';
+import { DASH_TEXT } from '../data/dashboard-text';
+import '../styles/dashboard.css';
+
+interface Props {
+  name: string;
+  lang: 'pl' | 'en';
+  dashboard: Dashboard;
+  sample: boolean;
+  insights: { week: Insight | null; month: Insight | null };
+  /** The client's inbox and report archive, when they exist. */
+  links?: { inbox?: string; reports?: string };
+  error?: string;
+}
+const { name, lang, dashboard, sample, insights, links = {}, error } = Astro.props;
+const T = DASH_TEXT[lang];
+const up = dashboard.models[30].tiles.uptime.value;
+---
+<div class="db" data-dash>
+  {sample && <p class="pn-banner">{T.sample}</p>}
+  {error && <p class="pn-banner is-err">{T.err} ({error})</p>}
+
+  <section class="db-quote" aria-labelledby="db-q-title" data-quote>
+    <div class="db-quote-main">
+      <svg class="db-quote-mark" viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26V15.6C0 6.9 4.4 1.7 13.2 0l1.6 4.1C10.2 5.5 7.9 8.2 7.6 12.2h6V26H0Zm19.2 0V15.6C19.2 6.9 23.6 1.7 32.4 0L34 4.1c-4.6 1.4-6.9 4.1-7.2 8.1h6V26H19.2Z"/></svg>
+      <p class="db-quote-text" id="db-q-title" data-q-text></p>
+      <p class="db-quote-meta"><b data-q-kind></b><span data-q-range></span><span data-q-by></span></p>
+      <div class="db-quote-switch" role="group" aria-label={T.quoteTitle}>
+        <button type="button" aria-pressed="true" data-q="week">{lang === 'pl' ? 'Tydzień' : 'Week'}</button>
+        <button type="button" aria-pressed="false" data-q="month">{lang === 'pl' ? 'Miesiąc' : 'Month'}</button>
+      </div>
+    </div>
+    <div class="db-quote-side">
+      <div data-q-points-wrap><h2>{T.points}</h2><ul data-q-points></ul></div>
+      <div data-q-tips-wrap><h2>{T.tips}</h2><ul class="db-tips" data-q-tips></ul></div>
+    </div>
+  </section>
+
+  <div class="db-bar">
+    <div>
+      <h1>{T.title}</h1>
+      <p class="db-range" data-range></p>
+    </div>
+    <div class="db-bar-right">
+      {up !== null && <span class={`db-up${up < 99 ? ' is-down' : ''}`}><i aria-hidden="true"></i>{T.tiles.uptime.name}: <b>{String(up).replace('.', lang === 'pl' ? ',' : '.')}%</b></span>}
+      <div class="db-periods" role="radiogroup" aria-label={T.periodLabel}>
+        {([7, 30, 90] as const).map((p) => <label class="opt"><input type="radio" name="db-period" value={p} checked={p === 30}><span>{T.periods[p]}</span></label>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="db-tiles" data-tiles></div>
+
+  <dialog class="db-drawer" data-drawer aria-labelledby="db-dr-title"><div class="db-dr" data-dr></div></dialog>
+  <noscript><p class="pn-banner">{lang === 'pl' ? 'Panel potrzebuje włączonego JavaScriptu.' : 'The panel needs JavaScript switched on.'}</p></noscript>
+  <script is:inline type="application/json" id="db-data" set:html={JSON.stringify({ name, lang, T, dashboard, insights, links }).replace(/</g, '\\u003c')}></script>
+</div>
+<script>
+  import { mount } from '../scripts/dashboard';
+  mount();
+</script>

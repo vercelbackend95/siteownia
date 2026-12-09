@@ -1,0 +1,46 @@
+---
+// /k/raport/?k=<client>&t=<token>&m=yyyy-mm: the client's monthly report as a web page (the link in the email),
+// printable as PDF. Same token as the panel and the inbox. Never indexed.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import Report from '../../../components/Report.astro';
+import { noStore } from '../../../lib/panel-auth';
+import { inboxOk, reportLink } from '../../../lib/client-link';
+import { reportView, lastMonth } from '../../../lib/reports';
+import { DASH_TEXT } from '../../../data/dashboard-text';
+import { BUSINESS } from '../../../data/business';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+
+const k = Astro.url.searchParams.get('k') || '';
+const t = Astro.url.searchParams.get('t') || '';
+const qm = Astro.url.searchParams.get('m') || '';
+const valid = inboxOk(k, t);
+// The last 4 full months (the data the report can be built from).
+const months = Array.from({ length: 4 }, (_, i) => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 1 - i); return d.toISOString().slice(0, 7); });
+const ym = months.includes(qm) ? qm : lastMonth();
+const view = valid ? await reportView(k, ym).catch(() => null) : null;
+const lang = view?.client.lang || 'en';
+const T = DASH_TEXT[lang];
+---
+<!doctype html>
+<html lang={lang === 'pl' ? 'pl-GB' : 'en-GB'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>{view ? `${view.client.name} · ${view.mail.label}` : BUSINESS.shortName}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="so pn">
+{!valid ? <main class="db"><p class="pn-banner is-err">{T.bad}</p></main>
+: !view ? <main class="db"><p class="pn-banner is-err">{T.err}</p></main>
+: <main>
+    {view.sample && <div class="db" style="padding-bottom:0"><p class="pn-banner">{T.sample}</p></div>}
+    <Report view={view} ym={ym} months={months.map((x) => ({ ym: x, href: reportLink('', k, x) }))} />
+  </main>}
+</body>
+</html>

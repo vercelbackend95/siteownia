@@ -1,0 +1,86 @@
+---
+// /panel/klient/?id=<client id>: Bartek's preview of a client's panel exactly as the client sees it (logged in).
+// Without ?id: Tradesbury itself (client 0), with its own enquiries and site uptime.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import Dashboard from '../../../components/Dashboard.astro';
+import { loggedIn, noStore } from '../../../lib/panel-auth';
+import { loadAll } from '../../../lib/panel-store';
+import { loadDashboard, uptimeFor } from '../../../lib/dashboard-data';
+import { loadInsights } from '../../../lib/insight-store';
+import { panelLink } from '../../../lib/client-link';
+import { analystReady } from '../../../lib/analyst';
+import { OWN_CLIENT } from '../../../data/panel';
+import { BUSINESS } from '../../../data/business';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+if (!loggedIn(Astro.cookies)) return Astro.redirect('/panel/');
+
+const id = Astro.url.searchParams.get('id') || OWN_CLIENT;
+const own = id === OWN_CLIENT;
+const data = await loadAll();
+const client = own ? null : data.clients.find((c) => c.id === id);
+const name = own ? BUSINESS.name : client?.name || id;
+const plan = own ? 'Pro' : client?.plan || 'Start';
+const lang: 'pl' | 'en' = own ? 'pl' : client?.lang === 'pl' ? 'pl' : 'en';
+const enquiries = data.enquiries.filter((e) => (own ? !e.client || e.client === OWN_CLIENT : e.client === id)).map((e) => ({ date: e.date, source: e.source, status: e.status }));
+const res = await loadDashboard({ id, plan }, enquiries, uptimeFor(id, own, data.monitoring), { own });
+const insights = await loadInsights(id, res.dashboard, lang, res.sample);
+const clientLink = own ? '' : panelLink(Astro.url.origin, id);
+const ai = analystReady();
+const aiNote = [insights.week, insights.month].map((i) => `${i.kind === 'week' ? 'tydzień' : 'miesiąc'}: ${i.by === 'ai' ? 'AI' : 'szablon'}`).join(', ');
+const others = data.clients.filter((c) => c.status !== 'Odszedł');
+---
+<!doctype html>
+<html lang="pl-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>{name} · panel klienta</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="so pn">
+<header class="pn-top"><div class="pn-top-in">
+  <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Tradesbury <span>panel</span></a>
+  <nav class="pn-nav" aria-label="Panele klientów">
+    <a href="/panel/klient/" aria-current={own ? 'page' : undefined}>Tradesbury</a>
+    {others.map((c) => <a href={`/panel/klient/?id=${encodeURIComponent(c.id)}`} aria-current={c.id === id ? 'page' : undefined}>{c.name}</a>)}
+  </nav>
+</div></header>
+<main>
+  {!own && clientLink && <div class="db" style="padding-bottom:0"><p class="pn-banner">Podgląd panelu klienta. Link dla klienta: <code>{clientLink}</code></p></div>}
+  {!own && !client && data.source === 'sheet' && <div class="db" style="padding-bottom:0"><p class="pn-banner is-err">Nie ma klienta o id {id}.</p></div>}
+  <div class="db" style="padding-bottom:0">
+    <div class="pn-banner db-admin">
+      <span>Analiza u góry ({aiNote}). {ai ? 'Automatycznie: tydzień w poniedziałek, miesiąc 1. dnia.' : 'AI wyłączone: dodaj ANTHROPIC_API_KEY w Vercelu (raporty/README.md).'}</span>
+      {ai && !res.sample && <span class="db-admin-act"><button class="pn-chip" type="button" data-ai="week" data-client={id}>Napisz tydzień teraz</button><button class="pn-chip" type="button" data-ai="month" data-client={id}>Napisz miesiąc teraz</button><output data-ai-out></output></span>}
+    </div>
+  </div>
+  <Dashboard name={name} lang={lang} dashboard={res.dashboard} sample={res.sample} insights={insights} error={res.error} />
+</main>
+<script>
+  document.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-ai]');
+    if (!b) return;
+    const out = document.querySelector<HTMLOutputElement>('[data-ai-out]')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-ai]').forEach((x) => (x.disabled = true));
+    out.textContent = 'Claude pisze…';
+    try {
+      const r = await fetch('/panel/api/analiza', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: b.dataset.ai, client: b.dataset.client }) });
+      const a = await r.json();
+      const res = a.results?.[0];
+      if (res?.ok) { out.textContent = 'Gotowe, odświeżam…'; location.reload(); return; }
+      out.textContent = res?.error || a.skipped?.[0]?.why || a.error || 'Nie wyszło.';
+    } catch (err) {
+      out.textContent = String(err);
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-ai]').forEach((x) => (x.disabled = false));
+  });
+</script>
+</body>
+</html>

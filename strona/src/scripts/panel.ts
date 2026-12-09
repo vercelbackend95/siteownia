@@ -493,6 +493,8 @@ function openClient(c?: Client) {
   const hasInbox = !!c?.inboxLink;
   $('[data-inbox-row]').hidden = !hasInbox;
   $('[data-inbox-text]').hidden = !hasInbox;
+  $('[data-stats-row]').hidden = !c?.id;
+  if (c?.id) $<HTMLAnchorElement>('[data-stats-link]').href = `/panel/klient/?id=${encodeURIComponent(c.id)}`;
   const pay = !!c?.payLink && !!c && billed(c);
   $('[data-pay-row]').hidden = !pay;
   const pt = $('[data-pay-text]');
