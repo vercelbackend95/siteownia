@@ -6,6 +6,11 @@
 import { PRICES, planPrice, gbp } from './pricing';
 import type { BUSINESS } from './business';
 
+/** A Trades section item. `how` (how customers find this trade) and `job` (an example enquiry) feed the illustrated
+ * layout in TradeScenes.astro; sections without them keep the page preview. */
+export interface TradeItem { k: string; ic: string; h: string; p: string; how?: string; job?: string }
+export interface TradeSection { eyebrow: string; h2: string; lead: string; items: TradeItem[]; howK?: string; setK?: string }
+
 type TradeLinks = Partial<Record<keyof typeof BUSINESS.pages, string>>;
 
 const P = {
@@ -68,15 +73,17 @@ export const TM = {
 
   trades: {
     eyebrow: 'Trades',
-    h2: 'Built around how each trade gets work',
+    h2: 'How each trade gets work',
     lead: 'Every trade gets found differently. The site and Google profile are set up for the jobs you want more of.',
     items: [
-      { k: 'plumber', ic: 'tapDrop', h: 'Plumbers', p: 'Emergency and boiler work on the first screen, the areas you cover, and a quick way to send a photo of the problem.' },
-      { k: 'builder', ic: 'bricks', h: 'Builders', p: 'Past projects with photos, the kinds of work you take on and a quote form, with a follow-up after every quote.' },
-      { k: 'electrician', ic: 'bolt', h: 'Electricians', p: 'Your services and certifications clearly listed, and a Google profile set up for “electrician near me” searches.' },
-      { k: 'roofer', ic: 'roof', h: 'Roofers', p: 'Repairs and new roofs on separate pages, and a form that still catches enquiries when everyone rings after a storm.' },
-    ],
-  },
+      { k: 'plumber', ic: 'tapDrop', h: 'Plumbers', how: 'Most jobs start with an urgent search on a phone: a leak, no hot water, a boiler that won’t fire.', job: 'Leak under the kitchen sink · Poole', p: 'Emergency and boiler work on the first screen, the areas you cover, and a quick way to send a photo of the problem.' },
+      { k: 'builder', ic: 'bricks', h: 'Builders', how: 'Bigger jobs and longer decisions: people look through past work and ask two or three firms to quote.', job: 'Single-storey extension, quote · Christchurch', p: 'Past projects with photos, the kinds of work you take on and a quote form, with a follow-up after every quote.' },
+      { k: 'electrician', ic: 'bolt', h: 'Electricians', how: 'Searches for “electrician near me”, landlords who need an EICR, and people checking you’re qualified.', job: 'EICR for a rental flat · Bournemouth', p: 'Your services and certifications clearly listed, and a Google profile set up for “electrician near me” searches.' },
+      { k: 'roofer', ic: 'roof', h: 'Roofers', how: 'Work comes in waves: after a storm everyone calls at once, the rest of the year it’s repairs and quotes.', job: 'Slipped tiles after the storm · Wimborne', p: 'Repairs and new roofs on separate pages, and a form that still catches enquiries when everyone rings after a storm.' },
+    ] as TradeItem[],
+    howK: 'How they get work',
+    setK: 'What I set up',
+  } as TradeSection,
 
   plans: {
     eyebrow: 'Prices',
