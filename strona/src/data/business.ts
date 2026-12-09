@@ -49,6 +49,8 @@ export const BUSINESS = {
     localSeo: { en: '/local-seo-services/' },
     // The "seo for plumbers" searches, with a Polish pair led by "pozycjonowanie lokalne" (9.12.2026).
     plumberSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-hydraulikow/', en: '/seo-for-plumbers/' },
+    // The "roofing seo" / "seo for roofers" searches; the website itself stays on /roofing-website-design/ (9.12.2026).
+    roofingSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-dekarzy/', en: '/roofing-seo/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
     websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
