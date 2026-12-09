@@ -80,3 +80,33 @@ test('summarise: totals, groups and a full daily series', () => {
   assert.deepEqual(s.daily.map((d) => d.view), [10, 0, 5]);
   assert.deepEqual(daysBetween('2026-12-30', '2027-01-02'), ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
 });
+
+import { gscDays, summariseGsc, pickProperty, pagePath, recentRange } from './gsc.ts';
+
+test('gscDays + summariseGsc: weighted position, top queries and pages', () => {
+  const days = gscDays(
+    [{ keys: ['2026-12-01'], clicks: 3, impressions: 100, position: 10 }, { keys: ['2026-12-02'], clicks: 1, impressions: 50, position: 4 }],
+    [{ keys: ['2026-12-01', 'plumber poole'], clicks: 2, impressions: 60, position: 8 }, { keys: ['2026-12-02', 'plumber poole'], clicks: 1, impressions: 20, position: 4 }],
+    [{ keys: ['2026-12-01', 'https://x.co.uk/boilers/?a=1'], clicks: 3, impressions: 90, position: 9 }],
+  );
+  assert.deepEqual(days.get('2026-12-01'), { clicks: 3, impr: 100, posw: 1000, 'qc:plumber poole': 2, 'qi:plumber poole': 60, 'qw:plumber poole': 480, 'pc:/boilers/': 3, 'pi:/boilers/': 90, 'pw:/boilers/': 810 });
+  const s = summariseGsc([...days].map(([day, counts]) => ({ day, counts })), ['2026-12-01', '2026-12-02', '2026-12-03']);
+  assert.equal(s.clicks, 4);
+  assert.equal(s.impressions, 150);
+  assert.equal(s.position, 8); // (1000 + 200) / 150
+  assert.deepEqual(s.queries[0], { key: 'plumber poole', clicks: 3, impressions: 80, ctr: 3 / 80, position: 7 });
+  assert.equal(s.pages[0].key, '/boilers/');
+  assert.deepEqual(s.daily.map((d) => d.position), [10, 4, null]);
+});
+
+test('pickProperty prefers the domain property', () => {
+  assert.equal(pickProperty('https://www.tjplumbing.co.uk/', ['https://tjplumbing.co.uk/', 'sc-domain:tjplumbing.co.uk']), 'sc-domain:tjplumbing.co.uk');
+  assert.equal(pickProperty('tjplumbing.co.uk', ['https://www.tjplumbing.co.uk/']), 'https://www.tjplumbing.co.uk/');
+  assert.equal(pickProperty('https://other.co.uk', ['sc-domain:tjplumbing.co.uk']), null);
+  assert.equal(pagePath('https://x.co.uk/a/b/?q=1'), '/a/b/');
+});
+
+test('recentRange', () => {
+  assert.deepEqual(recentRange('2026-12-09', 5), { from: '2026-12-05', to: '2026-12-09' });
+  assert.deepEqual(recentRange('2026-12-09', 3, 1), { from: '2026-12-06', to: '2026-12-08' });
+});

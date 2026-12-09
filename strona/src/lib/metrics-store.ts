@@ -81,33 +81,94 @@ export async function recordHit(client: string, day: string, counters: string[],
   }
 }
 
-const unmarshal = (item: Record<string, Attr>): Day => {
+const unmarshal = (item: Record<string, Attr>, prefix = ''): Day => {
   const counts: Record<string, number> = {};
   for (const [k, v] of Object.entries(item)) if (v.N !== undefined && k !== 'ttl') counts[k] = Number(v.N);
-  return { day: item.sk.S || '', counts };
+  return { day: (item.sk.S || '').slice(prefix.length), counts };
 };
 
 export type LoadResult = { ok: boolean; connected: boolean; days: Day[]; error?: string };
 
-/** The client's stored days from `from` to `to` (yyyy-mm-dd, inclusive). */
-export async function loadDays(client: string, from: string, to: string): Promise<LoadResult> {
+const errText = (err: unknown) => (err instanceof Error ? `${(err as DynamoError).type || ''} ${err.message}`.trim() : String(err));
+
+/**
+ * The client's stored days from `from` to `to` (yyyy-mm-dd, inclusive). `prefix` picks the source: '' = the counter
+ * on the website, 'gsc#' = Search Console, 'gbp#' = the Google Business Profile. Days come back without the prefix.
+ */
+export async function loadDays(client: string, from: string, to: string, prefix = ''): Promise<LoadResult> {
   if (!metricsReady()) return { ok: true, connected: false, days: [] };
   const days: Day[] = [];
   let start: unknown;
   try {
-    for (let page = 0; page < 20; page++) {
+    for (let page = 0; page < 40; page++) {
       const a = await ddb<{ Items?: Record<string, Attr>[]; LastEvaluatedKey?: unknown }>('Query', {
         TableName: table(),
         KeyConditionExpression: 'pk = :pk AND sk BETWEEN :from AND :to',
-        ExpressionAttributeValues: { ':pk': { S: `m#${client}` }, ':from': { S: from }, ':to': { S: to } },
+        ExpressionAttributeValues: { ':pk': { S: `m#${client}` }, ':from': { S: prefix + from }, ':to': { S: prefix + to } },
         ...(start ? { ExclusiveStartKey: start } : {}),
       });
-      for (const it of a.Items || []) days.push(unmarshal(it));
+      for (const it of a.Items || []) days.push(unmarshal(it, prefix));
       if (!a.LastEvaluatedKey) break;
       start = a.LastEvaluatedKey;
     }
     return { ok: true, connected: true, days };
   } catch (err) {
-    return { ok: false, connected: true, days, error: err instanceof Error ? `${(err as DynamoError).type || ''} ${err.message}`.trim() : String(err) };
+    return { ok: false, connected: true, days, error: errText(err) };
   }
+}
+
+/** Writes whole days for one source (replacing what was there: a re-sync never double counts). */
+export async function putDays(client: string, prefix: string, days: Map<string, Record<string, number>>): Promise<number> {
+  const items = [...days].map(([day, counts]) => {
+    const Item: Record<string, Attr> = { pk: { S: `m#${client}` }, sk: { S: prefix + day }, updated: { S: new Date().toISOString() } };
+    for (const [k, v] of Object.entries(counts)) if (Number.isFinite(v)) Item[k] = { N: String(v) };
+    return { PutRequest: { Item } };
+  });
+  let written = 0;
+  for (let i = 0; i < items.length; i += 25) {
+    let batch: unknown[] = items.slice(i, i + 25);
+    for (let attempt = 0; batch.length && attempt < 5; attempt++) {
+      const a = await ddb<{ UnprocessedItems?: Record<string, unknown[]> }>('BatchWriteItem', { RequestItems: { [table()]: batch } });
+      const left = a.UnprocessedItems?.[table()] || [];
+      written += batch.length - left.length;
+      batch = left;
+      if (left.length) await new Promise((r) => setTimeout(r, 200 * 2 ** attempt));
+    }
+  }
+  return written;
+}
+
+// ---------- Sync log: one item per client and source (pk "sync"), so the panel reads every state in one query ----------
+
+export type SyncState = {
+  client: string; source: string;
+  /** Last successful run (ISO), the newest day it covered, the error of the last failed run. */
+  lastOk?: string; lastDay?: string; lastError?: string; lastErrorAt?: string;
+  /** Failed runs since the last success: the panel warns from 2. */
+  failures: number;
+  /** Set once the first full history (16 months for Search Console) is in. */
+  backfilled?: boolean;
+  /** Source-specific note, e.g. the Search Console property used. */
+  note?: string;
+};
+
+export async function loadSyncStates(): Promise<SyncState[]> {
+  if (!metricsReady()) return [];
+  const a = await ddb<{ Items?: Record<string, Attr & { BOOL?: boolean }>[] }>('Query', {
+    TableName: table(), KeyConditionExpression: 'pk = :pk', ExpressionAttributeValues: { ':pk': { S: 'sync' } },
+  });
+  return (a.Items || []).map((it) => {
+    const [client, source] = (it.sk.S || '').split('#');
+    return {
+      client, source, lastOk: it.lastOk?.S, lastDay: it.lastDay?.S, lastError: it.lastError?.S, lastErrorAt: it.lastErrorAt?.S,
+      failures: Number(it.failures?.N || 0), backfilled: it.backfilled?.BOOL === true, note: it.note?.S,
+    };
+  });
+}
+
+export async function saveSyncState(s: SyncState): Promise<void> {
+  if (!metricsReady()) return;
+  const Item: Record<string, unknown> = { pk: { S: 'sync' }, sk: { S: `${s.client}#${s.source}` }, failures: { N: String(s.failures) }, backfilled: { BOOL: !!s.backfilled } };
+  for (const k of ['lastOk', 'lastDay', 'lastError', 'lastErrorAt', 'note'] as const) if (s[k]) Item[k] = { S: String(s[k]).slice(0, 500) };
+  await ddb('PutItem', { TableName: table(), Item });
 }

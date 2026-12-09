@@ -5,6 +5,7 @@ Moduł raportów Tradesbury (plan: dokument „Tradesbury: system raportów i pa
 | Krok | Włącza | Zmienne na Vercelu |
 |---|---|---|
 | 1. AWS DynamoDB | licznik odwiedzin, źródeł, kliknięć i formularzy | `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET`, `LEAD_AWS_REGION` (te same co SES), opcjonalnie `LEAD_METRICS_TABLE` |
+| 2. Google Search Console | kliknięcia i wyświetlenia w Google, pozycje, frazy, strony | `GOOGLE_SERVICE_ACCOUNT` |
 
 ## 1. AWS DynamoDB (Etap 1)
 
@@ -20,6 +21,21 @@ Potrzebne konto AWS z systemu zapytań (region Londyn `eu-west-2`).
 4. Na Vercelu muszą być `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET` i `LEAD_AWS_REGION=eu-west-2`. Po zmianie zmiennych: Redeploy.
 
 **Sprawdzenie:** wejdź na https://tradesbury.co.uk z telefonu, potem otwórz `/panel/api/metryki` (zalogowany w panelu). `connected: true` i `totals.view` większe od zera = działa.
+
+## 2. Google Search Console (Etap 2)
+
+Konto serwisowe to „robot” Tradesbury: czyta dane tylko tych usług Search Console, do których go dodasz. Klient nie loguje się nigdzie, nie ma ekranu zgód ani weryfikacji aplikacji przez Google. Koszt: £0.
+
+1. https://console.cloud.google.com (konto vercelbackend95) → górny pasek → **New project** → nazwa `Tradesbury Reports` → Create.
+2. W tym projekcie: **APIs & Services → Library** → wyszukaj **Google Search Console API** → Enable.
+3. **IAM & Admin → Service Accounts → Create service account** → nazwa `tradesbury-reports` → Create and continue → bez ról → Done.
+4. Kliknij konto → zakładka **Keys** → **Add key → Create new key → JSON** → pobierze się plik.
+5. Vercel → Environment Variables → `GOOGLE_SERVICE_ACCOUNT` = cała zawartość tego pliku (zaznacz Sensitive) → Save → Redeploy. Plik potem usuń z dysku.
+6. Search Console → usługa `tradesbury.co.uk` → **Ustawienia → Użytkownicy i uprawnienia → Dodaj użytkownika** → adres konta serwisowego (kończy się na `iam.gserviceaccount.com`, widać go też w panelu) → uprawnienie **Ograniczone**.
+
+**U każdego nowego klienta:** krok 6 w jego usłudze Search Console (robi to klient albo Ty, jeśli zakładałeś usługę). Nic więcej: synchronizacja sama znajdzie usługę po adresie strony.
+
+**Jak działa:** codziennie o 4:30 UTC (`/api/cron/sync`) dla Tradesbury i każdego aktywnego klienta ze stroną. Pierwsze uruchomienie ładuje 16 miesięcy historii, kolejne ostatnie 5 dni (Google poprawia dane przez 2–3 dni). Błąd u jednego klienta nie zatrzymuje innych; panel pokazuje ostrzeżenie po 2 nieudanych nocach. Ręcznie: przycisk „Synchronizuj” w panelu.
 
 ## Jak to liczy
 
@@ -38,3 +54,5 @@ npm --prefix strona test
 ```
 
 Baza na niby (bez AWS): `node strona/scripts/dynamo-mock.mjs 8123`, potem w drugim oknie `npm --prefix strona run dev` ze zmiennymi `LEAD_METRICS_ENDPOINT=http://localhost:8123`, `LEAD_AWS_KEY_ID=x`, `LEAD_AWS_SECRET=x`.
+
+Google na niby: `node strona/scripts/google-mock.mjs 8124` + `GOOGLE_API_ENDPOINT=http://localhost:8124` i dowolny klucz RSA w `GOOGLE_SERVICE_ACCOUNT` (`{"client_email":"x@y","private_key":"-----BEGIN PRIVATE KEY-----…"}`); synchronizacja: `curl -H "Authorization: Bearer $CRON_SECRET" localhost:4321/api/cron/sync`.

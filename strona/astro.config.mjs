@@ -39,7 +39,7 @@ const moved = {
 export default defineConfig({
   site: 'https://tradesbury.co.uk',
   output: 'static',
-  adapter: vercel({ webAnalytics: { enabled: false } }),
+  adapter: vercel({ webAnalytics: { enabled: false }, maxDuration: 300 }),
   trailingSlash: 'ignore',
   redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from, { status: 301, destination: to }])),
   build: { format: 'directory', inlineStylesheets: 'always' },
@@ -69,6 +69,10 @@ export default defineConfig({
       // Reports: the DynamoDB table with daily counters (lib/metrics-store.ts), in LEAD_AWS_REGION with the same keys.
       // Unset = "tradesbury-metrics".
       LEAD_METRICS_TABLE: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Google (Search Console, later GA4): the service account's JSON key, as downloaded or base64 of it (raporty/README.md).
+      GOOGLE_SERVICE_ACCOUNT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Only for local tests: another host for the Google APIs (and the token endpoint).
+      GOOGLE_API_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Only for local tests: another DynamoDB endpoint (DynamoDB Local or scripts/dynamo-mock.mjs).
       LEAD_METRICS_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Shared key for /api/missed-call and /api/review (at least 24 characters).
