@@ -8,6 +8,7 @@ import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { awsCreds, sendMail } from '../../lib/aws';
 import { toSheet, safeName } from '../../lib/enquiries';
+import { confirmHtml } from '../../lib/mail-html';
 import { ENQUIRY, MAIL, ownerMail } from '../../data/zapytania';
 import { CONTENT, NEED_KEYS } from '../../data/content';
 import { BUSINESS } from '../../data/business';
@@ -127,12 +128,16 @@ export const POST: APIRoute = async ({ request }) => {
     return reply(502, { ok: false, error: 'not_delivered' });
   }
 
-  // The visitor's confirmation: once per enquiry (step 1 or the full form, never the step-2 top-up), email only.
+  // The visitor's confirmation (HTML + text): once per enquiry (step 1 or the full form, never the step-2 top-up),
+  // email only. Replies go to LEAD_MAIL_FROM (hello@tradesbury.co.uk, forwarded by Cloudflare Email Routing).
   // "A confirmation is on its way" shows on the page only when SES really accepted it.
   let confirm = false;
   if (contactKind === 'email' && step !== '2' && getSecret('LEAD_SENDS_CONFIRMATION') !== '0') {
     const t = MAIL[lang];
-    confirm = await sendMail({ to: contact, subject: t.confirmSubject, text: t.confirm(safeName(name)), replyTo: getSecret('LEAD_NOTIFY_TO') || undefined });
+    // Only the name (links stripped) and the chosen need go back: free text from the form never does, so the form
+    // cannot be used to send someone else a message through my address.
+    const html = confirmHtml(lang, { name: safeName(name), need: lead.need });
+    confirm = await sendMail({ to: contact, subject: t.confirmSubject, text: t.confirm(safeName(name)), html });
   }
   return reply(200, { ok: true, id: lead.id, confirm }, name);
 };
