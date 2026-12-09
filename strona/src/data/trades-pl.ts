@@ -86,14 +86,16 @@ export const FACHOWCY: TradeCopy = {
 
   trades: {
     eyebrow: 'Branże',
-    h2: 'Ustawione pod to, jak dana branża zdobywa zlecenia',
+    h2: 'Jak każda branża zdobywa zlecenia',
     lead: 'Elektryka szuka się inaczej niż dekarza. Strona i wizytówka są ustawione pod zlecenia, których chcesz więcej.',
     items: [
-      { k: 'electrician', ic: 'bolt', h: 'Elektrycy', p: 'Usługi i uprawnienia wypisane jasno, a wizytówka ustawiona pod „electrician near me”. Wpisuję tylko uprawnienia, które naprawdę masz.' },
-      { k: 'roofer', ic: 'roof', h: 'Dekarze', p: 'Naprawy i nowe dachy na osobnych podstronach, a formularz łapie zapytania także po burzy, gdy dzwonią wszyscy naraz.' },
-      { k: 'painter', ic: 'wrench', h: 'Malarze i wykończeniówka', p: 'Zdjęcia przed i po, rodzaje prac, które bierzesz, i formularz wyceny ze zdjęciem pomieszczenia.' },
-      { k: 'handyman', ic: 'tap', h: 'Złote rączki', p: 'Lista drobnych napraw z orientacyjnymi cenami i obszar, w którym pracujesz, żeby klient od razu wiedział, czy dojedziesz.' },
+      { k: 'electrician', ic: 'bolt', h: 'Elektrycy', how: 'Klienci wpisują „electrician near me”, landlordzi szukają kogoś do EICR, a każdy sprawdza, czy masz uprawnienia.', job: 'Fuse board keeps tripping · Reading', p: 'Usługi i uprawnienia wypisane jasno, a wizytówka ustawiona pod „electrician near me”. Wpisuję tylko uprawnienia, które naprawdę masz.' },
+      { k: 'roofer', ic: 'roof', h: 'Dekarze', how: 'Zlecenia przychodzą falami: po wichurze dzwonią wszyscy naraz, a przez resztę roku są naprawy i wyceny.', job: 'Storm damage to the roof · Slough', p: 'Naprawy i nowe dachy na osobnych podstronach, a formularz łapie zapytania także po burzy, gdy dzwonią wszyscy naraz.' },
+      { k: 'painter', ic: 'wrench', h: 'Malarze i wykończeniówka', how: 'Klient wybiera oczami: ogląda zdjęcia skończonych wnętrz i prosi o wycenę dwie, trzy firmy.', job: 'Repaint a 3-bed house · Luton', p: 'Zdjęcia przed i po, rodzaje prac, które bierzesz, i formularz wyceny ze zdjęciem pomieszczenia.' },
+      { k: 'handyman', ic: 'tap', h: 'Złote rączki', how: 'Drobne naprawy na już: klient szuka kogoś blisko, kto szybko przyjedzie i od razu poda orientacyjną cenę.', job: 'Shelves and a dripping tap · Watford', p: 'Lista drobnych napraw z orientacyjnymi cenami i obszar, w którym pracujesz, żeby klient od razu wiedział, czy dojedziesz.' },
     ],
+    howK: 'Jak zdobywają zlecenia',
+    setK: 'Co ustawiam',
   },
 
   plans: {
