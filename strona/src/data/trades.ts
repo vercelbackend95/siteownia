@@ -349,4 +349,8 @@ export const ROOFERS: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. roofer, Bristol' },
+  links: {
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', roofingSeo: 'Roofing SEO',
+    webDesignBournemouth: 'Web design in Bournemouth', about: 'About me', contact: 'Contact', terms: 'Terms of business',
+  },
 };

@@ -470,4 +470,8 @@ export const DEKARZE: TradeCopy = {
     ],
   },
   contact: { ...FACHOWCY.contact, tradePh: 'np. dekarz, Bristol' },
+  links: {
+    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
+    roofingSeo: 'Pozycjonowanie dla dekarzy', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
+  } as TradeLinks,
 };

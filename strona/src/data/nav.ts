@@ -22,6 +22,7 @@ const SERVICES: [PageKey, Label][] = [
   ['removeReview', { pl: { t: 'Jak usunąć opinię Google', d: 'Co Google usuwa i jak to zgłosić' }, en: { t: 'Remove a Google review', d: 'What Google removes, and how to report it' } }],
   ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
   ['plumberSeo', { pl: { t: 'Pozycjonowanie dla hydraulików', d: 'Wizytówka, opinie i Mapy, raport po polsku' }, en: { t: 'SEO for plumbers', d: 'Found in Maps for call-outs and boiler jobs' } }],
+  ['roofingSeo', { pl: { t: 'Pozycjonowanie dla dekarzy', d: 'Naprawy, płaskie i nowe dachy w Mapach' }, en: { t: 'Roofing SEO', d: 'Found in Maps for leaks, flat roofs and re-roofs' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];

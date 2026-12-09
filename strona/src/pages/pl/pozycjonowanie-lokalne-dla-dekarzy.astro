@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import LocalSeo from '../../components/LocalSeo.astro';
+import { RSEO_PL } from '../../data/roofing-seo';
+import { BUSINESS } from '../../data/business';
+import { tradeSeoSchema } from '../../data/trade-seo-schema';
+---
+<Base lang="pl" title={RSEO_PL.meta.title} description={RSEO_PL.meta.description} path={BUSINESS.pages.roofingSeo.pl} pair={BUSINESS.pages.roofingSeo} ogImage="/og-pl.jpg" ogLocale={RSEO_PL.meta.ogLocale} moments={['word-highlight']} schema={tradeSeoSchema('roofingSeo', 'pl')}>
+  <LocalSeo L={RSEO_PL} lang="pl" page="roofingSeo" source="seo-roofers" />
+</Base>
