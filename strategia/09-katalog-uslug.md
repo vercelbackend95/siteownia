@@ -160,7 +160,7 @@ PL bez zmian wg [08](08-mapa-fraz-seo.md) („strony internetowe uk” 320, „p
 
 | Pozycja | Dlaczego |
 |---|---|
-| Własny CRM, panel, dashboard, zarządzanie pracownikami i grafikami | budowanie produktu przed sprzedażą; fachowcy już używają Tradify, Jobbera, ServiceM8. Podpinamy się do nich |
+| Własny CRM, zarządzanie pracownikami i grafikami | budowanie produktu przed sprzedażą; fachowcy już używają Tradify, Jobbera, ServiceM8. Podpinamy się do nich. Wyjątek (decyzja Bartka 9.12.2026): własny panel wyników klienta i raporty (pkt 45–47), bo zastępują płatne narzędzia do raportów i są częścią abonamentu |
 | Numery śledzące połączenia | numer dostawcy na stronie i w wizytówce psuje spójność danych w Mapach; SMS po nieodebranym działa na **numerze klienta** (przekierowanie warunkowe) |
 | Filtrowanie opinii (do Google tylko zadowoleni) | zakazane przez Google; ustawa DMCC zakazuje też nagród za opinie |
 | „Usuwanie” opinii jako usługa | możemy tylko zgłosić opinię łamiącą zasady i przygotować odpowiedź |
@@ -257,8 +257,8 @@ Wszystko, co możemy świadczyć, w jednym miejscu. Kolumna „Gdzie” mówi, w
 | # | Usługa | Gdzie | Status |
 |---|---|---|---|
 | 45 | Pomiar: kliknięcia w telefon i WhatsApp, formularze, pole „skąd o nas wiesz?” | każdy plan | teraz |
-| 46 | Analityka bez banera cookies (Vercel Web Analytics) | każdy plan | teraz |
-| 47 | Raport miesięczny: podstawowy w Starcie, pełny w Wzroście i Pro | każdy plan | teraz |
+| 46 | Analityka bez banera cookies: własny licznik Tradesbury (źródła, w tym Mapy i asystenci AI) + Search Console | każdy plan | teraz |
+| 47 | Panel klienta w kafelkach i raport miesięczny (e-mail + strona/PDF): podstawowy w Starcie, pełny z analizą AI i Google w Wzroście i Pro; e-mail tygodniowy na życzenie (`raporty/README.md`) | każdy plan | teraz |
 | 48 | Rozmowa 15 minut: raz na kwartał (Wzrost), raz w miesiącu (Pro) | Wzrost, Pro | teraz |
 | 49 | Bezpłatna diagnoza strony i Google: nagranie 10 min, 1 strona PDF, 3 rzeczy do zrobienia | za darmo, dla firm z UK | teraz |
 | 50 | Plan na 3 miesiące | w diagnozie i przy starcie Wzrostu | teraz |

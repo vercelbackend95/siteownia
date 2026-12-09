@@ -6,6 +6,21 @@ Moduł raportów Tradesbury (plan: dokument „Tradesbury: system raportów i pa
 |---|---|---|
 | 1. AWS DynamoDB | licznik odwiedzin, źródeł, kliknięć i formularzy | `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET`, `LEAD_AWS_REGION` (te same co SES), opcjonalnie `LEAD_METRICS_TABLE` |
 | 2. Google Search Console | kliknięcia i wyświetlenia w Google, pozycje, frazy, strony | `GOOGLE_SERVICE_ACCOUNT` |
+| 3. Claude API | analiza AI i cytat u góry panelu, w e-mailach i raporcie | `ANTHROPIC_API_KEY` |
+
+## Gdzie co jest
+
+| Adres | Dla kogo | Co |
+|---|---|---|
+| `/panel/klient/` | Ty (zalogowany) | panel w kafelkach: Tradesbury i każdy klient (lista u góry), link dla klienta, „Napisz analizę teraz” |
+| `/panel/raporty/` | Ty | raporty miesięczne (szkic, wstrzymany, wysłany), włącznik e-maila tygodniowego |
+| `/panel/raport/?klient=…` | Ty | podgląd e-maila i strony raportu, „Wyślij teraz”, „Wstrzymaj” |
+| `/k/panel/?k=…&t=…` | klient | jego panel (ten sam token co skrzynka; link w każdym e-mailu) |
+| `/k/raport/?k=…&t=…&m=rrrr-mm` | klient | raport miesięczny jako strona, przycisk „Pobierz PDF” |
+
+Rytm (UTC): 4:30 synchronizacja Google; poniedziałek 6:00 analiza tygodnia (Batch, pół ceny), co godzinę o :20 odbiór; 1. dnia 6:30 analiza miesiąca, 8:00 szkice raportów, które wychodzą same po 24 h (cron co godzinę o :40); poniedziałek 8:00 e-maile tygodniowe do klientów, którzy je mają włączone.
+
+Bez kroku 1 panel pokazuje liczby przykładowe (z banerem), a 1. dnia wychodzi stary raport z arkusza. Bez kroku 3 analiza na górze to szablon z samych faktów.
 
 ## 1. AWS DynamoDB (Etap 1)
 
@@ -37,6 +52,19 @@ Konto serwisowe to „robot” Tradesbury: czyta dane tylko tych usług Search C
 
 **Jak działa:** codziennie o 4:30 UTC (`/api/cron/sync`) dla Tradesbury i każdego aktywnego klienta ze stroną. Pierwsze uruchomienie ładuje 16 miesięcy historii, kolejne ostatnie 5 dni (Google poprawia dane przez 2–3 dni). Błąd u jednego klienta nie zatrzymuje innych; panel pokazuje ostrzeżenie po 2 nieudanych nocach. Ręcznie: przycisk „Synchronizuj” w panelu.
 
+## 3. Claude API (Etap 4)
+
+1. https://platform.claude.com → zaloguj się (lub załóż konto) → **Settings → Billing**: doładuj np. $10 (wystarczy na wiele miesięcy).
+2. **Settings → Limits**: ustaw miesięczny limit wydatków, np. $10.
+3. **API keys → Create key** → nazwa `tradesbury-vercel` → skopiuj.
+4. Vercel → `ANTHROPIC_API_KEY` = klucz (Sensitive) → Save → Redeploy.
+
+**Sprawdzenie:** `/panel/klient/` → „Napisz tydzień teraz”. Po 10–30 s strona się odświeży, a u góry będzie tekst z dopiskiem „Napisane przez AI”.
+
+**Koszt:** model Claude Opus 5.5; jedna analiza to ok. 3–6 tys. tokenów, czyli kilka pensów, a w trybie Batch (poniedziałek i 1. dnia) połowa tego. Przy 10 klientach to około £1–3 miesięcznie.
+
+**Jak pilnuje liczb:** AI dostaje tylko arkusz faktów z tymi samymi liczbami co panel. Każda liczba w odpowiedzi jest porównywana z faktami; tekst z liczbą spoza nich dostaje jedną poprawkę, a jeśli dalej się nie zgadza, panel i e-mail biorą szablon z faktów. Analizę dostaje Tradesbury i klienci w planach Wzrost i Pro.
+
 ## Jak to liczy
 
 - Skrypt `https://tradesbury.co.uk/k/t.js` (2 KB, bez ciasteczek) jest na każdej stronie tradesbury.co.uk i na stronach klientów (`form.js` ładuje go sam).
@@ -54,5 +82,7 @@ npm --prefix strona test
 ```
 
 Baza na niby (bez AWS): `node strona/scripts/dynamo-mock.mjs 8123`, potem w drugim oknie `npm --prefix strona run dev` ze zmiennymi `LEAD_METRICS_ENDPOINT=http://localhost:8123`, `LEAD_AWS_KEY_ID=x`, `LEAD_AWS_SECRET=x`.
+
+Claude na niby: `node strona/scripts/anthropic-mock.mjs` + `ANTHROPIC_BASE_URL=http://localhost:8125`, `ANTHROPIC_API_KEY=x` (z `BAD_FIRST=1` pierwsza odpowiedź ma zmyśloną liczbę, żeby sprawdzić kontrolę).
 
 Google na niby: `node strona/scripts/google-mock.mjs 8124` + `GOOGLE_API_ENDPOINT=http://localhost:8124` i dowolny klucz RSA w `GOOGLE_SERVICE_ACCOUNT` (`{"client_email":"x@y","private_key":"-----BEGIN PRIVATE KEY-----…"}`); synchronizacja: `curl -H "Authorization: Bearer $CRON_SECRET" localhost:4321/api/cron/sync`.
