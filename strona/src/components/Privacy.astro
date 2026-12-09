@@ -1,6 +1,7 @@
 ---
 // Privacy policy (UK GDPR), in English (/privacy/) or Polish (/pl/polityka-prywatnosci/). Facts come from
 // business.ts, so the controller's name, email and ICO number appear only once they are filled in.
+import { logoSvg } from '../data/logo.mjs';
 import { BUSINESS, type Lang } from '../data/business';
 
 interface Props { lang: Lang }
@@ -20,7 +21,7 @@ const reach = B.email
 <header class="hdr is-solid" style="position:relative">
 <div class="wrap">
 <div class="hdr-in">
-<a class="logo" href={home}><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg><span>{B.shortName}</span></a>
+<a class="logo" href={home} aria-label={B.shortName}><Fragment set:html={logoSvg()} /></a>
 <nav class="lang" style="margin-left:auto" aria-label={isPl ? 'Język' : 'Language'}><a href={B.pages.privacy.pl} lang="pl" hreflang="pl" aria-current={isPl ? 'page' : undefined}>PL</a><a href={B.pages.privacy.en} lang="en" hreflang="en" aria-current={isPl ? undefined : 'page'}>EN</a></nav>
 </div>
 </div>
