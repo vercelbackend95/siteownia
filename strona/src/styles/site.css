@@ -110,14 +110,18 @@ body{margin:0}
 .hdr-in{position:relative;display:flex;align-items:center;gap:20px;height:80px;padding:0 2px;border-radius:20px;transition:height .55s var(--ease),transform .55s var(--ease),padding .55s var(--ease),background-color .4s,box-shadow .4s}
 .hdr.is-solid .hdr-in{height:62px;transform:translateY(10px);padding:0 8px 0 14px;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 0 0 1px var(--rule),0 22px 44px -30px rgba(0,0,0,.55)}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:760;font-size:22px;letter-spacing:-.045em}
-.mk{width:30px;height:30px;flex:none}
-.mk .bg{fill:var(--ink)}
-.mk .ln{fill:none;stroke:var(--paper);stroke-width:2}
-.mk .d{fill:var(--accent);transform-origin:20px 19.5px;transition:transform .5s var(--ease)}
-.logo:hover .mk .d{transform:scale(1.35)}
-.mnav .mk .bg,.bcard .mk .bg{fill:var(--accent)}
-.mnav .mk .ln,.bcard .mk .ln{stroke:var(--ink)}
-.mnav .mk .d,.bcard .mk .d{fill:var(--ink)}
+.lg{display:block;height:38px;width:auto;flex:none}
+.lg .lg-b{fill:var(--ink)}
+.lg .lg-t{fill:var(--paper)}
+.lg-v{fill:var(--accent)}
+.lg-p{fill:var(--ink);transform-box:fill-box;transform-origin:center}
+.lg-mk{display:block;height:22px;width:auto;flex:none}
+.lg-mk .lg-b,.lg-mk .lg-g{fill:var(--ink)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.logo:hover .lg-p{animation:lg-settle .9s var(--ease)}}
+@keyframes lg-settle{0%{transform:none}30%{transform:translateX(-22%)}60%{transform:translateX(12%)}82%{transform:translateX(-4%)}100%{transform:none}}
+.mnav .lg .lg-b,.bcard .lg-mk .lg-b{fill:var(--paper)}
+.mnav .lg .lg-t{fill:var(--ink)}
+@media (max-width:640px){.lg{height:34px}}
 .nav{position:relative;display:flex;gap:2px;margin-left:auto;padding:4px;font-size:15px;font-weight:560}
 .nav a{position:relative;z-index:1;min-height:40px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink2);white-space:nowrap;transition:color .35s}
 .nav a:hover{color:var(--ink)}

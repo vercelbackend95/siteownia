@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { logoSvg } from '../src/data/logo.mjs';
 
 const root = resolve('.');
 const candidates = [
@@ -57,7 +58,7 @@ try {
       *{box-sizing:border-box;margin:0}
       body{width:1200px;height:630px;background:#FFFFFF;font-family:A,sans-serif;color:#000000;display:grid;grid-template-columns:1fr 470px;gap:28px;padding:28px}
       .l{display:flex;flex-direction:column;justify-content:space-between;padding:22px 8px 18px 22px}
-      .logo{display:flex;align-items:center;gap:12px;font-weight:760;font-size:30px;letter-spacing:-.045em}
+      .logo svg{display:block;height:52px;width:auto}.lg-b,.lg-p{fill:#000000}.lg-t{fill:#FFFFFF}.lg-v{fill:#DFFE02}
       .pre{align-self:flex-start;font-family:M,monospace;font-size:15px;letter-spacing:.07em;text-transform:uppercase;background:#000000;color:#FFFFFF;padding:9px 15px;border-radius:999px;display:flex;gap:10px;align-items:center}
       .pre i{width:9px;height:9px;border-radius:50%;background:#DFFE02}
       h1{font-size:${p.lang === 'pl' ? 52 : 50}px;line-height:1;letter-spacing:-.042em;font-weight:720}
@@ -71,7 +72,7 @@ try {
       .tag span{display:block;font-weight:400;font-size:15px;color:#8C8C8C}
     </style></head><body>
       <div class="l">
-        <div class="logo"><svg width="38" height="38" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#000000"/><path d="M1 10h28" stroke="#FFFFFF" stroke-width="2"/><circle cx="20" cy="19.5" r="3.6" fill="#DFFE02"/></svg>Tradesbury</div>
+        <div class="logo">${logoSvg()}</div>
         <p class="pre"><i></i>${pre}</p>
         <h1>${h1}</h1>
         <p class="price">${price.replace(/(\/\S+)$/, '<small>$1</small>')}</p>
