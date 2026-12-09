@@ -5,6 +5,7 @@ import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/site.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import { BUSINESS, warnEmptyFields, type Lang } from '../data/business';
+import { OWN_CLIENT } from '../data/panel';
 
 interface Props {
   lang: Lang;
@@ -67,6 +68,7 @@ const og = ogImage ? site + ogImage : undefined;
 </head>
 <body class="so">
 <slot />
+{!noindex && <script is:inline src="/k/t.js" data-client={OWN_CLIENT} defer></script>}
 {moments.length > 0 && <script is:inline type="module" src="/assets/moments/moments.js"></script>}
 </body>
 </html>

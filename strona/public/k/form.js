@@ -13,8 +13,8 @@
  * Optional attributes on the form: data-thanks="..." (message after sending), data-error="...".
  * Without JavaScript the form still posts and shows a plain thank-you page.
  *
- * The script also counts page views and taps on tel:, mailto: and WhatsApp links for the monthly report.
- * On pages without the form, add it with the client id:  <script src="https://tradesbury.co.uk/k/form.js" data-client="CLIENT_ID" defer></script>
+ * The script also loads the counter (t.js: page views, sources, taps, form steps) for the client's reports.
+ * On pages without the form, add the counter itself:  <script src="https://tradesbury.co.uk/k/t.js" data-client="CLIENT_ID" defer></script>
  */
 (function () {
   var me = document.currentScript;
@@ -69,29 +69,20 @@
   }
   function all() { document.querySelectorAll('form[data-siteownia]').forEach(setup); count(); }
 
-  // Counts for the client's monthly report: page views and taps on phone, WhatsApp and email links.
-  // No cookies and nothing about the visitor is stored: only "+1 for this client today".
+  // The counter (page views, sources, taps, form steps) lives in t.js: load it once with this client's id,
+  // unless the page already has it.
   var counted = false;
   function count() {
     if (counted) return;
+    counted = true;
     var f = document.querySelector('form[data-siteownia]');
     var id = (me && me.getAttribute('data-client')) || (f && f.getAttribute('data-siteownia'));
-    if (!id || navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
-    counted = true;
-    function send(type) {
-      var body = JSON.stringify({ client: id, type: type });
-      if (navigator.sendBeacon) navigator.sendBeacon(base + '/api/k/event', new Blob([body], { type: 'text/plain' }));
-      else fetch(base + '/api/k/event', { method: 'POST', body: body, keepalive: true, headers: { 'content-type': 'text/plain' } });
-    }
-    send('view');
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var h = a.getAttribute('href') || '';
-      if (/^tel:/i.test(h)) send('tel');
-      else if (/^mailto:/i.test(h)) send('email');
-      else if (/wa\.me\/|api\.whatsapp\.com|whatsapp:/i.test(h)) send('whatsapp');
-    }, true);
+    if (!id || document.querySelector('script[src*="/k/t.js"]')) return;
+    var s = document.createElement('script');
+    s.src = base + '/k/t.js';
+    s.defer = true;
+    s.setAttribute('data-client', id);
+    document.head.appendChild(s);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
