@@ -31,6 +31,8 @@ test('factSheet holds what the panel shows; the check passes real numbers and ca
   assert.deepEqual(badNumbers(good, allowed), []);
   const bad = { ...good, points: ['170 visits this week.'] };
   assert.deepEqual(badNumbers(bad, allowed), [170]);
+  // The period's dates are in the facts, but "2026" or "30" taken from them is not a number the text may use.
+  assert.ok(!allowed.has(2026), 'a year from a date is not allowed');
 });
 
 test('shapeProblems: no exclamation marks, emojis or long quotes', () => {

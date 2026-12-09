@@ -49,6 +49,7 @@ export const POST: APIRoute = async ({ cookies, request }) => {
   if (action === 'release') { await saveDraft({ ...draft, status: 'draft', sendAfter: new Date(now.getTime() + 3600e3).toISOString() }); return json(200, { ok: true, status: 'draft' }); }
   if (action === 'send') {
     const r = await sendMonthly(draft);
+    if (!r) return json(409, { ok: false, error: 'Ten raport właśnie się wysyła. Odśwież za chwilę.' });
     return json(r.status === 'sent' ? 200 : 502, { ok: r.status === 'sent', status: r.status, via: r.via, to: r.to, error: r.error });
   }
   return json(422, { ok: false, error: 'action' });

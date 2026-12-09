@@ -3,7 +3,10 @@
 // nothing and reads return no days: the site keeps working and the panel shows that the database is not connected.
 //
 // Items (pk, sk):
-//   m#<client>       <yyyy-mm-dd>   one item per client and day; every counter is a number attribute ("ev:view": 41, "src:google": 12 …)
+//   m#<client>       <yyyy-mm-dd>   one item per client and day; the fixed counters ("ev:view": 41, "src:google": 12 …)
+//   m#<client>       x#<yyyy-mm-dd> the same day's open-ended counters (page:, land:, ref:, cta:, …@:). Kept apart so a
+//                                   flood of odd paths can never push the main item past DynamoDB's 400 KB and stop
+//                                   the day's visits and enquiries from being counted. loadDays merges the two.
 //   u#<client>#<day> <hash>         "this visitor was already counted today", deleted by TTL after 2 days
 // Later stages add other sort keys under m#<client> (gsc#<day>, gbp#<day>), which a date range never matches.
 import { createHmac } from 'node:crypto';
@@ -48,6 +51,24 @@ export function visitorHash(client: string, day: string, ip: string, ua: string)
   return createHmac('sha256', dayKey).update(`${client}|${ip}|${ua}`).digest('base64url').slice(0, 22);
 }
 
+const errText = (err: unknown) => (err instanceof Error ? `${(err as DynamoError).type || ''} ${err.message}`.trim() : String(err));
+const DETAIL = 'x#';
+/** Counters with a fixed, small set of names (events, sources, devices, AI assistants): they stay in the day's main item. */
+const isCore = (name: string) => /^(ev|src|dev|ai):/.test(name);
+
+async function addCounters(client: string, sk: string, names: string[]) {
+  if (!names.length) return;
+  const attrNames: Record<string, string> = { '#t': 'updated' };
+  names.forEach((n, i) => { attrNames[`#a${i}`] = n; });
+  await ddb('UpdateItem', {
+    TableName: table(),
+    Key: { pk: { S: `m#${client}` }, sk: { S: sk } },
+    UpdateExpression: `SET #t = :now ADD ${names.map((_, i) => `#a${i} :one`).join(', ')}`,
+    ExpressionAttributeNames: attrNames,
+    ExpressionAttributeValues: { ':one': { N: '1' }, ':now': { S: new Date().toISOString() } },
+  });
+}
+
 /** Adds one hit's counters to the client's day. With `visitor`, also +1 "ev:unique" the first time that visitor shows up that day. */
 export async function recordHit(client: string, day: string, counters: string[], visitor?: string): Promise<boolean> {
   if (!metricsReady() || !counters.length) return false;
@@ -65,18 +86,14 @@ export async function recordHit(client: string, day: string, counters: string[],
         if (!(err instanceof DynamoError && err.type === 'ConditionalCheckFailedException')) throw err;
       }
     }
-    const attrNames: Record<string, string> = { '#t': 'updated' };
-    names.forEach((n, i) => { attrNames[`#a${i}`] = n; });
-    await ddb('UpdateItem', {
-      TableName: table(),
-      Key: { pk: { S: `m#${client}` }, sk: { S: day } },
-      UpdateExpression: `SET #t = :now ADD ${names.map((_, i) => `#a${i} :one`).join(', ')}`,
-      ExpressionAttributeNames: attrNames,
-      ExpressionAttributeValues: { ':one': { N: '1' }, ':now': { S: new Date().toISOString() } },
-    });
+    const core = names.filter(isCore);
+    const detail = names.filter((n) => !isCore(n));
+    await addCounters(client, day, core);
+    // The detail counters are a nice-to-have: if their item is full or the write fails, the main numbers still stand.
+    if (detail.length) await addCounters(client, DETAIL + day, detail).catch((err) => console.error('[metrics] detail write failed:', errText(err)));
     return true;
   } catch (err) {
-    console.error('[metrics] write failed:', err instanceof Error ? `${(err as DynamoError).type || ''} ${err.message}` : err);
+    console.error('[metrics] write failed:', errText(err));
     return false;
   }
 }
@@ -89,7 +106,6 @@ const unmarshal = (item: Record<string, Attr>, prefix = ''): Day => {
 
 export type LoadResult = { ok: boolean; connected: boolean; days: Day[]; error?: string };
 
-const errText = (err: unknown) => (err instanceof Error ? `${(err as DynamoError).type || ''} ${err.message}`.trim() : String(err));
 
 /**
  * The client's stored days from `from` to `to` (yyyy-mm-dd, inclusive). `prefix` picks the source: '' = the counter
@@ -97,24 +113,42 @@ const errText = (err: unknown) => (err instanceof Error ? `${(err as DynamoError
  */
 export async function loadDays(client: string, from: string, to: string, prefix = ''): Promise<LoadResult> {
   if (!metricsReady()) return { ok: true, connected: false, days: [] };
-  const days: Day[] = [];
-  let start: unknown;
   try {
-    for (let page = 0; page < 40; page++) {
-      const a = await ddb<{ Items?: Record<string, Attr>[]; LastEvaluatedKey?: unknown }>('Query', {
-        TableName: table(),
-        KeyConditionExpression: 'pk = :pk AND sk BETWEEN :from AND :to',
-        ExpressionAttributeValues: { ':pk': { S: `m#${client}` }, ':from': { S: prefix + from }, ':to': { S: prefix + to } },
-        ...(start ? { ExclusiveStartKey: start } : {}),
-      });
-      for (const it of a.Items || []) days.push(unmarshal(it, prefix));
-      if (!a.LastEvaluatedKey) break;
-      start = a.LastEvaluatedKey;
+    // The website counter keeps its open-ended counters in a second item per day (see the top of this file).
+    const [days, extra] = await Promise.all([
+      queryDays(client, prefix + from, prefix + to, prefix),
+      prefix === '' ? queryDays(client, DETAIL + from, DETAIL + to, DETAIL).catch(() => [] as Day[]) : Promise.resolve([] as Day[]),
+    ]);
+    if (extra.length) {
+      const byDay = new Map(days.map((d) => [d.day, d]));
+      for (const x of extra) {
+        const d = byDay.get(x.day);
+        if (d) Object.assign(d.counts, x.counts);
+        else { byDay.set(x.day, x); days.push(x); }
+      }
+      days.sort((a, b) => a.day.localeCompare(b.day));
     }
     return { ok: true, connected: true, days };
   } catch (err) {
-    return { ok: false, connected: true, days, error: errText(err) };
+    return { ok: false, connected: true, days: [], error: errText(err) };
   }
+}
+
+async function queryDays(client: string, from: string, to: string, prefix: string): Promise<Day[]> {
+  const days: Day[] = [];
+  let start: unknown;
+  for (let page = 0; page < 40; page++) {
+    const a = await ddb<{ Items?: Record<string, Attr>[]; LastEvaluatedKey?: unknown }>('Query', {
+      TableName: table(),
+      KeyConditionExpression: 'pk = :pk AND sk BETWEEN :from AND :to',
+      ExpressionAttributeValues: { ':pk': { S: `m#${client}` }, ':from': { S: from }, ':to': { S: to } },
+      ...(start ? { ExclusiveStartKey: start } : {}),
+    });
+    for (const it of a.Items || []) days.push(unmarshal(it, prefix));
+    if (!a.LastEvaluatedKey) break;
+    start = a.LastEvaluatedKey;
+  }
+  return days;
 }
 
 /** Writes whole days for one source (replacing what was there: a re-sync never double counts). */
@@ -171,4 +205,30 @@ export async function saveSyncState(s: SyncState): Promise<void> {
   const Item: Record<string, unknown> = { pk: { S: 'sync' }, sk: { S: `${s.client}#${s.source}` }, failures: { N: String(s.failures) }, backfilled: { BOOL: !!s.backfilled } };
   for (const k of ['lastOk', 'lastDay', 'lastError', 'lastErrorAt', 'note'] as const) if (s[k]) Item[k] = { S: String(s[k]).slice(0, 500) };
   await ddb('PutItem', { TableName: table(), Item });
+}
+
+/**
+ * A short lock in the same table (pk "lock"), so a cron that Vercel happens to run twice, or a click on "Send now"
+ * while the cron is sending, never sends an email or a batch twice. True if this call got it. The lock ends by itself
+ * after `seconds` (also when DynamoDB's TTL has not removed the item yet), or earlier with release().
+ */
+export async function claimLock(key: string, seconds: number): Promise<boolean> {
+  const now = Math.floor(Date.now() / 1000);
+  try {
+    await ddb('PutItem', {
+      TableName: table(),
+      Item: { pk: { S: 'lock' }, sk: { S: key }, ttl: { N: String(now + seconds) } },
+      ConditionExpression: 'attribute_not_exists(pk) OR #ttl < :now',
+      ExpressionAttributeNames: { '#ttl': 'ttl' },
+      ExpressionAttributeValues: { ':now': { N: String(now) } },
+    });
+    return true;
+  } catch (err) {
+    if (err instanceof DynamoError && err.type === 'ConditionalCheckFailedException') return false;
+    throw err;
+  }
+}
+
+export async function releaseLock(key: string): Promise<void> {
+  await ddb('DeleteItem', { TableName: table(), Key: { pk: { S: 'lock' }, sk: { S: key } } }).catch(() => undefined);
 }

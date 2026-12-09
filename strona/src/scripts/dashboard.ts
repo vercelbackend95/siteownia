@@ -18,8 +18,9 @@ const ICON = {
 
 export function mount() {
   const el = document.getElementById('db-data');
-  const root = document.querySelector<HTMLElement>('[data-dash]');
-  if (!el || !root) return;
+  const found = document.querySelector<HTMLElement>('[data-dash]');
+  if (!el || !found) return;
+  const root: HTMLElement = found;
   const D = JSON.parse(el.textContent || '{}') as Data;
   const { T, lang } = D;
   const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';

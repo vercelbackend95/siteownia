@@ -3,6 +3,12 @@
 import { getSecret } from 'astro:env/server';
 import { awsCreds, sendMail, type Mail } from './aws';
 
+/** How emails to clients would go out right now (shown in the panel's connections card). */
+export function mailRoute(): 'ses' | 'sheet' | 'none' {
+  if (awsCreds() && getSecret('LEAD_MAIL_FROM')) return 'ses';
+  return getSecret('LEAD_WEBHOOK_URL') ? 'sheet' : 'none';
+}
+
 export async function sendAny(m: Mail): Promise<{ ok: boolean; via: 'ses' | 'sheet' | 'none' }> {
   const owner = m.to === 'owner';
   const sesTo = owner ? getSecret('LEAD_NOTIFY_TO') || '' : m.to;

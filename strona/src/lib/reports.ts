@@ -5,13 +5,13 @@
 import { loadAll, type Client } from './panel-store';
 import { loadInputs, fullPlan, uptimeFor } from './dashboard-data';
 import { buildModel, buildRangeModel, type Model } from './dashboard';
-import { latestInsight } from './insight-store';
+import { insightFor } from './insight-store';
 import { templateInsight, type Insight } from './insights';
 import { buildReportMail } from './report-mail';
-import { createDraft, loadDrafts, loadPrefs, saveDraft, type Draft } from './report-store';
+import { createDraft, loadDraft, loadDrafts, loadPrefs, saveDraft, type Draft } from './report-store';
 import { panelLink, reportLink } from './client-link';
 import { sendAny } from './mailer';
-import { metricsReady } from './metrics-store';
+import { claimLock, metricsReady, releaseLock } from './metrics-store';
 import { CLIENT_ACTIVE } from './client-config';
 import { OWN_CLIENT } from '../data/panel';
 import { BUSINESS } from '../data/business';
@@ -59,8 +59,8 @@ export async function reportView(id: string, period: string, data?: Loaded): Pro
   const r = await loadInputs({ id, plan: c.plan }, enquiries, uptimeFor(id, c.own, data.monitoring), { own: c.own });
   const week = period === 'week';
   const model = week ? buildModel(r.inputs, 7) : buildRangeModel(r.inputs, ymRange(period));
-  const stored = r.sample ? null : await latestInsight(id, week ? 'week' : 'month', c.lang);
-  const note = stored && stored.from === model.from ? stored : templateInsight(model, c.lang, week ? 'week' : 'month');
+  const stored = r.sample ? null : await insightFor(id, week ? 'week' : 'month', model.from, c.lang);
+  const note = stored || templateInsight(model, c.lang, week ? 'week' : 'month');
   const full = c.own || fullPlan(c.plan);
   const links = { panel: c.own ? `${ORIGIN()}/panel/klient/` : panelLink(ORIGIN(), id), report: c.own ? `${ORIGIN()}/panel/raport/?klient=${id}&miesiac=${week ? lastMonth() : period}` : reportLink(ORIGIN(), id, week ? lastMonth() : period) };
   const mail = buildReportMail(week ? 'week' : 'month', { name: c.name, person: c.person, site: c.site, lang: c.lang, full }, model, note, week ? { panel: links.panel } : links);
@@ -86,18 +86,32 @@ export async function createMonthlyDrafts(ym = lastMonth()): Promise<{ ok: boole
   return { ok: true, created, existing };
 }
 
-/** Sends one month's report to the client now (from the cron after 24 h, or "Send now" in the panel). */
-export async function sendMonthly(d: Draft, data?: Loaded): Promise<Draft> {
-  const v = await reportView(d.client, d.ym, data);
-  if (!v) return { ...d, status: 'failed', error: 'nie ma takiego klienta' };
-  if (!v.client.email) return { ...d, status: 'failed', error: 'klient nie ma e-maila' };
-  const sent = await sendAny({ to: v.client.email, subject: v.mail.subject, text: v.mail.text, html: v.mail.html, replyTo: getSecret('LEAD_NOTIFY_TO') || undefined });
-  const out: Draft = sent.ok
-    ? { ...d, status: 'sent', sentAt: new Date().toISOString(), via: sent.via, to: v.client.email, error: undefined }
-    : { ...d, status: 'failed', via: sent.via, to: v.client.email, error: sent.via === 'none' ? 'brak wysyłki maili (SES ani arkusz)' : 'wysyłka się nie udała' };
-  await saveDraft(out);
-  return out;
+/**
+ * Sends one month's report to the client now (from the cron after 24 h, or "Send now" in the panel). A lock per
+ * month and client means two senders at once (a doubled cron, a click during the cron run) send it once. With
+ * `onlyIfDue` (the cron) the draft is read again under the lock and skipped unless it is still waiting to go out.
+ */
+export async function sendMonthly(d: Draft, data?: Loaded, onlyIfDue = false): Promise<Draft | null> {
+  const lock = `send#${d.ym}#${d.client}`;
+  if (metricsReady() && !(await claimLock(lock, 600))) return null;
+  try {
+    if (onlyIfDue) {
+      const now = await loadDraft(d.ym, d.client);
+      if (!now || now.status !== 'draft' || Date.parse(now.sendAfter) > Date.now()) return null;
+      d = now;
+    }
+    const v = await reportView(d.client, d.ym, data);
+    if (!v) return await keep({ ...d, status: 'failed', error: 'nie ma takiego klienta' });
+    if (!v.client.email) return await keep({ ...d, status: 'failed', error: 'klient nie ma e-maila' });
+    const sent = await sendAny({ to: v.client.email, subject: v.mail.subject, text: v.mail.text, html: v.mail.html, replyTo: getSecret('LEAD_NOTIFY_TO') || undefined });
+    return await keep(sent.ok
+      ? { ...d, status: 'sent', sentAt: new Date().toISOString(), via: sent.via, to: v.client.email, error: undefined }
+      : { ...d, status: 'failed', via: sent.via, to: v.client.email, error: sent.via === 'none' ? 'brak wysyłki maili (SES ani arkusz)' : 'wysyłka się nie udała' });
+  } finally {
+    if (metricsReady()) await releaseLock(lock);
+  }
 }
+const keep = async (d: Draft) => { await saveDraft(d); return d; };
 
 /** Cron, hourly: sends drafts whose 24 h have passed. */
 export async function sendDueDrafts(): Promise<{ sent: string[]; failed: string[] }> {
@@ -107,7 +121,8 @@ export async function sendDueDrafts(): Promise<{ sent: string[]; failed: string[
   const data = await loadAll();
   const sent: string[] = [], failed: string[] = [];
   for (const d of due) {
-    const r = await sendMonthly(d, data);
+    const r = await sendMonthly(d, data, true);
+    if (!r) continue; // someone else is sending it, or it changed meanwhile
     (r.status === 'sent' ? sent : failed).push(`${d.client}${r.error ? `: ${r.error}` : ''}`);
   }
   if (failed.length) await sendAny({ to: 'owner', subject: `Raporty: ${failed.length} nie wyszło`, text: `${failed.join('\n')}\n\n${ORIGIN()}/panel/raporty/` });
@@ -126,7 +141,10 @@ export async function sendWeekly(): Promise<{ sent: string[]; failed: string[] }
     if (id !== OWN_CLIENT && (!c || !CLIENT_ACTIVE.includes(c.status))) continue;
     const v = await reportView(id, 'week', data);
     if (!v || v.sample || !v.client.email) { failed.push(`${id}: brak danych lub e-maila`); continue; }
+    // Once per client and week, however many times the cron runs (the lock simply runs out after 5 days).
+    if (!(await claimLock(`weekly#${v.model.from}#${id}`, 5 * 86400))) continue;
     const r = await sendAny({ to: v.client.email, subject: v.mail.subject, text: v.mail.text, html: v.mail.html, replyTo: getSecret('LEAD_NOTIFY_TO') || undefined });
+    if (!r.ok) await releaseLock(`weekly#${v.model.from}#${id}`);
     (r.ok ? sent : failed).push(id);
   }
   return { sent, failed };

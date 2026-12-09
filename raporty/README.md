@@ -31,7 +31,7 @@ Potrzebne konto AWS z systemu zapytań (region Londyn `eu-west-2`).
    - Partition key: `pk` (String), Sort key: `sk` (String)
    - Table settings: **Customize** → Capacity mode **On-demand** (płacisz tylko za użycie; przy kilkudziesięciu klientach to grosze).
    - Create table.
-2. Tabela → **Additional settings** → **Time to Live (TTL)** → Turn on → atrybut `ttl`. (Kasuje po 2 dniach znaczniki „ten odwiedzający był już dziś”.)
+2. Tabela → **Additional settings** → **Time to Live (TTL)** → Turn on → atrybut `ttl`. (Kasuje po 2 dniach znaczniki „ten odwiedzający był już dziś” i stare blokady wysyłki.)
 3. IAM → użytkownik, którego klucze są w `LEAD_AWS_*` → **Add permissions** → **Create inline policy** → JSON → wklej [`system-zapytan/aws-iam-policy.json`](../system-zapytan/aws-iam-policy.json) (sekcja `RaportyMetryki` to DynamoDB).
 4. Na Vercelu muszą być `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET` i `LEAD_AWS_REGION=eu-west-2`. Po zmianie zmiennych: Redeploy.
 
@@ -50,7 +50,7 @@ Konto serwisowe to „robot” Tradesbury: czyta dane tylko tych usług Search C
 
 **U każdego nowego klienta:** krok 6 w jego usłudze Search Console (robi to klient albo Ty, jeśli zakładałeś usługę). Nic więcej: synchronizacja sama znajdzie usługę po adresie strony.
 
-**Jak działa:** codziennie o 4:30 UTC (`/api/cron/sync`) dla Tradesbury i każdego aktywnego klienta ze stroną. Pierwsze uruchomienie ładuje 16 miesięcy historii, kolejne ostatnie 5 dni (Google poprawia dane przez 2–3 dni). Błąd u jednego klienta nie zatrzymuje innych; panel pokazuje ostrzeżenie po 2 nieudanych nocach. Ręcznie: przycisk „Synchronizuj” w panelu.
+**Jak działa:** codziennie o 4:30 UTC (`/api/cron/sync`) dla Tradesbury i każdego aktywnego klienta ze stroną. Pierwsze uruchomienie ładuje 16 miesięcy historii, kolejne ostatnie 5 dni (Google poprawia dane przez 2–3 dni). Błąd u jednego klienta nie zatrzymuje innych; /panel/raporty/ pokazuje przy każdym kliencie, do kiedy są dane z Google, i czarny pasek z błędem po 2 nieudanych próbach. Ręcznie: przycisk „Pobierz dane z Google teraz” w karcie „Podłączenia” na /panel/raporty/ (ta karta pokazuje też, co z kroków 1–3 już działa, i adres konta serwisowego do skopiowania).
 
 ## 3. Claude API (Etap 4)
 
@@ -71,9 +71,15 @@ Konto serwisowe to „robot” Tradesbury: czyta dane tylko tych usług Search C
 - Każde wejście z zewnątrz to „wizyta” ze źródłem: Google, Mapy (link na wizytówce z `?utm_source=gbp`), Bing, AI (ChatGPT, Perplexity, Gemini, Copilot, Claude…), social, e-mail, inne strony, bezpośrednio.
 - Klik w `tel:`, `mailto:`, WhatsApp; klik w przycisk z `data-track="nazwa"` albo klasą `btn-primary` / `btn-lime`; pierwsze pole formularza (rozpoczęty) i udane wysłanie.
 - Unikalne wizyty: skrót z IP i przeglądarki z kluczem zmienianym codziennie. IP nie jest zapisywany.
-- Jeden wiersz w bazie na klienta i dzień (strefa czasowa UK).
+- Dwa wiersze w bazie na klienta i dzień (strefa czasowa UK): stałe liczniki (wizyty, źródła, kliknięcia) i osobno szczegóły (strony, przyciski). Zalew dziwnych adresów może najwyżej zapchać szczegóły, główne liczby liczą się dalej.
 
 **Na stronie klienta:** w linku do strony na wizytówce Google ustaw `https://domena-klienta.co.uk/?utm_source=gbp`, wtedy wejścia z wizytówki liczą się jako „Mapy”.
+
+## Niezawodność
+
+- Każda wysyłka i każda paczka AI ma blokadę w bazie: gdy Vercel odpali crona dwa razy albo klikniesz „Wyślij” w trakcie crona, raport wyjdzie raz, a paczka do Claude pójdzie raz (raz dziennie na rodzaj).
+- Analiza AI starsza niż 9 dni (tydzień) albo 40 dni (miesiąc) nie wisi w panelu: wtedy panel pokazuje podsumowanie z aktualnych liczb. Raport za stary miesiąc pokazuje swoją analizę z tamtego miesiąca.
+- AI dostaje tylko liczby i krótkie (do 80 znaków) frazy i adresy stron; prompt mówi wprost, że to dane od obcych, nie polecenia. Każda liczba w tekście AI musi być w danych (daty się nie liczą), inaczej poprawka albo szablon.
 
 ## Testy lokalne
 

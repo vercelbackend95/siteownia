@@ -10,7 +10,8 @@ import { loadAll } from './panel-store';
 import { loadInputs, fullPlan, uptimeFor } from './dashboard-data';
 import { buildModel, buildRangeModel, monthRange, type Model } from './dashboard';
 import { saveInsight } from './insight-store';
-import { ddb, table, metricsReady } from './metrics-store';
+import { ddb, table, metricsReady, claimLock, releaseLock } from './metrics-store';
+import { ukDay } from './metrics';
 import {
   ANSWER_SCHEMA, allowedNumbers, badNumbers, factSheet, shapeProblems, systemPrompt, toInsight, userPrompt,
   type Answer, type ClientInfo, type Kind,
@@ -141,23 +142,41 @@ async function dropPending(p: Pending) {
 export async function submitBatch(kind: Kind): Promise<{ ok: boolean; batchId?: string; count: number; skipped: { client: string; why: string }[]; error?: string }> {
   if (!analystReady()) return { ok: false, count: 0, skipped: [], error: 'brak ANTHROPIC_API_KEY' };
   if (!metricsReady()) return { ok: false, count: 0, skipped: [], error: 'brak bazy metryk' };
-  const { jobs: list, skipped } = await jobs(kind);
-  if (!list.length) return { ok: true, count: 0, skipped };
-  const batch = await api().messages.batches.create({
-    requests: list.map((j) => ({ custom_id: j.client.id.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64), params: params(j) })),
-  });
-  await savePending({ batchId: batch.id, kind, created: new Date().toISOString(), jobs: list });
-  return { ok: true, batchId: batch.id, count: list.length, skipped };
+  // One batch per kind and day, even if the cron fires twice (each batch costs money).
+  const lock = `batch#${kind}#${ukDay()}`;
+  if (!(await claimLock(lock, 3 * 86400))) return { ok: true, count: 0, skipped: [], error: 'ta analiza już dziś poszła' };
+  try {
+    const { jobs: list, skipped } = await jobs(kind);
+    if (!list.length) return { ok: true, count: 0, skipped };
+    const batch = await api().messages.batches.create({
+      requests: list.map((j) => ({ custom_id: j.client.id.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64), params: params(j) })),
+    });
+    await savePending({ batchId: batch.id, kind, created: new Date().toISOString(), jobs: list });
+    return { ok: true, batchId: batch.id, count: list.length, skipped };
+  } catch (err) {
+    await releaseLock(lock); // nothing was sent: a manual re-run may try again
+    throw err;
+  }
 }
 
 /** Cron (hourly): saves the notes of finished batches. A failed or rejected note gets one direct retry. */
 export async function collectBatches(): Promise<{ ok: boolean; collected: AnalystResult[]; waiting: number; error?: string }> {
   if (!analystReady() || !metricsReady()) return { ok: true, collected: [], waiting: 0 };
+  // Two collectors at once would write (and pay for) the retries twice.
+  if (!(await claimLock('collect', 900))) return { ok: true, collected: [], waiting: 0, error: 'odbiór już trwa' };
+  try { return await collect(); } finally { await releaseLock('collect'); }
+}
+
+async function collect(): Promise<{ ok: boolean; collected: AnalystResult[]; waiting: number; error?: string }> {
   const client = api();
   const collected: AnalystResult[] = [];
   let waiting = 0;
   for (const p of await loadPending()) {
-    const b = await client.messages.batches.retrieve(p.batchId);
+    const b = await client.messages.batches.retrieve(p.batchId).catch((err) => {
+      console.error('[analyst] batch', p.batchId, err instanceof Error ? err.message : err);
+      return null;
+    });
+    if (!b) { waiting++; continue; } // the API is down for a moment: next hour
     if (b.processing_status !== 'ended') {
       // A batch never takes more than 24 h; one older than 2 days is lost, so its notes are written directly.
       if (Date.now() - Date.parse(p.created) < 48 * 3600e3) { waiting++; continue; }

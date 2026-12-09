@@ -31,7 +31,8 @@ http.createServer((req, res) => {
     const ok = (o = {}) => { res.writeHead(200, { 'content-type': 'application/x-amz-json-1.0' }); res.end(JSON.stringify(o)); };
     if (op === 'PutItem') {
       const k = key(b.Item.pk.S, b.Item.sk.S);
-      if (b.ConditionExpression && items.has(k)) return fail(res, 'ConditionalCheckFailedException', 'The conditional request failed');
+      const expired = /#ttl < :now/.test(b.ConditionExpression || '') && Number(items.get(k)?.ttl?.N) < Number(b.ExpressionAttributeValues?.[':now']?.N);
+      if (b.ConditionExpression && items.has(k) && !expired) return fail(res, 'ConditionalCheckFailedException', 'The conditional request failed');
       items.set(k, b.Item); return ok();
     }
     if (op === 'UpdateItem') { update(b); return ok(); }
