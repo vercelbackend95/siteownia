@@ -21,6 +21,7 @@ Rozmawiaj z Bartkiem po polsku. Mapa repo jest w [README.md](README.md).
 - Kontakt przede wszystkim przez formularz, bez przycisku „Zadzwoń”.
 - Ceny czytaj z `strona/src/data/pricing.ts`, bez przekreślonych cen.
 - Zdobywanie klientów przez SEO i GEO. Jedyny wyjątek: pilot cold mailingu B2B do spółek (`strategia/11-cold-mailing.md`, decyzja z 5.12.2026). Żadnych telefonów, wizyt ani innego outreachu.
+- Rynek w Polsce (tradesbury.pl, firmy w PL, nie Polacy w UK): plan w `strategia/12-rynek-polska.md`, prawo i płatności w `strategia/13-polska-prawo-i-platnosci.md`. W Polsce bez cold mailingu (art. 398 PKE). Frazy PL dla Polski badaj w Porterze z lokalizacją Polska, osobno od `/pl/` dla Polaków w UK.
 
 ## Praca z kodem
 
