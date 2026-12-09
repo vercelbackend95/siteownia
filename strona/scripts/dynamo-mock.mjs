@@ -48,7 +48,9 @@ http.createServer((req, res) => {
         if (v[':prefix']) return sk.startsWith(v[':prefix'].S);
         return true;
       }).sort((a, c) => (a.sk.S < c.sk.S ? -1 : 1));
-      return ok({ Items: out, Count: out.length });
+      if (b.ScanIndexForward === false) out.reverse();
+      const page = b.Limit ? out.slice(0, b.Limit) : out;
+      return ok({ Items: page, Count: page.length });
     }
     if (op === 'Dump') return ok({ Items: [...items.values()] });
     fail(res, 'UnknownOperationException', op);

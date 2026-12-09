@@ -43,3 +43,9 @@ export function payOk(clientId: string, token: string): boolean {
   const b = Buffer.from(token);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+/** The client's panel (/k/panel/): the same token as the inbox, so one secret opens both. */
+export function panelLink(origin: string, clientId: string): string {
+  const t = inboxToken(clientId);
+  return t ? `${origin}/k/panel/?k=${encodeURIComponent(clientId)}&t=${t}` : '';
+}

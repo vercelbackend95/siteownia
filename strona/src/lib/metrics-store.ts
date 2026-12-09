@@ -11,7 +11,7 @@ import { getSecret } from 'astro:env/server';
 import { awsCreds, signV4 } from './aws';
 import type { Day } from './metrics';
 
-const table = () => getSecret('LEAD_METRICS_TABLE') || 'tradesbury-metrics';
+export const table = () => getSecret('LEAD_METRICS_TABLE') || 'tradesbury-metrics';
 export const metricsReady = () => !!awsCreds();
 
 type Attr = { S?: string; N?: string };
@@ -20,7 +20,7 @@ export class DynamoError extends Error {
   constructor(public type: string, message: string) { super(message); }
 }
 
-async function ddb<T = Record<string, unknown>>(op: string, payload: Record<string, unknown>): Promise<T> {
+export async function ddb<T = Record<string, unknown>>(op: string, payload: Record<string, unknown>): Promise<T> {
   const c = awsCreds();
   if (!c) throw new DynamoError('NotConfigured', 'LEAD_AWS_KEY_ID / LEAD_AWS_SECRET are not set');
   const url = getSecret('LEAD_METRICS_ENDPOINT') || `https://dynamodb.${c.region}.amazonaws.com/`;

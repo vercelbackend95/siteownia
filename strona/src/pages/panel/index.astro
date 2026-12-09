@@ -66,6 +66,7 @@ const locked = !devOpen() && !passwordSet();
       </nav>
       <div class="pn-top-act">
         <span class="pn-stamp" data-stamp>ładuję…</span>
+        <a class="pn-link" href="/panel/klient/" title="Panel w kafelkach: Tradesbury i klienci">Statystyki</a>
         <button class="pn-quick" type="button" data-add-client title="Dodaj klienta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Klient</span></button>
         <button class="pn-icon-btn" type="button" data-refresh aria-label="Odśwież wszystko" title="Odśwież"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         {!devOpen() && <form method="post" action="/panel/api/wyloguj"><button class="pn-link" type="submit">Wyloguj</button></form>}
@@ -184,6 +185,7 @@ const locked = !devOpen() && !passwordSet();
         <div class="pn-embed-top" data-pay-row hidden><b>Płatność (Direct Debit)</b><span class="pn-act"><button class="pn-chip" type="button" data-copy-pay>Kopiuj link do płatności</button><button class="pn-chip pn-chip--ink" type="button" data-launch-pay hidden>Uruchom abonament</button><button class="pn-chip" type="button" data-cancel-pay hidden>Zakończ abonament</button></span></div>
         <p class="pn-muted" data-pay-text hidden></p>
         <p class="pn-muted" data-inbox-text hidden>Wyślij klientowi ten link (np. na WhatsApp), żeby dodał go do ekranu telefonu: widzi swoje zapytania, zmienia statusy, a rano dostaje listę, do kogo się odezwać (Wzrost i Pro).</p>
+        <div class="pn-embed-top" data-stats-row hidden><b>Panel klienta ze statystykami</b><a class="pn-chip" data-stats-link href="/panel/klient/">Podgląd</a></div>
         <p class="pn-muted">Wklej na stronie klienta. Zapytania trafią do arkusza z jego id, do panelu i na e-mail powyżej. Strona musi działać pod adresem wpisanym w „Adres strony”.</p>
       </div>
       <input type="hidden" name="id">
