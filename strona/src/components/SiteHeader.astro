@@ -2,6 +2,7 @@
 // The one Tradesbury header and mobile menu, on every page. The menu comes from data/nav.ts: Usługi and Branże open a
 // list of pages, Cennik and O mnie are links, and Kontakt is the header button. The page you are on is marked, and so
 // is the group it belongs to. The PL/EN switch goes to the same page in the other language.
+import { logoSvg } from '../data/logo.mjs';
 import Ic from './Ic.astro';
 import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
@@ -29,7 +30,7 @@ const home = B.pages.home[lang];
 const { items, contact } = navFor(lang);
 const onContact = page === contact.key;
 const chev = 'M6 9.5l6 6 6-6';
-const logo = '<svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg>';
+const logo = logoSvg();
 const logoLabel = `${B.shortName}, ${isHome ? (lang === 'pl' ? 'początek strony' : 'back to top') : (lang === 'pl' ? 'strona główna' : 'home')}`;
 let n = 0;
 ---
@@ -37,7 +38,7 @@ let n = 0;
 <div class="wrap">
 <div class="hdr-in">
 <a class="skip" href="#main">{c.skip}</a>
-<a class="logo" href={isHome ? '#top' : home} aria-label={logoLabel}><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<a class="logo" href={isHome ? '#top' : home} aria-label={logoLabel}><Fragment set:html={logo} /></a>
 <nav class="nav" aria-label={c.navLabel} data-nav>
 {items.map((it) => 'group' in it ? (
   <div class="nv-g" data-dd>
@@ -59,7 +60,7 @@ let n = 0;
 
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={c.menu} hidden data-mnav>
 <div class="mnav-top">
-<a class="logo" href={isHome ? '#top' : home} data-menu-close><Fragment set:html={logo} /><span>{B.shortName}</span></a>
+<a class="logo" href={isHome ? '#top' : home} aria-label={logoLabel} data-menu-close><Fragment set:html={logo} /></a>
 <button class="menu-btn" type="button" data-menu-close><span>{c.close}</span><span class="bars" aria-hidden="true"><Ic d={I.close} /></span></button>
 </div>
 <nav class="mnav-l" aria-label={c.navLabel}>

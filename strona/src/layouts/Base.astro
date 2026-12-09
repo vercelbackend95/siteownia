@@ -5,6 +5,7 @@ import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/site.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import { BUSINESS, warnEmptyFields, type Lang } from '../data/business';
+import { OWN_CLIENT } from '../data/panel';
 
 interface Props {
   lang: Lang;
@@ -55,6 +56,7 @@ const og = ogImage ? site + ogImage : undefined;
 {og && <meta property="og:image:height" content="630">}
 <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
@@ -67,6 +69,8 @@ const og = ogImage ? site + ogImage : undefined;
 </head>
 <body class="so">
 <slot />
+{!noindex && <script is:inline src="/k/t.js" data-client={OWN_CLIENT} defer></script>}
+{!noindex && <script>import { initAnalytics } from '../scripts/analytics'; initAnalytics();</script>}
 {moments.length > 0 && <script is:inline type="module" src="/assets/moments/moments.js"></script>}
 </body>
 </html>

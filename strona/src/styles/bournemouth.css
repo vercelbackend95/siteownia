@@ -9,9 +9,8 @@
 /* The header over the black hero, until it turns solid */
 :root:has(.wb) .hdr:not(.is-solid) :is(.logo,.nav a:hover){color:var(--on-dark)}
 :root:has(.wb) .hdr:not(.is-solid) .nav a{color:var(--on-dark2)}
-:root:has(.wb) .hdr:not(.is-solid) .mk .bg{fill:var(--paper)}
-:root:has(.wb) .hdr:not(.is-solid) .mk .ln{stroke:var(--ink)}
-:root:has(.wb) .hdr:not(.is-solid) .mk .d{fill:var(--ink)}
+:root:has(.wb) .hdr:not(.is-solid) .lg .lg-b{fill:var(--paper)}
+:root:has(.wb) .hdr:not(.is-solid) .lg .lg-t{fill:var(--ink)}
 :root:has(.wb) .hdr:not(.is-solid) .lang{box-shadow:inset 0 0 0 1px var(--rule-dark)}
 :root:has(.wb) .hdr:not(.is-solid) .lang a{color:var(--on-dark2)}
 :root:has(.wb) .hdr:not(.is-solid) .lang a:hover{color:var(--on-dark)}

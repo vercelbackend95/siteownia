@@ -1,6 +1,6 @@
 // Client behaviour for the homepage: header, scrollspy, mobile menu, hero card, problems, story, prices, forms.
 // Everything works without this script (anchors, <details>, plain form POST); this layer adds the motion and state.
-import { inject, track } from '@vercel/analytics';
+import { track } from './analytics';
 
 type Text = {
   errBoth: string; errName: string; errContact: string; errNetwork: string; errNetworkOr: string;
@@ -13,15 +13,17 @@ type Text = {
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ev = (name: string, data?: Record<string, string>) => { try { track(name, data); } catch { /* analytics is optional */ } };
+const ev = (name: string, data?: Record<string, string>) => {
+  track(name, data); // Vercel Web Analytics (scripts/analytics.ts adds the page)
+  // The Tradesbury counter (public/k/t.js) counts a sent form on this event.
+  if (name === 'lead_step1') document.dispatchEvent(new CustomEvent('tb:lead'));
+};
 
 let T: Text;
 const state = { mode: 'with' as 'with' | 'without', chosen: '', leadId: '', name: '', contact: '' };
 
 export function init() {
   T = JSON.parse($('#so-text')?.textContent || '{}');
-  // Vercel serves the analytics script only on a deployment; a local preview has none to load.
-  if (!/^(localhost|127\.|\[::1\]$)/.test(location.hostname)) { try { inject(); } catch { /* blocked or offline */ } }
   header();
   spy();
   menu();
@@ -31,10 +33,7 @@ export function init() {
   prices();
   forms();
   magnet();
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLElement>('[data-ev]');
-    if (a?.dataset.ev) ev(a.dataset.ev);
-  });
+  // Clicks on [data-ev], contact links and main buttons are tracked in scripts/analytics.ts, on every page.
 }
 
 /* Magnetic buttons ([data-mag], the hero CTAs): the button leans towards the pointer and settles back on leave.
@@ -319,7 +318,7 @@ function prices() {
       if (s2) s2.open = true;
     }
     chip();
-    ev('plan_choose', { plan: id, mode: state.mode });
+    ev('plan_choose', { plan: id + '/' + state.mode }); // Pro plan: 2 properties, one is the page
   }));
 }
 

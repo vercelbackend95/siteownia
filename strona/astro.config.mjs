@@ -39,7 +39,8 @@ const moved = {
 export default defineConfig({
   site: 'https://tradesbury.co.uk',
   output: 'static',
-  adapter: vercel({ webAnalytics: { enabled: false } }),
+  // Web Analytics is injected by scripts/analytics.ts (only on public pages), not by the adapter, which would add it to the panel too.
+  adapter: vercel({ webAnalytics: { enabled: false }, maxDuration: 300 }),
   trailingSlash: 'ignore',
   redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from, { status: 301, destination: to }])),
   build: { format: 'directory', inlineStylesheets: 'always' },
@@ -66,6 +67,18 @@ export default defineConfig({
       LEAD_NOTIFY_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       // SMS sender: the registered sender ID (e.g. Tradesbury) or an AWS phone number in E.164.
       LEAD_SMS_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Reports: the DynamoDB table with daily counters (lib/metrics-store.ts), in LEAD_AWS_REGION with the same keys.
+      // Unset = "tradesbury-metrics".
+      LEAD_METRICS_TABLE: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Google (Search Console, later GA4): the service account's JSON key, as downloaded or base64 of it (raporty/README.md).
+      GOOGLE_SERVICE_ACCOUNT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Only for local tests: another host for the Google APIs (and the token endpoint).
+      GOOGLE_API_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Only for local tests: another DynamoDB endpoint (DynamoDB Local or scripts/dynamo-mock.mjs).
+      LEAD_METRICS_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // The AI analyst (lib/analyst.ts): Claude API key from platform.claude.com. Unset = the panel shows the
+      // facts-only note written by code.
+      ANTHROPIC_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Shared key for /api/missed-call and /api/review (at least 24 characters).
       LEAD_INTERNAL_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       // The owner's panel (/panel/): its password (min. 12 characters; unset = panel locked) and an optional read-only

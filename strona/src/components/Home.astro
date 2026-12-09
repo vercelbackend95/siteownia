@@ -1,6 +1,7 @@
 ---
 // The homepage, in English (/) or Polish (/pl/). Every word comes from content.ts, every price from pricing.ts,
 // every contact detail from business.ts: an empty field hides its element.
+import { markSvg } from '../data/logo.mjs';
 import Ic from './Ic.astro';
 import SiteHeader from './SiteHeader.astro';
 import { I } from '../data/icons';
@@ -497,7 +498,7 @@ const t = {
   <div class="cards" aria-hidden="true">
   <span class="bc-back"></span>
   <div class="bcard">
-  <div class="bc-top"><p class="bc-n">{isPl ? B.firstName : B.firstNameEn}</p><svg class="mk" viewBox="0 0 30 30"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg></div>
+  <div class="bc-top"><p class="bc-n">{isPl ? B.firstName : B.firstNameEn}</p><Fragment set:html={markSvg()} /></div>
   <div class="bc-r"><p><b>{B.name}</b><br>{c.about.cardPlace}<br>{c.about.cardLangs}</p><p>{c.about.cardReply}<br><b>{c.about.cardHours}</b></p></div>
   </div>
   </div>

@@ -1,0 +1,58 @@
+---
+// /k/panel/?k=<client id>&t=<token>: the client's own panel. Opens from the link in their reports (the same private
+// link as the inbox, an HMAC of the client id), no password; works as a phone home-screen shortcut. Never indexed.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import Dashboard from '../../../components/Dashboard.astro';
+import { noStore } from '../../../lib/panel-auth';
+import { inboxOk, inboxLink, reportLink } from '../../../lib/client-link';
+import { lastMonth } from '../../../lib/reports';
+import { loadInbox } from '../../../lib/panel-store';
+import { loadDashboard } from '../../../lib/dashboard-data';
+import { loadInsights } from '../../../lib/insight-store';
+import { DASH_TEXT } from '../../../data/dashboard-text';
+import { BUSINESS } from '../../../data/business';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+
+const k = Astro.url.searchParams.get('k') || '';
+const t = Astro.url.searchParams.get('t') || '';
+const valid = inboxOk(k, t);
+const inbox = valid ? await loadInbox(k) : null;
+const c = inbox?.client;
+const lang: 'pl' | 'en' = c?.lang === 'pl' ? 'pl' : 'en';
+const T = DASH_TEXT[lang];
+const enquiries = (inbox?.enquiries || []).map((e) => ({ date: e.date, source: e.source, status: e.status }));
+const res = c ? await loadDashboard({ id: c.id, plan: c.plan }, enquiries, null) : null;
+const insights = res ? await loadInsights(c!.id, res.dashboard, lang, res.sample) : null;
+const withInbox = !!c && ['Wzrost', 'Pro'].includes(c.plan);
+const links: { inbox?: string } = c && withInbox ? { inbox: inboxLink(Astro.url.origin, c.id) || undefined } : {};
+---
+<!doctype html>
+<html lang={lang === 'pl' ? 'pl-GB' : 'en-GB'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>{c ? `${c.name} · ${T.tabs.overview}` : BUSINESS.shortName}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="so pn">
+<header class="pn-top"><div class="pn-top-in">
+  <span class="pn-brand"><span class="pn-mark" aria-hidden="true"></span>{c?.name || BUSINESS.shortName} <span>{lang === 'pl' ? 'panel' : 'panel'}</span></span>
+  {c && <nav class="pn-nav" aria-label={T.tabs.overview}>
+    <a href={Astro.url.pathname + Astro.url.search} aria-current="page">{T.tabs.overview}</a>
+    {links.inbox && <a href={links.inbox}>{T.tabs.inbox}</a>}
+    <a href={reportLink('', c.id, lastMonth())}>{T.tabs.reports}</a>
+  </nav>}
+</div></header>
+{!valid ? <main class="db"><p class="pn-banner is-err">{T.bad}</p></main>
+: !inbox?.ok || !c || !res ? <main class="db"><p class="pn-banner is-err">{T.err}</p></main>
+: <main><Dashboard name={c.name} lang={lang} dashboard={res.dashboard} sample={res.sample || !!inbox.sample} insights={insights!} links={links} error={res.error} /></main>}
+</body>
+</html>

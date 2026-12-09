@@ -1,12 +1,14 @@
 // POST /api/lead. Takes JSON (from the page script) or a plain form POST (no JavaScript).
 // Validates, drops bots quietly (honeypot, too-fast fill), gives each enquiry an id so step 2 joins step 1, then
 // (system zapytań, see system-zapytan/README.md): saves the lead to the sheet (LEAD_WEBHOOK_URL), emails Bartek
-// (LEAD_NOTIFY_TO) and emails the visitor a confirmation through Amazon SES. Nothing configured: the lead is only logged.
+// (LEAD_NOTIFY_TO, else ENQUIRY.notifyTo) and emails the visitor a confirmation through Amazon SES.
+// Without SES, Bartek's email goes out with the sheet row: the Apps Script sends it from his Gmail (lead.notify).
+// Nothing configured: the lead is only logged.
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
-import { sendMail } from '../../lib/aws';
+import { awsCreds, sendMail } from '../../lib/aws';
 import { toSheet, safeName } from '../../lib/enquiries';
-import { MAIL, ownerMail } from '../../data/zapytania';
+import { ENQUIRY, MAIL, ownerMail } from '../../data/zapytania';
 import { CONTENT, NEED_KEYS } from '../../data/content';
 import { BUSINESS } from '../../data/business';
 import { PLAN_IDS, ADDON_IDS } from '../../data/pricing';
@@ -103,16 +105,22 @@ export const POST: APIRoute = async ({ request }) => {
     message: clean(raw.message, LIMITS.message, true),
   };
 
-  // The sheet and Bartek's email run side by side: the lead counts as delivered if either one has it.
-  const notifyTo = getSecret('LEAD_NOTIFY_TO');
+  // The sheet and Bartek's email: the lead counts as delivered if either one has it.
+  // With SES the email goes straight out, side by side with the sheet; without it the sheet's script sends it.
+  // The weekly form test (source panel-test) emails nobody.
+  const notifyTo = lead.source === 'panel-test' ? '' : getSecret('LEAD_NOTIFY_TO') || ENQUIRY.notifyTo;
   const owner = ownerMail(lead);
-  const [sheet, notified] = await Promise.all([
-    toSheet(lead),
-    notifyTo
-      ? sendMail({ to: notifyTo, subject: owner.subject, text: owner.text, replyTo: contactKind === 'email' ? contact : undefined })
-      : Promise.resolve(null),
+  const ownerNote = { to: notifyTo, subject: owner.subject, text: owner.text, replyTo: contactKind === 'email' ? contact : undefined };
+  const viaSes = !!(notifyTo && awsCreds() && getSecret('LEAD_MAIL_FROM'));
+  const [sheet, sesSent] = await Promise.all([
+    toSheet(viaSes || !notifyTo ? lead : { ...lead, notify: ownerNote }),
+    viaSes ? sendMail(ownerNote) : Promise.resolve(null),
   ]);
-  if (sheet === null && notified === null) {
+  const notified = viaSes ? sesSent : sheet?.ok ? sheet.answer.mailed === true : null;
+  if (sheet?.ok && !viaSes && notifyTo && !notified) {
+    console.error(`[lead] saved to the sheet, but no email to ${notifyTo} (sheet script out of date?) for ${lead.id}`);
+  }
+  if (sheet === null && !viaSes) {
     console.log('[lead] no sheet and no notification set, so this lead is only logged:', JSON.stringify(lead));
   } else if (!sheet?.ok && !notified) {
     console.error('[lead] not delivered anywhere:', JSON.stringify(lead));
@@ -124,7 +132,7 @@ export const POST: APIRoute = async ({ request }) => {
   let confirm = false;
   if (contactKind === 'email' && step !== '2' && getSecret('LEAD_SENDS_CONFIRMATION') !== '0') {
     const t = MAIL[lang];
-    confirm = await sendMail({ to: contact, subject: t.confirmSubject, text: t.confirm(safeName(name)), replyTo: notifyTo || undefined });
+    confirm = await sendMail({ to: contact, subject: t.confirmSubject, text: t.confirm(safeName(name)), replyTo: getSecret('LEAD_NOTIFY_TO') || undefined });
   }
   return reply(200, { ok: true, id: lead.id, confirm }, name);
 };

@@ -3,6 +3,9 @@
 import { BUSINESS } from './business';
 
 export const ENQUIRY = {
+  // Where every new enquiry is emailed, unless LEAD_NOTIFY_TO on Vercel says otherwise. Temporary (9.12.2026):
+  // Bartek's other project's inbox, until a tradesbury.co.uk mailbox exists.
+  notifyTo: 'hello@kersivo.co.uk',
   // Google review link ("Ask for reviews" in the Business Profile, g.page/r/…/review). Empty: /api/review refuses.
   reviewUrl: '',
   // Where the missed-call SMS sends people: the contact page with the form.

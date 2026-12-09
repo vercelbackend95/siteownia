@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import LocalSeo from '../components/LocalSeo.astro';
+import { PSEO_EN } from '../data/plumber-seo';
+import { BUSINESS } from '../data/business';
+import { tradeSeoSchema } from '../data/trade-seo-schema';
+---
+<Base lang="en" title={PSEO_EN.meta.title} description={PSEO_EN.meta.description} path={BUSINESS.pages.plumberSeo.en} pair={BUSINESS.pages.plumberSeo} ogImage="/og-en.jpg" ogLocale={PSEO_EN.meta.ogLocale} moments={['word-highlight']} schema={tradeSeoSchema('plumberSeo', 'en')}>
+  <LocalSeo L={PSEO_EN} lang="en" page="plumberSeo" source="seo-plumbers" />
+</Base>

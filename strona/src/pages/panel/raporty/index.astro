@@ -1,0 +1,156 @@
+---
+// /panel/raporty/?miesiac=yyyy-mm: every client's monthly report for a month (draft, held, sent), with preview, send
+// and hold, and the weekly-email switch per client. Monthly drafts appear on the 1st and go out 24 h later.
+import '@fontsource-variable/archivo/wght.css';
+import '../../../styles/site.css';
+import '../../../styles/panel.css';
+import '../../../styles/dashboard.css';
+import { loggedIn, noStore } from '../../../lib/panel-auth';
+import { loadAll } from '../../../lib/panel-store';
+import { metricsReady, loadSyncStates } from '../../../lib/metrics-store';
+import { googleReady, serviceEmail } from '../../../lib/google';
+import { mailRoute } from '../../../lib/mailer';
+import { loadDrafts, loadPrefs } from '../../../lib/report-store';
+import { lastMonth, reportable } from '../../../lib/reports';
+import { analystReady } from '../../../lib/analyst';
+import { monthName } from '../../../lib/report-mail';
+import { OWN_CLIENT } from '../../../data/panel';
+import { CLIENT_ACTIVE } from '../../../lib/client-config';
+
+export const prerender = false;
+for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
+if (!loggedIn(Astro.cookies)) return Astro.redirect('/panel/');
+
+const qm = Astro.url.searchParams.get('miesiac') || '';
+const ym = /^\d{4}-\d{2}$/.test(qm) ? qm : lastMonth();
+const db = metricsReady();
+const store = await loadAll();
+let error = '';
+const [drafts, prefs] = db ? await Promise.all([loadDrafts(ym), loadPrefs()]).catch((e) => { error = String(e?.message || e); return [[], new Map()] as const; }) : [[], new Map()] as const;
+const byClient = new Map(drafts.map((d) => [d.client, d]));
+const syncs = db ? await loadSyncStates().catch(() => []) : [];
+const gsc = new Map(syncs.filter((s) => s.source === 'gsc').map((s) => [s.client, s]));
+const google = googleReady();
+const mail = mailRoute();
+const ai = analystReady();
+const dayFmt = (d?: string) => (d ? new Date(d + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }) : '');
+const broken = [...gsc.values()].filter((s) => s.failures >= 2);
+// What still has to be switched on, in the order of raporty/README.md. Done = a ticked dot and one line of state.
+const setup = [
+  { ok: db, name: 'Baza metryk (DynamoDB)', note: db ? 'Podłączona: licznik wizyt, kliknięć i analizy zapisują się.' : 'Krok 1 w raporty/README.md: tabela tradesbury-metrics i klucze LEAD_AWS_*.' },
+  { ok: google, name: 'Google Search Console', note: google ? 'Konto serwisowe działa. Każdą nową stronę klienta dodaj w Search Console jako użytkownika z tym adresem:' : 'Krok 2: konto serwisowe Google i GOOGLE_SERVICE_ACCOUNT w Vercelu.', copy: google ? serviceEmail() : '' },
+  { ok: ai, name: 'Analiza AI (Claude)', note: ai ? 'Co poniedziałek i 1. dnia miesiąca, przez Batch API (połowa ceny).' : 'Krok 3: ANTHROPIC_API_KEY. Do tego czasu panel pokazuje podsumowanie z samych liczb.' },
+  { ok: mail !== 'none', name: 'Wysyłka e-maili', note: mail === 'ses' ? 'Amazon SES.' : mail === 'sheet' ? 'Przez arkusz (Gmail, do ~100 dziennie). Wystarczy na start.' : 'Brak: ustaw LEAD_WEBHOOK_URL albo SES, inaczej raporty nie wyjdą.' },
+];
+const clients = store.clients.filter((c) => CLIENT_ACTIVE.includes(c.status));
+const rows = [
+  { id: OWN_CLIENT, name: 'Tradesbury (Ty)', plan: 'Pro', email: 'do Ciebie', monthly: false },
+  ...clients.map((c) => ({ id: c.id, name: c.name, plan: c.plan, email: c.notifyEmail || 'brak e-maila', monthly: reportable(c) })),
+];
+const STATUS: Record<string, string> = { draft: 'Szkic', held: 'Wstrzymany', sent: 'Wysłany', failed: 'Nie wyszedł' };
+const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) : '');
+---
+<!doctype html>
+<html lang="pl-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Raporty · panel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<body class="so pn">
+<header class="pn-top"><div class="pn-top-in">
+  <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Tradesbury <span>panel</span></a>
+  <nav class="pn-nav" aria-label="Raporty"><a href="/panel/">Panel</a><a href="/panel/klient/">Statystyki</a><a href="/panel/raporty/" aria-current="page">Raporty</a></nav>
+</div></header>
+<main class="pn-main">
+  <div class="pn-sec">
+    <div class="pn-head pn-head--act">
+      <div><span class="eyebrow"><span class="n">R</span>Raporty</span><h1 class="pn-h1">{monthName(ym, 'pl')}</h1></div>
+      <form class="pn-act" method="get">
+        <label class="pn-field"><span>Miesiąc</span><input type="month" name="miesiac" value={ym}></label>
+        <button class="pn-chip" type="submit">Pokaż</button>
+      </form>
+    </div>
+    <section class="rp-setup" aria-labelledby="rp-setup-h">
+      <div class="rp-setup-head">
+        <h2 id="rp-setup-h" class="rp-h2">Podłączenia</h2>
+        {db && google && <button class="pn-chip pn-chip--ink" type="button" data-sync>Pobierz dane z Google teraz</button>}
+      </div>
+      <ul class="pn-settings">
+        {setup.map((x) => (
+          <li><span class:list={['pn-dot', x.ok ? 'is-ok' : '']} aria-hidden="true"></span><b>{x.name}<span class="sr-only">{x.ok ? ': działa' : ': do zrobienia'}</span></b><small>{x.note}{x.copy && <span class="rp-addr"><code title={x.copy}>{x.copy}</code><button class="rp-copy" type="button" data-copy={x.copy}>Kopiuj</button></span>}</small></li>
+        ))}
+      </ul>
+      {broken.length > 0 && <p class="pn-banner is-err">Google nie oddaje danych dla: {broken.map((s) => s.client).join(', ')}. Ostatni błąd: {broken[0].lastError}</p>}
+    </section>
+    <p class="pn-muted">1. dnia około 8:00 powstaje szkic dla każdego aktywnego klienta z planem i e-mailem. Masz 24 godziny, żeby go obejrzeć albo wstrzymać; potem wychodzi sam. Tygodniowy e-mail (poniedziałek rano) jest wyłączony, dopóki go nie włączysz. Analiza: {analystReady() ? 'AI (Claude)' : 'szablon z liczb, bo nie ma ANTHROPIC_API_KEY'}.</p>
+    {!db && <p class="pn-banner">Baza metryk nie jest jeszcze podłączona: szkice i e-maile tygodniowe ruszą po kroku 1 w raporty/README.md. Do tego czasu 1. dnia wychodzi stary raport z arkusza.</p>}
+    {error && <p class="pn-banner is-err">Baza odpowiedziała błędem: {error}</p>}
+    <div class="pn-list rp-admin">
+      {rows.map((r) => { const d = byClient.get(r.id); return (
+        <div class="pn-row rp-admin-row">
+          <div class="rp-admin-who"><b>{r.name}</b><span class="pn-muted">{r.plan} · {r.email}</span>{db && google && (() => { const g = gsc.get(r.id); return <span class:list={['pn-muted', g && g.failures ? 'rp-bad' : '']}>{!g ? 'Google: jeszcze nie pobrane' : g.failures ? `Google: błąd (${g.failures}×)` : `Google: dane do ${dayFmt(g.lastDay)}`}</span>; })()}</div>
+          <div class="rp-admin-state">{r.monthly ? (d ? <><b>{STATUS[d.status]}</b> <span class="pn-muted">{d.status === 'draft' ? `wyjdzie ${fmt(d.sendAfter)}` : d.status === 'sent' ? fmt(d.sentAt) : d.error || ''}</span></> : <span class="pn-muted">jeszcze bez szkicu</span>) : <span class="pn-muted">{r.id === OWN_CLIENT ? 'tylko panel' : 'bez raportu miesięcznego'}</span>}</div>
+          <div class="pn-act">
+            <a class="pn-chip pn-chip-link" href={`/panel/raport/?klient=${encodeURIComponent(r.id)}&miesiac=${ym}`}>Podgląd</a>
+            {r.monthly && db && d?.status !== 'sent' && (d?.status === 'held'
+              ? <button class="pn-chip" type="button" data-act="release" data-client={r.id} data-month={ym}>Odwieś</button>
+              : <button class="pn-chip" type="button" data-act="hold" data-client={r.id} data-month={ym}>Wstrzymaj</button>)}
+            {db && <label class="rp-admin-week"><input type="checkbox" data-weekly={r.id} checked={prefs.get(r.id)?.weekly === true}> co tydzień</label>}
+          </div>
+        </div>); })}
+    </div>
+    <p class="pn-muted" data-out role="status"></p>
+  </div>
+</main>
+<style>
+  .rp-setup{display:grid;gap:12px;margin:0 0 8px}
+  .rp-setup-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .rp-h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .rp-setup .pn-settings li{align-content:start;min-width:0;grid-template-columns:auto minmax(0,1fr)}
+  .rp-setup small{min-width:0}
+  .rp-addr{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+  .rp-addr code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;color:var(--ink);background:none;border:0;padding:0}
+  .rp-copy{flex:none;padding:3px 9px;border:0;border-radius:6px;background:var(--paper2);font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
+  .rp-copy:hover{background:var(--lime)}
+  .rp-bad{color:var(--ink);font-weight:600}
+  .rp-admin-row{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px 16px;align-items:center;padding:12px 14px}
+  .rp-admin-who{display:grid;gap:2px;min-width:0}
+  .rp-admin-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rp-admin-who .pn-muted,.rp-admin-state .pn-muted{font-size:13px}
+  .rp-admin-week{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer}
+  .rp-admin-week input{accent-color:#000;width:16px;height:16px}
+  @media (max-width:760px){.rp-admin-row{grid-template-columns:1fr}}
+</style>
+<script>
+  const out = document.querySelector('[data-out]')!;
+  const post = (body: Record<string, unknown>) => fetch('/panel/api/raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ ok: false }));
+  document.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!b) return;
+    b.disabled = true;
+    const r = await post({ client: b.dataset.client, month: b.dataset.month, action: b.dataset.act });
+    if (r.ok) location.reload(); else { out.textContent = `Nie wyszło: ${r.error || 'błąd'}`; b.disabled = false; }
+  });
+  document.querySelector<HTMLButtonElement>('[data-sync]')?.addEventListener('click', async (ev) => {
+    const b = ev.currentTarget as HTMLButtonElement;
+    b.disabled = true;
+    const label = b.textContent;
+    b.textContent = 'Pobieram… (pierwszy raz do minuty)';
+    const r = await fetch('/panel/api/zrodla', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((x) => x.json()).catch(() => null);
+    const bad = (r?.results || []).filter((x: { ok: boolean }) => !x.ok);
+    if (r?.ok) { location.reload(); return; }
+    out.textContent = r ? `Nie wyszło dla: ${bad.map((x: { client: string; error?: string }) => `${x.client} (${x.error || 'błąd'})`).join('; ') || 'brak podłączeń'}` : 'Nie wyszło: brak odpowiedzi.';
+    b.disabled = false; b.textContent = label;
+  });
+  document.addEventListener('click', (ev) => {
+    const c = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+    if (!c) return;
+    navigator.clipboard?.writeText(c.dataset.copy || '').then(() => { c.textContent = 'Skopiowane'; });
+  });
+  document.addEventListener('change', async (ev) => {
+    const i = ev.target as HTMLInputElement;
+    if (!i.dataset.weekly) return;
+    const r = await post({ client: i.dataset.weekly, action: 'weekly', on: i.checked });
+    out.textContent = r.ok ? (i.checked ? 'Tygodniowy e-mail włączony.' : 'Tygodniowy e-mail wyłączony.') : `Nie wyszło: ${r.error || 'błąd'}`;
+    if (!r.ok) i.checked = !i.checked;
+  });
+</script>
+</body>
+</html>

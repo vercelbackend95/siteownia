@@ -3,6 +3,7 @@
 // pricing.ts), contact details from business.ts. Kind: service. Moment: word-highlight (#key). Everything else is the
 // shared Tradesbury blocks from site.css (header, hero, kickers, buttons, footer) plus the sheet, the clause index and
 // the clause list in terms.css. No form here: questions go to the contact page.
+import { markSvg } from '../data/logo.mjs';
 import '../styles/terms.css';
 import Ic from './Ic.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -65,7 +66,7 @@ const siteLinks = [
 
 <div class="hero-side tm-side">
 <div class="tm-sheet">
-<p class="tm-sheet-h"><span class="mono">{T.sheet.label}</span><svg class="mk" viewBox="0 0 30 30" aria-hidden="true"><rect class="bg" x="1" y="1" width="28" height="28" rx="8"></rect><path class="ln" d="M1 10h28"></path><circle class="d" cx="20" cy="19.5" r="3.6"></circle></svg></p>
+<p class="tm-sheet-h"><span class="mono">{T.sheet.label}</span><Fragment set:html={markSvg()} /></p>
 <dl class="tm-rows">
 {T.sheet.rows.map((r, i) => (
   <div class="tm-row" style={`--i: ${i}`}>

@@ -99,6 +99,10 @@ export const PLUMBERS: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
+  links: {
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', plumberSeo: 'SEO for plumbers',
+    webDesignBournemouth: 'Web design in Bournemouth', about: 'About me', contact: 'Contact', terms: 'Terms of business',
+  },
 };
 
 export const CONSTRUCTION: TradeCopy = {
@@ -345,4 +349,8 @@ export const ROOFERS: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. roofer, Bristol' },
+  links: {
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', roofingSeo: 'Roofing SEO',
+    webDesignBournemouth: 'Web design in Bournemouth', about: 'About me', contact: 'Contact', terms: 'Terms of business',
+  },
 };
