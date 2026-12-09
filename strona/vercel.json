@@ -24,6 +24,14 @@
     {
       "path": "/api/cron/analiza-odbior",
       "schedule": "20 * * * *"
+    },
+    {
+      "path": "/api/cron/raporty",
+      "schedule": "40 * * * *"
+    },
+    {
+      "path": "/api/cron/raporty?weekly=1",
+      "schedule": "0 8 * * 1"
     }
   ]
 }

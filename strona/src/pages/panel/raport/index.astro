@@ -1,70 +1,97 @@
 ---
-// /panel/raport/?klient=<id>&miesiac=yyyy-mm: preview of a client's monthly report, exactly as the email looks,
-// with a button to send it now. Without the sheet: sample numbers, clearly marked.
+// /panel/raport/?klient=<id>&miesiac=yyyy-mm[&widok=www]: one client's monthly report, exactly as it goes out: the
+// email (default) or the web page with PDF, plus the draft's state and buttons to send now or hold it.
+// Without the metrics table: the old email built from the sheet (sample numbers without the sheet).
 import '@fontsource-variable/archivo/wght.css';
 import '../../../styles/site.css';
 import '../../../styles/panel.css';
+import Report from '../../../components/Report.astro';
 import { loggedIn, noStore } from '../../../lib/panel-auth';
 import { loadAll } from '../../../lib/panel-store';
-import { reportData, buildReport, lastMonth, monthRange, type ReportData } from '../../../lib/report';
+import { reportData, buildReport, monthRange, type ReportData } from '../../../lib/report';
+import { reportView, lastMonth } from '../../../lib/reports';
+import { loadDraft } from '../../../lib/report-store';
+import { metricsReady } from '../../../lib/metrics-store';
+import { reportLink } from '../../../lib/client-link';
+import { OWN_CLIENT } from '../../../data/panel';
 
 export const prerender = false;
-
 for (const [k, v] of Object.entries(noStore)) Astro.response.headers.set(k, v);
 if (!loggedIn(Astro.cookies)) return Astro.redirect('/panel/');
 
-const id = Astro.url.searchParams.get('klient') || '';
+const id = Astro.url.searchParams.get('klient') || OWN_CLIENT;
 const qm = Astro.url.searchParams.get('miesiac') || '';
 const ym = /^\d{4}-\d{2}$/.test(qm) ? qm : lastMonth();
+const www = Astro.url.searchParams.get('widok') === 'www';
 const store = await loadAll();
+const db = metricsReady();
 const client = store.clients.find((c) => c.id === id);
-const sample: ReportData = { events: { view: 412, tel: 23, whatsapp: 6, email: 2 }, enquiries: [
-  { date: `${ym}-03`, source: 'web /', status: 'Nowe', kind: 'telefon' }, { date: `${ym}-09`, source: 'web /contact', status: 'Wygrane', kind: 'e-mail' },
-  { date: `${ym}-15`, source: 'missed-call', status: 'Oddzwonić', kind: 'telefon' }, { date: `${ym}-21`, source: 'web /', status: 'Zakończone', kind: 'e-mail' } ], incidents: 0, reviews: 1 };
-let report = null as ReturnType<typeof buildReport> | null;
-let isSample = false;
-if (client) {
+const name = id === OWN_CLIENT ? 'Tradesbury' : client?.name || id;
+
+// New reports (with the metrics table) or the preview of the old one.
+const view = db || www ? await reportView(id, ym, store).catch(() => null) : null;
+const draft = db && view ? await loadDraft(ym, id).catch(() => null) : null;
+const clientUrl = id === OWN_CLIENT ? '' : reportLink(Astro.url.origin, id, ym);
+
+let legacy = null as ReturnType<typeof buildReport> | null;
+let legacySample = false;
+if (!db && !www && client) {
+  const sample: ReportData = { events: { view: 412, tel: 23, whatsapp: 6, email: 2 }, enquiries: [
+    { date: `${ym}-03`, source: 'web /', status: 'Nowe', kind: 'telefon' }, { date: `${ym}-09`, source: 'web /contact', status: 'Wygrane', kind: 'e-mail' },
+    { date: `${ym}-15`, source: 'missed-call', status: 'Oddzwonić', kind: 'telefon' }, { date: `${ym}-21`, source: 'web /', status: 'Zakończone', kind: 'e-mail' } ], incidents: 0, reviews: 1 };
   const [d, prev] = store.source === 'sheet' ? await Promise.all([reportData(client.id, ym), reportData(client.id, monthRange(ym).prev)]) : [null, null];
-  isSample = !d;
-  report = buildReport(client, ym, d || sample, d ? prev : { ...sample, events: { view: 380, tel: 19, whatsapp: 4, email: 1 }, enquiries: sample.enquiries.slice(0, 3) });
+  legacySample = !d;
+  legacy = buildReport(client, ym, d || sample, d ? prev : { ...sample, events: { view: 380, tel: 19, whatsapp: 4, email: 1 }, enquiries: sample.enquiries.slice(0, 3) });
 }
+const STATUS: Record<string, string> = { draft: 'szkic, wyjdzie sam', held: 'wstrzymany', sent: 'wysłany', failed: 'nie wyszedł' };
+const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) : '');
+const href = (p: Record<string, string>) => `?${new URLSearchParams({ klient: id, miesiac: ym, ...p })}`;
 ---
 <!doctype html>
 <html lang="pl-GB">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Raport · panel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Raport · {name} · panel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
 <body class="so pn">
+<header class="pn-top"><div class="pn-top-in">
+  <a class="pn-brand" href="/panel/"><span class="pn-mark" aria-hidden="true"></span>Tradesbury <span>panel</span></a>
+  <nav class="pn-nav" aria-label="Raport"><a href="/panel/raporty/">Wszystkie raporty</a><a href={href({})} aria-current={!www ? 'page' : undefined}>E-mail</a><a href={href({ widok: 'www' })} aria-current={www ? 'page' : undefined}>Strona i PDF</a></nav>
+</div></header>
 <main class="pn-main pn-report">
-  {!client ? <p class="pn-banner is-err">Nie ma takiego klienta. <a href="/panel/#klienci">Wróć do panelu</a>.</p> : (
-    <>
-    <div class="pn-sec">
-      <div class="pn-head pn-head--act">
-        <div><span class="eyebrow"><span class="n">R</span>Raport miesięczny</span><h1 class="pn-h1">{client.name}</h1></div>
-        <form class="pn-act" method="get">
-          <input type="hidden" name="klient" value={client.id}>
-          <label class="pn-field"><span>Miesiąc</span><input type="month" name="miesiac" value={ym}></label>
-          <button class="pn-chip" type="submit">Pokaż</button>
-        </form>
-      </div>
-      {isSample && <p class="pn-banner">Przykładowe liczby: arkusz nie jest podłączony albo nie podał danych. Tak będzie wyglądał mail.</p>}
-      <p class="pn-muted">Temat: <b>{report!.subject}</b> · do: {client.notifyEmail || 'brak e-maila klienta'} · język: {report!.lang === 'pl' ? 'polski' : 'angielski'}. Automatycznie wychodzi 1. dnia miesiąca do aktywnych klientów z planem Start, Wzrost lub Pro.</p>
-      <div class="pn-act">
-        <button class="btn btn-primary btn-sm" type="button" data-send disabled={isSample || !client.notifyEmail} data-client={client.id} data-month={ym}>Wyślij teraz do klienta</button>
-        <a class="pn-chip pn-chip-link" href="/panel/#klienci">Wróć do panelu</a>
-        <span class="pn-muted" data-send-out role="status"></span>
-      </div>
+  <div class="pn-sec">
+    <div class="pn-head pn-head--act">
+      <div><span class="eyebrow"><span class="n">R</span>Raport miesięczny</span><h1 class="pn-h1">{name}</h1></div>
+      <form class="pn-act" method="get">
+        <input type="hidden" name="klient" value={id}>
+        {www && <input type="hidden" name="widok" value="www">}
+        <label class="pn-field"><span>Miesiąc</span><input type="month" name="miesiac" value={ym}></label>
+        <button class="pn-chip" type="submit">Pokaż</button>
+      </form>
     </div>
-    <iframe class="pn-mail" title="Podgląd maila" srcdoc={report!.html}></iframe>
-    </>
-  )}
+    {db && view && <p class="pn-muted">Temat: <b>{view.mail.subject}</b> · do: {view.client.email === 'owner' ? 'Ciebie' : view.client.email || 'brak e-maila klienta'} · język: {view.client.lang === 'pl' ? 'polski' : 'angielski'} · analiza: {view.note.by === 'ai' ? 'AI' : 'szablon z liczb'}{draft && <> · stan: <b>{STATUS[draft.status]}</b>{draft.status === 'draft' && <> (o {fmt(draft.sendAfter)})</>}{draft.status === 'sent' && <> {fmt(draft.sentAt)}</>}{draft.error && <> ({draft.error})</>}</>}</p>}
+    {!db && <p class="pn-banner">Baza metryk nie jest jeszcze podłączona, więc 1. dnia wychodzi stary raport z arkusza (poniżej). Nowy raport z analizą AI zacznie działać po kroku 1 w raporty/README.md.{legacySample && ' Liczby przykładowe.'}</p>}
+    {view?.sample && <p class="pn-banner">Przykładowe liczby (brak bazy metryk).</p>}
+    <div class="pn-act">
+      {id !== OWN_CLIENT && <button class="btn btn-primary btn-sm" type="button" data-act="send" data-client={id} data-month={ym} disabled={(!db && (legacySample || !client?.notifyEmail)) || (db && !view?.client.email)}>Wyślij teraz do klienta</button>}
+      {db && id !== OWN_CLIENT && (draft?.status === 'held'
+        ? <button class="pn-chip" type="button" data-act="release" data-client={id} data-month={ym}>Odwieś (wyjdzie za godzinę)</button>
+        : draft?.status !== 'sent' && <button class="pn-chip" type="button" data-act="hold" data-client={id} data-month={ym}>Wstrzymaj</button>)}
+      {clientUrl && <a class="pn-chip pn-chip-link" href={clientUrl} target="_blank" rel="noopener">Link klienta do raportu</a>}
+      <span class="pn-muted" data-out role="status"></span>
+    </div>
+  </div>
+  {www ? (view ? <Report view={view} ym={ym} /> : <p class="pn-banner is-err">Nie da się zbudować raportu dla {id}.</p>)
+  : db ? (view ? <iframe class="pn-mail" title="Podgląd maila" srcdoc={view.mail.html}></iframe> : <p class="pn-banner is-err">Nie ma takiego klienta. <a href="/panel/raporty/">Wróć</a>.</p>)
+  : legacy ? <iframe class="pn-mail" title="Podgląd maila" srcdoc={legacy.html}></iframe> : <p class="pn-banner is-err">Nie ma takiego klienta. <a href="/panel/#klienci">Wróć do panelu</a>.</p>}
 </main>
 <script>
-  const b = document.querySelector<HTMLButtonElement>('[data-send]');
-  const out = document.querySelector('[data-send-out]');
-  b?.addEventListener('click', async () => {
+  const out = document.querySelector('[data-out]');
+  document.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!b) return;
     b.disabled = true;
-    out!.textContent = 'Wysyłam…';
-    const r = await fetch('/panel/api/raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client: b.dataset.client, month: b.dataset.month }) }).then((x) => x.json()).catch(() => ({ ok: false }));
-    out!.textContent = r.ok ? `Wysłany do ${r.to} (${r.via === 'ses' ? 'Amazon SES' : 'z Twojego Gmaila'}).` : `Nie wysłany: ${r.error || 'błąd'}`;
+    out!.textContent = b.dataset.act === 'send' ? 'Wysyłam…' : 'Zapisuję…';
+    const r = await fetch('/panel/api/raport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client: b.dataset.client, month: b.dataset.month, action: b.dataset.act }) }).then((x) => x.json()).catch(() => ({ ok: false }));
+    if (r.ok && b.dataset.act !== 'send') { location.reload(); return; }
+    out!.textContent = r.ok ? `Wysłany do ${r.to} (${r.via === 'ses' ? 'Amazon SES' : 'z Twojego Gmaila'}).` : `Nie wyszło: ${r.error || 'błąd'}`;
     b.disabled = false;
   });
 </script>

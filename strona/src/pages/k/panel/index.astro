@@ -6,7 +6,8 @@ import '../../../styles/site.css';
 import '../../../styles/panel.css';
 import Dashboard from '../../../components/Dashboard.astro';
 import { noStore } from '../../../lib/panel-auth';
-import { inboxOk, inboxLink } from '../../../lib/client-link';
+import { inboxOk, inboxLink, reportLink } from '../../../lib/client-link';
+import { lastMonth } from '../../../lib/reports';
 import { loadInbox } from '../../../lib/panel-store';
 import { loadDashboard } from '../../../lib/dashboard-data';
 import { loadInsights } from '../../../lib/insight-store';
@@ -47,6 +48,7 @@ const links: { inbox?: string } = c && withInbox ? { inbox: inboxLink(Astro.url.
   {c && <nav class="pn-nav" aria-label={T.tabs.overview}>
     <a href={Astro.url.pathname + Astro.url.search} aria-current="page">{T.tabs.overview}</a>
     {links.inbox && <a href={links.inbox}>{T.tabs.inbox}</a>}
+    <a href={reportLink('', c.id, lastMonth())}>{T.tabs.reports}</a>
   </nav>}
 </div></header>
 {!valid ? <main class="db"><p class="pn-banner is-err">{T.bad}</p></main>

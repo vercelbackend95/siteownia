@@ -1,0 +1,102 @@
+---
+// The full web report for one month (/k/raport/ for the client, /panel/raport/?widok=www for Bartek). One A4-friendly
+// page: the AI note, the main numbers against the month before, day-by-day bars, where people came from, what they
+// searched for. "Download PDF" is the browser's print dialog; report.css lays the page out for paper.
+import '../styles/report.css';
+import { change, type TileId } from '../lib/dashboard';
+import type { ReportView } from '../lib/reports';
+import { DASH_TEXT } from '../data/dashboard-text';
+import { BUSINESS } from '../data/business';
+import { monthName } from '../lib/report-mail';
+
+interface Props { view: ReportView; ym: string; months?: { ym: string; href: string }[] }
+const { view, ym, months = [] } = Astro.props;
+const { client, model: m, note } = view;
+const lang = client.lang;
+const pl = lang === 'pl';
+const T = DASH_TEXT[lang];
+const nf = new Intl.NumberFormat(pl ? 'pl-PL' : 'en-GB');
+const host = (client.site || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+const ids: TileId[] = ['enquiries', 'calls', 'forms', 'visits', 'google', 'maps', 'ai'];
+const tiles = ids.map((id) => m.tiles[id]).filter((t) => !t.locked && !t.missing && t.value !== null);
+const pct = (v: number | null, p: number | null) => change(v, p);
+const days = Array.from({ length: m.len }, (_, i) => { const d = new Date(m.from + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d.toISOString().slice(0, 10); });
+
+function bars(series: (number | null)[]) {
+  const W = 640, H = 120, padB = 18;
+  const max = Math.max(1, ...series.map((v) => v || 0));
+  const bw = W / series.length;
+  const rect = series.map((v, i) => {
+    const h = v ? Math.max(2, ((H - padB - 6) * v) / max) : 0;
+    return v === null ? '' : `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - padB - h).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/>`;
+  }).join('');
+  const labs = days.map((d, i) => (i % 7 === 0 || (i === days.length - 1 && i % 7 >= 3) ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="${i === days.length - 1 ? 'end' : 'middle'}">${Number(d.slice(8))}</text>` : '')).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><line x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}" class="ax"/>${rect}${labs}</svg><p class="rp-max">${pl ? 'najwięcej w dniu' : 'busiest day'}: <b>${nf.format(max)}</b></p>`;
+}
+const srcName = (k: string) => T.sources[k] || k;
+const enqName = (k: string) => (k === 'missed-call' ? (pl ? 'Nieodebrany telefon' : 'Missed call') : k.replace(/^form/, pl ? 'Formularz' : 'Form'));
+const lists = [
+  { title: T.details.sources, rows: m.lists.sources.slice(0, 7).map(([k, v]) => [srcName(k), v] as [string, number]) },
+  { title: T.details.enquirySources, rows: m.lists.enquirySources.slice(0, 6).map(([k, v]) => [enqName(k), v] as [string, number]) },
+  { title: T.details.landing, rows: m.lists.landing.slice(0, 7) },
+  { title: T.details.ai, rows: m.lists.ai.slice(0, 5).map(([k, v]) => [T.ai[k] || k, v] as [string, number]) },
+].filter((l) => l.rows.length);
+const queries = client.full ? m.lists.queries.slice(0, 10) : [];
+const generated = new Date().toLocaleDateString(pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+const L = pl
+  ? { title: 'Raport miesięczny', pdf: 'Pobierz PDF', vs: 'miesiąc wcześniej', daily: 'Dzień po dniu', visits: 'Wizyty na stronie', enq: 'Zapytania', search: 'Jak szukają Cię w Google', by: `Przygotował ${BUSINESS.firstName}, ${BUSINESS.shortName}`, gen: 'wygenerowano', how: 'Wizyty liczę własnym licznikiem bez ciasteczek; Google podaje Search Console. Analizę na górze pisze AI na podstawie tych liczb.', other: 'Inny miesiąc', panel: 'Otwórz panel' }
+  : { title: 'Monthly report', pdf: 'Download PDF', vs: 'month before', daily: 'Day by day', visits: 'Website visits', enq: 'Enquiries', search: 'How people find you on Google', by: `Prepared by ${BUSINESS.firstNameEn}, ${BUSINESS.shortName}`, gen: 'generated', how: 'Visits are counted by my own cookie-free counter; Google numbers come from Search Console. The note on top is written by AI from these numbers.', other: 'Another month', panel: 'Open your panel' };
+---
+<article class="rp">
+  <div class="rp-tools">
+    <button class="btn btn-primary btn-sm" type="button" data-print>{L.pdf}</button>
+    {view.links.panel && <a class="pn-chip pn-chip-link" href={view.links.panel}>{L.panel}</a>}
+    {months.length > 1 && <label class="rp-month"><span>{L.other}</span><select data-month>{months.map((x) => <option value={x.href} selected={x.ym === ym}>{monthName(x.ym, lang)}</option>)}</select></label>}
+  </div>
+
+  <header class="rp-head">
+    <p class="rp-brand"><span class="rp-mark" aria-hidden="true"></span>{BUSINESS.shortName}</p>
+    <h1>{client.name}</h1>
+    <p class="rp-sub"><span class="rp-chip">{L.title}</span> {monthName(ym, lang)}{host && <> · {host}</>}</p>
+  </header>
+
+  <section class="rp-note">
+    <p class="rp-quote">{note.quote}</p>
+    <div class="rp-note-cols">
+      {note.points.length > 0 && <div><h2>{T.points}</h2><ul>{note.points.map((p) => <li>{p}</li>)}</ul></div>}
+      {note.tips.length > 0 && <div class="rp-tips"><h2>{T.tips}</h2><ul>{note.tips.map((p) => <li>{p}</li>)}</ul></div>}
+    </div>
+  </section>
+
+  <section class="rp-nums" aria-label={T.title}>
+    {tiles.map((t) => { const d = pct(t.value, t.prev); return (
+      <div class="rp-num">
+        <p class="rp-num-name">{T.tiles[t.id].name}</p>
+        <p class="rp-num-val">{nf.format(t.value as number)}{d !== null && <span class:list={['rp-d', d > 0 && 'is-up', d < 0 && 'is-down']}>{d > 0 ? '+' : ''}{d}%</span>}</p>
+        <p class="rp-num-prev">{L.vs}: {t.prev === null ? '–' : nf.format(t.prev)}</p>
+      </div>); })}
+    {m.tiles.uptime.value !== null && <div class="rp-num"><p class="rp-num-name">{T.tiles.uptime.name}</p><p class="rp-num-val">{nf.format(m.tiles.uptime.value)}%</p><p class="rp-num-prev">{T.tiles.uptime.hint}</p></div>}
+  </section>
+
+  <section class="rp-charts">
+    {!m.tiles.visits.missing && <div class="rp-chart"><h2>{L.visits} · {L.daily}</h2><Fragment set:html={bars(m.tiles.visits.series)} /></div>}
+    <div class="rp-chart"><h2>{L.enq} · {L.daily}</h2><Fragment set:html={bars(m.tiles.enquiries.series)} /></div>
+  </section>
+
+  {lists.length > 0 && <section class="rp-lists">
+    {lists.map((l) => { const max = Math.max(...l.rows.map(([, v]) => v), 1); return (
+      <div class="rp-list"><h2>{l.title}</h2><ol>{l.rows.map(([k, v]) => <li><span class="rp-bar" style={`--w:${Math.round((v / max) * 100)}%`}></span><span class="rp-k">{k}</span><b>{nf.format(v)}</b></li>)}</ol></div>); })}
+  </section>}
+
+  {queries.length > 0 && <section class="rp-table">
+    <h2>{L.search}</h2>
+    <table><thead><tr><th>{T.details.phrase}</th><th>{T.details.clicks}</th><th>{T.details.impr}</th><th>{T.details.pos}</th></tr></thead>
+    <tbody>{queries.map((q) => <tr><td>{q.key}</td><td>{nf.format(q.clicks)}</td><td>{nf.format(q.impressions)}</td><td>{q.position.toLocaleString(pl ? 'pl-PL' : 'en-GB', { maximumFractionDigits: 1 })}</td></tr>)}</tbody></table>
+  </section>}
+
+  <footer class="rp-foot"><p>{L.by} · {BUSINESS.siteUrl.replace(/^https?:\/\//, '')} · {L.gen} {generated}</p><p>{L.how}</p></footer>
+</article>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  document.querySelector<HTMLSelectElement>('[data-month]')?.addEventListener('change', (e) => { location.href = (e.target as HTMLSelectElement).value; });
+</script>

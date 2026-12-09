@@ -3,12 +3,13 @@
 // Counted per client and day in DynamoDB (lib/metrics-store.ts): where the visit came from (Google, Maps, AI,
 // social…), which page, phone or computer. No cookies; the IP is only mixed into a one-day hash for "unique
 // visitors" and never stored. Body is text/plain JSON (sendBeacon), so browsers send it without a preflight.
-// Until the new reports replace lib/report.ts, client page views and taps also go to the sheet as before.
+// Without the metrics table (no AWS keys yet) client page views and taps still go to the sheet, for the old monthly
+// email (lib/report.ts); once the table is connected the sheet gets nothing and the new reports (lib/reports.ts) run.
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { clientConfig, originAllowed, CLIENT_ACTIVE } from '../../../lib/client-config';
 import { classify, cleanLabel, cleanPath, countersFor, device, isBot, isEvent, ukDay } from '../../../lib/metrics';
-import { recordHit, visitorHash } from '../../../lib/metrics-store';
+import { recordHit, visitorHash, metricsReady } from '../../../lib/metrics-store';
 import { OWN_CLIENT } from '../../../data/panel';
 import { BUSINESS } from '../../../data/business';
 
@@ -46,7 +47,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   } else {
     const client = await clientConfig(id);
     if (!client || !CLIENT_ACTIVE.includes(client.status) || !originAllowed(origin, client)) return done(403);
-    sheetHook = getSecret('LEAD_WEBHOOK_URL') || '';
+    sheetHook = metricsReady() ? '' : getSecret('LEAD_WEBHOOK_URL') || '';
   }
 
   let siteHost = '';

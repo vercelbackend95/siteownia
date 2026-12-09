@@ -1,0 +1,69 @@
+/* The monthly web report (components/Report.astro): a calm document on white, the AI note as the one dark band,
+   lime only for rises and the tips marker. Prints on A4 (the browser's "Save as PDF"). */
+.rp{width:min(100% - 32px,920px);margin:24px auto 64px;background:var(--paper);border-radius:22px;padding:34px 38px 30px;display:grid;gap:26px}
+.rp h2{margin:0 0 10px;font-size:14px;font-weight:640;letter-spacing:0;line-height:1.3}
+.rp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rp-month{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-left:auto}
+.rp-month select{font:inherit;font-size:14px;min-height:36px;border-radius:9px;border:1px solid var(--rule);padding:0 10px;background:var(--paper)}
+.rp-head{display:grid;gap:6px}
+.rp-brand{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:-.01em}
+.rp-mark{width:12px;height:12px;border-radius:3px;background:var(--ink)}
+.rp-head h1{margin:6px 0 0;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.08;letter-spacing:-.035em}
+.rp-sub{margin:0;color:var(--ink2);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rp-chip{display:inline-block;background:var(--lime);color:var(--ink);border-radius:6px;padding:2px 8px;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+
+.rp-note{background:var(--ink);color:var(--on-dark);border-radius:18px;padding:26px 28px;display:grid;gap:18px}
+.rp-quote{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.25;letter-spacing:-.02em;font-weight:620;text-wrap:balance}
+.rp-note-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;border-top:1px solid var(--rule-dark);padding-top:16px}
+.rp-note h2{color:var(--on-dark2);font-weight:600;font-size:13px}
+.rp-note ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rp-note li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45}
+.rp-note li::before{content:"";position:absolute;left:0;top:.58em;width:7px;height:7px;border-radius:2px;background:var(--on-dark2)}
+.rp-tips li::before{background:var(--lime)}
+
+.rp-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rp-num{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.rp-num p{margin:0}
+.rp-num-name{font-size:13px;font-weight:600}
+.rp-num-val{font-size:2rem;line-height:1.05;font-weight:700;letter-spacing:-.035em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rp-d{font-size:12.5px;font-weight:640;letter-spacing:0;border-radius:6px;padding:2px 6px;background:var(--paper2);color:var(--ink)}
+.rp-d.is-up{background:var(--lime)}
+.rp-num-prev{font-size:12.5px;color:var(--ink2)}
+
+.rp-charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rp-chart svg{display:block;width:100%;height:120px;fill:var(--ink)}
+.rp-chart svg text{fill:var(--ink2);font-size:10px;font-family:inherit}
+.rp-chart .ax{stroke:var(--rule);stroke-width:1}
+.rp-max{margin:4px 0 0;font-size:12px;color:var(--ink2)}
+
+.rp-lists{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.rp-list ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.rp-list li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:7px 10px;font-size:14px;border-radius:8px;overflow:hidden;isolation:isolate}
+.rp-bar{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--paper2);z-index:-1}
+.rp-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.rp-table table{width:100%;border-collapse:collapse;font-size:14px}
+.rp-table th{text-align:left;font-size:12px;font-weight:600;color:var(--ink2);padding:6px 8px;border-bottom:1px solid var(--rule)}
+.rp-table td{padding:8px;border-bottom:1px solid var(--rule)}
+.rp-table th:not(:first-child),.rp-table td:not(:first-child){text-align:right;width:15%}
+
+.rp-foot{border-top:1px solid var(--rule);padding-top:14px;font-size:12.5px;color:var(--ink2);display:grid;gap:4px}
+.rp-foot p{margin:0}
+
+@media (max-width:760px){
+  .rp{padding:22px 18px;border-radius:18px;gap:22px;width:min(100% - 20px,920px)}
+  .rp-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-note-cols,.rp-charts,.rp-lists{grid-template-columns:1fr}
+  .rp-month{margin-left:0}
+}
+
+@page{size:A4;margin:12mm}
+@media print{
+  body.pn{background:#FFFFFF}
+  .pn-top,.rp-tools,.pn-banner,.pn-report>.pn-sec{display:none!important}
+  .pn-report{padding:0;margin:0}
+  .rp{width:100%;margin:0;padding:0;border-radius:0;gap:16px}
+  .rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-note,.rp-nums,.rp-chart,.rp-list,.rp-table tr{break-inside:avoid}
+  .rp-num-val{font-size:1.6rem}
+}

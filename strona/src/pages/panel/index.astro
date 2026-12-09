@@ -67,6 +67,7 @@ const locked = !devOpen() && !passwordSet();
       <div class="pn-top-act">
         <span class="pn-stamp" data-stamp>ładuję…</span>
         <a class="pn-link" href="/panel/klient/" title="Panel w kafelkach: Tradesbury i klienci">Statystyki</a>
+        <a class="pn-link" href="/panel/raporty/" title="Raporty miesięczne i tygodniowe">Raporty</a>
         <button class="pn-quick" type="button" data-add-client title="Dodaj klienta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Klient</span></button>
         <button class="pn-icon-btn" type="button" data-refresh aria-label="Odśwież wszystko" title="Odśwież"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         {!devOpen() && <form method="post" action="/panel/api/wyloguj"><button class="pn-link" type="submit">Wyloguj</button></form>}
