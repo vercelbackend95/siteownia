@@ -170,7 +170,7 @@ export const LS = {
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
   cta: TM.cta,
   links: {
-    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', gbpSuspended: 'Suspended Google profile', webDesignBournemouth: 'Web design in Bournemouth',
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', gbpSuspended: 'Suspended Google profile', plumberSeo: 'SEO for plumbers', webDesignBournemouth: 'Web design in Bournemouth',
     tradesmen: 'Web design for tradesmen', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
   footerDesc: TM.footerDesc,

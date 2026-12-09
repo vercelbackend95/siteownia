@@ -298,6 +298,10 @@ export const HYDRAULICY: TradeCopy = {
     ],
   },
   contact: { ...FACHOWCY.contact, tradePh: 'np. hydraulik, Poole' },
+  links: {
+    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
+    plumberSeo: 'Pozycjonowanie dla hydraulików', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
+  } as TradeLinks,
 };
 
 /** /pl/strony-dla-firm-budowlanych/: the one Polish trade with measurable searches. */
