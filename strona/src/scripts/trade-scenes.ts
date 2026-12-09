@@ -1,72 +1,52 @@
-// Trades section (TradeScenes.astro): browser tabs switch the illustrated trade site. Tabs play on their own while the
-// section is in view, pause on hover, and stop for good once a visitor picks one. Loops in the drawings only run while
-// the section is on screen (.is-live). Reduced motion: no autoplay; the first trade is rendered without the script.
+// Trades section (TradeScenes.astro): a slow carousel. While the section is in view the open trade moves on every
+// few seconds; the picture crossfades and the example enquiry changes with it. Picking a trade opens it and restarts
+// the count from there; hovering pauses. Reduced motion: no autoplay, the first trade is rendered open without script.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STEP = 5200;
+const STEP = 6000;
 
 export function tradeScenes() {
   const root = document.querySelector<HTMLElement>('[data-ts]');
   if (!root) return;
-  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const pgs = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-  const url = root.querySelector<HTMLElement>('[data-ts-url]');
+  const its = Array.from(root.querySelectorAll<HTMLElement>('.ts-it'));
+  const btns = its.map((it) => it.querySelector<HTMLButtonElement>('.ts-btn')!);
+  const imgs = Array.from(root.querySelectorAll<HTMLElement>('.ts-img'));
+  const jobs = Array.from(root.querySelectorAll<HTMLElement>('.ts-job'));
   root.style.setProperty('--ts-step', STEP + 'ms');
-  let cur = 0, timer = 0, picked = false, inView = false, paused = false;
+  let cur = 0, timer = 0, inView = false, paused = false;
 
-  const show = (n: number, focus = false) => {
-    cur = (n + tabs.length) % tabs.length;
-    tabs.forEach((t, i) => {
-      const on = i === cur;
-      t.classList.toggle('is-on', on);
-      t.classList.remove('is-run');
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
+  const show = (n: number) => {
+    const prev = cur;
+    cur = (n + its.length) % its.length;
+    its.forEach((it, i) => it.classList.toggle('is-on', i === cur));
+    btns.forEach((b, i) => b.setAttribute('aria-expanded', String(i === cur)));
+    imgs.forEach((im, i) => {
+      im.classList.toggle('is-on', i === cur);
+      im.classList.toggle('is-out', i === prev && prev !== cur);
     });
-    pgs.forEach((p, i) => {
-      const on = i === cur;
-      p.hidden = !on;
-      p.classList.toggle('is-on', on);
-      p.classList.remove('is-in');
-      if (on) { void p.offsetWidth; p.classList.add('is-in'); }
-    });
-    if (url) url.textContent = tabs[cur].dataset.slug ?? '';
-    if (focus) tabs[cur].focus();
-    // Keep the open tab visible in the strip on phones, without scrolling the page.
-    const strip = tabs[cur].parentElement!;
-    const t = tabs[cur];
-    if (t.offsetLeft < strip.scrollLeft || t.offsetLeft + t.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-      strip.scrollTo({ left: t.offsetLeft - 10, behavior: still ? 'auto' : 'smooth' });
-    }
+    jobs.forEach((j, i) => j.classList.toggle('is-on', i === cur));
     plan();
   };
   const plan = () => {
     clearTimeout(timer);
-    if (still || picked || !inView || paused) return;
-    void tabs[cur].offsetWidth;
-    tabs[cur].classList.add('is-run');
-    timer = window.setTimeout(() => show(cur + 1), STEP);
+    root.classList.remove('is-run');
+    if (still || !inView) return;
+    void root.offsetWidth;
+    root.classList.add('is-run');
+    root.classList.toggle('is-paused', paused);
+    if (!paused) timer = window.setTimeout(() => show(cur + 1), STEP);
   };
-  const pick = (i: number, focus = false) => { picked = true; root.classList.add('is-picked'); show(i, focus); };
 
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(i));
-    t.addEventListener('keydown', (e) => {
-      const k = e.key;
-      if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); pick(cur + 1, true); }
-      if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); pick(cur - 1, true); }
-      if (k === 'Home') { e.preventDefault(); pick(0, true); }
-      if (k === 'End') { e.preventDefault(); pick(tabs.length - 1, true); }
-    });
-  });
-  root.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType !== 'mouse') return; paused = true; tabs[cur].classList.remove('is-run'); clearTimeout(timer); });
+  btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  // Hover or keyboard focus pauses where the progress bar stands; leaving restarts the count for the open trade.
+  root.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType !== 'mouse') return; paused = true; clearTimeout(timer); root.classList.add('is-paused'); });
   root.addEventListener('pointerleave', () => { if (!paused) return; paused = false; plan(); });
+  root.addEventListener('focusin', () => { paused = true; clearTimeout(timer); root.classList.add('is-paused'); });
+  root.addEventListener('focusout', (e) => { if (root.contains(e.relatedTarget as Node)) return; paused = false; plan(); });
 
   if ('IntersectionObserver' in window) {
-    let first = true;
     new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
-      root.classList.toggle('is-live', inView && !still);
-      if (inView && first) { first = false; show(cur); } else if (inView) plan(); else clearTimeout(timer);
+      if (inView) plan(); else { clearTimeout(timer); root.classList.remove('is-run'); }
     }, { threshold: 0.35 }).observe(root);
   }
 }

@@ -86,7 +86,7 @@ export const FACHOWCY: TradeCopy = {
 
   trades: {
     eyebrow: 'Branże',
-    h2: 'Ustawione pod to, jak dana branża zdobywa zlecenia',
+    h2: 'Jak każda branża zdobywa zlecenia',
     lead: 'Elektryka szuka się inaczej niż dekarza. Strona i wizytówka są ustawione pod zlecenia, których chcesz więcej.',
     items: [
       { k: 'electrician', ic: 'bolt', h: 'Elektrycy', how: 'Klienci wpisują „electrician near me”, landlordzi szukają kogoś do EICR, a każdy sprawdza, czy masz uprawnienia.', job: 'Fuse board keeps tripping · Reading', p: 'Usługi i uprawnienia wypisane jasno, a wizytówka ustawiona pod „electrician near me”. Wpisuję tylko uprawnienia, które naprawdę masz.' },
