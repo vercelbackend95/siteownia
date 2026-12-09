@@ -3,7 +3,8 @@
  *
  * Co robi:
  *  - doPost: strona (/api/lead, /api/missed-call) wysyła tu każde zapytanie; skrypt dopisuje wiersz albo
- *    uzupełnia istniejący (krok 2 formularza ma to samo Id). Dla nieodebranych połączeń odpowiada, czy wolno
+ *    uzupełnia istniejący (krok 2 formularza ma to samo Id). Gdy zapytanie niesie „notify” (strona bez SES),
+ *    od razu wysyła z Twojego Gmaila powiadomienie na podany adres (LEAD_NOTIFY_TO albo ENQUIRY.notifyTo). Dla nieodebranych połączeń odpowiada, czy wolno
  *    wysłać SMS (nie częściej niż raz na 12 godzin na numer).
  *  - codziennyRaport: rano wysyła Ci maila z listą osób, do których trzeba się odezwać dziś (albo już po terminie).
  *  - poEdycji: gdy zmienisz status na „Zakończone”, prosi klienta o opinię Google (strona wysyła maila przez SES).
@@ -108,12 +109,12 @@ function doPost(e) {
     if (lead.step === 'missed-call') return odpowiedz_(nieodebrany_(sh, lead));
     if (lead.step === '2') {
       var wiersz = znajdzId_(sh, lead.id);
-      if (wiersz) { uzupelnij_(sh, wiersz, lead); return odpowiedz_({ ok: true, row: wiersz }); }
+      if (wiersz) { uzupelnij_(sh, wiersz, lead); return odpowiedz_({ ok: true, row: wiersz, mailed: powiadom_(lead) }); }
     }
     // Test formularza z panelu: osobny status, bez terminu, nie trafia do raportu.
     if (lead.source === 'panel-test') sh.appendRow(wierszZ_(lead, 'Test', ''));
     else sh.appendRow(wierszZ_(lead, 'Nowe', jutro_()));
-    return odpowiedz_({ ok: true, row: sh.getLastRow() });
+    return odpowiedz_({ ok: true, row: sh.getLastRow(), mailed: powiadom_(lead) });
   } finally {
     lock.releaseLock();
   }
@@ -526,8 +527,26 @@ function daneRaportu_(klient, from, to) {
   return wynik;
 }
 
-/** Mail z Twojego Gmaila (MailApp), gdy SES jeszcze nie działa. Limit Google: ok. 100 maili dziennie. */
+/** Powiadomienie o nowym zapytaniu (lead.notify ze strony: to, subject, text, replyTo), z Twojego Gmaila.
+ *  Błąd maila nie psuje zapisu wiersza: zapytanie i tak jest w arkuszu. */
+function powiadom_(lead) {
+  var n = lead.notify;
+  if (!n || !n.to || !n.subject || lead.source === 'panel-test') return false;
+  try {
+    var opcje = { name: n.fromName || 'Tradesbury: zapytania' };
+    if (n.replyTo) opcje.replyTo = n.replyTo;
+    MailApp.sendEmail(n.to, n.subject, n.text || '', opcje);
+    return true;
+  } catch (err) {
+    console.error('Powiadomienie nie wyszło: ' + err);
+    return false;
+  }
+}
+
+/** Mail z Twojego Gmaila (MailApp), gdy SES jeszcze nie działa. Limit Google: ok. 100 maili dziennie.
+ *  to: 'owner' oznacza Ciebie (OWNER_EMAIL, a bez niej Twój Gmail). */
 function wyslijMail_(m) {
+  if (m.to === 'owner') m.to = wlasciwosc_('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
   if (!m.to || !m.subject) return { ok: false, error: 'invalid' };
   var opcje = { name: m.fromName || 'Siteownia' };
   if (m.html) opcje.htmlBody = m.html;

@@ -44,6 +44,8 @@ Kolejność: najpierw arkusz (działa od razu, bez domeny), potem AWS (po D0, bo
 
 Po zmianie `Code.gs` trzeba zrobić Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja (adres zostaje ten sam).
 
+**Powiadomienie o każdym zapytaniu, zanim jest SES:** strona dokłada do zapytania pole `notify`, a skrypt od razu wysyła maila z Twojego Gmaila (MailApp, ok. 100 dziennie) na `LEAD_NOTIFY_TO` z Vercela, a bez niej na `ENQUIRY.notifyTo` w `strona/src/data/zapytania.ts` (od 9.12.2026 tymczasowo `hello@kersivo.co.uk`). „Odpowiedz” w tym mailu trafia do klienta, jeśli podał e-mail. Cotygodniowy test formularza (`panel-test`) nie wysyła maila. Gdy działa SES, powiadomienie idzie przez SES.
+
 ### 2. AWS: konto i maile (po kupnie domeny)
 
 1. Konto AWS (karta płatnicza; nowe konto ma do $200 kredytów Free Tier). Region: **eu-west-2 (Londyn)**. Włącz MFA na koncie root i ustaw alert budżetu, np. $5.
