@@ -75,6 +75,9 @@ export default defineConfig({
       GOOGLE_API_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Only for local tests: another DynamoDB endpoint (DynamoDB Local or scripts/dynamo-mock.mjs).
       LEAD_METRICS_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // The AI analyst (lib/analyst.ts): Claude API key from platform.claude.com. Unset = the panel shows the
+      // facts-only note written by code.
+      ANTHROPIC_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Shared key for /api/missed-call and /api/review (at least 24 characters).
       LEAD_INTERNAL_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       // The owner's panel (/panel/): its password (min. 12 characters; unset = panel locked) and an optional read-only

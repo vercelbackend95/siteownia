@@ -119,3 +119,6 @@
 .db-note{margin:0;font-size:13.5px;color:var(--ink2);background:var(--paper2);border-radius:12px;padding:12px 14px;line-height:1.5}
 .db-none{margin:0;color:var(--ink2);font-size:14px}
 .db .btn .ar svg{width:16px;height:16px}
+.db-admin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.db-admin-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.db-admin-act output{font-size:13px}

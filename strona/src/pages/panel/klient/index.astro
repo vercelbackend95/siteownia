@@ -10,6 +10,7 @@ import { loadAll } from '../../../lib/panel-store';
 import { loadDashboard, uptimeFor } from '../../../lib/dashboard-data';
 import { loadInsights } from '../../../lib/insight-store';
 import { panelLink } from '../../../lib/client-link';
+import { analystReady } from '../../../lib/analyst';
 import { OWN_CLIENT } from '../../../data/panel';
 import { BUSINESS } from '../../../data/business';
 
@@ -28,6 +29,8 @@ const enquiries = data.enquiries.filter((e) => (own ? !e.client || e.client === 
 const res = await loadDashboard({ id, plan }, enquiries, uptimeFor(id, own, data.monitoring), { own });
 const insights = await loadInsights(id, res.dashboard, lang, res.sample);
 const clientLink = own ? '' : panelLink(Astro.url.origin, id);
+const ai = analystReady();
+const aiNote = [insights.week, insights.month].map((i) => `${i.kind === 'week' ? 'tydzień' : 'miesiąc'}: ${i.by === 'ai' ? 'AI' : 'szablon'}`).join(', ');
 const others = data.clients.filter((c) => c.status !== 'Odszedł');
 ---
 <!doctype html>
@@ -52,7 +55,32 @@ const others = data.clients.filter((c) => c.status !== 'Odszedł');
 <main>
   {!own && clientLink && <div class="db" style="padding-bottom:0"><p class="pn-banner">Podgląd panelu klienta. Link dla klienta: <code>{clientLink}</code></p></div>}
   {!own && !client && data.source === 'sheet' && <div class="db" style="padding-bottom:0"><p class="pn-banner is-err">Nie ma klienta o id {id}.</p></div>}
+  <div class="db" style="padding-bottom:0">
+    <div class="pn-banner db-admin">
+      <span>Analiza u góry ({aiNote}). {ai ? 'Automatycznie: tydzień w poniedziałek, miesiąc 1. dnia.' : 'AI wyłączone: dodaj ANTHROPIC_API_KEY w Vercelu (raporty/README.md).'}</span>
+      {ai && !res.sample && <span class="db-admin-act"><button class="pn-chip" type="button" data-ai="week" data-client={id}>Napisz tydzień teraz</button><button class="pn-chip" type="button" data-ai="month" data-client={id}>Napisz miesiąc teraz</button><output data-ai-out></output></span>}
+    </div>
+  </div>
   <Dashboard name={name} lang={lang} dashboard={res.dashboard} sample={res.sample} insights={insights} error={res.error} />
 </main>
+<script>
+  document.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-ai]');
+    if (!b) return;
+    const out = document.querySelector<HTMLOutputElement>('[data-ai-out]')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-ai]').forEach((x) => (x.disabled = true));
+    out.textContent = 'Claude pisze…';
+    try {
+      const r = await fetch('/panel/api/analiza', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: b.dataset.ai, client: b.dataset.client }) });
+      const a = await r.json();
+      const res = a.results?.[0];
+      if (res?.ok) { out.textContent = 'Gotowe, odświeżam…'; location.reload(); return; }
+      out.textContent = res?.error || a.skipped?.[0]?.why || a.error || 'Nie wyszło.';
+    } catch (err) {
+      out.textContent = String(err);
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-ai]').forEach((x) => (x.disabled = false));
+  });
+</script>
 </body>
 </html>

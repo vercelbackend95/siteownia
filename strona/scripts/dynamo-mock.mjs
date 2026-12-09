@@ -52,6 +52,7 @@ http.createServer((req, res) => {
       const page = b.Limit ? out.slice(0, b.Limit) : out;
       return ok({ Items: page, Count: page.length });
     }
+    if (op === 'DeleteItem') { items.delete(key(b.Key.pk.S, b.Key.sk.S)); return ok({}); }
     if (op === 'Dump') return ok({ Items: [...items.values()] });
     fail(res, 'UnknownOperationException', op);
   });

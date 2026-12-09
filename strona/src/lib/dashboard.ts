@@ -28,7 +28,7 @@ export type Tile = {
 export type EnquiryLite = { date: string; source: string; status: string };
 
 export type Model = {
-  len: PeriodLen; from: string; to: string; prevFrom: string; prevTo: string;
+  len: number; from: string; to: string; prevFrom: string; prevTo: string;
   tiles: Record<TileId, Tile>;
   lists: {
     sources: [string, number][]; ai: [string, number][]; pages: [string, number][]; landing: [string, number][];
@@ -86,7 +86,20 @@ export function ukDate(iso: string): string {
 }
 
 export function buildModel(inp: Inputs, len: PeriodLen): Model {
-  const r = periodRange(inp.today, len);
+  return buildRangeModel(inp, periodRange(inp.today, len));
+}
+
+/** The previous calendar month (for the monthly analysis), compared with the month before it. */
+export function monthRange(today: string) {
+  const [y, m] = today.split('-').map(Number);
+  const first = (yy: number, mm: number) => new Date(Date.UTC(yy, mm - 1, 1)).toISOString().slice(0, 10);
+  const from = first(y, m - 1), to = shift(first(y, m), -1);
+  return { from, to, prevFrom: first(y, m - 2), prevTo: shift(from, -1) };
+}
+
+/** Same model for any range (the monthly analysis uses whole calendar months). */
+export function buildRangeModel(inp: Inputs, r: { from: string; to: string; prevFrom: string; prevTo: string }): Model {
+  const len = daysBetween(r.from, r.to).length;
   const days = daysBetween(r.from, r.to);
   const cur = summarise(inRange(inp.counter, r.from, r.to), r.from, r.to);
   const prev = summarise(inRange(inp.counter, r.prevFrom, r.prevTo), r.prevFrom, r.prevTo);

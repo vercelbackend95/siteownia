@@ -12,6 +12,18 @@
     {
       "path": "/api/cron/sync",
       "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/cron/analiza?kind=week",
+      "schedule": "0 6 * * 1"
+    },
+    {
+      "path": "/api/cron/analiza?kind=month",
+      "schedule": "30 6 1 * *"
+    },
+    {
+      "path": "/api/cron/analiza-odbior",
+      "schedule": "20 * * * *"
     }
   ]
 }

@@ -2,7 +2,7 @@
 // metrics table (no AWS keys yet) it builds the same model from made-up but plausible example numbers, clearly
 // flagged as an example, so the panel can be seen and checked before anything is connected.
 import { loadDays, metricsReady } from './metrics-store';
-import { buildDashboard, neededFrom, type Dashboard, type EnquiryLite } from './dashboard';
+import { buildDashboard, neededFrom, type Dashboard, type EnquiryLite, type Inputs } from './dashboard';
 import { daysBetween, ukDay, type Day } from './metrics';
 import type { Monitored } from './panel-store';
 
@@ -18,12 +18,15 @@ export function uptimeFor(clientId: string, own: boolean, monitoring: Monitored[
   return Math.round((rows.reduce((a, m) => a + (m.uptime as number), 0) / rows.length) * 10) / 10;
 }
 
-export async function loadDashboard(c: ClientRef, enquiries: EnquiryLite[], uptime: number | null, opts: { own?: boolean } = {}): Promise<DashboardResult> {
+export type InputsResult = { inputs: Inputs; sample: boolean; error?: string; connected: { counter: boolean; gsc: boolean } };
+
+/** The stored days, enquiries and uptime of one client, ready for buildDashboard / buildRangeModel. */
+export async function loadInputs(c: ClientRef, enquiries: EnquiryLite[], uptime: number | null, opts: { own?: boolean } = {}): Promise<InputsResult> {
   const today = ukDay();
-  const full = opts.own || fullPlan(c.plan);
+  const full = !!opts.own || fullPlan(c.plan);
   if (!metricsReady()) {
     const s = sampleInputs(today, c.id);
-    return { sample: true, connected: { counter: false, gsc: false }, dashboard: buildDashboard({ today, ...s, counterConnected: true, gscConnected: true, uptime: uptime ?? 99.9, full }) };
+    return { sample: true, connected: { counter: false, gsc: false }, inputs: { today, ...s, counterConnected: true, gscConnected: true, uptime: uptime ?? 99.9, full } };
   }
   const from = neededFrom(today);
   const [counter, gsc] = await Promise.all([loadDays(c.id, from, today), loadDays(c.id, from, today, 'gsc#')]);
@@ -31,8 +34,13 @@ export async function loadDashboard(c: ClientRef, enquiries: EnquiryLite[], upti
   return {
     sample: false, error,
     connected: { counter: counter.ok, gsc: gsc.days.length > 0 },
-    dashboard: buildDashboard({ today, counter: counter.days, counterConnected: counter.ok, gsc: gsc.days, gscConnected: gsc.days.length > 0, enquiries, uptime, full }),
+    inputs: { today, counter: counter.days, counterConnected: counter.ok, gsc: gsc.days, gscConnected: gsc.days.length > 0, enquiries, uptime, full },
   };
+}
+
+export async function loadDashboard(c: ClientRef, enquiries: EnquiryLite[], uptime: number | null, opts: { own?: boolean } = {}): Promise<DashboardResult> {
+  const r = await loadInputs(c, enquiries, uptime, opts);
+  return { sample: r.sample, error: r.error, connected: r.connected, dashboard: buildDashboard(r.inputs) };
 }
 
 // ---------- Example numbers: a small trade business whose site has been live a few months and is growing ----------
