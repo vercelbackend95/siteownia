@@ -272,6 +272,10 @@ export const ELECTRICIANS: TradeCopy = {
     ],
   },
   contact: { ...TM.contact, tradePh: 'e.g. electrician, Southampton' },
+  links: {
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', electricianSeo: 'SEO for electricians',
+    webDesignBournemouth: 'Web design in Bournemouth', about: 'About me', contact: 'Contact', terms: 'Terms of business',
+  },
 };
 
 export const ROOFERS: TradeCopy = {
