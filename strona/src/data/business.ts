@@ -51,6 +51,8 @@ export const BUSINESS = {
     plumberSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-hydraulikow/', en: '/seo-for-plumbers/' },
     // The "roofing seo" / "seo for roofers" searches; the website itself stays on /roofing-website-design/ (9.12.2026).
     roofingSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-dekarzy/', en: '/roofing-seo/' },
+    // The "seo for electricians" / "electrician seo" searches; the website itself stays on /website-for-electricians/ (10.12.2026).
+    electricianSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-elektrykow/', en: '/seo-for-electricians/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
     websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.

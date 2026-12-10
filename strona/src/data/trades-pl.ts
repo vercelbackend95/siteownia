@@ -209,7 +209,7 @@ export const FACHOWCY: TradeCopy = {
 
   links: {
     pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
-    about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
+    electricianSeo: 'Pozycjonowanie dla elektryków', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   } as TradeLinks,
   tradeLinks: {
     tradesmenPl: 'Strony dla fachowców',
