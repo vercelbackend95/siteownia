@@ -9,7 +9,7 @@ import { I } from '../data/icons';
 import { CONTENT } from '../data/content';
 import { PRICING_COPY, TABLE_GROUPS } from '../data/pricing-page';
 import { BUSINESS, type Lang } from '../data/business';
-import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, gbp, isIntro, type PlanId } from '../data/pricing';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, gbp, isIntro, START, type PlanId } from '../data/pricing';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -143,7 +143,7 @@ const growthName = c.prices.plans.growth.name;
   <div class="plan-top"><h3 class="h3"><span class="tier" aria-hidden="true">{[0, 1, 2].map((n) => <i class:list={{ on: n <= PLAN_IDS.indexOf(id) }}></i>)}</span>{pl.name}</h3>{id === recommended && <span class="rec">{c.prices.rec}</span>}</div>
   <p class="plan-q">“{pl.q}”</p>
   <p class="amt"><span class="cur" aria-hidden="true">£</span><span aria-hidden="true">{planPrice(id, true)}</span><span class="per" aria-hidden="true">{c.prices.per}</span><span class="sr">{gbp(planPrice(id, true))} {c.prices.perSr} {p.plans.withLabel}</span></p>
-  <p class="plan-sub"><span aria-hidden="true">{p.plans.withLabel} · {PRICES.setup > 0 ? `+ ${gbp(PRICES.setup)}` : (isPl ? '£0 na start' : '£0 to start')}</span></p>
+  <p class="plan-sub"><span aria-hidden="true">{p.plans.withLabel} · </span>{(isPl ? START.pl : START.en).tag}</p>
   <p class="plan-alt"><b>{gbp(planPrice(id, false))}{c.prices.per}</b> {p.plans.withoutLabel}</p>
   <ul class="ticks">{pl.f.map((x) => <li><Ic d={I.check} />{x}</li>)}</ul>
   <button class="btn btn-primary" type="button" data-pick={id} aria-pressed={id === recommended ? 'true' : 'false'}><span data-pick-label>{id === recommended ? p.plans.picked : `${p.plans.pick} ${pl.name}`}</span><span class="ar"><Ic d={id === recommended ? I.check : I.plus} /></span></button>
