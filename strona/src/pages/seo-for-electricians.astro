@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import LocalSeo from '../components/LocalSeo.astro';
+import { ESEO_EN } from '../data/electrician-seo';
+import { BUSINESS } from '../data/business';
+import { tradeSeoSchema } from '../data/trade-seo-schema';
+---
+<Base lang="en" title={ESEO_EN.meta.title} description={ESEO_EN.meta.description} path={BUSINESS.pages.electricianSeo.en} pair={BUSINESS.pages.electricianSeo} ogImage="/og-en.jpg" ogLocale={ESEO_EN.meta.ogLocale} moments={['word-highlight']} schema={tradeSeoSchema('electricianSeo', 'en')}>
+  <LocalSeo L={ESEO_EN} lang="en" page="electricianSeo" source="seo-electricians" />
+</Base>
