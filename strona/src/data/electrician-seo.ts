@@ -31,6 +31,9 @@ const P = {
   notice: PRICES.noticeDaysWithoutWebsite,
   website: gbp(PRICES.website),
   listing: gbp(PRICES.googleListing),
+  // Reads right at £0 and above (PR #28 sets the start fee to £0 and adds START in pricing.ts; switch to it once merged).
+  plusEn: PRICES.setup > 0 ? `plus ${gbp(PRICES.setup)} to start` : 'with £0 to start',
+  plusPl: PRICES.setup > 0 ? `plus ${gbp(PRICES.setup)} na start` : 'bez opłaty na start',
 };
 
 /** When the competitor prices below were read from each firm's own page. */
@@ -110,7 +113,7 @@ export const ESEO_EN = {
   },
   plans: {
     ...LS.plans,
-    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new electrician website too? The same plans with a website start at ${P.fromWith} a month plus ${P.setup} to start.`,
+    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new electrician website too? The same plans with a website start at ${P.fromWith} a month ${P.plusEn}.`,
   },
   wont: {
     eyebrow: 'What I won\'t do',
@@ -198,7 +201,7 @@ export const ESEO_PL = {
   },
   plans: {
     ...PSEO_PL.plans,
-    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony dla firmy elektrycznej? Te same plany ze stroną od ${P.fromWith} miesięcznie plus ${P.setup} na start.`,
+    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony dla firmy elektrycznej? Te same plany ze stroną od ${P.fromWith} miesięcznie ${P.plusPl}.`,
   },
   wont: {
     ...PSEO_PL.wont,
