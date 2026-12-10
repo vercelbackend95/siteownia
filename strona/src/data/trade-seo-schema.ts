@@ -5,6 +5,7 @@ import { PLAN_IDS, planPrice } from './pricing';
 import { CONTENT } from './content';
 import { PSEO_EN, PSEO_PL } from './plumber-seo';
 import { RSEO_EN, RSEO_PL } from './roofing-seo';
+import { ESEO_EN, ESEO_PL } from './electrician-seo';
 
 const PAGES = {
   plumberSeo: {
@@ -16,6 +17,11 @@ const PAGES = {
     words: { en: RSEO_EN, pl: RSEO_PL },
     name: { en: 'Roofing SEO', pl: 'Pozycjonowanie lokalne dla dekarzy w UK' },
     audience: { en: 'UK roofers and roofing contractors', pl: 'Polscy dekarze w UK' },
+  },
+  electricianSeo: {
+    words: { en: ESEO_EN, pl: ESEO_PL },
+    name: { en: 'SEO for electricians', pl: 'Pozycjonowanie lokalne dla elektryków w UK' },
+    audience: { en: 'UK electricians and electrical contractors', pl: 'Polscy elektrycy w UK' },
   },
 } as const;
 
