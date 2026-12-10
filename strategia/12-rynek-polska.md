@@ -68,6 +68,8 @@ Każda strona: konkretna cena z `pricing-pl.ts`, tabela, FAQ z danymi struktural
 
 ## 5. Cennik w złotówkach (propozycja do Twojej decyzji)
 
+**10.12: zastąpione nowszą propozycją (129 / 229 / 399 zł, płatność roczna = 10 mies., porównanie z VAT u klienta) w [14-propozycja-cen-start.md](14-propozycja-cen-start.md).** Poniżej wersja z 9.12 dla historii.
+
 Zasady jak w UK: ceny końcowe (nie jestem płatnikiem VAT), SEO od podstaw i wizytówka Google w każdym planie, strona przechodzi na klienta po 12 opłatach, bez przekreślonych cen. Różnica wobec UK: **0 zł na start**, bo tak robi cały rynek, w zamian minimum 6 miesięcy przy planach ze stroną.
 
 | | Start | **Wzrost** | Pro |

@@ -507,5 +507,6 @@ Nie wydajemy na reklamy, kupione linki, płatne katalogi, leady z Bark ani płat
 | [11-cold-mailing.md](11-cold-mailing.md) | pilot cold mailingu B2B: prawo (PECR, GDPR), źródła kontaktów, dostarczalność, skrypt, maile, oferta |
 | [12-rynek-polska.md](12-rynek-polska.md) | wejście na rynek w Polsce (tradesbury.pl): domena, strony do zbudowania, cennik PLN, plan i mierniki |
 | [13-polska-prawo-i-platnosci.md](13-polska-prawo-i-platnosci.md) | Polska: VAT (import usług), faktury, JDG jako konsument, RODO, zakaz cold mailingu, BLIK |
+| [14-propozycja-cen-start.md](14-propozycja-cen-start.md) | propozycja cen startowych UK i PL z 10.12 (do decyzji), VAT u klienta w PL |
 | [archiwum/](../archiwum/) | rzeczy nieaktualne: plan 90 dni z 2.12, plik startowy z 2.12, wymagania strony z 2.12, plan ChatGPT, analiza nisz |
 | [research/notatki/popyt-uslugi-2026-12-03.md](../research/notatki/popyt-uslugi-2026-12-03.md) | dane z Portera o popycie na usługi |
