@@ -1,0 +1,100 @@
+/* /trade-leads/ and /pl/zlecenia-dla-fachowcow/: only what tradesmen.css, website-cost.css and site.css do not cover.
+   Lime is a fill or a mark only, never a tint over black (that reads olive). */
+
+.tl .tm-hero .h1{font-size:clamp(2.6rem,4.9vw,4.7rem);max-width:12ch}
+
+/* Hero: one job sold to five firms, and one enquiry that reaches only you */
+.tl .tl-lead{position:relative;width:min(500px,100%);padding-bottom:58px}
+.tl .tl-lead-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,30px) clamp(22px,2.6vw,30px) 64px;border-radius:30px;background:#FFFFFF;box-shadow:0 1px 0 rgba(0,0,0,.04),0 50px 80px -46px rgba(0,0,0,.45),inset 0 0 0 1px var(--rule)}
+.tl .tl-lead-top{display:flex;justify-content:space-between;align-items:center}
+.tl .tl-lead-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent);color:#000}
+.tl .tl-lead-ic .ic{width:22px;height:22px}
+.tl .tl-lead-tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+.tl .tl-lead-job{color:var(--ink);font-size:clamp(1.25rem,1.7vw,1.5rem);font-weight:720;letter-spacing:-.025em;line-height:1.15}
+.tl .tl-lead-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--ink2);letter-spacing:.02em}
+.tl .tl-lead-meta span{display:inline-flex;align-items:center;gap:5px}
+.tl .tl-lead-meta .ic{width:13px;height:13px}
+.tl .tl-lead-sent{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--rule);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tl .tl-fan{display:inline-flex}
+.tl .tl-fan i{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #FFFFFF;margin-left:-4px}
+.tl .tl-fan i:first-child{margin-left:0}
+.tl .tl-fan i:last-child{background:var(--paper3)}
+.tl .tl-rows{display:flex;flex-direction:column;gap:6px}
+.tl .tl-rows li{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:9px 10px 9px 9px;border-radius:14px;background:var(--paper2)}
+.tl .tl-av{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700}
+.tl .tl-n{font-size:14.5px;font-weight:620}
+.tl .tl-s{font-size:11px;color:var(--ink2);letter-spacing:.02em}
+.tl .tl-rows li.me{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tl .tl-rows li.me .tl-av{background:#FFFFFF;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tl .tl-rows li.me .tl-av .ic{width:16px;height:16px}
+.tl .tl-rows li.me .tl-s{color:var(--ink);font-weight:600}
+.tl .tl-own{position:absolute;left:clamp(18px,6%,40px);right:clamp(-18px,-3%,0px);bottom:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--ink);color:var(--on-dark);box-shadow:0 34px 60px -30px rgba(0,0,0,.65)}
+.tl .tl-own-ic{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent);color:#000}
+.tl .tl-own-ic .ic{width:20px;height:20px}
+.tl .tl-own-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl .tl-own-t b{font-size:15px;font-weight:700;color:var(--accent)}
+.tl .tl-own-t span{font-size:14px;color:var(--on-dark)}
+.tl .tl-own-s{font-size:11px;letter-spacing:.04em;color:var(--on-dark2)}
+
+/* Hero entrance: the rows arrive one by one, the enquiry lands last. Transform and opacity only. */
+.m-enter .tl-rows li{animation:tlRow .7s var(--expo) backwards;animation-delay:calc(.35s + var(--i) * .12s)}
+.m-enter .tl-own{animation:tlOwn .9s var(--expo) 1.15s backwards}
+@keyframes tlRow{from{opacity:0;transform:translateY(10px)}}
+@keyframes tlOwn{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@media (hover:hover){
+.tl .tl-lead:hover .tl-own{transform:translateY(-4px)}
+.tl .tl-own{transition:transform .5s var(--ease)}
+}
+
+/* Platforms table: two sources in one cell */
+.tl-src{display:inline-flex;flex-wrap:wrap;gap:4px 10px}
+
+/* Calculator */
+.tl-calc .tm-calc-l{gap:22px}
+.tl-calc .tm-calc-l,.tl-calc .tm-calc-r{min-width:0}
+.tl-calc .wc-o-btn{white-space:normal;max-width:100%;text-align:left}
+.tl-calc .tm-seg{flex-wrap:wrap;max-width:100%}
+.tl-calc .tm-calc-lb small{display:block;margin:4px 0 0}
+.tl-calc .tm-calc-n b{font-size:clamp(3.6rem,6.4vw,5.4rem)}
+.tl-vat{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--paper2);cursor:pointer;font-size:14.5px;font-weight:560;transition:background-color .25s,box-shadow .25s}
+.tl-vat:has(input:checked){background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tl-vat input{width:18px;height:18px;accent-color:var(--ink)}
+.tl-vs{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:#141414;box-shadow:inset 0 0 0 1px var(--rule-dark)}
+.tl-vs-k{font-size:13.5px;color:var(--on-dark2)}
+.tl-seg-dark{background:#232323}
+.tl-seg-dark button{color:var(--on-dark2)}
+.tl-seg-dark button[aria-pressed="true"]{background:var(--accent);color:#000}
+.tl-seg-dark button:focus-visible{outline-color:var(--accent)}
+.tl-vs-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.tl-vs-v b{font-size:1.7rem;font-weight:760;letter-spacing:-.04em;color:var(--on-dark);font-variant-numeric:tabular-nums}
+.tl-vs-v span{font-size:13.5px;color:var(--on-dark2)}
+
+/* By trade */
+.tl-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tl-tr .tm-card{gap:12px}
+.tl-q{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--paper)}
+.tl-q .mono{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.tl-q ul{display:flex;flex-direction:column;gap:6px}
+.tl-q li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:560}
+.tl-q .ic{width:14px;height:14px;flex:none;color:var(--ink2)}
+.tl-go{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:4px}
+.tl-go a,.tl-go1{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:620;color:var(--ink)}
+.tl-go .ic,.tl-go1 .ic{width:14px;height:14px}
+.tl-free .tl-go1{margin-top:auto}
+
+.tl-srcs{margin-top:18px;font-size:11.5px;line-height:1.6;color:var(--ink2);letter-spacing:.02em}
+.tl-srcs a{color:inherit}
+
+@media (max-width:1100px){
+.tl-tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tl .tl-lead{margin:12px auto 0}
+}
+@media (max-width:700px){
+.tl-tr{grid-template-columns:1fr}
+.tl .tl-own{left:12px;right:-6px}
+.tl .tl-lead-card{padding-bottom:84px}
+.tl .tl-rows li{grid-template-columns:32px 1fr;row-gap:2px}
+.tl .tl-rows .tl-s{grid-column:2}
+.tl-vs-v{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.m-enter .tl-rows li,.m-enter .tl-own{animation:none}.tl-own{transition:none}}

@@ -53,6 +53,9 @@ export const BUSINESS = {
     roofingSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-dekarzy/', en: '/roofing-seo/' },
     // The "seo for electricians" / "electrician seo" searches; the website itself stays on /website-for-electricians/ (10.12.2026).
     electricianSeo: { pl: '/pl/pozycjonowanie-lokalne-dla-elektrykow/', en: '/seo-for-electricians/' },
+    // The "trade leads" searches (roofing / electrical / plumbing leads): platform lead prices compared, with a Polish pair
+    // led by "zlecenia dla fachowców" (10.12.2026).
+    tradeLeads: { pl: '/pl/zlecenia-dla-fachowcow/', en: '/trade-leads/' },
     // English only: a price guide for the "website cost uk" searches, no Polish pair.
     websiteCost: { en: '/website-cost-uk/' },
     // English only: a free tool for the "google review link / qr code" searches, no Polish pair.
