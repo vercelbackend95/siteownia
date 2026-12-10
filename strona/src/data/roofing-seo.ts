@@ -22,6 +22,7 @@ import { DEKARZE } from './trades-pl';
 import { BUSINESS } from './business';
 import { LS } from './local-seo';
 import { PSEO_EN, PSEO_PL, MARKET_CHECKED } from './plumber-seo';
+import { START } from './pricing';
 
 const P = {
   start: gbp(planPrice('start', false)),
@@ -109,7 +110,7 @@ export const RSEO_EN = {
   },
   plans: {
     ...LS.plans,
-    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new roofing website too? The same plans with a website start at ${P.fromWith} a month plus ${P.setup} to start.`,
+    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new roofing website too? The same plans with a website start at ${P.fromWith} a month ${START.en.plus}.`,
   },
   wont: {
     eyebrow: 'What I won\'t do',
@@ -196,7 +197,7 @@ export const RSEO_PL = {
   },
   plans: {
     ...PSEO_PL.plans,
-    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony dla firmy dekarskiej? Te same plany ze stroną od ${P.fromWith} miesięcznie plus ${P.setup} na start.`,
+    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony dla firmy dekarskiej? Te same plany ze stroną od ${P.fromWith} miesięcznie ${START.pl.plus}.`,
   },
   wont: {
     ...PSEO_PL.wont,

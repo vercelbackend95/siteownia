@@ -20,6 +20,7 @@ import { TM } from './tradesmen';
 import { HYDRAULICY } from './trades-pl';
 import { BUSINESS } from './business';
 import { LS, GOOGLE_RANKING } from './local-seo';
+import { START } from './pricing';
 
 const P = {
   start: gbp(planPrice('start', false)),
@@ -120,7 +121,7 @@ export const PSEO_EN = {
   },
   plans: {
     ...LS.plans,
-    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new plumbing website too? The same plans with a website start at ${P.fromWith} a month plus ${P.setup} to start.`,
+    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new plumbing website too? The same plans with a website start at ${P.fromWith} a month ${START.en.plus}.`,
   },
   addons: LS.addons,
   wont: {
@@ -239,7 +240,7 @@ export const PSEO_PL = {
   plans: {
     eyebrow: 'Plany',
     h2: 'Co obejmuje każdy plan w Google',
-    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony? Te same plany ze stroną od ${P.fromWith} miesięcznie plus ${P.setup} na start.`,
+    lead: `Masz już stronę? Plany od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia. Potrzebujesz też nowej strony? Te same plany ze stroną od ${P.fromWith} miesięcznie ${START.pl.plus}.`,
     seg: { label: 'Twoja sytuacja', no: 'Mam stronę', yes: 'Potrzebuję też strony' },
     per: '/mies.',
     rec: 'Najczęściej wybierany',
@@ -256,7 +257,7 @@ export const PSEO_PL = {
       { k: 'Raport miesięczny po polsku', v: ['podstawowy', 'pełny', 'pełny'] },
       { k: '15 minut rozmowy', v: [false, 'co kwartał', 'co miesiąc'] },
     ] as { k: string; v: [boolean | string, boolean | string, boolean | string] }[],
-    fine: `Bez VAT: nie jestem płatnikiem VAT · bez strony: ${P.notice} dni wypowiedzenia, bez minimum · ze stroną: + ${P.setup} na start, minimum ${PRICES.minMonthsWithWebsite} miesięcy`,
+    fine: `Bez VAT: nie jestem płatnikiem VAT · bez strony: ${P.notice} dni wypowiedzenia, bez minimum · ze stroną: ${START.pl.tag}, minimum ${PRICES.minMonthsWithWebsite} miesięcy`,
     more: 'Zobacz wszystkie plany i dodatki',
   },
   addons: {

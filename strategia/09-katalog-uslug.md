@@ -43,10 +43,12 @@ Każdy plan ma dwie wersje: **„ze stroną”** (stronę budujemy w ramach abon
 | | **Start** | **Wzrost** (główny plan) | **Pro** |
 |---|---|---|---|
 | Dla kogo | „chcę być w internecie i w Mapach” | „chcę więcej zapytań i opinii” | „chcę, żeby nic mi nie uciekło” |
-| **Startowo:** ze stroną | **£49/mies.** + £49 na start | **£89/mies.** + £49 na start | **£149/mies.** + £49 na start |
-| **Startowo:** bez strony | £29/mies. | £69/mies. | £129/mies. |
+| **Startowo:** ze stroną | **£39/mies.**, £0 na start | **£69/mies.**, £0 na start | **£129/mies.**, £0 na start |
+| **Startowo:** bez strony | £19/mies. | £49/mies. | £109/mies. |
 | Docelowo: ze stroną | £59/mies. + £99 na start | £119/mies. + £99 na start | £179/mies. + £99 na start |
 | Docelowo: bez strony | £39/mies. | £99/mies. | £159/mies. |
+
+Ceny startowe obniżone 10.12.2026 (decyzja Bartka, wariant A w `14-propozycja-cen-start.md`): plany o £10–20 taniej, bez opłaty na start, strona £395. Cennik dla Polski w PLN: `strona/src/data/pricing-pl.ts`.
 | Minimum | 6 mies. ze stroną; 30 dni bez strony | jak obok | jak obok |
 | Status | teraz | teraz (szablon systemu zapytań powstaje na Siteowni, etap 4 strategii) | teraz, z ceną na stronie; asystent AI do 100 min/mies., koszt sprawdzony przed pierwszym klientem Pro (rozdział 10) |
 
@@ -83,7 +85,7 @@ Każdy plan ma dwie wersje: **„ze stroną”** (stronę budujemy w ramach abon
 
 | Usługa | Cena | Uwagi |
 |---|---|---|
-| **Strona** (one page albo do 5 podstron) | **£495** startowo, £695 docelowo | **wizytówka Google w cenie**; potem dowolny plan „bez strony”; tak wolą polscy klienci |
+| **Strona** (one page albo do 5 podstron) | **£395** startowo (od 10.12; wcześniej £495), £695 docelowo | **wizytówka Google w cenie**; potem dowolny plan „bez strony”; tak wolą polscy klienci |
 | **Sama wizytówka Google** (bez strony) | **£99** (także w cenach docelowych) | usługa wejściowa dla tych, którzy nie chcą strony; zakres jak w planach + zestaw opinii. Przy stronie wizytówka jest w cenie |
 | **Przeprowadzka strony** z Wix, WordPressa, Squarespace albo od Yell | jak Strona albo plan ze stroną | z przekierowaniami ze starych adresów, żeby nie stracić pozycji |
 

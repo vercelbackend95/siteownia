@@ -3,6 +3,7 @@
 // singular throughout. Mock-ups of a client's site (demo, chat bubbles) stay in English: client sites are English.
 
 import { PRICES, planPrice, gbp } from './pricing';
+import { START, hasSetup } from './pricing';
 import { BUSINESS } from './business';
 
 const W = PRICES.withWebsiteExtra;
@@ -42,7 +43,7 @@ export const PM_MARKET = [
 
 /** Month-by-month story for the "first year" scrubber: [from month, title, text]. The last row runs to month 18. */
 const monthsEn: [number, string, string][] = [
-  [1, 'Live in 7 days', `Pay ${P.setup} to start and your first ${P.start}. Fill in a 15-minute brief, send some photos, and your site goes live 7 days after I get your content.`],
+  [1, 'Live in 7 days', `${hasSetup ? `Pay ${START.en.short} and your first ${P.start}.` : `No setup fee: your first ${P.start} is due when the site goes live.`} Fill in a 15-minute brief, send some photos, and your site goes live 7 days after I get your content.`],
   [2, 'Your first monthly report', 'A plain report: calls, forms and where each enquiry came from.'],
   [3, 'Looked after, every month', `Hosting, SSL, backups and a weekly form test, without you asking. Need a change? Send a message: 30 minutes a month on Start.`],
   [P.min, 'The minimum term is done', `${P.min} months in. Your domain, Google profile and analytics have been in your name since day one.`],
@@ -54,7 +55,7 @@ const monthsEn: [number, string, string][] = [
 const en = {
   meta: {
     title: `Pay Monthly Websites UK, from ${P.start}/month | ${NAME}`,
-    description: `Pay monthly websites for UK trades: from ${P.start} a month + ${P.setup} setup, no VAT. Hosting and changes included, and the site is yours after ${P.code} payments.`,
+    description: `Pay monthly websites for UK trades: from ${P.start} a month, ${START.en.short}, no VAT. Hosting and changes included, and the site is yours after ${P.code} payments.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Pay monthly website' },
@@ -66,19 +67,19 @@ const en = {
     lead: `A website you pay for monthly and own after ${P.code} payments. Hosting, your Google Business Profile and monthly changes are in the price, and it's live 7 days after I get your content.`,
     cta: 'Get a free check-up',
     cta2: 'See your first year',
-    ticks: [`${P.setup} to start`, 'No VAT on top', 'Domain in your name'],
+    ticks: [`${START.en.short}`, 'No VAT on top', 'Domain in your name'],
     alt: 'An electrician at work on a job',
     chipA: 'New enquiry · Leaking tap', chipAp: 'Poole · via your website form',
     chipB: 'Live 7 days after your content',
     chipC: `Payment ${P.code} · the site is yours`,
     tileK: 'Start plan · with a website',
-    tileSub: `+ ${P.setup} to start · ${P.min}-month minimum`,
+    tileSub: `${START.en.tag} · ${P.min}-month minimum`,
     per: '/month',
   },
   answer: {
     eyebrow: 'In short',
     h2: 'What is a pay monthly website?',
-    p: `A pay monthly website is a website you pay for in monthly instalments instead of one upfront bill. The monthly price usually covers the design, hosting, security and small changes. The question that matters is who owns the site when you stop paying. With me, it's ${P.start} a month plus ${P.setup} to start, no VAT, a ${P.min}-month minimum, and the site's code is yours after ${P.code} payments. Over 24 months on Start that's ${P.total24} in total.`,
+    p: `A pay monthly website is a website you pay for in monthly instalments instead of one upfront bill. The monthly price usually covers the design, hosting, security and small changes. The question that matters is who owns the site when you stop paying. With me, it's ${P.start} a month ${START.en.plus}, no VAT, a ${P.min}-month minimum, and the site's code is yours after ${P.code} payments. Over 24 months on Start that's ${P.total24} in total.`,
     updated: `Prices checked ${'{date}'}`,
     facts: [
       { n: P.start, k: 'a month on Start, with a website' },
@@ -118,7 +119,7 @@ const en = {
     lead: "Intro prices: join now and you keep this price for as long as you're a client.",
     segLabel: 'Choose your situation', segA: 'I need a website', segB: 'I already have one',
     rec: 'Recommended', choose: 'Choose',
-    subWith: `+ ${P.setup} to start · ${P.min}-month minimum`,
+    subWith: `${START.en.tag} · ${P.min}-month minimum`,
     subWithout: `${P.notice} days' notice · for the site you already have`,
     firstWith: 'Website up to 5 pages, built for phones',
     firstWithout: 'Works around the site you already have',
@@ -183,7 +184,7 @@ const en = {
       ['Who owns the domain?', 'You do, from day one. Your domain, Google profile and analytics are all in your name.'],
       ['When is the website mine?', `After ${P.code} payments the site's code is yours, or straight away if you pay ${P.website} once.`],
       ['How long am I tied in?', `${P.min} months on a plan with a website. ${P.notice} days' notice on a plan without one.`],
-      ['What does it cost to start?', `${P.setup} on plans with a website. Nothing else up front.`],
+      ['What does it cost to start?', hasSetup ? `${P.setup} on plans with a website. Nothing else up front.` : 'Nothing. Your first monthly payment is due when your site goes live.'],
       ['Is VAT added on top?', "No. I'm not VAT registered, so the price you see is the price you pay."],
       [`What happens after payment ${P.code}?`, `Your plan drops by ${P.extra} a month. On Start, that's ${P.start} down to ${P.startNo}.`],
     ] as [string, string][],
@@ -205,12 +206,12 @@ const en = {
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
     ask: 'Ask a question',
     items: [
-      { q: 'What is a pay monthly website?', a: `A website you pay for in monthly instalments instead of one upfront bill, usually with hosting, security and small changes included. With me it's ${P.start} a month plus ${P.setup} to start, and the site is yours after ${P.code} payments.` },
+      { q: 'What is a pay monthly website?', a: `A website you pay for in monthly instalments instead of one upfront bill, usually with hosting, security and small changes included. With me it's ${P.start} a month ${START.en.plus}, and the site is yours after ${P.code} payments.` },
       { q: 'Are pay monthly websites worth it?', a: `They are if you'd rather spread the cost and want hosting, Google and changes looked after. They're poor value if you never own the site: some firms remove it when you leave. Ask who owns the site and the domain before you sign.` },
-      { q: "What's the catch with pay monthly websites?", a: `Usually ownership. On many plans you rent the site, so it goes when you stop paying. Check the minimum term, the setup fee, whether VAT is added and what you keep if you leave. My answers are in the table above: ${P.min} months minimum, ${P.setup} to start, no VAT, and the site's code is yours after ${P.code} payments.` },
+      { q: "What's the catch with pay monthly websites?", a: `Usually ownership. On many plans you rent the site, so it goes when you stop paying. Check the minimum term, the setup fee, whether VAT is added and what you keep if you leave. My answers are in the table above: ${P.min} months minimum, ${START.en.short}, no VAT, and the site's code is yours after ${P.code} payments.` },
       { q: 'Can I take my website with me if I leave?', a: `Your domain, Google Business Profile and analytics are in your name from day one, so they always go with you. The site's code is yours after ${P.code} payments; if you leave before that, you can buy the site for the one-off price (${P.website}) minus ${P.extra} for each month you've paid.` },
       { q: 'Will a pay monthly website get me on Google?', a: 'It gives you what Google needs: a fast site built for phones, a page for each main service, and your Google Business Profile set up and verified. Nobody honest can guarantee rankings; reviews and time do the rest.' },
-      { q: 'Is paying monthly cheaper than paying once?', a: `Over a year, monthly costs more: ${P.setup} to start plus ${P.code} payments of ${P.start}. Paying once is ${P.website} for the site, with your Google Business Profile included. The plan spreads the cost and keeps hosting, changes, Google and a monthly report in one price.` },
+      { q: 'Is paying monthly cheaper than paying once?', a: `Over a year, monthly costs more: ${hasSetup ? `${START.en.short} plus ` : ''}${P.code} payments of ${P.start}. Paying once is ${P.website} for the site, with your Google Business Profile included. The plan spreads the cost and keeps hosting, changes, Google and a monthly report in one price.` },
       { q: 'Are the website and domain mine?', a: `Yes. The domain, your Google Business Profile and your analytics are in your name from day one. The site's code is yours after ${P.code} payments, or straight away if you pay once.` },
       { q: 'What happens if I cancel?', a: `On a plan with a website the minimum is ${P.min} months; without a website it's ${P.notice} days' notice. Your domain, Google profile and analytics stay yours whatever you decide.` },
       { q: 'I already have a website. What then?', a: `Take a plan without a website, from ${P.startNo} a month, and I work on Google and enquiries around your current site. If the site itself is holding you back, I can move it from Wix, WordPress or Yell for the price of a new site.` },
@@ -242,7 +243,7 @@ const en = {
 export type PmCopy = typeof en;
 
 const monthsPl: [number, string, string][] = [
-  [1, 'Strona gotowa w 7 dni', `Płacisz ${P.setup} na start i pierwszą ratę ${P.start}. Wypełniasz 15-minutowy brief, wysyłasz kilka zdjęć, a strona rusza 7 dni od otrzymania treści.`],
+  [1, 'Strona gotowa w 7 dni', `${hasSetup ? `Płacisz ${START.pl.short} i pierwszą ratę ${P.start}.` : `Bez opłaty na start: pierwsza rata ${P.start} dopiero w dniu publikacji strony.`} Wypełniasz 15-minutowy brief, wysyłasz kilka zdjęć, a strona rusza 7 dni od otrzymania treści.`],
   [2, 'Pierwszy raport miesięczny', 'Prosty raport: telefony, formularze i skąd przyszło każde zapytanie.'],
   [3, 'Opieka co miesiąc', 'Hosting, SSL, kopie zapasowe i cotygodniowy test formularza, bez proszenia. Potrzebujesz zmiany? Napisz: w planie Start masz 30 minut w miesiącu.'],
   [P.min, 'Minimalny okres za Tobą', `Mija ${P.min} miesięcy. Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia.`],
@@ -254,7 +255,7 @@ const monthsPl: [number, string, string][] = [
 const pl: PmCopy = {
   meta: {
     title: `Strona internetowa w abonamencie od ${P.start}/mies. | ${NAME}`,
-    description: `Strona internetowa w abonamencie dla firm w UK: od ${P.start}/mies. + ${P.setup} na start, z hostingiem, wizytówką Google i zmianami. Po ${P.code} ratach jest Twoja.`,
+    description: `Strona internetowa w abonamencie dla firm w UK: od ${P.start}/mies. ${START.pl.tag}, z hostingiem, wizytówką Google i zmianami. Po ${P.code} ratach jest Twoja.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strona w abonamencie' },
@@ -266,19 +267,19 @@ const pl: PmCopy = {
     lead: `Strona, hosting, wizytówka Google i zmiany co miesiąc w jednym planie. Gotowa 7 dni od otrzymania treści, a po ${P.code} ratach strona jest Twoja. Obsługa po polsku.`,
     cta: 'Zamów bezpłatną diagnozę',
     cta2: 'Zobacz pierwszy rok',
-    ticks: [`${P.setup} na start`, 'Bez VAT', 'Domena na Ciebie'],
+    ticks: [`${START.pl.short}`, 'Bez VAT', 'Domena na Ciebie'],
     alt: 'Elektryk przy pracy na zleceniu',
     chipA: 'Nowe zapytanie · Cieknący kran', chipAp: 'Poole · z formularza na stronie',
     chipB: 'Gotowa 7 dni od treści',
     chipC: `Rata ${P.code} · strona jest Twoja`,
     tileK: 'Plan Start · ze stroną',
-    tileSub: `+ ${P.setup} na start · minimum ${P.min} mies.`,
+    tileSub: `${START.pl.tag} · minimum ${P.min} mies.`,
     per: '/mies.',
   },
   answer: {
     eyebrow: 'W skrócie',
     h2: 'Czym jest strona internetowa w abonamencie?',
-    p: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry. W cenie zwykle jest projekt, hosting, bezpieczeństwo i drobne zmiany. Najważniejsze pytanie: do kogo należy strona, gdy przestajesz płacić. U mnie to ${P.start} miesięcznie i ${P.setup} na start, bez VAT, minimum ${P.min} miesięcy, a kod strony jest Twój po ${P.code} ratach. Przez 24 miesiące w planie Start płacisz łącznie ${P.total24}.`,
+    p: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry. W cenie zwykle jest projekt, hosting, bezpieczeństwo i drobne zmiany. Najważniejsze pytanie: do kogo należy strona, gdy przestajesz płacić. U mnie to ${P.start} miesięcznie i ${START.pl.short}, bez VAT, minimum ${P.min} miesięcy, a kod strony jest Twój po ${P.code} ratach. Przez 24 miesiące w planie Start płacisz łącznie ${P.total24}.`,
     updated: `Ceny sprawdzone ${'{date}'}`,
     facts: [
       { n: P.start, k: 'miesięcznie w planie Start ze stroną' },
@@ -318,7 +319,7 @@ const pl: PmCopy = {
     lead: 'Ceny startowe: dołączasz teraz i ta cena zostaje z Tobą tak długo, jak jesteś klientem.',
     segLabel: 'Wybierz swoją sytuację', segA: 'Potrzebuję strony', segB: 'Mam już stronę',
     rec: 'Polecam', choose: 'Wybieram',
-    subWith: `+ ${P.setup} na start · minimum ${P.min} mies.`,
+    subWith: `${START.pl.tag} · minimum ${P.min} mies.`,
     subWithout: `${P.notice} dni wypowiedzenia · do strony, którą już masz`,
     firstWith: 'Strona do 5 podstron, zbudowana pod telefon',
     firstWithout: 'Działam wokół strony, którą już masz',
@@ -383,7 +384,7 @@ const pl: PmCopy = {
       ['Do kogo należy domena?', 'Do Ciebie, od pierwszego dnia. Domena, wizytówka Google i statystyki są na Ciebie.'],
       ['Kiedy strona jest moja?', `Po ${P.code} ratach kod strony jest Twój, albo od razu, jeśli płacisz ${P.website} jednorazowo.`],
       ['Na jak długo się wiążę?', `${P.min} miesięcy w planie ze stroną. ${P.notice} dni wypowiedzenia w planie bez strony.`],
-      ['Ile kosztuje start?', `${P.setup} w planach ze stroną. Nic więcej z góry.`],
+      ['Ile kosztuje start?', hasSetup ? `${P.setup} w planach ze stroną. Nic więcej z góry.` : 'Nic. Pierwsza rata przychodzi w dniu publikacji strony.'],
       ['Czy doliczasz VAT?', 'Nie. Nie jestem płatnikiem VAT, więc cena, którą widzisz, to cena, którą płacisz.'],
       [`Co się dzieje po ${P.code}. racie?`, `Abonament spada o ${P.extra} miesięcznie. W planie Start z ${P.start} do ${P.startNo}.`],
     ] as [string, string][],
@@ -405,10 +406,10 @@ const pl: PmCopy = {
     lead: 'Nie ma Twojego pytania? Wyślij je w formularzu, odpowiem w ciągu 24 godzin.',
     ask: 'Zadaj pytanie',
     items: [
-      { q: 'Czym jest strona internetowa w abonamencie?', a: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry, zwykle z hostingiem, bezpieczeństwem i drobnymi zmianami w cenie. U mnie to ${P.start} miesięcznie i ${P.setup} na start, a po ${P.code} ratach strona jest Twoja.` },
-      { q: 'Gdzie jest haczyk w stronach w abonamencie?', a: `Zwykle we własności. W wielu planach stronę tylko wynajmujesz, więc znika, gdy przestajesz płacić. Sprawdź minimalny okres, opłatę na start, czy doliczają VAT i co zostaje Ci po odejściu. Moje odpowiedzi są w tabeli wyżej: minimum ${P.min} miesięcy, ${P.setup} na start, bez VAT, a kod strony jest Twój po ${P.code} ratach.` },
+      { q: 'Czym jest strona internetowa w abonamencie?', a: `To strona, za którą płacisz w miesięcznych ratach zamiast jednej faktury z góry, zwykle z hostingiem, bezpieczeństwem i drobnymi zmianami w cenie. U mnie to ${P.start} miesięcznie i ${START.pl.short}, a po ${P.code} ratach strona jest Twoja.` },
+      { q: 'Gdzie jest haczyk w stronach w abonamencie?', a: `Zwykle we własności. W wielu planach stronę tylko wynajmujesz, więc znika, gdy przestajesz płacić. Sprawdź minimalny okres, opłatę na start, czy doliczają VAT i co zostaje Ci po odejściu. Moje odpowiedzi są w tabeli wyżej: minimum ${P.min} miesięcy, ${START.pl.short}, bez VAT, a kod strony jest Twój po ${P.code} ratach.` },
       { q: 'Czy mogę zabrać stronę, jeśli zrezygnuję?', a: `Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia, więc zawsze idą z Tobą. Kod strony jest Twój po ${P.code} ratach; jeśli odchodzisz wcześniej, możesz wykupić stronę za cenę jednorazową (${P.website}) pomniejszoną o ${P.extra} za każdy opłacony miesiąc.` },
-      { q: 'Czy abonament wychodzi taniej niż płatność jednorazowa?', a: `W skali roku abonament kosztuje więcej: ${P.setup} na start i ${P.code} rat po ${P.start}. Jednorazowo płacisz ${P.website} za stronę, z wizytówką Google w cenie. Abonament rozkłada koszt i łączy hosting, zmiany, Google i raport w jednej cenie.` },
+      { q: 'Czy abonament wychodzi taniej niż płatność jednorazowa?', a: `W skali roku abonament kosztuje więcej: ${hasSetup ? `${START.pl.short} i ` : ''}${P.code} rat po ${P.start}. Jednorazowo płacisz ${P.website} za stronę, z wizytówką Google w cenie. Abonament rozkłada koszt i łączy hosting, zmiany, Google i raport w jednej cenie.` },
       { q: 'Czy strona i domena są moje?', a: `Tak. Domena, wizytówka Google i statystyki są na Ciebie od pierwszego dnia. Kod strony jest Twój po ${P.code} ratach albo od razu, jeśli płacisz jednorazowo.` },
       { q: 'Co, jeśli zrezygnuję?', a: `W planie ze stroną minimum to ${P.min} miesięcy, bez strony ${P.notice} dni wypowiedzenia. Domena, wizytówka Google i statystyki zostają Twoje, cokolwiek zdecydujesz.` },
       { q: 'Mam już stronę. Co wtedy?', a: `Wybierasz plan bez strony, od ${P.startNo} miesięcznie, a ja zajmuję się Google i zapytaniami wokół Twojej obecnej strony. Jeśli to sama strona Cię blokuje, przeniosę ją z Wix, WordPressa albo Yell w cenie nowej strony.` },

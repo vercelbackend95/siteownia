@@ -1,7 +1,7 @@
 // llms.txt: a plain summary for AI assistants, generated from pricing.ts and business.ts so it never drifts.
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
-import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro } from '../data/pricing';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro, START } from '../data/pricing';
 import { CONTENT } from '../data/content';
 
 export const GET: APIRoute = () => {
@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
   const c = CONTENT.en;
   const site = B.siteUrl;
   const plans = PLAN_IDS.map((id) =>
-    `- ${c.prices.plans[id].name}: ${gbp(planPrice(id, true))}/month with a website (+ ${gbp(PRICES.setup)} setup, ${PRICES.minMonthsWithWebsite}-month minimum), or ${gbp(planPrice(id, false))}/month for an existing site (${PRICES.noticeDaysWithoutWebsite} days' notice). ${c.prices.plans[id].f.join('; ')}.`);
+    `- ${c.prices.plans[id].name}: ${gbp(planPrice(id, true))}/month with a website (${START.en.tag}, ${PRICES.minMonthsWithWebsite}-month minimum), or ${gbp(planPrice(id, false))}/month for an existing site (${PRICES.noticeDaysWithoutWebsite} days' notice). ${c.prices.plans[id].f.join('; ')}.`);
   const addons = ADDON_IDS.map((id) => `- ${c.addons.items[id].n}: ${gbp(PRICES.addons[id])}${c.addons.items[id].x ? ` (${c.addons.items[id].x})` : ''}`);
   const contact = [
     B.email && `- Email: ${B.email}`,

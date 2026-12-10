@@ -1,6 +1,6 @@
 # 14. Propozycja cen startowych: UK i Polska (10.12.2026)
 
-**Status: propozycja do decyzji Bartka.** Do decyzji nic nie zmieniam w `pricing.ts` ani na stronie. Po decyzji: UK w `strona/src/data/pricing.ts` (`STAGES.intro`) i w `09-katalog-uslug.md`, PL w nowym `pricing-pl.ts` i w rozdziale 5 pliku [12-rynek-polska.md](12-rynek-polska.md).
+**Status: zdecydowane 10.12.2026, wariant A.** UK: £39/£69/£129 ze stroną, £19/£49/£109 bez strony, £0 na start, strona £395 (wdrożone w `strona/src/data/pricing.ts`, `STAGES.intro`, i w `09-katalog-uslug.md`). PL: 129/229/399 zł ze stroną, 79/179/349 zł bez, 0 zł na start, rok = 10 rat, strona 1 790 zł, wizytówka 290 zł (w `strona/src/data/pricing-pl.ts`).
 
 ## 1. VAT w Polsce: kto płaci i ile
 

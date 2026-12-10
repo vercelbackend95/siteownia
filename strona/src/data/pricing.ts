@@ -6,10 +6,10 @@ export const PRICE_STAGE: 'intro' | 'regular' = 'intro';
 
 const STAGES = {
   intro: {
-    website: 495,        // website, one-off
+    website: 395,        // website, one-off (10.12: was 495)
     googleListing: 99,   // Google Business Profile only, no website (every website includes it)
-    setup: 49,           // setup fee on plans with a website
-    plans: { start: 29, growth: 69, pro: 129 }, // monthly WITHOUT a website
+    setup: 0,            // setup fee on plans with a website (10.12: was 49; the 6-month minimum covers the build)
+    plans: { start: 19, growth: 49, pro: 109 }, // monthly WITHOUT a website (10.12: was 29 / 69 / 129)
   },
   regular: {
     website: 695, googleListing: 99, setup: 99,
@@ -19,7 +19,7 @@ const STAGES = {
 
 export const PRICES = {
   ...STAGES[PRICE_STAGE],
-  withWebsiteExtra: 20,       // plan with a website = plan without a website + 20 (intro: £49 / £89 / £149)
+  withWebsiteExtra: 20,       // plan with a website = plan without a website + 20 (intro: £39 / £69 / £129)
   proAiMinutes: 100,          // AI assistant minutes a month on Pro
   minMonthsWithWebsite: 6,
   noticeDaysWithoutWebsite: 30,
@@ -46,3 +46,20 @@ export const fromMonthly = planPrice('start', true);
 export const isIntro = (PRICE_STAGE as string) === 'intro';
 
 export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+
+/** True when plans with a website carry a setup fee (regular stage). Intro stage: £0 to start. */
+export const hasSetup = PRICES.setup > 0;
+
+/** Ready phrases about the start fee, so copy reads right at £0 and at £99. */
+export const START = {
+  en: {
+    plus: hasSetup ? `plus ${gbp(PRICES.setup)} to start` : 'with £0 to start',
+    tag: hasSetup ? `+ ${gbp(PRICES.setup)} to start` : '£0 to start',
+    short: `${gbp(PRICES.setup)} to start`,
+  },
+  pl: {
+    plus: hasSetup ? `plus ${gbp(PRICES.setup)} na start` : 'bez opłaty na start',
+    tag: hasSetup ? `+ ${gbp(PRICES.setup)} na start` : '£0 na start',
+    short: `${gbp(PRICES.setup)} na start`,
+  },
+} as const;

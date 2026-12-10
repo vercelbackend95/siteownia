@@ -4,6 +4,7 @@
 // those are directory searches (Checkatrade). Prices come from pricing.ts, never typed. First person singular.
 // No in-person meetings. Market numbers only with their source (strategia/03, service page template, point 6).
 import { PRICES, planPrice, gbp } from './pricing';
+import { START, hasSetup } from './pricing';
 import type { BUSINESS } from './business';
 
 /** A Trades section item. `how` (how customers find this trade) and `job` (an example enquiry) feed the illustrated
@@ -88,7 +89,7 @@ export const TM = {
   plans: {
     eyebrow: 'Prices',
     h2: 'One monthly price, or pay once',
-    lead: `Plans with a website start at ${P.from} a month plus ${P.setup} to start. Prefer to pay once? A website with your Google profile is ${P.website}.`,
+    lead: `Plans with a website start at ${P.from} a month ${START.en.plus}. Prefer to pay once? A website with your Google profile is ${P.website}.`,
     per: '/month',
     rec: 'Recommended',
     once: { h: 'Website, one-off', p: 'Google Business Profile included, yours straight away.' },
@@ -111,7 +112,7 @@ export const TM = {
     h2: 'Questions tradesmen ask me',
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
     items: [
-      { q: 'How much does a website for a tradesman cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a website for a tradesman cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
       { q: 'How is this different from Checkatrade or Bark?', a: "There, you pay for a place in someone else's marketplace, often next to other firms, or for leads that several firms receive. Here, enquiries come straight to you through your own site and Google profile, and the reviews stay yours." },
       { q: 'I already have a Yell or Wix website. Can you help?', a: 'Yes. I can move it to a new site for the price of a new site, or keep it and work on your Google profile and enquiries around it on a plan without a website.' },
       { q: 'How much of my time does it take?', a: 'About 15 minutes for a short online brief, then some photos from your phone and a yes on the draft. I write the words for you.' },
@@ -141,7 +142,7 @@ export const TM = {
   // Hero proof row under the buttons, and the example site on the phone beside the copy (labelled as an example).
   facts: [
     { n: P.website, k: 'one-off, Google profile included' },
-    { n: `${P.from}/mo`, k: `on a plan, + ${P.setup} to start` },
+    { n: `${P.from}/mo`, k: `on a plan, ${START.en.tag}` },
     { n: '7 days', k: 'from your content to live' },
   ],
   mock: {
@@ -187,7 +188,7 @@ export const TM = {
     label: 'Your average profit per job',
     plan: 'Plan',
     year: 'First year on',
-    yearNote: 'setup fee + 12 monthly payments',
+    yearNote: hasSetup ? 'setup fee + 12 monthly payments' : '12 monthly payments',
     jobs: ['job a year', 'jobs a year'] as string[],
     every: 'about one every',
     months: ['month', 'months'] as string[],

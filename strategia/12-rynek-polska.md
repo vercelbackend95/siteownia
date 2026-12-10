@@ -66,9 +66,9 @@ Każda strona: konkretna cena z `pricing-pl.ts`, tabela, FAQ z danymi struktural
 - Strony miast („strony internetowe kraków/wrocław/poznań…” 590–880): KD 27–76, a wyniki to głównie Mapy i lokalne agencje. Bez adresu w Polsce nie mamy szans; odpuszczamy.
 - Darmowe narzędzie „link do opinii Google + kod QR” po polsku (link do opinii google 210, opinie google 12 100): magnes na linki, jak planowany w UK.
 
-## 5. Cennik w złotówkach (propozycja do Twojej decyzji)
+## 5. Cennik w złotówkach (zdecydowany 10.12, wariant A)
 
-**10.12: zastąpione nowszą propozycją (129 / 229 / 399 zł, płatność roczna = 10 mies., porównanie z VAT u klienta) w [14-propozycja-cen-start.md](14-propozycja-cen-start.md).** Poniżej wersja z 9.12 dla historii.
+**10.12: Bartek wybrał 129 / 229 / 399 zł ze stroną, 79 / 179 / 349 zł bez strony, 0 zł na start, rok = 10 rat, strona 1 790 zł, wizytówka 290 zł. Szczegóły w [14-propozycja-cen-start.md](14-propozycja-cen-start.md), ceny w kodzie: `strona/src/data/pricing-pl.ts`.** Poniżej wersja z 9.12 dla historii.
 
 Zasady jak w UK: ceny końcowe (nie jestem płatnikiem VAT), SEO od podstaw i wizytówka Google w każdym planie, strona przechodzi na klienta po 12 opłatach, bez przekreślonych cen. Różnica wobec UK: **0 zł na start**, bo tak robi cały rynek, w zamian minimum 6 miesięcy przy planach ze stroną.
 

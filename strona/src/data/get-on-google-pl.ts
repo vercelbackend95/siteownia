@@ -9,6 +9,7 @@
 import { BUSINESS } from './business';
 import { FACHOWCY } from './trades-pl';
 import { ADD_URL, CHECKED_PL, P } from './get-on-google';
+import { START } from './pricing';
 
 const SRC = {
   add: { name: 'Pomoc Google: Dodawanie lub rejestrowanie Profilu Firmy', short: 'Pomoc Google', url: 'https://support.google.com/business/answer/2911778?hl=pl' },
@@ -128,7 +129,7 @@ const GG = {
     items: [
       { k: 'Sam', n: '£0', p: 'Godzina, dwie i weryfikacja. Wszystkie kroki są na tej stronie.', link: { t: 'Dodaj firmę', href: ADD_URL } },
       { k: 'Sam profil, ze mną', n: P.listing, p: 'Założenie albo uporządkowanie, weryfikacja przeprowadzona z Tobą, kategorie, usługi, zdjęcia, do tego Bing i Apple oraz link do opinii.', cta: true },
-      { k: 'Ze stroną internetową', n: P.website, p: `Strona z założonym i podpiętym profilem, jedna płatność. Albo od ${P.from} miesięcznie w abonamencie, + ${P.setup} na start.`, to: 'pricing' },
+      { k: 'Ze stroną internetową', n: P.website, p: `Strona z założonym i podpiętym profilem, jedna płatność. Albo od ${P.from} miesięcznie w abonamencie, ${START.pl.tag}.`, to: 'pricing' },
     ],
     note: 'Nie jestem płatnikiem VAT, więc to ceny końcowe. Profil zawsze zostaje na Twoim koncie Google.',
   },

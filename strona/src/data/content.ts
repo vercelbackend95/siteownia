@@ -3,6 +3,7 @@
 
 import { PRICES, planPrice, fromMonthly, gbp } from './pricing';
 import type { Lang } from './business';
+import { START } from './pricing';
 
 const P = {
   from: gbp(fromMonthly),
@@ -52,7 +53,7 @@ const en = {
     answer: `I'm Bart, a web designer in Bournemouth. I build websites for UK tradespeople and small businesses, set up their Google Business Profile and make sure no enquiry gets lost. Plans start at ${P.from} a month, or ${P.website} one-off with your Google Business Profile included. Your site is live 7 days after I get your content.`,
     priceBig: `from ${P.from}`,
     per: '/month',
-    priceNote: `+ ${P.setup} to start · or ${P.website} one-off · Google Business Profile included · no VAT`,
+    priceNote: `${START.en.tag} · or ${P.website} one-off · Google Business Profile included · no VAT`,
     introNote: ' · intro prices',
     cta: 'Tell me what you need',
     chatWa: 'or message me on WhatsApp',
@@ -167,9 +168,9 @@ const en = {
       growth: { name: 'Growth', q: 'I want more enquiries and reviews.', f: ['Everything in Start, with 60 minutes of changes a month', 'A text to every caller you miss', 'One inbox for enquiries, with call-back reminders', 'A follow-up after every quote', 'Automatic review requests after each job', 'A weekly Google post and a new page every month'] },
       pro: { name: 'Pro', q: "I don't want anything to slip through.", f: ['Everything in Growth, with 90 minutes of changes a month', `An AI assistant answers calls you can't take, up to ${P.ai} minutes a month`, 'A link to your job and invoicing software', 'A multi-step quote form with photos', 'Clean-up across 10 to 15 UK directories', 'A 15-minute call every month'] },
     },
-    subWith: `+ ${P.setup} to start · ${P.minMonths}-month minimum`,
+    subWith: `${START.en.tag} · ${P.minMonths}-month minimum`,
     subWithout: `${P.notice} days' notice · for the site you already have`,
-    fine: `+ ${P.setup} to start on plans with a website · minimum ${P.minMonths} months with a website, ${P.notice} days' notice without one · after ${P.code} payments the site is yours and your plan drops by ${P.extra} · no VAT: I'm not VAT registered`,
+    fine: `${START.en.tag} on plans with a website · minimum ${P.minMonths} months with a website, ${P.notice} days' notice without one · after ${P.code} payments the site is yours and your plan drops by ${P.extra} · no VAT: I'm not VAT registered`,
     onceH: 'Prefer to pay once?',
     once: [
       { b: P.website, s: 'Website, one-off', x: 'Google Business Profile included' },
@@ -288,7 +289,7 @@ const en = {
     eyebrow: 'FAQ', h2: 'Questions people ask me',
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.", ask: 'Ask a question',
     items: [
-      { q: 'How much does a website cost in the UK?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes, Google and enquiries. If you already have a site, plans start at ${P.start} a month. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a website cost in the UK?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes, Google and enquiries. If you already have a site, plans start at ${P.start} a month. I'm not VAT registered, so those are final prices.` },
       { q: 'How quickly will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
       { q: 'Are the website and domain mine?', a: `Yes. The domain, your Google Business Profile and your analytics are in your name from day one. The site's code is yours after ${P.code} payments, or straight away if you pay once.` },
       { q: 'What happens if I cancel?', a: `On a plan with a website the minimum is ${P.minMonths} months; without a website it's ${P.notice} days' notice. Your domain, Google profile and analytics stay yours whatever you decide.` },
@@ -346,7 +347,7 @@ const pl: Content = {
     answer: `Jestem Bartek, projektuję strony w Bournemouth. Robię strony dla fachowców i małych firm w UK, zakładam im wizytówkę Google i pilnuję, żeby żadne zapytanie nie przepadło. Obsługa po polsku, strona po angielsku. Abonament od ${P.from} miesięcznie albo ${P.website} jednorazowo, z wizytówką Google w cenie. Strona jest gotowa 7 dni od otrzymania treści.`,
     priceBig: `od ${P.from}`,
     per: '/mies.',
-    priceNote: `+ ${P.setup} na start · albo ${P.website} jednorazowo · wizytówka Google w cenie · bez VAT`,
+    priceNote: `${START.pl.tag} · albo ${P.website} jednorazowo · wizytówka Google w cenie · bez VAT`,
     introNote: ' · ceny startowe',
     cta: 'Napisz, czego potrzebujesz',
     chatWa: 'albo napisz na WhatsAppie',
@@ -461,9 +462,9 @@ const pl: Content = {
       growth: { name: 'Wzrost', q: 'Chcę więcej zapytań i opinii.', f: ['Wszystko ze Startu i 60 minut zmian w miesiącu', 'SMS do każdego, kogo nie odebrałeś', 'Skrzynka zapytań z przypomnieniem o oddzwonieniu', 'Przypomnienie po każdej wycenie', 'Automatyczne prośby o opinię po zleceniu', 'Wpis w Google co tydzień i nowa podstrona co miesiąc'] },
       pro: { name: 'Pro', q: 'Chcę, żeby nic mi nie uciekło.', f: ['Wszystko ze Wzrostu i 90 minut zmian w miesiącu', `Asystent AI odbiera telefon, gdy nie możesz, do ${P.ai} minut w miesiącu`, 'Połączenie z programem do zleceń i faktur', 'Rozbudowany formularz wyceny ze zdjęciami', 'Porządki w 10–15 katalogach firm w UK', '15 minut rozmowy co miesiąc'] },
     },
-    subWith: `+ ${P.setup} na start · minimum ${P.minMonths} miesięcy`,
+    subWith: `${START.pl.tag} · minimum ${P.minMonths} miesięcy`,
     subWithout: `${P.notice} dni wypowiedzenia · przy Twojej obecnej stronie`,
-    fine: `+ ${P.setup} na start · minimum ${P.minMonths} miesięcy przy planie ze stroną, ${P.notice} dni wypowiedzenia bez strony · po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.extra} · ceny bez VAT (nie jestem płatnikiem VAT)`,
+    fine: `${START.pl.tag} · minimum ${P.minMonths} miesięcy przy planie ze stroną, ${P.notice} dni wypowiedzenia bez strony · po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.extra} · ceny bez VAT (nie jestem płatnikiem VAT)`,
     onceH: 'Wolisz zapłacić raz?',
     once: [
       { b: P.website, s: 'Strona jednorazowo', x: 'Wizytówka Google w cenie' },
@@ -581,7 +582,7 @@ const pl: Content = {
     eyebrow: 'Pytania', h2: 'Pytania, które ludzie mi zadają',
     lead: 'Nie widzisz swojego? Wyślij je w formularzu, a odpowiem w ciągu 24 godzin.', ask: 'Zadaj pytanie',
     items: [
-      { q: 'Ile kosztuje strona internetowa w UK?', a: `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie plus ${P.setup} na start, w planie, który obejmuje też hosting, zmiany, Google i zapytania. Jeśli masz już stronę, plany zaczynają się od ${P.start} miesięcznie. Nie jestem płatnikiem VAT, więc to ceny końcowe.` },
+      { q: 'Ile kosztuje strona internetowa w UK?', a: `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie ${START.pl.plus}, w planie, który obejmuje też hosting, zmiany, Google i zapytania. Jeśli masz już stronę, plany zaczynają się od ${P.start} miesięcznie. Nie jestem płatnikiem VAT, więc to ceny końcowe.` },
       { q: 'Jak szybko pojawię się w Mapach Google?', a: 'Weryfikacja wizytówki trwa zwykle od kilku dni do kilku tygodni, a decyzję podejmuje Google. Pięcie się w wynikach to tygodnie albo miesiące. Nie obiecuję miejsca w pierwszej trójce; pracę zobaczysz w raporcie co miesiąc.' },
       { q: 'Czy strona i domena są moje?', a: `Tak. Domena, wizytówka Google i analityka są na Ciebie od pierwszego dnia. Kod strony jest Twój po ${P.code} opłatach albo od razu przy zakupie jednorazowym.` },
       { q: 'Co się stanie, jeśli zrezygnuję?', a: `W planie ze stroną minimum to ${P.minMonths} miesięcy, a bez strony obowiązuje ${P.notice} dni wypowiedzenia. Domena, wizytówka i analityka zostają Twoje bez względu na decyzję.` },

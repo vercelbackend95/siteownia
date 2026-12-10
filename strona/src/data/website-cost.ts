@@ -9,6 +9,7 @@
 import { PRICES, PLAN_IDS, planPrice, gbp, type PlanId } from './pricing';
 import { BUSINESS } from './business';
 import { TM } from './tradesmen';
+import { START, hasSetup } from './pricing';
 
 export const SRC = {
   as: { name: 'Authentic Style, UK website cost guide', short: 'Authentic Style', url: 'https://authenticstyle.co.uk/how-much-does-a-website-cost-uk/', checked: '5 December 2026' },
@@ -76,7 +77,7 @@ export const WC = {
       { k: 'Agency brochure site', b: '£2,500–£10,000', m: '£100–£500 a month for an SME, with hosting, maintenance and basic SEO', w: 'An agency team', s: 'db' as SrcId },
       { k: 'Online shop', b: '£3,000–£8,000 for a starter shop', m: 'Hosting, payments and upkeep on top', w: 'An agency team', s: 'db' as SrcId },
     ],
-    me: { k: `${BUSINESS.shortName} (me)`, b: `${P.website} one-off, up to 5 pages, Google profile included`, m: `or ${P.from} a month + ${P.setup} to start, with hosting and changes`, w: 'Me, from Bournemouth' },
+    me: { k: `${BUSINESS.shortName} (me)`, b: `${P.website} one-off, up to 5 pages, Google profile included`, m: `or ${P.from} a month ${START.en.tag}, with hosting and changes`, w: 'Me, from Bournemouth' },
     note: `Designbox gives its prices without VAT. If a firm is VAT registered, add 20% to the quote. I'm not VAT registered, so my prices are final.`,
   },
   running: {
@@ -125,7 +126,7 @@ export const WC = {
     },
     notes: {
       once: `Paid half before I start and half before the site goes live. The code is yours once it's paid.`,
-      monthly: `${P.setup} to start plus the first month. ${P.min} months minimum. After ${P.code} payments the site is yours and the plan drops by ${P.extra} a month.`,
+      monthly: `${hasSetup ? `${START.en.short} plus the first month.` : 'Nothing up front: the first payment is due when the site goes live.'} ${P.min} months minimum. After ${P.code} payments the site is yours and the plan drops by ${P.extra} a month.`,
     },
     send: 'Ask me for a firm price',
   },
@@ -147,7 +148,7 @@ export const WC = {
     lead: 'Anything else about price, ask in the form below. I reply within 24 hours.',
     items: [
       { q: 'How much should a small business website cost in the UK?', a: `Most UK small businesses budget £3,000–£10,000 for a website, according to ${SRC.as.short}. A freelancer usually charges £1,000–£2,500 for a smaller site, and building it yourself costs £200–£500 plus a monthly plan. With me it's ${P.website} one-off for up to 5 pages, with your Google Business Profile included.` },
-      { q: 'How much does a website cost per month in the UK?', a: `Website builders cost about £9–£119+ a month for Wix and £12–£79+ for Squarespace (${SRC.as.short}). Designbox puts the monthly cost for a small firm at £100–£500 with hosting, maintenance and basic SEO. My plans with a website start at ${P.from} a month plus ${P.setup} to start, and at ${P.start} a month if you already have a site.` },
+      { q: 'How much does a website cost per month in the UK?', a: `Website builders cost about £9–£119+ a month for Wix and £12–£79+ for Squarespace (${SRC.as.short}). Designbox puts the monthly cost for a small firm at £100–£500 with hosting, maintenance and basic SEO. My plans with a website start at ${P.from} a month ${START.en.plus}, and at ${P.start} a month if you already have a site.` },
       { q: 'How much does website hosting cost in the UK?', a: `Good hosting costs about £120–£300 a year; cheap shared hosting £2–£10 a month (${SRC.as.short}). On my plans, hosting, SSL, backups and monitoring are included.` },
       { q: 'How much does a .co.uk domain cost?', a: `Often £1–£15 in the first year and £10–£20 a year to renew (${SRC.as.short}). I register your domain in your name, so it stays yours whatever you decide.` },
       { q: 'How much does an ecommerce website cost in the UK?', a: `Designbox puts a starter online shop at £3,000–£8,000 and a growing one at £8,000–£20,000. I don't build big shops: for a trade that wants to take deposits or payments online, I add Stripe payments to a normal site for ${gbp(PRICES.addons.payments)}.` },

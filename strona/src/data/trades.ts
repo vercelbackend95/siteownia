@@ -10,6 +10,7 @@
 // Prices from pricing.ts, never typed. First person singular. No in-person meetings. Market numbers only with a source.
 import { PRICES, planPrice, gbp } from './pricing';
 import { TM, type TradeCopy } from './tradesmen';
+import { START } from './pricing';
 
 const P = {
   website: gbp(PRICES.website),
@@ -75,7 +76,7 @@ export const PLUMBERS: TradeCopy = {
     ...TM.faq,
     h2: 'Questions plumbers ask me',
     items: [
-      { q: 'How much does a website for a plumber cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a website for a plumber cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
       { q: 'I miss calls when I am on a job. What happens to them?', a: "Your site takes enquiries in writing and replies straight away, so people don't move on to the next plumber. On the Growth plan, every call you miss gets a text with a link to tell you what they need." },
       { q: 'Is Checkatrade or a website better for a plumber?', a: "They do different jobs. On a marketplace you pay for a listing or leads, often shared with other firms. Your own site and Google profile send enquiries only to you, and the reviews stay yours. Many plumbers keep both for a while." },
       { q: 'Can you add my Gas Safe number?', a: 'Yes. If you are Gas Safe registered, your number and a link to check it go on the site. I only add registrations you actually hold.' },
@@ -160,7 +161,7 @@ export const CONSTRUCTION: TradeCopy = {
     ...TM.faq,
     h2: 'Questions builders ask me',
     items: [
-      { q: 'How much does a construction website cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a construction website cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
       { q: 'I have lots of project photos on my phone. Can you use them?', a: 'Yes. Send them as they are and I pick the best, crop them and keep them fast to load. A few lines per job about what you did is enough.' },
       { q: 'Can the site follow up quotes for me?', a: 'On the Growth plan, yes: every enquiry lands in one inbox, you get a reminder to call back and a follow-up goes out after each quote.' },
       { q: 'I already have a website that brings nothing in. What then?', a: 'I start with a free check-up to see what stops people. If the site itself is the problem, I can move it from Wix, WordPress or Yell for the price of a new site.' },
@@ -245,7 +246,7 @@ export const ELECTRICIANS: TradeCopy = {
     ...TM.faq,
     h2: 'Questions electricians ask me',
     items: [
-      { q: 'How much does a website for an electrician cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a website for an electrician cost?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
       { q: 'Can you show my NICEIC or NAPIT registration?', a: "Yes. The scheme you belong to goes on the site with a link to check you on its register. I only add registrations and qualifications you actually hold." },
       { q: 'Do I need separate pages for EICRs and EV chargers?', a: 'If you want more of that work, yes. A landlord looking for an EICR and a driver looking for a charger search differently, and one page for each lets Google match you to both.' },
       { q: 'I miss calls when I am on a job. What happens to them?', a: "Your site takes enquiries in writing and replies straight away, so people don't move on to the next electrician. On the Growth plan, every call you miss gets a text with a link to tell you what they need." },
@@ -327,7 +328,7 @@ export const ROOFERS: TradeCopy = {
     ...TM.faq,
     h2: 'Questions roofers ask me',
     items: [
-      { q: 'How much does a roofing website cost in the UK?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a roofing website cost in the UK?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and enquiries. I'm not VAT registered, so those are final prices.` },
       { q: 'Do I own the website?', a: `Yes. Your domain, Google Business Profile and analytics are in your name from day one. If you pay once, the site's code is yours straight away; on a plan, it's yours after ${PRICES.codeAfterPayments} payments, and the plan then drops by ${gbp(PRICES.withWebsiteExtra)} a month.` },
       { q: 'Can you show my guarantees and memberships?', a: 'Yes. Insurance-backed guarantees, manufacturer warranties and trade bodies such as the NFRC go on the site, with a link to check you where one exists. I only add memberships and guarantees you actually hold.' },
       { q: 'Do I need separate pages for repairs, flat roofs and fascias?', a: 'If you want more of that work, yes. Someone with a leak and someone replacing a flat roof on an extension search differently, and one page for each lets Google match you to both.' },

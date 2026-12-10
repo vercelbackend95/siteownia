@@ -456,7 +456,7 @@ function priceHint() {
   const plan = (form.elements.namedItem('plan') as HTMLSelectElement).value;
   const ww = (form.elements.namedItem('withWebsite') as HTMLInputElement).checked;
   const hint = $('[data-plan-hint]');
-  if (PLAN_KEY[plan]) hint.textContent = `Cennik: ${plan} ${ww ? 'ze stroną' : 'bez strony'} ${gbp(planPrice(PLAN_KEY[plan], ww))}/mies.${ww ? ` + ${gbp(PRICES.setup)} na start` : ''}.`;
+  if (PLAN_KEY[plan]) hint.textContent = `Cennik: ${plan} ${ww ? 'ze stroną' : 'bez strony'} ${gbp(planPrice(PLAN_KEY[plan], ww))}/mies.${ww && PRICES.setup > 0 ? ` + ${gbp(PRICES.setup)} na start` : ''}.`;
   else if (plan === 'Strona jednorazowo') hint.textContent = `Cennik: strona ${gbp(PRICES.website)} jednorazowo.`;
   else if (plan === 'Wizytówka') hint.textContent = `Cennik: wizytówka Google ${gbp(PRICES.googleListing)} jednorazowo.`;
   else hint.textContent = '';

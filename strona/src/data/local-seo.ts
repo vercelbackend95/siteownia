@@ -9,6 +9,7 @@
 import { PRICES, PLAN_IDS, planPrice, gbp, type PlanId } from './pricing';
 import { TM } from './tradesmen';
 import { BUSINESS } from './business';
+import { START } from './pricing';
 
 const P = {
   start: gbp(planPrice('start', false)),
@@ -104,7 +105,7 @@ export const LS = {
   plans: {
     eyebrow: 'Plans',
     h2: 'What each plan covers on Google',
-    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new site too? The same plans with a website start at ${P.fromWith} a month plus ${P.setup} to start.`,
+    lead: `Already have a website? Plans start at ${P.start} a month with ${P.notice} days' notice. Need a new site too? The same plans with a website start at ${P.fromWith} a month ${START.en.plus}.`,
     seg: { label: 'Your situation', no: 'I have a website', yes: 'I need one too' },
     per: '/month',
     rec: 'Most firms pick this',
@@ -121,7 +122,7 @@ export const LS = {
       { k: 'Monthly report', v: ['basic', 'full', 'full'] },
       { k: 'A 15-minute call', v: [false, 'every quarter', 'every month'] },
     ] as { k: string; v: [Cell, Cell, Cell] }[],
-    fine: `No VAT: I'm not VAT registered · without a website: ${P.notice} days' notice, no minimum · with a website: + ${P.setup} to start, minimum ${PRICES.minMonthsWithWebsite} months`,
+    fine: `No VAT: I'm not VAT registered · without a website: ${P.notice} days' notice, no minimum · with a website: ${START.en.tag}, minimum ${PRICES.minMonthsWithWebsite} months`,
     more: 'See every plan and add-on',
   },
   addons: {
