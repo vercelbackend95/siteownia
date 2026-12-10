@@ -45,7 +45,7 @@ export const RSEO_EN = {
   ...PSEO_EN,
   meta: {
     title: `Roofing SEO UK: SEO for Roofers, from ${P.start}/mo | ${BUSINESS.shortName}`,
-    description: `Roofing SEO for UK roofers: your Google profile, reviews and Maps positions for leaks, flat roofs and re-roofs, reported monthly. From ${P.start} a month, no VAT.`,
+    description: `Roofing SEO from ${P.start} a month, no VAT: your Google profile, reviews and Maps positions for leaks, flat roofs and re-roofs, reported monthly.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Roofing SEO' },
@@ -146,7 +146,7 @@ export const RSEO_PL = {
   ...PSEO_PL,
   meta: {
     title: `Pozycjonowanie lokalne dla dekarzy w UK | ${BUSINESS.shortName}`,
-    description: `Pozycjonowanie lokalne w UK dla polskich dekarzy: wizytówka Google, opinie i Mapy pod naprawy, płaskie dachy i nowe dachy. Od ${P.start} miesięcznie, bez VAT.`,
+    description: `Pozycjonowanie lokalne dla polskich dekarzy w UK od ${P.start}/mies.: wizytówka Google, opinie i Mapy pod naprawy, płaskie i nowe dachy.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Pozycjonowanie dla dekarzy' },

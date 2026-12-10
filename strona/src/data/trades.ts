@@ -26,7 +26,7 @@ export const PLUMBERS: TradeCopy = {
   ...TM,
   meta: {
     title: `Websites for Plumbers UK, from ${P.from}/month | Tradesbury`,
-    description: `Plumber website design that brings in emergency calls: fast on phones, your Google Business Profile set up and a form for every job. ${P.website} or ${P.from} a month.`,
+    description: `Plumber website design from ${P.from} a month or ${P.website} one-off: emergency calls up front, Google Business Profile set up, live in 7 days.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Websites for plumbers' },
@@ -111,7 +111,7 @@ export const CONSTRUCTION: TradeCopy = {
   ...TM,
   meta: {
     title: `Construction Website Design UK, from ${P.website} | Tradesbury`,
-    description: `Construction website design for UK builders: project galleries, a quote form with follow-ups and a Google Business Profile. ${P.website} one-off or ${P.from} a month.`,
+    description: `Construction website design for UK builders from ${P.website} or ${P.from} a month: project galleries, quote follow-ups and Google set up.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Construction website design' },
@@ -196,7 +196,7 @@ export const ELECTRICIANS: TradeCopy = {
   ...TM,
   meta: {
     title: `Websites for Electricians UK, from ${P.from}/month | Tradesbury`,
-    description: `Electrician website design for UK sparkies: fast on phones, registrations, EICR and EV charger pages, Google profile set up. ${P.website} one-off or ${P.from} a month.`,
+    description: `Electrician website design from ${P.from} a month or ${P.website} one-off: your NICEIC registration, EICR and EV charger pages, Google profile set up.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Websites for electricians' },
@@ -278,7 +278,7 @@ export const ROOFERS: TradeCopy = {
   ...TM,
   meta: {
     title: `Roofing Website Design UK, from ${P.from}/month | Tradesbury`,
-    description: `Roofing website design for UK roofers: repairs, flat roofs and fascias on their own pages, photo quotes and Google set up. ${P.website} one-off or ${P.from}/month.`,
+    description: `Roofing website design from ${P.from} a month or ${P.website} one-off: repairs, flat roofs and fascias on their own pages, photo quotes, Google set up.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Roofing website design' },

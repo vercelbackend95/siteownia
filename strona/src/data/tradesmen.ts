@@ -25,7 +25,7 @@ const P = {
 export const TM = {
   meta: {
     title: `Web Design for Tradesmen, from ${P.from}/month | Tradesbury`,
-    description: `Websites for UK tradesmen that win jobs: fast on phones, your Google Business Profile set up and a form that catches every enquiry. ${P.website} or ${P.from} a month.`,
+    description: `Websites for UK tradesmen from ${P.from} a month or ${P.website} one-off: fast on phones, Google Business Profile set up, every enquiry caught.`,
     ogLocale: 'en_GB',
   },
   cta: 'Get a free check-up',
