@@ -24,6 +24,7 @@ const SERVICES: [PageKey, Label][] = [
   ['plumberSeo', { pl: { t: 'Pozycjonowanie dla hydraulików', d: 'Wizytówka, opinie i Mapy, raport po polsku' }, en: { t: 'SEO for plumbers', d: 'Found in Maps for call-outs and boiler jobs' } }],
   ['roofingSeo', { pl: { t: 'Pozycjonowanie dla dekarzy', d: 'Naprawy, płaskie i nowe dachy w Mapach' }, en: { t: 'Roofing SEO', d: 'Found in Maps for leaks, flat roofs and re-roofs' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
+  ['checkatradeCost', { pl: { t: 'Ile kosztuje Checkatrade', d: 'Ceny, umowa na rok i co zamiast' }, en: { t: 'Checkatrade cost', d: 'Prices, the 12-month contract, alternatives' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];
 

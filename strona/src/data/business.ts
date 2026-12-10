@@ -59,6 +59,8 @@ export const BUSINESS = {
     gbpSuspended: { pl: '/pl/zawieszona-wizytowka-google/', en: '/google-business-profile-suspended/' },
     getOnGoogle: { pl: '/pl/jak-dodac-firme-do-google/', en: '/how-to-get-your-business-on-google/' },
     removeReview: { pl: '/pl/jak-usunac-opinie-google/', en: '/how-to-remove-a-google-review/' },
+    // A price guide for the "checkatrade cost" searches, with a Polish pair for Polish trades in the UK (10.12.2026).
+    checkatradeCost: { pl: '/pl/ile-kosztuje-checkatrade/', en: '/checkatrade-cost/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/pl/tworzenie-stron-internetowych/' },
     about: { pl: '/pl/o-mnie/', en: '/about/' },

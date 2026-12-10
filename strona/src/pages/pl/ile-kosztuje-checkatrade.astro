@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import CheckatradeCost from '../../components/CheckatradeCost.astro';
+import { PL } from '../../data/checkatrade-cost-pl';
+import { BUSINESS } from '../../data/business';
+import { checkatradeCostSchema } from '../../data/checkatrade-cost-schema';
+---
+<Base lang="pl" title={PL.meta.title} description={PL.meta.description} path={BUSINESS.pages.checkatradeCost.pl} pair={BUSINESS.pages.checkatradeCost} ogImage="/og-pl.jpg" ogLocale={PL.meta.ogLocale} moments={['word-highlight']} schema={checkatradeCostSchema('pl')}>
+  <CheckatradeCost lang="pl" />
+</Base>
