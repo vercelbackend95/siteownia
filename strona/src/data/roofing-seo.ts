@@ -138,7 +138,7 @@ export const RSEO_EN = {
   },
   contact: { ...TM.contact, tradePh: 'e.g. roofer, Bournemouth' },
   links: {
-    pricing: 'Pricing', roofers: 'Roofing website design', localSeo: 'Local SEO services', plumberSeo: 'SEO for plumbers', electricianSeo: 'SEO for electricians', gbp: 'Google Business Profile setup',
+    pricing: 'Pricing', roofers: 'Roofing website design', localSeo: 'Local SEO services', plumberSeo: 'SEO for plumbers', gbp: 'Google Business Profile setup',
     gbpSuspended: 'Suspended Google profile', payMonthly: 'Pay monthly website', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
 };
@@ -219,7 +219,7 @@ export const RSEO_PL = {
   contact: DEKARZE.contact,
   cta: DEKARZE.cta,
   links: {
-    pricing: 'Cennik', roofersPl: 'Strony dla dekarzy', plumberSeo: 'Pozycjonowanie dla hydraulików', electricianSeo: 'Pozycjonowanie dla elektryków', gbp: 'Wizytówka Google', gbpSuspended: 'Zawieszona wizytówka Google',
+    pricing: 'Cennik', roofersPl: 'Strony dla dekarzy', plumberSeo: 'Pozycjonowanie dla hydraulików', gbp: 'Wizytówka Google', gbpSuspended: 'Zawieszona wizytówka Google',
     getOnGoogle: 'Jak dodać firmę do Google', payMonthly: 'Strona w abonamencie', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   },
   footerDesc: DEKARZE.footerDesc,

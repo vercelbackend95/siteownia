@@ -23,7 +23,6 @@ const SERVICES: [PageKey, Label][] = [
   ['localSeo', { en: { t: 'Local SEO', d: 'Google profile, reviews and Maps every month' } }],
   ['plumberSeo', { pl: { t: 'Pozycjonowanie dla hydraulików', d: 'Wizytówka, opinie i Mapy, raport po polsku' }, en: { t: 'SEO for plumbers', d: 'Found in Maps for call-outs and boiler jobs' } }],
   ['roofingSeo', { pl: { t: 'Pozycjonowanie dla dekarzy', d: 'Naprawy, płaskie i nowe dachy w Mapach' }, en: { t: 'Roofing SEO', d: 'Found in Maps for leaks, flat roofs and re-roofs' } }],
-  ['electricianSeo', { pl: { t: 'Pozycjonowanie dla elektryków', d: 'EICR, instalacje i ładowarki EV w Mapach' }, en: { t: 'SEO for electricians', d: 'Found in Maps for EICRs, rewires and EV chargers' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];
