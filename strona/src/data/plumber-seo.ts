@@ -153,7 +153,7 @@ export const PSEO_EN = {
   contact: { ...TM.contact, tradePh: 'e.g. plumber, Poole' },
   cta: TM.cta,
   links: {
-    pricing: 'Pricing', plumbers: 'Websites for plumbers', localSeo: 'Local SEO services', roofingSeo: 'Roofing SEO', gbp: 'Google Business Profile setup',
+    pricing: 'Pricing', plumbers: 'Websites for plumbers', localSeo: 'Local SEO services', roofingSeo: 'Roofing SEO', electricianSeo: 'SEO for electricians', gbp: 'Google Business Profile setup',
     gbpSuspended: 'Suspended Google profile', payMonthly: 'Pay monthly website', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
   footerDesc: TM.footerDesc,
@@ -307,7 +307,7 @@ export const PSEO_PL = {
   contact: HYDRAULICY.contact,
   cta: HYDRAULICY.cta,
   links: {
-    pricing: 'Cennik', plumbersPl: 'Strony dla hydraulików', roofingSeo: 'Pozycjonowanie dla dekarzy', gbp: 'Wizytówka Google', gbpSuspended: 'Zawieszona wizytówka Google',
+    pricing: 'Cennik', plumbersPl: 'Strony dla hydraulików', roofingSeo: 'Pozycjonowanie dla dekarzy', electricianSeo: 'Pozycjonowanie dla elektryków', gbp: 'Wizytówka Google', gbpSuspended: 'Zawieszona wizytówka Google',
     getOnGoogle: 'Jak dodać firmę do Google', payMonthly: 'Strona w abonamencie', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   },
   footerDesc: HYDRAULICY.footerDesc,
