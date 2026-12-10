@@ -9,6 +9,7 @@ Jednoosobowe studio stron internetowych z Bournemouth, prowadzone przez Bartka j
 | zrozumieć firmę, etapy, cele i decyzje | [strategia/STRATEGIA.md](strategia/STRATEGIA.md) |
 | znać ofertę i ceny (startowe i docelowe) | [strategia/09-katalog-uslug.md](strategia/09-katalog-uslug.md) |
 | **zbudować stronę główną z Claude Code** | [strategia/10-strona-glowna.md](strategia/10-strona-glowna.md): jedyna instrukcja, którą trzeba podać |
+| wejść z usługami na rynek w Polsce (tradesbury.pl) | [strategia/12-rynek-polska.md](strategia/12-rynek-polska.md) i [13-polska-prawo-i-platnosci.md](strategia/13-polska-prawo-i-platnosci.md) |
 
 ## Foldery
 
