@@ -4,6 +4,7 @@
 
 import { PRICES, fromMonthly, gbp } from './pricing';
 import type { Lang } from './business';
+import { START, hasSetup } from './pricing';
 
 const P = {
   from: gbp(fromMonthly),
@@ -38,7 +39,7 @@ const en = {
     pre: 'Pricing · intro prices',
     h1: ['Website', 'prices', 'for', 'UK', 'trades,', 'from', `${P.from}`, 'a', 'month'],
     mark: 6,
-    answer: `Every price I charge is on this page. A plan with a new website costs from ${P.from} a month plus ${P.setup} to start; a plan for the site you already have, from ${P.start}. Prefer to pay once? A website is ${P.website} with your Google Business Profile included.`,
+    answer: `Every price I charge is on this page. A plan with a new website costs from ${P.from} a month ${START.en.plus}; a plan for the site you already have, from ${P.start}. Prefer to pay once? A website is ${P.website} with your Google Business Profile included.`,
     cta: 'See what each plan includes',
     note: "No VAT: I'm not VAT registered, so these are final prices.",
   },
@@ -80,7 +81,9 @@ const en = {
   time: {
     eyebrow: 'Over time', h2: 'How your price changes over the first year',
     steps: [
-      { h: 'Day one: setup and the first month', p: `On a plan with a website you pay ${P.setup} to start plus your first month. Your domain and Google profile are registered in your name.` },
+      hasSetup
+        ? { h: 'Day one: setup and the first month', p: `On a plan with a website you pay ${START.en.short} plus your first month. Your domain and Google profile are registered in your name.` }
+        : { h: 'Day one: nothing up front', p: 'On a plan with a website there is no setup fee: your first payment is due when your site goes live. Your domain and Google profile are registered in your name.' },
       { h: `Month ${P.minMonths}: the minimum ends`, p: `Plans with a website run for ${P.minMonths} months at least. Without a website there is no minimum, just ${P.notice} days' notice.` },
       { h: `Payment ${P.code}: the site is yours`, p: `After ${P.code} payments the website's code belongs to you, and your monthly price drops by ${P.extra}.` },
     ],
@@ -116,7 +119,9 @@ const en = {
     lead: 'Anything else, ask in the form below and I reply within 24 hours.',
     items: [
       { q: 'Why are these called intro prices?', a: "I'm starting out in Bournemouth, so the first clients pay less while I collect reviews. Prices for new clients go up later; if you join now, you keep your price for as long as you're a client." },
-      { q: `What is the ${P.setup} setup fee for?`, a: 'Building your site, registering your domain in your name, and setting up your Google profile, forms and tracking. It applies only to plans with a website.' },
+      hasSetup
+        ? { q: `What is the ${P.setup} setup fee for?`, a: 'Building your site, registering your domain in your name, and setting up your Google profile, forms and tracking. It applies only to plans with a website.' }
+        : { q: 'Why is there no setup fee?', a: `Because the ${P.minMonths}-month minimum on plans with a website covers building it. You pay nothing until your site goes live, and your domain and Google profile are in your name from day one.` },
       { q: `What happens after ${P.code} payments?`, a: `The website's code becomes yours and the plan drops by ${P.extra} a month, because the site is paid for. You keep the same plan and the same work on Google and enquiries.` },
       { q: 'Monthly plan or pay once: which is cheaper?', a: `Over the first year a one-off website at ${P.website} costs less than a plan. A plan also covers hosting, changes every month, your Google profile and the enquiry system, so compare it with what you would pay for those separately.` },
       { q: 'Do I pay VAT on top?', a: "No. I'm not VAT registered, so the price you see is the price you pay." },
@@ -146,7 +151,7 @@ const pl: PricingCopy = {
     pre: 'Cennik · ceny startowe',
     h1: ['Cennik', 'stron', 'dla', 'firm', 'w', 'UK,', 'od', `${P.from}`, 'miesięcznie'],
     mark: 7,
-    answer: `Wszystkie moje ceny są na tej stronie. Plan z nową stroną kosztuje od ${P.from} miesięcznie plus ${P.setup} na start, a plan do strony, którą już masz, od ${P.start}. Wolisz zapłacić raz? Strona kosztuje ${P.website}, z wizytówką Google w cenie.`,
+    answer: `Wszystkie moje ceny są na tej stronie. Plan z nową stroną kosztuje od ${P.from} miesięcznie ${START.pl.plus}, a plan do strony, którą już masz, od ${P.start}. Wolisz zapłacić raz? Strona kosztuje ${P.website}, z wizytówką Google w cenie.`,
     cta: 'Zobacz, co zawiera każdy plan',
     note: 'Bez VAT: nie jestem płatnikiem VAT, więc to ceny końcowe.',
   },
@@ -188,7 +193,9 @@ const pl: PricingCopy = {
   time: {
     eyebrow: 'Z czasem', h2: 'Jak zmienia się Twoja cena w pierwszym roku',
     steps: [
-      { h: 'Dzień pierwszy: start i pierwszy miesiąc', p: `W planie ze stroną płacisz ${P.setup} na start i pierwszy miesiąc. Domena i wizytówka Google są rejestrowane na Ciebie.` },
+      hasSetup
+        ? { h: 'Dzień pierwszy: start i pierwszy miesiąc', p: `W planie ze stroną płacisz ${START.pl.short} i pierwszy miesiąc. Domena i wizytówka Google są rejestrowane na Ciebie.` }
+        : { h: 'Dzień pierwszy: nic z góry', p: 'W planie ze stroną nie ma opłaty na start: pierwsza opłata przychodzi w dniu publikacji strony. Domena i wizytówka Google są rejestrowane na Ciebie.' },
       { h: `${P.minMonths}. miesiąc: koniec minimum`, p: `Plany ze stroną trwają co najmniej ${P.minMonths} miesięcy. Bez strony nie ma minimum, tylko ${P.notice} dni wypowiedzenia.` },
       { h: `${P.code}. opłata: strona jest Twoja`, p: `Po ${P.code} opłatach kod strony należy do Ciebie, a miesięczna cena spada o ${P.extra}.` },
     ],
@@ -224,7 +231,9 @@ const pl: PricingCopy = {
     lead: 'O resztę zapytaj w formularzu poniżej. Odpowiadam w ciągu 24 godzin.',
     items: [
       { q: 'Dlaczego to ceny startowe?', a: 'Zaczynam w Bournemouth, więc pierwsi klienci płacą mniej, a ja zbieram opinie. Ceny dla nowych klientów później wzrosną; kto dołączy teraz, zachowuje swoją cenę, dopóki jest klientem.' },
-      { q: `Za co jest ${P.setup} na start?`, a: 'Za zbudowanie strony, rejestrację domeny na Ciebie oraz ustawienie wizytówki Google, formularzy i pomiaru. Dotyczy tylko planów ze stroną.' },
+      hasSetup
+        ? { q: `Za co jest ${START.pl.short}?`, a: 'Za zbudowanie strony, rejestrację domeny na Ciebie oraz ustawienie wizytówki Google, formularzy i pomiaru. Dotyczy tylko planów ze stroną.' }
+        : { q: 'Dlaczego nie ma opłaty na start?', a: `Bo budowę strony pokrywa minimum ${P.minMonths} miesięcy w planie ze stroną. Nic nie płacisz, dopóki strona nie ruszy, a domena i wizytówka Google są na Ciebie od pierwszego dnia.` },
       { q: `Co się dzieje po ${P.code} opłatach?`, a: `Kod strony staje się Twój, a plan tanieje o ${P.extra} miesięcznie, bo strona jest spłacona. Plan i praca nad Google i zapytaniami zostają takie same.` },
       { q: 'Abonament czy jednorazowo: co wychodzi taniej?', a: `W pierwszym roku strona jednorazowa za ${P.website} kosztuje mniej niż plan. Plan obejmuje jednak hosting, zmiany co miesiąc, wizytówkę Google i obsługę zapytań, więc porównaj go z tym, ile zapłaciłbyś za to osobno.` },
       { q: 'Czy podstrona po polsku kosztuje dodatkowo?', a: 'Nie. Jeśli obsługujesz też Polaków, podstronę po polsku z usługami, obszarem i formularzem dodaję w cenie, w każdym planie ze stroną i przy stronie jednorazowej.' },
