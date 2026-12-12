@@ -20,6 +20,9 @@ export const SCENES: Record<string, string> = {
   eicr: 'electrician-eicr',
   rewires: 'electrician',
   repairs: 'roofer',
-  // still to make in Porter (prompts in strategia/ilustracje.md): areas, evChargers, flat, fascias
+  evChargers: 'electrician-ev',
+  flat: 'roofer-flat',
+  fascias: 'roofer-fascias',
+  areas: 'areas', // Towns you cover, shared by every trade page
 };
 
