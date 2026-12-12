@@ -25,20 +25,19 @@ Jedna seria 3D dla całej strony: biała para ścian w kształcie litery L na ci
 
 Sekcja 04 „Pages / Podstrony” na stronach branżowych (`#trades`): zamiast makiety przeglądarki ten sam układ co na `/web-design-for-tradesmen/` (lista usług po lewej, diorama po prawej, ocena Google i przykładowe zapytanie w chmurkach). Każda usługa dostała `how` (czego szukają klienci) i `job` (przykładowe zapytanie), EN i PL osobno.
 
-| Strona | Pozycje i obrazki | Brakuje |
+| Strona | Pozycje i obrazki | Brakowało (dorobione 12.12) |
 |---|---|---|
 | `/website-for-plumbers/`, `/pl/strony-dla-hydraulikow/` | emergency ✓, boiler ✓, bathroom ✓ | areas |
-| `/website-for-electricians/` | eicr ✓, rewires ✓ | evChargers, areas |
-| `/roofing-website-design/`, `/pl/strony-dla-dekarzy/` | repairs ✓ | flat, fascias, areas |
+| `/website-for-electricians/` | eicr ✓, rewires ✓ | ✓ |
+| `/roofing-website-design/`, `/pl/strony-dla-dekarzy/` | repairs ✓ | ✓ |
 
-Do dorobienia w Porterze (4 obrazki, ok. $0,15 za sztukę; kredyty skończyły się 9.12 po trzech):
+Dorobione 12.12.2026 (Porter dał już obrazki 1448 px): `areas`, `electrician-ev`, `roofer-flat`, `roofer-fascias`. Wszystkie pozycje sekcji 04 mają teraz dioramy. Prompty zostają poniżej na wypadek poprawek:
 
 - **areas** (wspólny dla wszystkich branż), baza `builder-2400.webp`: *Replace the brick walls with a miniature town: the plinth top is a white street map with a few small white low-rise house blocks with pitched roofs and grey roads between them, and one big neon lime map location pin standing upright above the centre.*
 - **electrician-ev**, baza `electrician-2400.webp`: *Replace the consumer unit, cables and bulb with a home electric car charger: a compact neon lime wall-mounted EV charging unit with a small glowing status light, its thick black charging cable coiled neatly on the plinth ending in a black connector plug. No car.*
 - **roofer-flat**, baza `roofer-2400.webp`: *Replace the tiled roof and ladder with a flat roof scene: the plinth top covered with a smooth neon lime rubber roofing membrane, a partly unrolled roll of the same membrane lying on it, and a small seam roller with a black handle.*
 - **roofer-fascias**, baza `roofer-2400.webp`: *Replace the tiled roof and ladder with a roofline detail: a white fascia board along the top edge of the walls with a neon lime half-round gutter under it and a neon lime downpipe running down the wall into the plinth, plus a spare piece of gutter and a few silver brackets on the plinth.*
 
-Potem wpisy w `trade-scenes.ts`: `areas: 'areas'`, `evChargers: 'electrician-ev'`, `flat: 'roofer-flat'`, `fascias: 'roofer-fascias'`. Strony same przełączą się na nowy układ.
 
 ## Czarny cokół: zostaje
 
@@ -63,3 +62,7 @@ Decyzja: cokół zostaje jako podpis serii, ale tylko jeden, ten cienki z obrazk
 - Zawsze stoi z boku i patrzy, bo robota dzieje się sama: telefon na cokole sam odbiera zapytanie, lista sama się odhacza, a on spokojnie popija herbatę. To jest cały żart serii: system działa, szef nie musi biegać.
 - Sceny do serii: 1) z kubkiem obok telefonu, na którym przychodzi zapytanie, 2) odhacza listę przy tablicy z mapą (pasuje do „areas”), 3) siedzi na skrzynce przy przerwie, a obok pinezka Google z pięcioma gwiazdkami, 4) z rolką planów przy makiecie strony.
 - Prompt bazowy: `image.edit` z jednej ze scen serii, *a calm site manager mascot standing to the side, arms relaxed…*, plus te same reguły co wyżej.
+
+## Strony bez dioram (decyzja 12.12)
+
+`/trade-leads/` i `/checkatrade-cost/` (EN i PL) zostają bez dioram. Ich sekcja branż to siatka sześciu kart, a reguła serii mówi: nigdy trzy i więcej dioram obok siebie. Do tego dla ogrodników i sprzątania nie ma obrazków. Na tych stronach robotę robią liczby i kalkulator. `/small-business-website-design/` i polska wersja korzystają z TradePage i już mają dioramy.
