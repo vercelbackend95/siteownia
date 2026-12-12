@@ -33,7 +33,7 @@ const NEED_ICONS: Record<NeedKey, string> = {
 const en = {
   lang: 'en-GB',
   meta: {
-    title: `Small Business Web Design UK, from ${P.from}/mo | Tradesbury`,
+    title: `Tradesbury: Websites for UK Trades, from ${P.from}/mo`,
     description: `Websites for UK small businesses and trades, from ${P.from} a month or ${P.website} one-off, with your Google Business Profile set up. Live in 7 days.`,
     ogLocale: 'en_GB',
   },

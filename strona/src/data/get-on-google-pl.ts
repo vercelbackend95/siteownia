@@ -49,7 +49,7 @@ const PATH = {
 const GG = {
   meta: {
     title: 'Jak dodać firmę do Google w UK (krok po kroku)',
-    description: `Jak dodać firmę do Google i Map Google w UK: profil firmy, obszar działalności, weryfikacja. Krok po kroku po polsku, albo założę go za Ciebie za ${P.listing}.`,
+    description: `Jak dodać firmę do Google i Map Google w UK: profil firmy, obszar działalności, weryfikacja. Krok po kroku, albo założę go za Ciebie za ${P.listing}.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Start', here: 'Jak dodać firmę do Google' },

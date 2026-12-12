@@ -11,6 +11,10 @@ const SERVICES: [PageKey, Label][] = [
     pl: { t: 'Strona w abonamencie', d: 'Strona, hosting i poprawki w jednej opłacie' },
     en: { t: 'Pay monthly website', d: 'Site, hosting and changes in one monthly fee' },
   }],
+  ['smallBusiness', {
+    pl: { t: 'Strona dla małej firmy', d: 'Strona, Google i zapytania, ceny bez VAT' },
+    en: { t: 'Small business websites', d: 'Website, Google and enquiries, final prices' },
+  }],
   ['webDesign', { pl: { t: 'Tworzenie stron internetowych', d: 'Strona za jednorazową opłatę' } }],
   ['webDesignBournemouth', { en: { t: 'Web design in Bournemouth', d: 'Websites for local firms, one-off or monthly' } }],
   ['gbp', {

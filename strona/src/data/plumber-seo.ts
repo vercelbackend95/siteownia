@@ -166,7 +166,7 @@ export const PSEO_EN = {
 export const PSEO_PL = {
   meta: {
     title: `Pozycjonowanie lokalne dla hydraulików w UK | ${BUSINESS.shortName}`,
-    description: `Pozycjonowanie lokalne w UK dla polskich hydraulików: wizytówka Google, opinie i Mapy, raport po polsku. Od ${P.start} miesięcznie, ${P.notice} dni wypowiedzenia.`,
+    description: `Pozycjonowanie lokalne dla polskich hydraulików w UK od ${P.start}/mies.: wizytówka Google, opinie i Mapy, raport po polsku, ${P.notice} dni wypowiedzenia.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Pozycjonowanie dla hydraulików' },
