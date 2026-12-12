@@ -6,7 +6,7 @@
 // Nothing configured: the lead is only logged.
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
-import { awsCreds, sendMail } from '../../lib/aws';
+import { mailReady, sendMail } from '../../lib/aws';
 import { toSheet, safeName } from '../../lib/enquiries';
 import { confirmHtml } from '../../lib/mail-html';
 import { ENQUIRY, MAIL, ownerMail } from '../../data/zapytania';
@@ -107,12 +107,13 @@ export const POST: APIRoute = async ({ request }) => {
   };
 
   // The sheet and Bartek's email: the lead counts as delivered if either one has it.
-  // With SES the email goes straight out, side by side with the sheet; without it the sheet's script sends it.
+  // With Resend or SES the email goes straight out from my domain, side by side with the sheet; without them the
+  // sheet's script sends it from Gmail (lands in spam more often).
   // The weekly form test (source panel-test) emails nobody.
   const notifyTo = lead.source === 'panel-test' ? '' : getSecret('LEAD_NOTIFY_TO') || ENQUIRY.notifyTo;
   const owner = ownerMail(lead);
   const ownerNote = { to: notifyTo, subject: owner.subject, text: owner.text, replyTo: contactKind === 'email' ? contact : undefined };
-  const viaSes = !!(notifyTo && awsCreds() && getSecret('LEAD_MAIL_FROM'));
+  const viaSes = !!(notifyTo && mailReady()); // Resend or SES
   const [sheet, sesSent] = await Promise.all([
     toSheet(viaSes || !notifyTo ? lead : { ...lead, notify: ownerNote }),
     viaSes ? sendMail(ownerNote) : Promise.resolve(null),

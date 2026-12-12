@@ -1,18 +1,18 @@
-// One way to send an email from the backend: Amazon SES when it is set up, otherwise the lead sheet's Apps Script
+// One way to send an email from the backend: Resend or Amazon SES when set up (lib/aws.ts sendMail), otherwise the lead sheet's Apps Script
 // (MailApp, from Bartek's Gmail, ~100 a day). to: 'owner' means Bartek (OWNER_EMAIL in the sheet, or LEAD_NOTIFY_TO).
 import { getSecret } from 'astro:env/server';
-import { awsCreds, sendMail, type Mail } from './aws';
+import { mailReady, sendMail, type Mail } from './aws';
 
 /** How emails to clients would go out right now (shown in the panel's connections card). */
 export function mailRoute(): 'ses' | 'sheet' | 'none' {
-  if (awsCreds() && getSecret('LEAD_MAIL_FROM')) return 'ses';
+  if (mailReady()) return 'ses';
   return getSecret('LEAD_WEBHOOK_URL') ? 'sheet' : 'none';
 }
 
 export async function sendAny(m: Mail): Promise<{ ok: boolean; via: 'ses' | 'sheet' | 'none' }> {
   const owner = m.to === 'owner';
   const sesTo = owner ? getSecret('LEAD_NOTIFY_TO') || '' : m.to;
-  if (awsCreds() && getSecret('LEAD_MAIL_FROM') && sesTo) return { ok: await sendMail({ ...m, to: sesTo }), via: 'ses' };
+  if (mailReady() && sesTo) return { ok: await sendMail({ ...m, to: sesTo }), via: 'ses' };
   const hook = getSecret('LEAD_WEBHOOK_URL');
   if (!hook) return { ok: false, via: 'none' };
   try {
