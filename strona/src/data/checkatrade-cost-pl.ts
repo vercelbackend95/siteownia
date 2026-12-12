@@ -1,10 +1,9 @@
 // Wszystkie słowa strony /pl/ile-kosztuje-checkatrade/ (polska para dla /checkatrade-cost/), dla polskich fachowców
 // w UK. Pisane osobno po polsku, nie tłumaczone. Liczby Checkatrade wspólne z checkatrade-cost.ts (CK), sprawdzone
 // na stronach Checkatrade 10.12.2026.
-// Popyt: Porter bez kredytów 10.12.2026, więc bez świeżego badania polskich fraz. Z dotychczasowych danych (Porter,
-// UK, pl, 8.12) polskie frazy o platformach i wizytówce w UK to ok. 10 na miesiąc na frazę. Strona pracuje głównie
-// na AI (pytania po polsku o Checkatrade) i linki wewnętrzne. Do sprawdzenia w Porterze, gdy wrócą kredyty:
-// „ile kosztuje checkatrade”, „checkatrade cena”, „checkatrade opinie”, „checkatrade czy warto”, „checkatrade umowa”.
+// Popyt (Porter, Google UK, pl, 12.12.2026): „checkatrade opinie” 10/mies., „ile kosztuje checkatrade”, „checkatrade
+// cena”, „checkatrade czy warto” bez mierzalnego wolumenu. Polacy w UK wpisują po angielsku „checkatrade” (135 000,
+// głównie klienci szukający fachowca). Strona PL pracuje więc na AI (pytania po polsku o Checkatrade) i linki wewnętrzne.
 import { BUSINESS } from './business';
 import { FACHOWCY } from './trades-pl';
 import { CK, CHECKED_PL, MINE, P_CK as P } from './checkatrade-cost';
