@@ -29,6 +29,7 @@ const SERVICES: [PageKey, Label][] = [
   ['roofingSeo', { pl: { t: 'Pozycjonowanie dla dekarzy', d: 'Naprawy, płaskie i nowe dachy w Mapach' }, en: { t: 'Roofing SEO', d: 'Found in Maps for leaks, flat roofs and re-roofs' } }],
   ['electricianSeo', { pl: { t: 'Pozycjonowanie dla elektryków', d: 'EICR, rozdzielnice i ładowarki EV w Mapach' }, en: { t: 'SEO for electricians', d: 'Found in Maps for EICRs, rewires and EV chargers' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
+  ['checkatradeCost', { pl: { t: 'Ile kosztuje Checkatrade', d: 'Ceny, umowa na rok i co zamiast' }, en: { t: 'Checkatrade cost', d: 'Prices, the 12-month contract, alternatives' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];
 
