@@ -4,6 +4,7 @@
 
 import { PRICES, gbp } from './pricing';
 import { BUSINESS, type Lang } from './business';
+import { hasSetup } from './pricing';
 
 /** The date these terms were last changed. Change it whenever a clause changes, never on every build. */
 export const TERMS_UPDATED = '2026-12-04';
@@ -79,7 +80,9 @@ const pl = {
         'Ceny w cenniku są końcowe. Nie jestem płatnikiem VAT, więc niczego do nich nie doliczam.',
       ], list: [
         `Strona jednorazowa (${P.website}): połowa przed startem, druga połowa przed publikacją. Pierwsza połowa jest bezzwrotna, bo za nią zaczynam pracę nad stroną. Zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy.`,
-        `Plan ze stroną: opłata na start (${P.setup}) przy zamówieniu, a opłaty miesięczne poleceniem zapłaty od dnia publikacji strony.`,
+        hasSetup
+          ? `Plan ze stroną: opłata na start (${P.setup}) przy zamówieniu, a opłaty miesięczne poleceniem zapłaty od dnia publikacji strony.`
+          : 'Plan ze stroną: bez opłaty na start; przy zamówieniu ustanawiasz polecenie zapłaty, a opłaty miesięczne pobieram od dnia publikacji strony.',
         'Plan bez strony: opłaty miesięczne poleceniem zapłaty od początku współpracy.',
         `Przywrócenie zawieszonej wizytówki Google (${gbp(PRICES.addons.gbpRecovery)}): płacisz dopiero wtedy, gdy Google przywróci wizytówkę. Jeśli zostaje zawieszona, nic nie płacisz.`,
         'Jeśli płatność nie przejdzie, piszę do Ciebie. Gdy zaległość trwa dłużej niż 14 dni, mogę wstrzymać zmiany i prace w planie do czasu zapłaty. Strony nie wyłączam bez wcześniejszego uprzedzenia.',
@@ -208,7 +211,9 @@ const en: TermsCopy = {
         "Prices on the pricing page are final. I'm not VAT registered, so nothing is added on top.",
       ], list: [
         `One-off website (${P.website}): half before I start, half before it goes live. The first half is non-refundable, as it pays for work on your site that starts straight away. I only refund it if I fail to deliver the site through my own fault.`,
-        `Plan with a website: the ${P.setup} setup fee when you order, then monthly payments by Direct Debit from the day the site goes live.`,
+        hasSetup
+          ? `Plan with a website: the ${P.setup} setup fee when you order, then monthly payments by Direct Debit from the day the site goes live.`
+          : 'Plan with a website: no setup fee; you set up a Direct Debit when you order, and monthly payments start on the day the site goes live.',
         'Plan without a website: monthly payments by Direct Debit from the start.',
         `Suspended Google Business Profile recovery (${gbp(PRICES.addons.gbpRecovery)}): you pay only once Google reinstates the profile. If it stays suspended, you pay nothing.`,
         "If a payment fails, I'll get in touch. If it's still unpaid after 14 days, I may pause changes and plan work until it's settled. I never take your site down without warning you first.",

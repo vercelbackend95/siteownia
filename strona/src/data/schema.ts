@@ -10,6 +10,7 @@ import { GB_COPY } from './gbp';
 import { WD } from './tworzenie';
 import { AB_COPY } from './about';
 import { CT_COPY } from './contact';
+import { hasSetup } from './pricing';
 
 export function homeSchema(lang: Lang) {
   const B = BUSINESS;
@@ -134,7 +135,7 @@ export function payMonthlySchema(lang: Lang) {
             '@type': 'Offer', name: `${c.prices.plans[id].name} · ${isPl ? 'plan ze stroną' : 'plan with a website'}`, price: planPrice(id, true), priceCurrency: 'GBP', url,
             priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice(id, true), priceCurrency: 'GBP', unitText: isPl ? 'miesięcznie' : 'per month' },
           })),
-          { '@type': 'Offer', name: isPl ? 'Opłata na start w planach ze stroną' : 'Setup fee on plans with a website', price: PRICES.setup, priceCurrency: 'GBP', url },
+          ...(hasSetup ? [{ '@type': 'Offer', name: isPl ? 'Opłata na start w planach ze stroną' : 'Setup fee on plans with a website', price: PRICES.setup, priceCurrency: 'GBP', url }] : []),
         ],
       },
       {

@@ -3,6 +3,7 @@
 // Prices come from pricing.ts, never typed. First person singular: Bartek works alone. No in-person meetings.
 // The client websites shown in the mocks are in English, because every client site is (strategia/09, rule 1).
 import { PRICES, planPrice, gbp } from './pricing';
+import { START } from './pricing';
 
 const P = {
   website: gbp(PRICES.website),
@@ -135,7 +136,7 @@ export const WD = {
     sr: { from: 'od', per: 'miesięcznie' },
     cards: [
       { k: 'Jednorazowo', n: P.websiteN, p: `Strona do 5 podstron z wizytówką Google. Hosting i zmiany potem w planie bez strony, od ${P.start}/mies.`, link: 'Zobacz cennik', to: 'pricing' as const, rec: true },
-      { k: 'W abonamencie', pre: 'od', n: P.fromN, per: '/mies.', p: `Strona, hosting, zmiany i wizytówka w jednej opłacie, + ${P.setup} na start, minimum ${P.min} miesięcy. Po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.drop}.`, link: 'Zobacz abonament', to: 'payMonthly' as const },
+      { k: 'W abonamencie', pre: 'od', n: P.fromN, per: '/mies.', p: `Strona, hosting, zmiany i wizytówka w jednej opłacie, ${START.pl.tag}, minimum ${P.min} miesięcy. Po ${P.code} opłatach strona jest Twoja, a abonament spada o ${P.drop}.`, link: 'Zobacz abonament', to: 'payMonthly' as const },
     ],
     extra: `Dodatkowa podstrona usługi albo miasta: ${P.page}.`,
   },
@@ -146,7 +147,7 @@ export const WD = {
     lead: 'Nie ma tu Twojego pytania? Napisz w formularzu, odpowiadam w ciągu 24 godzin.',
     ask: 'Zadaj pytanie',
     items: [
-      { q: 'Ile kosztuje strona internetowa w UK?', a: `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie plus ${P.setup} na start, w planie z hostingiem i zmianami. Nie jestem płatnikiem VAT, więc to ceny końcowe.` },
+      { q: 'Ile kosztuje strona internetowa w UK?', a: `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie ${START.pl.plus}, w planie z hostingiem i zmianami. Nie jestem płatnikiem VAT, więc to ceny końcowe.` },
       { q: 'Ile trwa zrobienie strony?', a: 'Strona jest gotowa 7 dni od otrzymania tekstów i zdjęć. Wcześniej jest brief na około 15 minut, a potem 2 rundy poprawek.' },
       { q: 'Czy strona może być po polsku?', a: 'Główna strona jest po angielsku, bo tak szuka Cię większość klientów w okolicy. Jeśli obsługujesz też Polaków, dodaję w cenie podstronę po polsku z usługami, obszarem i formularzem. Polacy w UK szukają fachowców także po polsku: „polski hydraulik” ma około 50 wyszukiwań miesięcznie. Rozmowa, brief i poprawki są po polsku.' },
       { q: 'Mam już stronę. Czy można ją przenieść?', a: 'Tak. Przenoszę strony z Wix, WordPressa, Squarespace i od Yell w cenie nowej strony, z przekierowaniami ze starych adresów.' },
