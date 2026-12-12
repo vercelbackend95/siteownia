@@ -5,13 +5,21 @@
 // EN search (Porter, Google UK, data pulled 2–9.12.2026 for the 10.12 page list): "roofing leads" 320/mo (CPC £52),
 // "electrical leads" 320, "plumbing leads" 90 (CPC £62), "leads for plumbers" 90, "landscaping leads" 70,
 // "cleaning leads" 70, "tradesman leads" 30. Bartek 10.12: informational pages too, they feed Google and AI answers.
-// Porter had no credits on 10.12 (NO_BALANCE), so KD, AI demand, the SERP and a ChatGPT test are still to do.
+// Porter 12.12.2026 (Google UK): "roofing leads" 320, KD n/a, CPC £34, transactional, 288 a month in AI assistants (the
+// strongest AI term here); "trade leads" 140 (AI 36); "bark leads" 210, KD 19, transactional (AI 15); "leads for
+// plumbers" 90, CPC £62; "plumbing leads" 90 (AI 23); "builder leads" 40; "tradesman leads" 30. "electrical leads" 320
+// is mostly people after cables (core keyword "electric lead", CPC £0.94), so it is not a target, only a word in the
+// trade list. AI: "checkatrade cost" 380 (own page /checkatrade-cost/), "mybuilder cost" 16, "rated people cost" 7.
 //
-// PL search: NOT researched for Polish speakers in the UK (Porter NO_BALANCE 10.12). From repo research (Porter,
+// PL search (Porter 12.12.2026, Google Ads, UK, pl): Polish speakers in the UK hardly search this in Polish: "leady" 210
+// (generic, marketing), "zlecenia budowlane" 10, "zlecenia budowlane uk" 10, "zlecenia remontowe" 10, "zlecenia uk" 10,
+// "zlecenia dla elektryka" / "dla hydraulika" 10, "checkatrade opinie" 10; "zlecenia dla fachowców", "jak zdobyć
+// zlecenia", "bark opinie", "mybuilder opinie", "kupowanie leadów" ~0. Poles in the UK search the platforms by their
+// English names. So the title keeps "zlecenia" (the only Polish word with volume) plus "leady", and the page works on
+// AI answers and internal links. Earlier repo research (Porter,
 // Poland, 9.12.2026, research/notatki/rynek-pl-2026-12-09.md): fachowcy in Poland type "zlecenia budowlane" (1 900/mo,
 // rising in AI 13 → 20), "zlecenia remontowe" (210), "fixly dla wykonawców" (590), "oferteo dla wykonawców" (390).
 // So the Polish page speaks of "zlecenia", not "leady", and names the UK platforms Poles in the UK actually use.
-// Run the Polish UK research when Porter has credits and adjust the title if the data says so.
 //
 // Platform prices: only as each platform publishes them, linked, with the date read (SRC). Win rates are not published
 // by anyone, so the calculator lets the visitor set theirs. My prices from pricing.ts, never typed.
@@ -45,7 +53,7 @@ export const CALC_DEFAULTS = { lead: 15, leads: 12, fee: 35, win: 4, vat: true }
 export const WIN_OPTIONS = [2, 3, 4, 6, 10];
 
 // Google Ads estimates (Porter, UK, December 2026): what lead sellers bid per click on these searches.
-const CPC = { roofing: '£52', plumbing: '£62' };
+const CPC = { roofing: '£34', plumbing: '£62' }; // Porter 12.12.2026: roofing leads £34.33, leads for plumbers £62.09
 
 export const TL_EN = {
   meta: {
@@ -169,8 +177,9 @@ export const TL_EN = {
     lead: "Can't see yours? Send it in the form and I'll answer within 24 hours.",
     items: [
       { q: 'How much do trade leads cost in the UK?', a: 'On the prices the platforms publish (checked 10 December 2026): MyBuilder charges about £2 to £35 + VAT each time a customer shortlists you, Rated People leads average £15 + VAT on a membership from £35 + VAT a month, Bark credits are £1.80 + VAT with the number per lead set by the job, and Checkatrade plans with leads start from £59 a month. Bigger jobs cost more per lead on every platform that prices by job.' },
+      { q: 'How much do Bark leads cost?', a: 'Bark sells credits at £1.80 + VAT each (checked 10 December 2026) and shows how many credits a lead needs before you answer it. The number depends on the service and the size of the job, so a big roofing job costs more than a small clean. Up to 5 firms can contact the same customer, and credits bought since November 2025 expire after 3 months.' },
       { q: 'Are trade leads worth it?', a: 'Work out what one won job costs you: add up a month of lead fees and membership, add VAT if you are not registered, and divide by the jobs you actually won. If that is well below your profit on a job, the leads pay. If you win 1 in 4 at £15 a lead, every job has already cost you £60 plus your share of the membership.' },
-      { q: 'Why are trade leads so expensive?', a: `Lead sites buy the same Google clicks you could get for free. Advertisers bid around ${CPC.roofing} a click on "roofing leads" and ${CPC.plumbing} on "plumbing leads" (Google Ads estimates, December 2026), and then sell each customer to several firms. You pay for the advertising and for the jobs other firms win.` },
+      { q: 'Why are trade leads so expensive?', a: `Lead sites buy the same Google clicks you could get for free. Advertisers bid around ${CPC.roofing} a click on "roofing leads" and ${CPC.plumbing} on "leads for plumbers" (Google Ads estimates, December 2026), and then sell each customer to several firms. You pay for the advertising and for the jobs other firms win.` },
       { q: 'What is the difference between shared and exclusive leads?', a: 'A shared lead goes to several firms: up to 3 on Rated People and up to 5 on Bark. An exclusive lead goes only to you and costs more. An enquiry from your own website or Google profile is exclusive by nature and has no fee per enquiry.' },
       { q: 'How do I get roofing, electrical or plumbing leads for free?', a: 'Set up and fill in your Google Business Profile, give each job you want its own page on your website, ask every customer for a review and answer enquiries fast. It costs time rather than money and builds over months, so many trades keep a lead site while it does.' },
       { q: 'How long until my own site brings enquiries?', a: 'Fixing your Google profile can bring calls within weeks. A new website usually takes a few months to climb for your town and trade. I would not cancel a lead site on day one: cut it back when your own enquiries cover it.' },
@@ -181,7 +190,7 @@ export const TL_EN = {
   contact: { ...TM.contact, tradePh: 'e.g. roofer, Poole' },
   cta: TM.cta,
   links: {
-    pricing: 'Pricing', websiteCost: 'Website cost in the UK', payMonthly: 'Pay monthly website', localSeo: 'Local SEO services', plumberSeo: 'SEO for plumbers', roofingSeo: 'Roofing SEO',
+    pricing: 'Pricing', checkatradeCost: 'Checkatrade cost', websiteCost: 'Website cost in the UK', payMonthly: 'Pay monthly website', localSeo: 'Local SEO services', plumberSeo: 'SEO for plumbers', roofingSeo: 'Roofing SEO',
     gbp: 'Google Business Profile setup', about: 'About me', contact: 'Contact', terms: 'Terms of business',
   },
   pageNames: {
@@ -314,8 +323,9 @@ export const TL_PL = {
     lead: 'Nie ma Twojego pytania? Wyślij je w formularzu, odpowiem w 24 godziny.',
     items: [
       { q: 'Ile kosztują zlecenia dla fachowców w UK?', a: 'Według cenników portali (sprawdzone 10 grudnia 2026): MyBuilder bierze ok. £2–£35 + VAT za każde wpisanie na krótką listę klienta, w Rated People lead kosztuje średnio £15 + VAT przy abonamencie od £35 + VAT miesięcznie, kredyt w Bark to £1,80 + VAT, a ich liczba zależy od roboty, Checkatrade z planem zleceń zaczyna się od £59 miesięcznie. Im większa robota, tym droższy lead.' },
+      { q: 'Ile kosztują leady z Bark?', a: 'Bark sprzedaje kredyty po £1,80 + VAT (sprawdzone 10 grudnia 2026) i przed odpowiedzią pokazuje, ile kredytów kosztuje dane zlecenie. Liczba zależy od usługi i wielkości roboty, więc duży dach kosztuje więcej niż małe sprzątanie. Do tego samego klienta może odezwać się do 5 firm, a kredyty kupione od listopada 2025 wygasają po 3 miesiącach.' },
       { q: 'Czy opłaca się kupować leady?', a: 'Policz, ile kosztuje Cię jedna wygrana robota: zsumuj miesiąc opłat za leady i abonament, dolicz VAT, jeśli nie jesteś zarejestrowany, i podziel przez roboty, które naprawdę wygrałeś. Jeśli wynik jest wyraźnie niższy niż Twój zarobek na robocie, portal się opłaca. Przy 1 wygranej na 4 leady po £15 każda robota kosztuje Cię już £60 plus część abonamentu.' },
-      { q: 'Dlaczego leady są takie drogie?', a: `Portale kupują te same kliknięcia w Google, które możesz mieć za darmo. Reklamodawcy płacą ok. ${CPC.roofing} za kliknięcie w „roofing leads” i ${CPC.plumbing} w „plumbing leads” (szacunki Google Ads, grudzień 2026), a potem sprzedają jednego klienta kilku firmom. Płacisz za reklamę i za roboty, które wygrali inni.` },
+      { q: 'Dlaczego leady są takie drogie?', a: `Portale kupują te same kliknięcia w Google, które możesz mieć za darmo. Reklamodawcy płacą ok. ${CPC.roofing} za kliknięcie w „roofing leads” i ${CPC.plumbing} w „leads for plumbers” (szacunki Google Ads, grudzień 2026), a potem sprzedają jednego klienta kilku firmom. Płacisz za reklamę i za roboty, które wygrali inni.` },
       { q: 'Czym się różni lead wspólny od wyłącznego?', a: 'Wspólny dostaje kilka firm: do 3 w Rated People i do 5 w Bark. Wyłączny dostajesz tylko Ty i kosztuje więcej. Zapytanie z Twojej strony albo wizytówki Google jest wyłączne z natury i nie ma opłaty za sztukę.' },
       { q: 'Jak zdobywać zlecenia w UK bez portali?', a: 'Załóż i uzupełnij wizytówkę Google, daj każdej usłudze osobną podstronę, proś każdego klienta o opinię i odpowiadaj szybko. To kosztuje czas, nie pieniądze, i rośnie miesiącami, więc wielu fachowców zostawia sobie na ten czas jeden portal.' },
       { q: 'Po jakim czasie własna strona da zapytania?', a: 'Poprawiona wizytówka Google potrafi dać telefony w kilka tygodni. Nowa strona zwykle potrzebuje kilku miesięcy, żeby wspiąć się na Twoją branżę i miasto. Nie rezygnowałbym z portalu pierwszego dnia: ogranicz go, kiedy własne zapytania go zastąpią.' },
@@ -326,7 +336,7 @@ export const TL_PL = {
   contact: { ...FACHOWCY.contact, tradePh: 'np. dekarz, Poole' },
   cta: FACHOWCY.cta,
   links: {
-    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', tradesmenPl: 'Strony dla fachowców', plumberSeo: 'Pozycjonowanie dla hydraulików', roofingSeo: 'Pozycjonowanie dla dekarzy',
+    pricing: 'Cennik', checkatradeCost: 'Ile kosztuje Checkatrade', payMonthly: 'Strona w abonamencie', tradesmenPl: 'Strony dla fachowców', plumberSeo: 'Pozycjonowanie dla hydraulików', roofingSeo: 'Pozycjonowanie dla dekarzy',
     gbp: 'Wizytówka Google', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   },
   pageNames: {
