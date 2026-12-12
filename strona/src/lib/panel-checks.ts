@@ -1,6 +1,7 @@
 // What the panel checks live: every page of the site, every client's site, the last Vercel deployments and which
 // parts of the enquiry system are switched on. Reads only; never sends a lead, a mail or an SMS.
 import { getSecret } from 'astro:env/server';
+import { mailReady } from './aws';
 import { BUSINESS, emptyFields } from '../data/business';
 import { ENQUIRY } from '../data/zapytania';
 import { pagesToCheck, VERCEL } from '../data/panel';
@@ -70,8 +71,8 @@ export function flags() {
   const stripeKey = getSecret('STRIPE_SECRET_KEY') || '';
   return {
     sheet: has('LEAD_WEBHOOK_URL'),
-    ses: aws && has('LEAD_MAIL_FROM'),
-    notify: aws && has('LEAD_NOTIFY_TO'),
+    ses: mailReady(),
+    notify: mailReady() && has('LEAD_NOTIFY_TO'),
     sms: aws && has('LEAD_SMS_FROM') && key,
     ownReview: aws && !!ENQUIRY.reviewUrl && key,
     cron: (getSecret('CRON_SECRET') || '').length >= 16,
@@ -91,9 +92,9 @@ export function settings(): Setting[] {
     { group: 'Panel', label: 'Hasło do panelu', on: (getSecret('PANEL_PASSWORD') || '').length >= 12, todo: 'Vercel → Environment Variables: PANEL_PASSWORD (min. 12 znaków, najlepiej 20+).' },
     { group: 'Panel', label: 'Wdrożenia z Vercela', on: has('PANEL_VERCEL_TOKEN'), todo: 'Vercel → Account Settings → Tokens: token tylko do odczytu → PANEL_VERCEL_TOKEN.' },
     { group: 'Zapytania', label: 'Arkusz zapytań', on: has('LEAD_WEBHOOK_URL'), todo: 'system-zapytan/README.md, krok 1 (można już teraz).' },
-    { group: 'Zapytania', label: 'Maile przez Amazon SES', on: aws && has('LEAD_MAIL_FROM'), todo: 'README, krok 2 (po kupnie domeny).' },
-    { group: 'Zapytania', label: 'Powiadomienia do mnie', on: aws && has('LEAD_NOTIFY_TO'), todo: 'LEAD_NOTIFY_TO na Vercelu (README, krok 2.5).' },
-    { group: 'Zapytania', label: 'Potwierdzenie dla klienta', on: aws && has('LEAD_MAIL_FROM') && getSecret('LEAD_SENDS_CONFIRMATION') !== '0', todo: 'Działa razem z SES; LEAD_SENDS_CONFIRMATION=0 je wyłącza.' },
+    { group: 'Zapytania', label: 'Maile z domeny (Resend)', on: mailReady(), todo: 'system-zapytan/README.md, krok 2: RESEND_API_KEY + LEAD_MAIL_FROM.' },
+    { group: 'Zapytania', label: 'Powiadomienia do mnie', on: mailReady() && has('LEAD_NOTIFY_TO'), todo: 'LEAD_NOTIFY_TO na Vercelu (README, krok 2.5).' },
+    { group: 'Zapytania', label: 'Potwierdzenie dla klienta', on: mailReady() && getSecret('LEAD_SENDS_CONFIRMATION') !== '0', todo: 'Działa razem z Resend; LEAD_SENDS_CONFIRMATION=0 je wyłącza.' },
     { group: 'Zapytania', label: 'SMS po nieodebranym', on: aws && has('LEAD_SMS_FROM') && (getSecret('LEAD_INTERNAL_KEY') || '').length >= 24, todo: 'README, krok 3 (po zakupie numeru UK).' },
     { group: 'Zapytania', label: 'Prośby o opinię', on: aws && !!ENQUIRY.reviewUrl && (getSecret('LEAD_INTERNAL_KEY') || '').length >= 24, todo: 'Link do opinii w data/zapytania.ts (reviewUrl) + LEAD_INTERNAL_KEY.' },
     { group: 'Strona', label: 'Monitoring co godzinę + alert', on: (getSecret('CRON_SECRET') || '').length >= 16 && has('LEAD_WEBHOOK_URL'), todo: 'Vercel: CRON_SECRET (min. 16 znaków) + arkusz. Alerty idą mailem z arkusza (Twój Gmail).' },

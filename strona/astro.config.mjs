@@ -64,6 +64,7 @@ export default defineConfig({
       LEAD_AWS_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Sender of every email (an address on the SES-verified domain) and where Bartek's notifications go.
       LEAD_MAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       LEAD_NOTIFY_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       // SMS sender: the registered sender ID (e.g. Tradesbury) or an AWS phone number in E.164.
       LEAD_SMS_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
