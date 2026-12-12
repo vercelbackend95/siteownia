@@ -34,7 +34,7 @@ export const INCLUDED_PAGES = 5;
 export const WC = {
   meta: {
     title: `How Much Does a Website Cost in the UK? (2026) | ${BUSINESS.shortName}`,
-    description: `UK website costs in 2026: DIY builders, freelancers and agencies compared, with yearly running costs and a free calculator. Real price ranges with sources.`,
+    description: `UK website costs in 2026: £200–£500 DIY, £1,000–£2,500 from a freelancer, £10,000+ from an agency. Running costs per year and a free calculator.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Website cost in the UK' },

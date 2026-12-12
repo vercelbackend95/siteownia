@@ -24,7 +24,7 @@ export type Clause = { id: string; h: string; p: string[]; list?: string[] };
 const pl = {
   meta: {
     title: `Warunki współpracy | ${B.shortName}`,
-    description: `Warunki współpracy z ${B.shortName}: zakres, płatności, minimum ${P.minMonths} miesięcy ze stroną albo ${P.notice} dni wypowiedzenia bez strony, strona Twoja po ${P.code} opłatach.`,
+    description: `Warunki współpracy z ${B.shortName}: zakres, płatności, minimum ${P.minMonths} mies. ze stroną albo ${P.notice} dni wypowiedzenia bez niej, strona Twoja po ${P.code} opłatach.`,
     ogLocale: 'pl_PL',
   },
   crumbLabel: 'Ścieżka',

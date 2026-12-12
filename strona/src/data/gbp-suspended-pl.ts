@@ -51,7 +51,7 @@ const EVIDENCE = {
 const GS = {
   meta: {
     title: 'Zawieszona wizytówka Google w UK: jak ją odzyskać',
-    description: `Dlaczego Google zawiesza wizytówki, co poprawić przed odwołaniem i jakie dokumenty z UK wysłać. Albo zrobię to z Tobą za ${P.fee}, płatne po przywróceniu.`,
+    description: `Dlaczego Google zawiesza wizytówki, co poprawić i jakie dokumenty z UK wysłać. Albo zrobię to z Tobą za ${P.fee}, płatne dopiero po przywróceniu.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Zawieszona wizytówka Google' },
