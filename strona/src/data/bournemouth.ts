@@ -1,6 +1,7 @@
 // Every word on /web-design-bournemouth/ (English only: no Polish pair). Prices come from pricing.ts, never typed.
 // First person singular: Bartek works alone. No in-person meetings on the site (only on the Google profile).
 import { PRICES, planPrice, gbp } from './pricing';
+import { START } from './pricing';
 
 const P = {
   website: gbp(PRICES.website),
@@ -29,7 +30,7 @@ export const WB = {
     lead: 'I build your website, set up your Google Business Profile and send every enquiry to your phone. Based in Bournemouth, working with firms from Poole to the New Forest.',
     facts: [
       { b: P.website, s: 'one-off, Google profile included' },
-      { b: `${P.from}/mo`, s: `or pay monthly, + ${P.setup} to start` },
+      { b: `${P.from}/mo`, s: `or pay monthly, ${START.en.tag}` },
       { b: '7 days', s: 'from your content to a live site' },
     ],
     cta2: 'See the prices',
@@ -102,7 +103,7 @@ export const WB = {
     lead: "Prices on the page and no VAT on top: I'm not VAT registered. Intro prices stay with you for as long as you're a client.",
     cards: [
       { k: 'Website, one-off', n: PRICES.website, per: '', p: 'Your Google Business Profile is included. Pay once and the site is yours from day one.', link: 'Compare all prices', to: 'pricing' },
-      { k: 'Pay monthly', n: planPrice('start', true), per: '/mo', pre: 'from', p: `+ ${P.setup} to start. Website, hosting, Google and changes every month. The site is yours after ${P.code} payments.`, link: 'See the pay monthly plan', to: 'payMonthly' },
+      { k: 'Pay monthly', n: planPrice('start', true), per: '/mo', pre: 'from', p: `${START.en.tag}. Website, hosting, Google and changes every month. The site is yours after ${P.code} payments.`, link: 'See the pay monthly plan', to: 'payMonthly' },
       { k: 'Google profile only', n: PRICES.googleListing, per: '', p: "Set up and verified, for firms that don't need a website yet." },
     ],
     sr: { per: 'a month', from: 'from' },
@@ -127,7 +128,7 @@ export const WB = {
     ask: 'Ask a question',
     items: [
       { q: 'Do you only work with businesses in Bournemouth?', a: "No. I'm based in Bournemouth and work with firms across Dorset, Southampton and the New Forest, and online across the UK. Briefs, drafts and changes all happen by form, message and short video." },
-      { q: 'How much does a website cost in Bournemouth?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month plus ${P.setup} to start on a plan that also covers hosting, changes and Google. I'm not VAT registered, so those are final prices.` },
+      { q: 'How much does a website cost in Bournemouth?', a: `With me, ${P.website} one-off with your Google Business Profile included, or from ${P.from} a month ${START.en.plus} on a plan that also covers hosting, changes and Google. I'm not VAT registered, so those are final prices.` },
       { q: 'How long does a website take?', a: 'Your site is live 7 days after I get your content, with 2 rounds of changes. The brief takes about 15 minutes.' },
       { q: 'Will I show up on Google Maps?', a: "Verifying your profile usually takes from a few days to a few weeks, and Google decides. Climbing the results takes weeks to months. I won't promise a top-3 spot; you'll see the work in your monthly report." },
       { q: 'Can you take over my current website?', a: `Yes. I can move it from Wix, WordPress or Yell for the price of a new site, or keep it and work on Google and enquiries around it from ${P.startNo} a month.` },

@@ -13,6 +13,7 @@
 import { PRICES, gbp, fromMonthly } from './pricing';
 import { BUSINESS } from './business';
 import { TM } from './tradesmen';
+import { START } from './pricing';
 
 const SRC = {
   add: { name: 'Google Business Profile Help: Add or claim your Business Profile', short: 'Google Help', url: 'https://support.google.com/business/answer/2911778?hl=en-GB' },
@@ -136,7 +137,7 @@ const GG = {
     items: [
       { k: 'Yourself', n: '£0', p: 'An hour or two, plus the verification. This page has every step.', link: { t: 'Add your business', href: ADD_URL } },
       { k: 'Profile only, with me', n: P.listing, p: 'Set up or tidied, verification walked through with you, categories, services, photos, plus Bing and Apple listings and a review link.', cta: true },
-      { k: 'With a website', n: P.website, p: `A website with the profile set up and linked, in one payment. Or from ${P.from} a month on a plan, + ${P.setup} to start.`, to: 'pricing' },
+      { k: 'With a website', n: P.website, p: `A website with the profile set up and linked, in one payment. Or from ${P.from} a month on a plan, ${START.en.tag}.`, to: 'pricing' },
     ],
     note: 'I’m not VAT registered, so these are final prices. The profile always sits in your own Google account.',
   },

@@ -2,15 +2,15 @@
 
 Do kopiowania na WhatsAppa, Messengera albo do maila; to samo jest w panelu w sekcji „Odpowiedzi”. Polskie odpowiedzi są pisane dla polskich firm w UK, angielskie dla brytyjskich klientów; to nie są tłumaczenia jednych na drugie. Zmieniaj imię i szczegóły, ton zostaw.
 
-**Ceny:** startowe z `strona/src/data/pricing.ts` (stan 4.12.2026). Gdy `PRICE_STAGE` przejdzie na `regular`, zmień kwoty tutaj. Warunki: `/warunki/` i `/en/terms/`.
+**Ceny:** startowe z `strona/src/data/pricing.ts` (stan 10.12.2026). Gdy `PRICE_STAGE` przejdzie na `regular`, zmień kwoty tutaj. Warunki: `/warunki/` i `/en/terms/`.
 
 | | Start | Wzrost (Growth) | Pro |
 |---|---|---|---|
-| ze stroną | £49/mies. | £89/mies. | £149/mies. |
-| bez strony | £29/mies. | £69/mies. | £129/mies. |
-| opłata na start (ze stroną) | £49 | £49 | £49 |
+| ze stroną | £39/mies. | £69/mies. | £129/mies. |
+| bez strony | £19/mies. | £49/mies. | £109/mies. |
+| opłata na start (ze stroną) | £0 | £0 | £0 |
 
-Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stroną (od publikacji), 30 dni wypowiedzenia bez strony. Po 12 opłatach strona jest klienta, abonament −£20. Bez VAT.
+Strona jednorazowo £395, sama wizytówka Google £99. Minimum 6 mies. ze stroną (od publikacji), 30 dni wypowiedzenia bez strony. Po 12 opłatach strona jest klienta, abonament −£20. Bez VAT.
 
 **Zasady:** zawsze „ja”, nigdy „my”. Bez spotkań na miejscu: rozmowa telefoniczna albo wideo. Nigdy nie obiecuję 1. miejsca w Google, terminu wejścia do Map ani liczby zapytań. Polską podstronę proponuję tylko po polsku.
 
@@ -36,15 +36,15 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 1. Ile kosztuje strona?
 
-**PL:** Masz dwie drogi. Strona jednorazowo to £495 i wizytówka Google jest w cenie. Albo abonament ze stroną od £49 miesięcznie plus £49 na start: wtedy dochodzi hosting, zmiany i opieka, a po 12 opłatach strona i tak jest Twoja. Ceny są końcowe, bez VAT.
+**PL:** Masz dwie drogi. Strona jednorazowo to £395 i wizytówka Google jest w cenie. Albo abonament ze stroną od £39 miesięcznie, bez opłaty na start: wtedy dochodzi hosting, zmiany i opieka, a po 12 opłatach strona i tak jest Twoja. Ceny są końcowe, bez VAT.
 
-**EN:** There are two ways to do it. A one-off website is £495, with your Google Business Profile set up as part of it. Or a monthly plan with a website, from £49 a month plus a £49 setup fee, which covers hosting, changes and looking after the site. After 12 payments the site is yours either way. No VAT on top.
+**EN:** There are two ways to do it. A one-off website is £395, with your Google Business Profile set up as part of it. Or a monthly plan with a website, from £39 a month with no setup fee, which covers hosting, changes and looking after the site. After 12 payments the site is yours either way. No VAT on top.
 
 ### 2. Czym różnią się plany?
 
-**PL:** Start (£49) to strona, wizytówka Google, hosting i 30 minut zmian w miesiącu. Wzrost (£89) dokłada to, co przynosi zapytania: prowadzenie wizytówki co tydzień, nową podstronę co miesiąc, SMS do osoby, której nie odebrałeś, skrzynkę zapytań z przypomnieniami i automatyczne prośby o opinię. Pro (£149) to wszystko z Wzrostu plus odbieranie telefonów przez AI, gdy nie możesz, i porządki w katalogach. Pełne porównanie: [link do cennika].
+**PL:** Start (£39) to strona, wizytówka Google, hosting i 30 minut zmian w miesiącu. Wzrost (£69) dokłada to, co przynosi zapytania: prowadzenie wizytówki co tydzień, nową podstronę co miesiąc, SMS do osoby, której nie odebrałeś, skrzynkę zapytań z przypomnieniami i automatyczne prośby o opinię. Pro (£129) to wszystko z Wzrostu plus odbieranie telefonów przez AI, gdy nie możesz, i porządki w katalogach. Pełne porównanie: [link do cennika].
 
-**EN:** Start (£49) is your website, Google profile, hosting and 30 minutes of changes a month. Growth (£89) adds the things that bring in work: weekly Google profile updates, a new page every month, a text back when you miss a call, an enquiry inbox with reminders, and automatic review requests. Pro (£149) is everything in Growth, plus AI answering your phone when you can't and tidying up your directory listings. Full comparison: [pricing link].
+**EN:** Start (£39) is your website, Google profile, hosting and 30 minutes of changes a month. Growth (£69) adds the things that bring in work: weekly Google profile updates, a new page every month, a text back when you miss a call, an enquiry inbox with reminders, and automatic review requests. Pro (£129) is everything in Growth, plus AI answering your phone when you can't and tidying up your directory listings. Full comparison: [pricing link].
 
 ### 3. Który plan wybrać?
 
@@ -52,11 +52,11 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 **EN:** If you're just getting started and want to be found on Google, Start is plenty. If the phone rings but some jobs slip away, or you've hardly any reviews, Growth is the one I'd recommend for most trades. Pro makes sense once you're busy enough to be missing calls regularly. Tell me roughly how many enquiries you get a month and I'll point you to the right one.
 
-### 4. Za co jest opłata na start?
+### 4. Czy jest opłata na start?
 
-**PL:** £49 na start pokrywa pracę przed publikacją: domenę, ustawienie wizytówki Google i przygotowanie strony. Płacisz ją raz przy zamówieniu, a miesięczne opłaty zaczynają się dopiero w dniu, w którym strona idzie na żywo.
+**PL:** Nie. Na cenach startowych nie ma opłaty na start: domenę, wizytówkę Google i stronę przygotowuję bez pieniędzy z góry, a miesięczne opłaty zaczynają się w dniu, w którym strona idzie na żywo. Budowę pokrywa minimum 6 miesięcy w planie ze stroną.
 
-**EN:** The £49 setup fee covers the work before launch: your domain, setting up your Google profile and getting the site ready. You pay it once when you order, and the monthly payments only start on the day the site goes live.
+**EN:** No. On intro prices there's no setup fee: I sort your domain, Google profile and site with nothing up front, and the monthly payments start on the day the site goes live. The 6-month minimum on a plan with a website covers the build.
 
 ### 5. Czy do ceny dochodzi VAT?
 
@@ -72,9 +72,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 7. Kiedy zapłacę pierwszy raz?
 
-**PL:** W planie ze stroną przy zamówieniu płacisz tylko £49 na start, a abonament rusza w dniu publikacji strony. Za czas budowy nie płacisz abonamentu. Przy stronie jednorazowej połowa jest przed startem, druga połowa przed publikacją. Pierwsza połowa jest bezzwrotna, bo od niej zaczynam pracę; zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy.
+**PL:** W planie ze stroną przy zamówieniu ustawiasz tylko polecenie zapłaty i nic nie płacisz, a abonament rusza w dniu publikacji strony. Za czas budowy nie płacisz abonamentu. Przy stronie jednorazowej połowa jest przed startem, druga połowa przed publikacją. Pierwsza połowa jest bezzwrotna, bo od niej zaczynam pracę; zwracam ją tylko wtedy, gdy nie dostarczę strony z mojej winy.
 
-**EN:** On a plan with a website, you only pay the £49 setup fee when you order; the monthly plan starts the day your site goes live, so you're not paying monthly while I build it. For a one-off website, it's half before I start and half before it goes live. The first half is non-refundable, as work on your site starts straight away; I only refund it if I fail to deliver the site through my own fault.
+**EN:** On a plan with a website, you pay nothing when you order, you just set up the Direct Debit; the monthly plan starts the day your site goes live, so you're not paying monthly while I build it. For a one-off website, it's half before I start and half before it goes live. The first half is non-refundable, as work on your site starts straight away; I only refund it if I fail to deliver the site through my own fault.
 
 ### 8. Czy cena za rok wzrośnie?
 
@@ -90,9 +90,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 10. Wolę zapłacić raz i mieć spokój.
 
-**PL:** Jasne, to częsty wybór. Strona jednorazowo kosztuje £495 i jest Twoja od razu po zapłacie, z wizytówką Google w cenie. Hosting i zmiany możesz wtedy wziąć w planie bez strony (od £29 miesięcznie, 30 dni wypowiedzenia), albo przenieść stronę gdzie chcesz.
+**PL:** Jasne, to częsty wybór. Strona jednorazowo kosztuje £395 i jest Twoja od razu po zapłacie, z wizytówką Google w cenie. Hosting i zmiany możesz wtedy wziąć w planie bez strony (od £19 miesięcznie, 30 dni wypowiedzenia), albo przenieść stronę gdzie chcesz.
 
-**EN:** Of course, plenty of people prefer that. A one-off website is £495 and it's yours as soon as it's paid, with your Google profile included. You can then add hosting and changes on a plan without a website (from £29 a month, 30 days' notice), or host it wherever you like.
+**EN:** Of course, plenty of people prefer that. A one-off website is £395 and it's yours as soon as it's paid, with your Google profile included. You can then add hosting and changes on a plan without a website (from £19 a month, 30 days' notice), or host it wherever you like.
 
 ---
 
@@ -106,9 +106,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 12. Dlaczego minimum 6 miesięcy?
 
-**PL:** Bo w planie ze stroną budowę strony rozkładam Ci na raty, zamiast brać £495 z góry. Sześć miesięcy to minimum, żeby to się spinało. Jeśli nie chcesz żadnego minimum, weź stronę jednorazowo, a potem plan bez strony.
+**PL:** Bo w planie ze stroną budowę strony rozkładam Ci na raty, zamiast brać £395 z góry. Sześć miesięcy to minimum, żeby to się spinało. Jeśli nie chcesz żadnego minimum, weź stronę jednorazowo, a potem plan bez strony.
 
-**EN:** Because on a plan I build the site without charging you £495 up front, and six months is what makes that work. If you'd rather have no minimum at all, go for a one-off site and then a plan without a website.
+**EN:** Because on a plan I build the site without charging you £395 up front, and six months is what makes that work. If you'd rather have no minimum at all, go for a one-off site and then a plan without a website.
 
 ### 13. Jak zrezygnować?
 
@@ -124,9 +124,9 @@ Strona jednorazowo £495, sama wizytówka Google £99. Minimum 6 mies. ze stron�
 
 ### 15. Ile kosztuje wykup strony przed 12 opłatami?
 
-**PL:** £495 minus £20 za każdy opłacony miesiąc. Przykład: po 6 miesiącach to £495 − £120 = £375. Po zapłacie przekazuję Ci kod i wszystkie dostępy.
+**PL:** £395 minus £20 za każdy opłacony miesiąc. Przykład: po 6 miesiącach to £395 − £120 = £275. Po zapłacie przekazuję Ci kod i wszystkie dostępy.
 
-**EN:** It's £495 minus £20 for every month you've paid. For example, after 6 months it's £495 − £120 = £375. Once that's paid, I hand over the code and all the access.
+**EN:** It's £395 minus £20 for every month you've paid. For example, after 6 months it's £395 − £120 = £275. Once that's paid, I hand over the code and all the access.
 
 ### 16. Co się dzieje po 12 opłatach?
 

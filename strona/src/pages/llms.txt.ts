@@ -1,7 +1,7 @@
 // llms.txt: a plain summary for AI assistants, generated from pricing.ts and business.ts so it never drifts.
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
-import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro } from '../data/pricing';
+import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro, START } from '../data/pricing';
 import { CONTENT } from '../data/content';
 
 export const GET: APIRoute = () => {
@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
   const c = CONTENT.en;
   const site = B.siteUrl;
   const plans = PLAN_IDS.map((id) =>
-    `- ${c.prices.plans[id].name}: ${gbp(planPrice(id, true))}/month with a website (+ ${gbp(PRICES.setup)} setup, ${PRICES.minMonthsWithWebsite}-month minimum), or ${gbp(planPrice(id, false))}/month for an existing site (${PRICES.noticeDaysWithoutWebsite} days' notice). ${c.prices.plans[id].f.join('; ')}.`);
+    `- ${c.prices.plans[id].name}: ${gbp(planPrice(id, true))}/month with a website (${START.en.tag}, ${PRICES.minMonthsWithWebsite}-month minimum), or ${gbp(planPrice(id, false))}/month for an existing site (${PRICES.noticeDaysWithoutWebsite} days' notice). ${c.prices.plans[id].f.join('; ')}.`);
   const addons = ADDON_IDS.map((id) => `- ${c.addons.items[id].n}: ${gbp(PRICES.addons[id])}${c.addons.items[id].x ? ` (${c.addons.items[id].x})` : ''}`);
   const contact = [
     B.email && `- Email: ${B.email}`,
@@ -40,14 +40,18 @@ export const GET: APIRoute = () => {
     `- [Pozycjonowanie lokalne dla dekarzy w UK (Polski): wizytówka Google, opinie i pozycje w Mapach dla polskich dekarzy, raport po polsku, ceny brytyjskich firm porównane; od ${gbp(PRICES.plans.start)} miesięcznie](${site}${B.pages.roofingSeo.pl})`,
     `- [SEO for electricians (UK): Google Business Profile for electrical contractors, service area, reviews after each job, NICEIC/NAPIT details, pages for EICRs, fuse boards and EV chargers, Maps positions on 5 electrical searches and a monthly report; UK electrician SEO prices compared (published prices, linked); from ${gbp(PRICES.plans.start)} a month, no VAT, ${PRICES.noticeDaysWithoutWebsite} days' notice. The website itself is on Websites for electricians](${site}${B.pages.electricianSeo.en})`,
     `- [Pozycjonowanie lokalne dla elektryków w UK (Polski): wizytówka Google, opinie i pozycje w Mapach dla polskich elektryków (EICR, rozdzielnice, ładowarki EV), raport po polsku, ceny brytyjskich firm porównane; od ${gbp(PRICES.plans.start)} miesięcznie](${site}${B.pages.electricianSeo.pl})`,
+    `- [Trade leads in the UK, what a lead really costs: Bark (£1.80 + VAT per credit, up to 5 firms per lead), Checkatrade (Approved £30/month, Growth with leads from £59/month), MyBuilder (shortlist fee typically £2–£35 + VAT) and Rated People (from £35 + VAT/month, leads average £15 + VAT, up to 3 firms per lead), prices as published and checked 10 December 2026, with a cost-per-won-job calculator and how to get roofing, electrical and plumbing leads from your own website and Google profile instead, from ${gbp(fromMonthly)} a month](${site}${B.pages.tradeLeads.en})`,
+    `- [Zlecenia dla fachowców w UK (Polski): ile kosztują leady z Bark, Checkatrade, MyBuilder i Rated People, kalkulator kosztu wygranej roboty i jak zdobywać zlecenia z własnej strony i wizytówki Google](${site}${B.pages.tradeLeads.pl})`,
     `- [How much does a website cost in the UK: a 2026 price guide comparing DIY builders, freelancers, studios and agencies, with running costs and sources, plus a calculator for ${gbp(PRICES.website)} one-off or ${gbp(fromMonthly)} a month](${site}${B.pages.websiteCost.en})`,
     `- [How to get your business on Google for free (UK): add or claim a Google Business Profile, service areas and hiding a home address, verification (what to film), where a profile shows you and where a website is needed; a path-finder by situation; setup by Bart for ${gbp(PRICES.googleListing)} one-off](${site}${B.pages.getOnGoogle.en})`,
     `- [Google Business Profile suspended: how to fix it in the UK. Common causes with Google's own rules, suspended vs disabled vs unverified, step-by-step appeal, which UK documents to send (Companies House, HMRC, Gas Safe/NICEIC, utility bills), UK prices compared; reinstatement help for ${gbp(PRICES.addons.gbpRecovery)}, paid only if Google reinstates the profile](${site}${B.pages.gbpSuspended.en})`,
     `- [How to remove a Google review from your business (UK): what Google removes and what it leaves up (its own policy names), a checker by kind of review with the odds and a reply to copy, how to report and appeal once in the Reviews Management Tool, UK law on fake reviews (DMCC Act, CMA and Google undertakings 2025); free check of a review by Bart](${site}${B.pages.removeReview.en})`,
+    `- [How much does Checkatrade cost (2026): Checkatrade’s published plans (Free £0, Approved £30 a month, Growth from £59 a month, sponsored listings from £100 a month), the 12-month auto-renewing contract in its own clauses (cancel by phone only, Direct Debit cancellation doesn’t end it, £250 + VAT application fee), cost per job calculator, is it worth it, and alternatives with public prices (MyBuilder, Bark, Rated People now part of Checkatrade Group, Google Business Profile, own website); sources dated](${site}${B.pages.checkatradeCost.en})`,
     `- [Free Google review link and QR code generator: paste the review link from a Business Profile or a Place ID, download the QR code as PNG or SVG, print review cards and copy a message for customers; runs in the browser, no sign-up](${site}${B.pages.reviewLink.en})`,
     `- [Zawieszona wizytówka Google (Polski): przyczyny, odwołanie i brytyjskie dokumenty, pomoc po polsku za ${gbp(PRICES.addons.gbpRecovery)} płatne tylko po przywróceniu](${site}${B.pages.gbpSuspended.pl})`,
     `- [Jak dodać firmę do Google w UK (Polski): profil firmy (dawniej Google Moja Firma), obszar działalności, weryfikacja, kroki dla Twojej sytuacji; założenie profilu za ${gbp(PRICES.googleListing)}](${site}${B.pages.getOnGoogle.pl})`,
     `- [Jak usunąć opinię Google o firmie w UK (Polski): które opinie Google usuwa, sprawdzian z szansami i odpowiedzią do skopiowania, zgłoszenie i jedno odwołanie, brytyjskie prawo o fałszywych opiniach; bezpłatne sprawdzenie opinii](${site}${B.pages.removeReview.pl})`,
+    `- [Ile kosztuje Checkatrade (po polsku, dla firm w UK): plany i ceny, umowa na 12 miesięcy z automatycznym przedłużeniem, kalkulator kosztu zlecenia, czy warto i alternatywy z cenami](${site}${B.pages.checkatradeCost.pl})`,
     `- [Wizytówka Google (Polski)](${site}${B.pages.gbp.pl})`,
     `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.webDesign.pl})`,
     `- [Web design for tradesmen: websites, Google Business Profiles and enquiry handling for plumbers, builders, electricians and roofers](${site}${B.pages.tradesmen.en})`,

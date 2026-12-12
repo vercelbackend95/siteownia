@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import TradeLeads from '../components/TradeLeads.astro';
+import { TL_EN } from '../data/trade-leads';
+import { BUSINESS } from '../data/business';
+import { tradeLeadsSchema } from '../data/trade-leads-schema';
+---
+<Base lang="en" title={TL_EN.meta.title} description={TL_EN.meta.description} path={BUSINESS.pages.tradeLeads.en} pair={BUSINESS.pages.tradeLeads} ogImage="/og-en.jpg" ogLocale={TL_EN.meta.ogLocale} moments={['word-highlight']} schema={tradeLeadsSchema('en')}>
+  <TradeLeads L={TL_EN} lang="en" />
+</Base>
