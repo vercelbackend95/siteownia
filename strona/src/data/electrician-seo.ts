@@ -49,7 +49,7 @@ export const ESEO_EN = {
   ...PSEO_EN,
   meta: {
     title: `SEO for Electricians UK, from ${P.start}/month | ${BUSINESS.shortName}`,
-    description: `SEO for UK electricians: your Google profile, reviews and Maps positions for EICRs, rewires and EV chargers, reported monthly. From ${P.start} a month, no VAT.`,
+    description: `SEO for UK electricians from ${P.start} a month, no VAT: your Google profile, reviews and Maps positions for EICRs, rewires and EV chargers.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'SEO for electricians' },
@@ -151,7 +151,7 @@ export const ESEO_PL = {
   ...PSEO_PL,
   meta: {
     title: `Pozycjonowanie lokalne dla elektryków w UK | ${BUSINESS.shortName}`,
-    description: `Pozycjonowanie lokalne w UK dla polskich elektryków: wizytówka Google, opinie i Mapy pod EICR, rozdzielnice i ładowarki EV. Od ${P.start} miesięcznie, bez VAT.`,
+    description: `Pozycjonowanie lokalne dla polskich elektryków w UK od ${P.start}/mies.: wizytówka Google, opinie i Mapy pod EICR, rozdzielnice i ładowarki EV.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Pozycjonowanie dla elektryków' },

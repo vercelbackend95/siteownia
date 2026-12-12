@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import TradePage from '../components/TradePage.astro';
+import { SB_EN } from '../data/small-business';
+import { BUSINESS } from '../data/business';
+import { tradeSchema } from '../data/trades-schema';
+
+const d = SB_EN;
+---
+<Base lang="en" title={d.meta.title} description={d.meta.description} path={BUSINESS.pages.smallBusiness.en} pair={BUSINESS.pages.smallBusiness} ogImage="/og-en.jpg" ogLocale={d.meta.ogLocale} moments={['word-highlight']} schema={tradeSchema(d, 'smallBusiness', { name: 'Small business website design', type: 'Website design for small businesses with Google Business Profile setup', audience: 'UK small businesses, trades and home services' })}>
+  <TradePage d={d} page="smallBusiness" source="small-business" />
+</Base>

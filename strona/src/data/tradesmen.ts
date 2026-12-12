@@ -25,7 +25,7 @@ const P = {
 export const TM = {
   meta: {
     title: `Web Design for Tradesmen, from ${P.from}/month | Tradesbury`,
-    description: `Websites for UK tradesmen that win jobs: fast on phones, your Google Business Profile set up and a form that catches every enquiry. ${P.website} or ${P.from} a month.`,
+    description: `Websites for UK tradesmen from ${P.from} a month or ${P.website} one-off: fast on phones, Google Business Profile set up, every enquiry caught.`,
     ogLocale: 'en_GB',
   },
   cta: 'Get a free check-up',
@@ -198,7 +198,7 @@ export const TM = {
 
   // Footer links by page key, in order; the other trade pages go in before 'about'. Pages missing in a language are skipped.
   links: {
-    pricing: 'Pricing', payMonthly: 'Pay monthly website', gbp: 'Google Business Profile setup', webDesignBournemouth: 'Web design in Bournemouth',
+    pricing: 'Pricing', payMonthly: 'Pay monthly website', smallBusiness: 'Small business websites', gbp: 'Google Business Profile setup', webDesignBournemouth: 'Web design in Bournemouth',
     about: 'About me', contact: 'Contact', terms: 'Terms of business',
   } as TradeLinks,
   tradeLinks: {
@@ -211,4 +211,13 @@ export const TM = {
   footerDesc: 'Websites, Google Business Profiles and enquiry systems for UK trades and small businesses.',
 };
 
-export type TradeCopy = typeof TM;
+/** Optional section of short, sourced answers (for Google's AI Overview and AI assistants), shown after the prices. */
+export interface TradeGuide {
+  eyebrow: string; h2: string; lead: string;
+  chart: { label: string; max: number; rows: readonly { k: string; lo: number; hi: number }[]; me: { k: string; v: number }; src: string; url: string };
+  answers: { q: string; v: string; u: string; a: string; link?: keyof typeof BUSINESS.pages }[];
+  check: { h3: string; items: string[] };
+  more: Partial<Record<keyof typeof BUSINESS.pages, string>>;
+}
+
+export type TradeCopy = typeof TM & { guide?: TradeGuide };

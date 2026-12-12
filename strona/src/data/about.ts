@@ -18,7 +18,7 @@ const P = {
 const pl = {
   meta: {
     title: 'O mnie: Bartek, twórca stron z Bournemouth | Tradesbury',
-    description: 'Jestem Bartek i sam prowadzę Tradesbury: robię polskim firmom w UK strony i wizytówki Google. Z Bournemouth, online w całej UK, po polsku i po angielsku.',
+    description: 'Jestem Bartek i sam prowadzę Tradesbury: robię polskim firmom w UK strony i wizytówki Google. Z Bournemouth, online w całej UK, po polsku.',
     ogLocale: 'pl_PL',
   },
   cta: 'Napisz do mnie',
@@ -121,7 +121,7 @@ type About = typeof pl;
 const en: About = {
   meta: {
     title: 'About Bart: Bournemouth Web Designer | Tradesbury',
-    description: "I'm Bart, a sole-trader web designer in Bournemouth. I build websites and Google Business Profiles for small UK firms and trades, online across the UK.",
+    description: "I'm Bart, a sole-trader web designer in Bournemouth. I build every website and Google Business Profile myself, for trades across the UK.",
     ogLocale: 'en_GB',
   },
   cta: 'Message me',

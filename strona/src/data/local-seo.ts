@@ -34,7 +34,7 @@ type Cell = boolean | string;
 export const LS = {
   meta: {
     title: `Local SEO Services UK, from ${P.start}/month | ${BUSINESS.shortName}`,
-    description: `Local SEO for UK trades: I manage your Google Business Profile, reviews and Maps positions, with a monthly report. From ${P.start} a month, ${P.notice} days' notice.`,
+    description: `Local SEO for UK trades from ${P.start} a month, ${P.notice} days' notice: I manage your Google Business Profile, reviews and Maps, with a monthly report.`,
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Local SEO services' },

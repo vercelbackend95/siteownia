@@ -39,7 +39,7 @@ const PRICE_A = `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, 
 export const FACHOWCY: TradeCopy = {
   meta: {
     title: `Strona internetowa dla fachowca w UK od ${P.website} | Tradesbury`,
-    description: `Strona dla polskiego fachowca w UK: po angielsku dla klientów, z wizytówką Google i formularzem na każde zapytanie. Obsługa po polsku, ${P.website} albo ${P.from}/mies.`,
+    description: `Strona dla polskiego fachowca w UK od ${P.from}/mies. albo ${P.website}: po angielsku dla klientów, z wizytówką Google. Obsługa po polsku.`,
     ogLocale: 'pl_PL',
   },
   cta: 'Zamów bezpłatną diagnozę',
@@ -208,7 +208,7 @@ export const FACHOWCY: TradeCopy = {
   pagesUi: { browser: 'twojafirma.co.uk', label: 'Podgląd podstrony' },
 
   links: {
-    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
+    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', smallBusiness: 'Strona dla małej firmy', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
     electricianSeo: 'Pozycjonowanie dla elektryków', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   } as TradeLinks,
   tradeLinks: {
@@ -225,7 +225,7 @@ export const HYDRAULICY: TradeCopy = {
   ...FACHOWCY,
   meta: {
     title: `Strona internetowa dla hydraulika w UK od ${P.website} | Tradesbury`,
-    description: `Strona dla polskiego hydraulika w UK: po angielsku, z wizytówką Google pod „plumber near me” i formularzem na awarie. Obsługa po polsku, od ${P.from}/mies.`,
+    description: `Strona dla polskiego hydraulika w UK od ${P.from}/mies.: po angielsku, z wizytówką Google pod „plumber near me” i formularzem na awarie.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strony dla hydraulików' },
@@ -400,7 +400,7 @@ export const DEKARZE: TradeCopy = {
   ...FACHOWCY,
   meta: {
     title: `Strona internetowa dla dekarza w UK od ${P.website} | Tradesbury`,
-    description: `Strona dla polskiego dekarza w UK: po angielsku, z podstronami na naprawy, płaskie dachy i rynny, wycena ze zdjęć i wizytówka Google. Od ${P.from}/mies.`,
+    description: `Strona dla polskiego dekarza w UK od ${P.from}/mies.: po angielsku, z podstronami na naprawy, płaskie dachy i rynny oraz wizytówką Google.`,
     ogLocale: 'pl_PL',
   },
   crumbs: { home: 'Strona główna', here: 'Strony dla dekarzy' },
