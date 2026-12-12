@@ -33,7 +33,7 @@ export function tradeSchema(d: TradeCopy, page: PageKey, service: { name: string
             priceSpecification: { '@type': 'UnitPriceSpecification', price: planPrice('start', true), priceCurrency: 'GBP', unitCode: 'MON' } },
         ],
       },
-      { '@type': 'FAQPage', mainEntity: d.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      { '@type': 'FAQPage', mainEntity: [...(d.guide?.answers ?? []), ...d.faq.items].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ],
   };
 }

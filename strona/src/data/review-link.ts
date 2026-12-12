@@ -20,7 +20,7 @@ const P = { gbp: gbp(PRICES.googleListing), cards: gbp(PRICES.addons.reviewCards
 export const RL = {
   meta: {
     title: `Free Google Review Link & QR Code Generator | ${BUSINESS.shortName}`,
-    description: 'Get your Google review link and QR code in seconds: paste your Business Profile link or Place ID, download the QR code or print cards. Free, no sign-up.',
+    description: 'Free, no sign-up: get your Google review link and QR code in seconds. Paste your Business Profile link or Place ID, then download or print cards.',
     ogLocale: 'en_GB',
   },
   crumbs: { home: 'Home', here: 'Google review link and QR code' },

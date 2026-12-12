@@ -29,6 +29,8 @@ export const GET: APIRoute = () => {
     `- [Cennik (Polski)](${site}${B.pages.pricing.pl})`,
     `- [Pay monthly websites for UK trades: from ${gbp(fromMonthly)} a month, no VAT, the site is yours after ${PRICES.codeAfterPayments} payments; UK prices compared](${site}${B.pages.payMonthly.en})`,
     `- [Strona w abonamencie (Polski)](${site}${B.pages.payMonthly.pl})`,
+    `- [Small business website design (UK): websites for small businesses, mostly trades and home services, with Google Business Profile and enquiry handling; UK small business website prices compared with sources (DIY, freelancer, studio, agency), pay monthly vs pay once, how many pages a small business needs; ${gbp(PRICES.website)} one-off or ${gbp(fromMonthly)} a month, no VAT, live in 7 days](${site}${B.pages.smallBusiness.en})`,
+    `- [Strona internetowa dla małej firmy w UK (Polski): strona po angielsku z wizytówką Google dla polskich małych firm, obsługa po polsku, ceny rynkowe ze źródłem; ${gbp(PRICES.website)} jednorazowo albo ${gbp(fromMonthly)} miesięcznie](${site}${B.pages.smallBusiness.pl})`,
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
     `- [Local SEO services: Google Business Profile, reviews, Maps positions on 5 searches and a monthly report for UK trades, from ${gbp(PRICES.plans.start)} a month without a website, no promised rankings](${site}${B.pages.localSeo.en})`,

@@ -66,6 +66,9 @@ export const BUSINESS = {
     removeReview: { pl: '/pl/jak-usunac-opinie-google/', en: '/how-to-remove-a-google-review/' },
     // Polish only: the "tworzenie stron internetowych" search, no English pair.
     webDesign: { pl: '/pl/tworzenie-stron-internetowych/' },
+    // The "small business website design" / "web design for small business" searches, with a Polish pair led by
+    // "strona internetowa dla małej firmy" (10.12.2026).
+    smallBusiness: { pl: '/pl/strona-internetowa-dla-malej-firmy/', en: '/small-business-website-design/' },
     about: { pl: '/pl/o-mnie/', en: '/about/' },
     contact: { pl: '/pl/kontakt/', en: '/contact/' },
     terms: { pl: '/pl/warunki/', en: '/terms/' },
