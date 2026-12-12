@@ -1,0 +1,73 @@
+/* /checkatrade-cost/: only what tradesmen.css, website-cost.css and gbp-suspended.css do not cover.
+   Lime is a fill or a mark only; on light backgrounds text and icons stay black. */
+
+.cka .tm-hero .h1{font-size:clamp(2.6rem,4.8vw,4.6rem);max-width:14ch}
+
+/* Hero: a year of Checkatrade as a bill. Rows print one after another, the contract line lands last. */
+.ck-bill{position:relative;width:min(520px,100%);margin:0;padding:clamp(24px,3vw,34px);border-radius:32px;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;gap:18px;box-shadow:0 60px 90px -50px rgba(0,0,0,.7)}
+.ck-bill-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ck-bill-top .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark2)}
+.ck-bill-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#1C1C1C;flex:none}
+.ck-bill-ic .ic{width:18px;height:18px;color:var(--on-dark)}
+.ck-bill-rows{display:flex;flex-direction:column}
+.ck-bill-rows li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed #2E2E2E}
+.ck-bk{font-size:15.5px;font-weight:650;color:var(--on-dark)}
+.ck-bv{font-size:1.15rem;font-weight:740;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right;color:var(--on-dark)}
+.ck-bd{grid-column:1/-1;font-size:11.5px;color:var(--on-dark2);letter-spacing:.02em}
+.ck-bill-tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--accent);color:var(--ink)}
+.ck-bill-tot .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.ck-bill-tot b{font-size:15.5px;font-weight:720;color:var(--ink);text-align:right}
+.ck-bill figcaption{font-size:10.5px;line-height:1.5;color:var(--on-dark2);letter-spacing:.02em}
+.m-enter .ck-bill-rows li,.m-enter .ck-bill-tot{animation:ctRow .8s var(--expo) both;animation-delay:calc(.45s + var(--i) * .18s)}
+@keyframes ctRow{from{opacity:0;transform:translateY(10px)}}
+
+/* Plans table */
+.ck-plans tbody th{width:16%}
+.ck-price{white-space:nowrap}
+.ck-plans tbody td:nth-of-type(2){color:var(--ink2)}
+
+/* Calculator */
+.ck-calc .tm-calc-in[hidden]{display:none}
+.ck-off{font-size:12px;color:var(--ink2);letter-spacing:.02em;margin-top:-10px}
+.ck-off[hidden],.ck-free[hidden]{display:none}
+.ck-free{font-size:12px;color:var(--on-dark2);letter-spacing:.02em}
+.ck-calc .wc-o .ck-mine{margin-top:12px;padding:14px 16px;border:0;border-radius:14px;background:#1A1A1A}
+.ck-calc .wc-o .ck-mine dt{color:var(--on-dark)}
+.ck-calc .wc-o .ck-mine dd{color:var(--accent)}
+
+/* The small print (ink) */
+.ck-terms{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ck-cl{display:flex;justify-content:space-between;gap:12px}
+.ck-cl span:last-child{color:var(--on-dark2)}
+.ck-dnote{margin-top:24px;font-size:13.5px;color:var(--on-dark2);max-width:70ch}
+
+/* Worth it or not */
+.ck-worth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ck-side{display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6vw,34px);border-radius:28px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--rule)}
+.ck-side.no{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
+.ck-side h3{display:flex;align-items:center;gap:12px;font-size:clamp(1.3rem,1.8vw,1.6rem);font-weight:720;letter-spacing:-.03em}
+.ck-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--accent)}
+.ck-side.no .ck-mark{background:var(--ink)}
+.ck-mark .ic{width:16px;height:16px;color:var(--ink)}
+.ck-side.no .ck-mark .ic{color:var(--paper)}
+.ck-side ul{display:flex;flex-direction:column}
+.ck-side li{padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.5;color:var(--ink)}
+.ck-test{margin-top:16px}
+.ck-test .gs-pay-n b{font-size:clamp(3.4rem,6vw,5rem)}
+
+/* Alternatives */
+.ck-alt tbody th{width:18%}
+
+@media (max-width:1100px){
+.ck-terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ck-bill{margin:12px auto 0}
+}
+@media (max-width:800px){.ck-worth{grid-template-columns:1fr}}
+@media (max-width:700px){.ck-terms{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.m-enter .ck-bill-rows li,.m-enter .ck-bill-tot{animation:none}}
+.ck-bk,.ck-bd,.ck-side li{overflow-wrap:anywhere}
+.ck-calc>*,.ck-calc .tm-calc-l>*{min-width:0}
+.ck-calc .tm-seg{max-width:100%;flex-wrap:wrap}
+@media (max-width:700px){.ck-calc .tm-seg button{padding:9px 12px;font-size:14px}}
+.ck-calc .wc-o-btn{max-width:100%;white-space:normal;background:var(--on-dark);color:var(--ink);padding-left:22px}
+.ck-calc .tm-calc-in input{background:linear-gradient(90deg,var(--ink) var(--p),#CACACA var(--p))}

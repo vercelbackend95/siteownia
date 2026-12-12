@@ -24,7 +24,7 @@ Od akceptacji oferty do momentu, w którym mam wszystko, żeby zacząć.
   - język raportu (PL albo EN),
   - status **Wdrożenie**.
 - [ ] **Kopiuj link do płatności** → wyślij klientowi (szablon „Płatność” niżej).
-  - Plan ze stroną: link pobiera tylko opłatę na start i zakłada polecenie zapłaty. Abonament ruszy dopiero w dniu publikacji.
+  - Plan ze stroną: link zakłada polecenie zapłaty (na cenach startowych bez opłaty na start; przy cenach docelowych pobiera też opłatę na start). Abonament ruszy dopiero w dniu publikacji.
   - Plan bez strony: abonament od razu.
   - Strona jednorazowa (plan „Strona jednorazowo”): link pobiera połowę (bezzwrotną, chyba że nie dostarczę strony z mojej winy). Stan: **Połowa opłacona**.
 - [ ] W panelu przy kliencie stan płatności zmienia się na **Mandat w toku** albo **Opłacone**. Bez tego nie zaczynam.
@@ -82,7 +82,7 @@ Strona gotowa, poprawki zrobione, idzie na żywo.
 Kiedy: po **12. opłacie** w planie ze stroną, po wykupie albo gdy klient odchodzi i wykupuje stronę.
 
 - [ ] 12 opłat: system sam obniża abonament o £20 i wysyła mi maila. Napisz klientowi (szablon „Strona jest Twoja”).
-- [ ] Wykup przed 12. opłatą: £495 minus £20 za każdy opłacony miesiąc. Kwota w wiadomości, płatność, potem przekazanie.
+- [ ] Wykup przed 12. opłatą: £395 minus £20 za każdy opłacony miesiąc. Kwota w wiadomości, płatność, potem przekazanie.
 - [ ] Przekaż: kod strony (zip albo repozytorium), dostęp do domeny, potwierdzenie, że wizytówka i analityka są na jego koncie.
 - [ ] Odchodzi bez wykupu: strona zdjęta z hostingu na koniec okresu wypowiedzenia, domena, wizytówka i analityka zostają jego.
 - [ ] Koniec współpracy: **Zakończ abonament** w oknie klienta, status **Odszedł**, dane zapytań oddane albo usunięte (jak zdecyduje).
@@ -108,9 +108,9 @@ Polskie i angielskie wersje są pisane osobno. Uzupełnij to, co w nawiasach.
 
 ### Płatność
 
-**PL:** Cześć [imię], dzięki za zaufanie! Tu jest link do płatności: [link]. Zakładasz w nim polecenie zapłaty (Direct Debit), to zajmuje 2 minuty. Teraz pobiorę tylko opłatę na start, a abonament ruszy w dniu, w którym strona pójdzie na żywo. Jak tylko to zobaczę, wysyłam Ci krótki brief.
+**PL:** Cześć [imię], dzięki za zaufanie! Tu jest link do płatności: [link]. Zakładasz w nim polecenie zapłaty (Direct Debit), to zajmuje 2 minuty. Teraz nic nie pobieram, a abonament ruszy w dniu, w którym strona pójdzie na żywo. Jak tylko to zobaczę, wysyłam Ci krótki brief.
 
-**EN:** Hi [name], thanks for going ahead! Here's your payment link: [link]. It sets up a Direct Debit and takes a couple of minutes. Today it only takes the setup fee; the monthly plan starts on the day your site goes live. As soon as it's through, I'll send you a short brief.
+**EN:** Hi [name], thanks for going ahead! Here's your payment link: [link]. It sets up a Direct Debit and takes a couple of minutes. Nothing is taken today; the monthly plan starts on the day your site goes live. As soon as it's through, I'll send you a short brief.
 
 ### Brief
 

@@ -16,6 +16,7 @@
 import { PRICES, planPrice, gbp } from './pricing';
 import type { TradeCopy } from './tradesmen';
 import type { BUSINESS } from './business';
+import { START, hasSetup } from './pricing';
 
 type TradeLinks = Partial<Record<keyof typeof BUSINESS.pages, string>>;
 
@@ -33,7 +34,7 @@ const CENSUS = {
   url: 'https://www.techradar.com/pro/a-third-of-businesses-on-google-maps-have-no-working-website-and-many-of-those-that-do-are-struggling-to-keep-them-up-to-date',
 };
 
-const PRICE_A = `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie plus ${P.setup} na start w planie, w którym są też hosting, poprawki i obsługa zapytań. Nie jestem płatnikiem VAT, więc to ceny końcowe.`;
+const PRICE_A = `U mnie ${P.website} jednorazowo, z wizytówką Google w cenie, albo od ${P.from} miesięcznie ${START.pl.plus} w planie, w którym są też hosting, poprawki i obsługa zapytań. Nie jestem płatnikiem VAT, więc to ceny końcowe.`;
 
 /** /pl/strony-dla-fachowcow/: the general Polish trade page; the other two spread it. */
 export const FACHOWCY: TradeCopy = {
@@ -101,7 +102,7 @@ export const FACHOWCY: TradeCopy = {
   plans: {
     eyebrow: 'Ceny',
     h2: 'Jedna cena miesięcznie albo jednorazowo',
-    lead: `Plany ze stroną zaczynają się od ${P.from} miesięcznie plus ${P.setup} na start. Wolisz zapłacić raz? Strona z wizytówką Google kosztuje ${P.website}.`,
+    lead: `Plany ze stroną zaczynają się od ${P.from} miesięcznie ${START.pl.plus}. Wolisz zapłacić raz? Strona z wizytówką Google kosztuje ${P.website}.`,
     per: '/mies.',
     rec: 'Polecany',
     once: { h: 'Strona jednorazowo', p: 'Wizytówka Google w cenie, strona od razu Twoja.' },
@@ -154,7 +155,7 @@ export const FACHOWCY: TradeCopy = {
 
   facts: [
     { n: P.website, k: 'jednorazowo, wizytówka Google w cenie' },
-    { n: `${P.from}/mies.`, k: `w planie, + ${P.setup} na start` },
+    { n: `${P.from}/mies.`, k: `w planie, ${START.pl.tag}` },
     { n: '7 dni', k: 'od materiałów do gotowej strony' },
   ],
   mock: {
@@ -198,7 +199,7 @@ export const FACHOWCY: TradeCopy = {
     label: 'Twój średni zysk z jednego zlecenia',
     plan: 'Plan',
     year: 'Pierwszy rok w planie',
-    yearNote: 'opłata startowa + 12 opłat miesięcznych',
+    yearNote: hasSetup ? 'opłata startowa + 12 opłat miesięcznych' : '12 opłat miesięcznych',
     jobs: ['zlecenie w roku', 'zlecenia w roku', 'zleceń w roku'] as string[],
     every: 'mniej więcej jedno co',
     months: ['miesiąc', 'miesiące', 'miesięcy'] as string[],

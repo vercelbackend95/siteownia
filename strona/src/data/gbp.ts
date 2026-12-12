@@ -2,6 +2,7 @@
 // Prices come from pricing.ts, never typed. First person singular: Bartek works alone. No in-person meetings on the site.
 // Facts about Maps ranking: Whitespark Local Search Ranking Factors 2026 (strategia/03-seo.md). No promised positions.
 import { PRICES, planPrice, gbp } from './pricing';
+import { START } from './pricing';
 
 const P = {
   listing: PRICES.googleListing,
@@ -142,7 +143,7 @@ const pl = {
     cards: [
       { k: 'Sama wizytówka', n: P.listing, p: 'Założenie albo uporządkowanie, weryfikacja, Bing, Apple i zestaw opinii. Jedna opłata.', cta: true },
       { k: 'Strona z wizytówką', n: P.website, p: 'Strona do 5 podstron, gotowa 7 dni od otrzymania treści. Wizytówka w cenie.', link: 'Zobacz cennik', to: 'pricing' as const },
-      { k: 'Abonament', pre: 'od', n: P.from, per: '/mies.', p: `Strona, wizytówka i formularze w jednej opłacie, + ${P.setup} na start. W planie Wzrost prowadzę wizytówkę co tydzień.`, link: 'Zobacz abonament', to: 'payMonthly' as const },
+      { k: 'Abonament', pre: 'od', n: P.from, per: '/mies.', p: `Strona, wizytówka i formularze w jednej opłacie, ${START.pl.tag}. W planie Wzrost prowadzę wizytówkę co tydzień.`, link: 'Zobacz abonament', to: 'payMonthly' as const },
     ],
     addH: 'Dodatki',
     adds: [
@@ -306,7 +307,7 @@ const en: Gbp = {
     cards: [
       { k: 'Profile only', n: P.listing, p: 'Setup or tidy-up, verification, Bing, Apple and the review kit. One payment.', cta: true },
       { k: 'Website with profile', n: P.website, p: 'A website of up to 5 pages, live 7 days after I get your content. Profile included.', link: 'See all prices', to: 'pricing' as const },
-      { k: 'Monthly plan', pre: 'from', n: P.from, per: '/mo', p: `Website, profile and forms in one payment, + ${P.setup} to start. On the Growth plan I keep the profile up every week.`, link: 'See the monthly plans', to: 'payMonthly' as const },
+      { k: 'Monthly plan', pre: 'from', n: P.from, per: '/mo', p: `Website, profile and forms in one payment, ${START.en.tag}. On the Growth plan I keep the profile up every week.`, link: 'See the monthly plans', to: 'payMonthly' as const },
     ],
     addH: 'Add-ons',
     adds: [

@@ -30,6 +30,7 @@ const SERVICES: [PageKey, Label][] = [
   ['electricianSeo', { pl: { t: 'Pozycjonowanie dla elektryków', d: 'EICR, rozdzielnice i ładowarki EV w Mapach' }, en: { t: 'SEO for electricians', d: 'Found in Maps for EICRs, rewires and EV chargers' } }],
   ['tradeLeads', { pl: { t: 'Zlecenia dla fachowców', d: 'Ile kosztują leady z Bark i Checkatrade' }, en: { t: 'Trade leads', d: 'What Bark, Checkatrade and MyBuilder charge' } }],
   ['websiteCost', { en: { t: 'Website cost in the UK', d: 'Price guide: builders, freelancers, agencies' } }],
+  ['checkatradeCost', { pl: { t: 'Ile kosztuje Checkatrade', d: 'Ceny, umowa na rok i co zamiast' }, en: { t: 'Checkatrade cost', d: 'Prices, the 12-month contract, alternatives' } }],
   ['reviewLink', { en: { t: 'Free review link and QR code', d: 'Free tool: QR code, cards and a text for customers' } }],
 ];
 
