@@ -40,7 +40,7 @@ export const ADDON_IDS: AddonId[] = ['extraPage', 'businessEmail', 'gbpRecovery'
 export const planPrice = (id: PlanId, withWebsite: boolean) =>
   PRICES.plans[id] + (withWebsite ? PRICES.withWebsiteExtra : 0);
 
-/** The lowest monthly price with a website ("from £49/month"). */
+/** The lowest monthly price with a website ("from £39/month" at intro prices). */
 export const fromMonthly = planPrice('start', true);
 
 export const isIntro = (PRICE_STAGE as string) === 'intro';
