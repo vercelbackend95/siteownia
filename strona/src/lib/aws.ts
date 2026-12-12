@@ -67,15 +67,45 @@ async function awsPost(c: AwsCreds, service: string, url: string, headers: Recor
 // fromName: another display name on the same verified address (emails sent for a client: "TJ Plumbing").
 export type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; fromName?: string };
 
-/** Sends one email through SES v2. Needs LEAD_MAIL_FROM (a verified address or an address on a verified domain). */
+/** Whether emails can go out from my own domain: LEAD_MAIL_FROM plus Resend (RESEND_API_KEY) or SES (LEAD_AWS_*). */
+export function mailReady(): boolean {
+  return !!getSecret('LEAD_MAIL_FROM') && (!!getSecret('RESEND_API_KEY') || !!awsCreds());
+}
+
+const displayFrom = (from: string, fromName?: string) =>
+  fromName ? `"${fromName.replace(/["\\<>\r\n]/g, '')}" <${(from.match(/<([^>]+)>/) || [, from])[1]!.trim()}>` : from;
+
+/** Resend (resend.com): one HTTPS call, free up to 3,000 emails a month. The domain is verified in Resend. */
+async function sendResend(key: string, from: string, m: Mail): Promise<boolean> {
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: displayFrom(from, m.fromName), to: [m.to], subject: m.subject, text: m.text,
+        ...(m.html ? { html: m.html } : {}), ...(m.replyTo ? { reply_to: m.replyTo } : {}),
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error(`[mail] resend answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    return res.ok;
+  } catch (err) {
+    console.error('[mail] resend failed:', err instanceof Error ? err.message : err);
+    return false;
+  }
+}
+
+/** Sends one email from LEAD_MAIL_FROM: through Resend when RESEND_API_KEY is set, otherwise through SES v2. */
 export async function sendMail(m: Mail): Promise<boolean> {
-  const c = awsCreds();
   const from = getSecret('LEAD_MAIL_FROM');
+  const resendKey = getSecret('RESEND_API_KEY');
+  if (from && resendKey) return sendResend(resendKey, from, m);
+  const c = awsCreds();
   if (!c || !from) return false;
   const body: Record<string, { Data: string; Charset: string }> = { Text: { Data: m.text, Charset: 'UTF-8' } };
   if (m.html) body.Html = { Data: m.html, Charset: 'UTF-8' };
   return awsPost(c, 'ses', `https://email.${c.region}.amazonaws.com/v2/email/outbound-emails`, { 'content-type': 'application/json' }, {
-    FromEmailAddress: m.fromName ? `"${m.fromName.replace(/["\\<>\r\n]/g, '')}" <${(from.match(/<([^>]+)>/) || [, from])[1]!.trim()}>` : from,
+    FromEmailAddress: displayFrom(from, m.fromName),
     Destination: { ToAddresses: [m.to] },
     ...(m.replyTo ? { ReplyToAddresses: [m.replyTo] } : {}),
     Content: { Simple: { Subject: { Data: m.subject, Charset: 'UTF-8' }, Body: body } },

@@ -46,24 +46,22 @@ Po zmianie `Code.gs` trzeba zrobić Wdróż → Zarządzaj wdrożeniami → Edyt
 
 **Powiadomienie o każdym zapytaniu, zanim jest SES:** strona dokłada do zapytania pole `notify`, a skrypt od razu wysyła maila z Twojego Gmaila (MailApp, ok. 100 dziennie) na `LEAD_NOTIFY_TO` z Vercela, a bez niej na `ENQUIRY.notifyTo` w `strona/src/data/zapytania.ts` (od 9.12.2026 tymczasowo `hello@kersivo.co.uk`). „Odpowiedz” w tym mailu trafia do klienta, jeśli podał e-mail. Cotygodniowy test formularza (`panel-test`) nie wysyła maila. Gdy działa SES, powiadomienie idzie przez SES.
 
-### 2. AWS: maile z adresu @tradesbury.co.uk (nie lądują w spamie)
+### 2. Maile z adresu @tradesbury.co.uk przez Resend (nie lądują w spamie)
 
-Maile z Gmaila przez arkusz wpadają do spamu, bo przychodzą z prywatnego Gmaila, a nie z domeny firmy. SES wysyła z `hello@tradesbury.co.uk` z podpisem DKIM domeny, więc skrzynki mu ufają. Koszt: ok. $0,10 za 1000 maili.
+Decyzja Bartka 12.12.2026: Resend zamiast AWS, dopóki nie ma klientów. Darmowy plan: 3000 maili miesięcznie, 100 dziennie, 1 domena. Maile z Gmaila przez arkusz wpadają do spamu, bo przychodzą z prywatnego Gmaila. Resend wysyła z `hello@tradesbury.co.uk` z podpisem DKIM domeny.
 
-1. **Odbiór odpowiedzi (Cloudflare, za darmo):** tradesbury.co.uk → Email → Email Routing → włącz (Cloudflare sam doda rekordy MX i SPF) → reguła `hello@tradesbury.co.uk` → przekaż do `hello@kersivo.co.uk` (potwierdź adres docelowy linkiem z maila). Odpowiedzi klientów na potwierdzenie trafią wtedy do Ciebie.
-2. Konto AWS (karta płatnicza). Region: **eu-west-2 (Londyn)**. Włącz MFA na koncie root i ustaw alert budżetu, np. $5.
-3. SES → Identities → Create identity → Domain `tradesbury.co.uk`, Easy DKIM (RSA 2048). Dodaj 3 rekordy CNAME w Cloudflare (DNS only, szara chmurka). W Cloudflare dodaj też TXT `_dmarc` = `v=DMARC1; p=none;` (jeśli go nie ma).
-4. SES → Account dashboard → Request production access (opis: maile transakcyjne, potwierdzenia zapytań z formularza na tradesbury.co.uk, ok. 100 miesięcznie, adresy tylko z formularza, bez marketingu). Do czasu zgody (zwykle do 24 h) SES wysyła tylko na zweryfikowane adresy.
-5. IAM → Users → nowy użytkownik `tradesbury-strona` bez dostępu do konsoli → polityka z `aws-iam-policy.json` → Security credentials → Create access key (typ „Application running outside AWS”).
-6. Vercel, Production:
-   - `LEAD_AWS_REGION` = `eu-west-2`
-   - `LEAD_AWS_KEY_ID`, `LEAD_AWS_SECRET` = klucze z punktu 5 (nigdzie indziej ich nie zapisuj, typ Sensitive)
+1. **Skrzynka (Cloudflare Email Routing, za darmo):** tradesbury.co.uk → Email → Email Routing. Rekordy MX i SPF są dodane (9.12). Adres docelowy `hello@kersivo.co.uk` trzeba potwierdzić linkiem z maila od Cloudflare (otwórz go w zwykłym Chrome, bo w przeglądarce w aplikacji Claude CAPTCHA nie przechodzi). Potem Routing rules → `hello@tradesbury.co.uk` → Send to an email → `hello@kersivo.co.uk`. Odpowiedzi klientów trafią do tej skrzynki.
+2. **Resend:** załóż konto na resend.com → Domains → Add domain `tradesbury.co.uk`, region Ireland (eu-west-1). Kliknij „Auto configure” z Cloudflare albo dodaj rekordy ręcznie w Cloudflare (TXT `resend._domainkey`, MX i TXT dla `send`, wszystkie DNS only). Poczekaj na „Verified”.
+3. Resend → API Keys → Create API key, uprawnienie „Sending access”, tylko domena tradesbury.co.uk.
+4. Vercel, Production (typ Sensitive):
+   - `RESEND_API_KEY` = klucz z punktu 3 (nigdzie indziej go nie zapisuj)
    - `LEAD_MAIL_FROM` = `Bart from Tradesbury <hello@tradesbury.co.uk>`
-   - `LEAD_NOTIFY_TO` = `hello@kersivo.co.uk` (gdzie mają przychodzić powiadomienia)
-7. Link do opinii: w wizytówce Google „Poproś o opinie” → skopiuj link → `ENQUIRY.reviewUrl` w `strona/src/data/zapytania.ts`.
-8. Redeploy. Test: formularz na stronie ze swoim mailem → potwierdzenie (HTML, `strona/src/lib/mail-html.ts`), powiadomienie, wiersz w arkuszu.
+   - `LEAD_NOTIFY_TO` = `hello@kersivo.co.uk`
+5. Redeploy. Test: formularz na stronie ze swoim mailem → potwierdzenie w HTML i powiadomienie, oba w Odebranych.
 
-Z SES klient dostaje potwierdzenie w HTML (PL albo EN, wersja tekstowa w `data/zapytania.ts`). W mailu wraca tylko imię (bez linków) i wybrana potrzeba, nigdy wolny tekst z formularza, żeby nikt nie wysłał przez nas cudzej treści. „Odpowiedz” idzie na adres z `LEAD_MAIL_FROM`.
+Amazon SES nadal działa jako druga droga (`LEAD_AWS_*` + `LEAD_MAIL_FROM`, polityka w `aws-iam-policy.json`), potrzebny dopiero do SMS-ów. Gdy jest `RESEND_API_KEY`, maile idą przez Resend.
+
+Z Resend (albo SES) klient dostaje potwierdzenie w HTML (PL albo EN, wersja tekstowa w `data/zapytania.ts`). W mailu wraca tylko imię (bez linków) i wybrana potrzeba, nigdy wolny tekst z formularza, żeby nikt nie wysłał przez nas cudzej treści. „Odpowiedz” idzie na adres z `LEAD_MAIL_FROM`.
 
 Potwierdzenie dla klienta można wyłączyć: `LEAD_SENDS_CONFIRMATION` = `0`.
 
