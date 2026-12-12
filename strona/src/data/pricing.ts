@@ -46,3 +46,20 @@ export const fromMonthly = planPrice('start', true);
 export const isIntro = (PRICE_STAGE as string) === 'intro';
 
 export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+
+/** True when plans with a website carry a setup fee (regular stage). Intro stage: £0 to start. */
+export const hasSetup = PRICES.setup > 0;
+
+/** Ready phrases about the start fee, so copy reads right at £0 and at £99. */
+export const START = {
+  en: {
+    plus: hasSetup ? `plus ${gbp(PRICES.setup)} to start` : 'with £0 to start',
+    tag: hasSetup ? `+ ${gbp(PRICES.setup)} to start` : '£0 to start',
+    short: `${gbp(PRICES.setup)} to start`,
+  },
+  pl: {
+    plus: hasSetup ? `plus ${gbp(PRICES.setup)} na start` : 'bez opłaty na start',
+    tag: hasSetup ? `+ ${gbp(PRICES.setup)} na start` : '£0 na start',
+    short: `${gbp(PRICES.setup)} na start`,
+  },
+} as const;

@@ -208,7 +208,7 @@ export const FACHOWCY: TradeCopy = {
   pagesUi: { browser: 'twojafirma.co.uk', label: 'Podgląd podstrony' },
 
   links: {
-    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
+    pricing: 'Cennik', payMonthly: 'Strona w abonamencie', smallBusiness: 'Strona dla małej firmy', webDesign: 'Tworzenie stron internetowych', gbp: 'Wizytówka Google',
     electricianSeo: 'Pozycjonowanie dla elektryków', about: 'O mnie', contact: 'Kontakt', terms: 'Warunki współpracy',
   } as TradeLinks,
   tradeLinks: {

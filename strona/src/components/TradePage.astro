@@ -31,6 +31,13 @@ const fmtDate = (d: Date) => d.toLocaleDateString(isPl ? 'pl-PL' : 'en-GB', { da
 const chat = isPl && B.messenger ? { href: B.messenger, label: 'Messenger', text: c.contact.messenger, ev: 'messenger_click' }
   : B.whatsapp ? { href: B.whatsapp, label: 'WhatsApp', text: c.contact.whatsapp, ev: 'whatsapp_click' } : null;
 const H = TM.hero;
+// Optional sourced answers after the prices (data/small-business.ts); the sections after it move one number on.
+const G = TM.guide;
+const sn = (n: number) => num(n + (G && n >= 6 ? 1 : 0));
+const gx = (v: number) => `${Math.min(100, (v / (G?.chart.max ?? 1)) * 100).toFixed(2)}%`;
+const kTicks = G ? [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(G.chart.max * f)) : [];
+const gMore = G ? (Object.keys(G.more) as PageKey[]).filter((k) => url(k) && !G.answers.some((a) => a.link === k)) : [];
+const kFmt = (v: number) => (v === 0 ? '£0' : `£${v / 1000}k`);
 const getIc: Record<string, string> = {
   site: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2',
   google: I.pin,
@@ -299,10 +306,50 @@ const siteLinks = [
 </div>
 </section>
 
+{G && (
+<section class="sec tm-guide" id="answers" aria-labelledby="gd-h">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<p class="eyebrow"><span class="n">06</span>{G.eyebrow}</p>
+<h2 class="h2" id="gd-h">{G.h2}</h2>
+<p class="lead">{G.lead}</p>
+</div>
+<div class="tm-gd">
+<figure class="tm-gd-chart" data-rv>
+<p class="tm-gd-k mono">{G.chart.label}</p>
+<div class="tm-gd-axis mono" aria-hidden="true">{kTicks.map((v) => <span style={`--x: ${gx(v)}`}>{kFmt(v)}</span>)}</div>
+<ul class="tm-gd-rows">
+{G.chart.rows.map((r, i) => (
+  <li style={`--i: ${i}`}><span class="tm-gd-n">{r.k}</span><span class="tm-gd-tr"><span class="tm-gd-bar" style={`--a: ${gx(r.lo)}; --b: ${gx(r.hi)}`}></span></span><span class="tm-gd-v mono">{gbp(r.lo)}–{gbp(r.hi)}</span></li>
+))}
+<li class="me" style={`--i: ${G.chart.rows.length}`}><span class="tm-gd-n">{G.chart.me.k}</span><span class="tm-gd-tr"><span class="tm-gd-dot" style={`--a: ${gx(G.chart.me.v)}`}></span></span><span class="tm-gd-v mono">{gbp(G.chart.me.v)}</span></li>
+</ul>
+<figcaption class="mono"><a class="lnk" href={G.chart.url} rel="nofollow noopener">{G.chart.src}</a></figcaption>
+</figure>
+<div class="tm-gd-qa">
+{G.answers.map((x) => (
+  <article class="tm-gd-a" data-rv>
+  <p class="tm-gd-big"><b>{x.v}</b><span class="mono">{x.u}</span></p>
+  <h3>{x.q}</h3>
+  <p>{x.a}</p>
+  {x.link && url(x.link) && <a class="go lnk" href={url(x.link)}>{G.more[x.link] ?? TM.links[x.link]}<Ic d={I.arrow} /></a>}
+  </article>
+))}
+</div>
+</div>
+<div class="tm-gd-check" data-rv>
+<h3 class="tm-gd-ch">{G.check.h3}</h3>
+<ol>{G.check.items.map((x, i) => <li style={`--i: ${i}`}><span class="tm-gd-tick"><Ic d={I.check} /></span><span class="mono">{num(i + 1)}</span>{x}</li>)}</ol>
+</div>
+{gMore.length > 0 && <p class="tm-gd-more">{gMore.map((k) => <a class="go lnk" href={url(k)}>{G.more[k]}<Ic d={I.arrow} /></a>)}</p>}
+</div>
+</section>
+)}
+
 <section class="sec dark" id="how" aria-labelledby="how-h">
 <div class="wrap">
 <div class="sec-head" data-rv>
-<p class="eyebrow"><span class="n">06</span>{TM.steps.eyebrow}</p>
+<p class="eyebrow"><span class="n">{sn(6)}</span>{TM.steps.eyebrow}</p>
 <h2 class="h2" id="how-h">{TM.steps.h2}</h2>
 </div>
 <ol class="tm-steps" data-rv>{TM.steps.items.map((s, i) => <li><span class="tm-st-dot" aria-hidden="true"></span><span class="mono">{num(i + 1)}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
@@ -313,7 +360,7 @@ const siteLinks = [
 <div class="wrap">
 <div class="faq-g">
 <div class="faq-l">
-<p class="eyebrow"><span class="n">07</span>{TM.faq.eyebrow}</p>
+<p class="eyebrow"><span class="n">{sn(7)}</span>{TM.faq.eyebrow}</p>
 <h2 class="h2" id="fq-h">{TM.faq.h2}</h2>
 <p class="lead">{TM.faq.lead}</p>
 <a class="go lnk" href="#contact">{TM.cta}<Ic d={I.arrow} /></a>
@@ -334,7 +381,7 @@ const siteLinks = [
 <div class="wrap">
 <div class="ct">
 <div class="ct-l">
-<p class="eyebrow"><span class="n">08</span>{TM.contact.eyebrow}</p>
+<p class="eyebrow"><span class="n">{sn(8)}</span>{TM.contact.eyebrow}</p>
 <h2 class="h2 tm-ct-h" id="ct-h">{TM.contact.h2}</h2>
 <p class="lead">{TM.contact.lead}</p>
 <ul class="ch">
