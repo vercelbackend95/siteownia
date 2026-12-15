@@ -1,0 +1,13 @@
+---
+import ExampleLayout from '../../../layouts/ExampleLayout.astro';
+import ExamplePlumber from '../../../components/ExamplePlumber.astro';
+import { EXAMPLE_PLUMBER } from '../../../data/example-plumber';
+import { BUSINESS } from '../../../data/business';
+import { exampleSchema } from '../../../data/schema';
+
+const m = EXAMPLE_PLUMBER.pl.meta;
+const pair = BUSINESS.pages.examplePlumber;
+---
+<ExampleLayout lang="pl" title={m.title} description={m.description} path={pair.pl} pair={pair} ogImage="/img/examples/plumber/og.jpg" ogLocale={m.ogLocale} moments={['photo-chapters', 'word-highlight']} schema={exampleSchema('pl', { path: pair.pl, name: m.title, description: m.description, about: 'Strona internetowa dla hydraulika' })}>
+  <ExamplePlumber lang="pl" />
+</ExampleLayout>

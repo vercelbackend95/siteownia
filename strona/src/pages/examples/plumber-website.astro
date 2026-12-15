@@ -1,0 +1,13 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+import ExamplePlumber from '../../components/ExamplePlumber.astro';
+import { EXAMPLE_PLUMBER } from '../../data/example-plumber';
+import { BUSINESS } from '../../data/business';
+import { exampleSchema } from '../../data/schema';
+
+const m = EXAMPLE_PLUMBER.en.meta;
+const pair = BUSINESS.pages.examplePlumber;
+---
+<ExampleLayout lang="en" title={m.title} description={m.description} path={pair.en} pair={pair} ogImage="/img/examples/plumber/og.jpg" ogLocale={m.ogLocale} moments={['photo-chapters', 'word-highlight']} schema={exampleSchema('en', { path: pair.en, name: m.title, description: m.description, about: 'Plumber website design' })}>
+  <ExamplePlumber lang="en" />
+</ExampleLayout>

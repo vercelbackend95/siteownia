@@ -25,6 +25,7 @@ const CENSUS = {
 
 export const PLUMBERS: TradeCopy = {
   ...TM,
+  example: { text: 'See a working example: a plumber’s site with quotes, reviews and an assistant', href: '/examples/plumber-website/' },
   meta: {
     title: `Websites for Plumbers UK, from ${P.from}/month | Tradesbury`,
     description: `Plumber website design from ${P.from} a month or ${P.website} one-off: emergency calls up front, Google Business Profile set up, live in 7 days.`,

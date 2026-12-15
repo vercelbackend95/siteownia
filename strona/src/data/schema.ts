@@ -320,3 +320,21 @@ export function contactSchema(lang: Lang) {
     ],
   };
 }
+
+/** The example client sites: a WebPage by Tradesbury about an example, never a LocalBusiness (the firm is made up). */
+export function exampleSchema(lang: Lang, o: { path: string; name: string; description: string; about: string }) {
+  const site = BUSINESS.siteUrl;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': site + o.path,
+    url: site + o.path,
+    name: o.name,
+    description: o.description,
+    inLanguage: lang === 'pl' ? 'pl-GB' : 'en-GB',
+    isPartOf: { '@type': 'WebSite', name: BUSINESS.name, url: site + '/' },
+    publisher: { '@type': 'Organization', name: BUSINESS.name, url: site + '/' },
+    about: { '@type': 'Thing', name: o.about },
+    genre: lang === 'pl' ? 'Przykładowa strona' : 'Example website',
+  };
+}
