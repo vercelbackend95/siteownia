@@ -56,6 +56,7 @@ export const GET: APIRoute = () => {
     `- [Tworzenie stron internetowych w UK (Polski): websites for Polish-run firms and trades in the UK, written in English, ${gbp(PRICES.website)} one-off with a Google Business Profile; po polsku: podstrona po polsku dla polskich klientów w cenie](${site}${B.pages.webDesign.pl})`,
     `- [Web design for tradesmen: websites, Google Business Profiles and enquiry handling for plumbers, builders, electricians and roofers](${site}${B.pages.tradesmen.en})`,
     `- [Websites for plumbers: plumbing website design with Google Business Profile and missed-call handling](${site}${B.pages.plumbers.en})`,
+    `- [Example plumber website (a made-up firm, labelled as an example): what a Tradesbury site for a trade does, with a three-step fixed-price quote form, the next free slot, Google reviews with a review link, a job told in photographs, prices from, areas with arrival times, FAQ and a demo assistant](${site}${B.pages.examplePlumber.en})`,
     `- [Websites for electricians: electrician website design with registrations, EICR and EV charger pages, Google Business Profile and missed-call handling](${site}${B.pages.electricians.en})`,
     `- [Construction website design: websites for small construction companies and builders, with projects and quote follow-ups](${site}${B.pages.construction.en})`,
     `- [Roofing website design: websites for UK roofers with repair, flat roof and fascia pages, photo quote forms and a Google Business Profile](${site}${B.pages.roofers.en})`,

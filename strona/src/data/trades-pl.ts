@@ -224,6 +224,7 @@ export const FACHOWCY: TradeCopy = {
 /** /pl/strony-dla-hydraulikow/ */
 export const HYDRAULICY: TradeCopy = {
   ...FACHOWCY,
+  example: { text: 'Zobacz działający przykład: strona hydraulika z wyceną, opiniami i asystentem', href: '/pl/przyklady/strona-hydraulika/' },
   meta: {
     title: `Strona internetowa dla hydraulika w UK od ${P.website} | Tradesbury`,
     description: `Strona dla polskiego hydraulika w UK od ${P.from}/mies.: po angielsku, z wizytówką Google pod „plumber near me” i formularzem na awarie.`,

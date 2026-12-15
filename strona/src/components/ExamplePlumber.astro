@@ -1,0 +1,367 @@
+---
+// Example client site: Ferrule Plumbing & Heating (made up), the showcase of what a Tradesbury site does for a trade.
+// Words in data/example-plumber.ts. Own look (styles/example-plumber.css): putty ground, ink, teal; Red Hat.
+// Kind: service. Hero: split, photograph right with the live next-slot card. Moments: photo-chapters (#story) and
+// word-highlight (#promise). Lead engine: problem chips and a three-step quote dialog (demo, nothing is sent),
+// the price-by-text steps, Google reviews with the review ask, areas with arrival times, FAQ, a scripted assistant.
+import '../styles/example-plumber.css';
+import { EXAMPLE_PLUMBER, PROBLEM_IDS, type IconId } from '../data/example-plumber';
+import { BUSINESS, type Lang } from '../data/business';
+import qrcode from 'qrcode-generator';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = EXAMPLE_PLUMBER[lang];
+const H = L.hero;
+const F = L.form;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const otherHref = BUSINESS.pages.examplePlumber[other];
+const privacy = BUSINESS.pages.privacy[lang];
+const img = (name: string) => `/img/examples/plumber/${name}`;
+const srcset = (name: string) => `${img(name)}-800.webp 800w, ${img(name)}-1600.webp 1600w`;
+
+const ICONS: Record<IconId, string> = {
+  drop: '<path d="M12 3.5c3.2 4 5.5 7.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-3 2.3-6.2 5.5-10.2Z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/>',
+  flame: '<path d="M12 3c.6 3 3.8 4.8 3.8 8.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.2 1.4.9 2.2 1.8 2.5C11 8.1 11 5.4 12 3Z"/><path d="M5.5 15.5A6.5 6.5 0 0 0 18.5 15"/>',
+  gauge: '<circle cx="12" cy="13" r="7.5"/><path d="M12 13l3.2-3.2"/><path d="M8 17.5h8"/><path d="M12 3v2"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  drain: '<circle cx="12" cy="12" r="8"/><path d="M8 9.5h8M7.5 12h9M8 14.5h8"/>',
+  tap: '<path d="M4 9h7.5a3 3 0 0 1 3 3v1.5"/><path d="M8 9V6.5h3V9"/><path d="M6.5 5h5.5"/><path d="M14.5 17.5c0 1 .7 1.8 1.5 1.8s1.5-.8 1.5-1.8c0-1-.8-2-1.5-3-.7 1-1.5 2-1.5 3Z"/>',
+  boiler: '<rect x="6" y="3.5" width="12" height="15" rx="1.8"/><path d="M9 7.5h6"/><circle cx="12" cy="12.5" r="2"/><path d="M9.5 18.5v2M14.5 18.5v2"/>',
+  bath: '<path d="M3.5 12h17v1.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5V12Z"/><path d="M6 12V5.5A1.8 1.8 0 0 1 9.4 4.8"/><path d="M7 18.5 6 20.5M17 18.5l1 2"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  star: '<path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.5-5-2.6-5 2.6.9-5.5-4-4 5.6-.8L12 3.8Z"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/>',
+  card: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17M7 14.5h3"/>',
+};
+const ic = (id: IconId) => `<svg class="ex-ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7L10 1.8Z"/></svg>';
+const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5Z"/></svg>';
+// The review card's QR leads to Tradesbury's free review-link tool (the firm is made up, so no real Google link).
+const qr = qrcode(0, 'M');
+qr.addData(BUSINESS.siteUrl + BUSINESS.pages.reviewLink.en);
+qr.make();
+const qrSvg = qr.createSvgTag({ cellSize: 2, margin: 0, scalable: true });
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+const assistant = JSON.stringify({ hello: L.chat.hello, answers: L.chat.answers, starters: L.chat.starters, restart: L.chat.restart, typing: L.chat.typing });
+const slotText = JSON.stringify({ today: H.slot.today, tomorrow: H.slot.tomorrow });
+---
+<div class="ex-demo" role="note">
+  <div class="ex-wrap ex-demo__in">
+    <span class="ex-demo__mark" aria-hidden="true"></span>
+    <p>{L.demo.text}</p>
+    <a class="ex-demo__link" href={L.demo.href} data-track="example-demo-bar">{L.demo.link}<span aria-hidden="true"> →</span></a>
+    {otherHref && <a class="ex-demo__lang" href={otherHref} lang={other === 'pl' ? 'pl' : 'en'}>{other === 'pl' ? 'PL' : 'EN'}</a>}
+  </div>
+</div>
+
+<header class="ex-nav" data-nav>
+  <div class="ex-wrap ex-nav__bar">
+    <a class="ex-skip" href="#main">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
+    <a class="ex-logo" href="#main" aria-label={L.firm.name}>
+      <span class="ex-logo__mark" aria-hidden="true"></span>
+      <span class="ex-logo__name">Ferrule<small>Plumbing &amp; Heating</small></span>
+    </a>
+    <nav class="ex-nav__links" aria-label={lang === 'pl' ? 'Główne' : 'Main'} id="ex-menu">
+      <a href="#services">{L.nav.services}</a>
+      <a href="#how">{L.nav.how}</a>
+      <a href="#reviews">{L.nav.reviews}</a>
+      <a href="#areas">{L.nav.areas}</a>
+      <a href="#faq">{L.nav.faq}</a>
+    </nav>
+    <button class="ex-btn ex-btn--primary ex-nav__cta" type="button" data-quote>{L.nav.cta}</button>
+    <button class="ex-nav__toggle" type="button" aria-expanded="false" aria-controls="ex-menu" data-open={L.nav.menu} data-close={L.nav.close} aria-label={L.nav.menu}>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ex-hero" data-enter aria-labelledby="ex-h1">
+    <div class="ex-wrap ex-hero__grid">
+      <div class="ex-hero__text">
+        <p class="ex-kicker"><span class="ex-live" aria-hidden="true"></span>{H.kicker}</p>
+        <h1 id="ex-h1">{H.h1}</h1>
+        <p class="ex-lead">{H.lead}</p>
+        <div class="ex-ask">
+          <p class="ex-ask__q" id="ex-ask-q">{H.ask}</p>
+          <ul class="ex-chips" aria-labelledby="ex-ask-q">
+            {PROBLEM_IDS.map((id) => <li><button class="ex-chip" type="button" data-quote={id}>{L.problems[id]}</button></li>)}
+          </ul>
+        </div>
+        <div class="ex-btns">
+          <button class="ex-btn ex-btn--primary" type="button" data-quote>{H.cta}</button>
+          <a class="ex-btn ex-btn--line" href="#services">{H.second}</a>
+        </div>
+        <ul class="ex-trust">
+          <li><span class="ex-trust__g" set:html={GOOGLE}></span><strong>{H.trust.rating}</strong><span class="ex-stars" set:html={STAR.repeat(5)}></span><span>{H.trust.ratingNote}</span><span class="ex-tag">{L.reviews.tag}</span></li>
+          <li><Fragment set:html={ic('shield')} />{H.trust.gas}</li>
+          <li><Fragment set:html={ic('clock')} />{H.trust.guarantee}</li>
+        </ul>
+      </div>
+      <div class="ex-hero__media">
+        <picture>
+          <source type="image/webp" srcset={srcset('hero')} sizes="(min-width: 1024px) 46vw, 100vw">
+          <img src={`${img('hero')}-1600.webp`} alt={H.alt} width="1200" height="1600" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="ex-float" data-slot={slotText}>
+          <p class="ex-float__row"><span class="ex-live" aria-hidden="true"></span>{H.slot.label}</p>
+          <p class="ex-float__title"><span data-slot-day>{H.slot.today}</span>, <span data-slot-time>14:00</span></p>
+          <p class="ex-float__area"><Fragment set:html={ic('pin')} />{H.slot.area}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-sec" id="services" aria-labelledby="services-h">
+    <div class="ex-wrap">
+      <div class="ex-head">
+        <h2 id="services-h">{L.services.h2}</h2>
+        <p>{L.services.lead}</p>
+      </div>
+      <ul class="ex-services">
+        {L.services.items.map((s) => (
+          <li>
+            <button class="ex-svc" type="button" data-quote={s.id}>
+              <span class="ex-svc__ic" set:html={ic(s.icon)}></span>
+              <span class="ex-svc__name">{s.name}</span>
+              <span class="ex-svc__note">{s.note}</span>
+              <span class="ex-svc__foot"><span class="ex-svc__price">{s.price}</span><span class="ex-svc__go">{L.services.book}<span aria-hidden="true"> →</span></span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ex-sec ex-sec--surface" id="how" aria-labelledby="how-h">
+    <div class="ex-wrap ex-how">
+      <div class="ex-how__text">
+        <div class="ex-head ex-head--stack">
+          <h2 id="how-h">{L.how.h2}</h2>
+          <p>{L.how.lead}</p>
+        </div>
+        <ol class="ex-steps">
+          {L.how.steps.map((s, i) => (
+            <li><span class="ex-steps__n">{n2(i)}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div class="ex-phone" aria-hidden="true">
+        <div class="ex-phone__screen">
+          <div class="ex-phone__top"><span class="ex-logo__mark ex-logo__mark--sm"></span><span>{L.how.sms.from}</span></div>
+          <div class="ex-sms">
+            <div class="ex-sms__msg ex-sms__msg--you"><span class="ex-sms__pic"></span>{L.how.sms.youText}</div>
+            <div class="ex-sms__msg ex-sms__msg--them"><b>{L.how.sms.reply}</b>{L.how.sms.replyText}</div>
+            <div class="ex-sms__msg ex-sms__msg--you">{L.how.sms.book}</div>
+            <p class="ex-sms__time">{L.how.sms.time}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-sec ex-story" id="story" data-moment="photo-chapters" aria-labelledby="story-h">
+    <div class="ex-wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="story-h">{L.story.h2}</h2><p>{L.story.lead}</p></div>
+      <ol class="mo-ph__list">
+        {L.story.chapters.map((c) => (
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src={`${img(c.img)}-1600.webp`} srcset={srcset(c.img)} sizes="(min-width: 1280px) 1280px, 100vw" alt={c.alt} width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="ex-sec" id="reviews" aria-labelledby="reviews-h">
+    <div class="ex-wrap">
+      <div class="ex-head">
+        <h2 id="reviews-h">{L.reviews.h2} <span class="ex-tag ex-tag--h">{L.reviews.tag}</span></h2>
+        <p>{L.reviews.lead}</p>
+      </div>
+      <div class="ex-reviews">
+        <div class="ex-score">
+          <p class="ex-score__g"><span set:html={GOOGLE}></span>Google</p>
+          <p class="ex-score__n">{L.reviews.score}</p>
+          <p class="ex-stars ex-stars--lg" set:html={STAR.repeat(5)}></p>
+          <p class="ex-score__count">{L.reviews.count}</p>
+          <ul class="ex-bars" aria-hidden="true">
+            {L.reviews.bars.map((b, i) => <li><span>{5 - i}</span><span class="ex-bars__t"><span style={`--w:${b}%`}></span></span></li>)}
+          </ul>
+          <div class="ex-ask-card">
+            <span class="ex-qr" aria-hidden="true" set:html={qrSvg}></span>
+            <div><p class="ex-ask-card__t">{L.reviews.ask.title}</p><p>{L.reviews.ask.text}</p></div>
+          </div>
+        </div>
+        <ul class="ex-rlist">
+          {L.reviews.items.map((r) => (
+            <li class="ex-review">
+              <div class="ex-review__top">
+                <span class="ex-review__av" aria-hidden="true">{r.name.charAt(0)}</span>
+                <div><p class="ex-review__name">{r.name}</p><p class="ex-review__meta">{r.area} · {r.job}</p></div>
+                <span class="ex-review__g" set:html={GOOGLE}></span>
+              </div>
+              <p class="ex-review__stars"><span class="ex-stars" set:html={STAR.repeat(5)}></span><span>{r.when}</span></p>
+              <p class="ex-review__text">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-sec ex-dark" id="promise" data-moment="word-highlight" aria-labelledby="promise-h">
+    <div class="ex-wrap">
+      <h2 class="ex-big mo-wh__text" id="promise-h">{L.promise.before} <strong>{L.promise.strong}</strong>{L.promise.after}</h2>
+    </div>
+  </section>
+
+  <section class="ex-sec" id="areas" aria-labelledby="areas-h">
+    <div class="ex-wrap ex-areas">
+      <div class="ex-head ex-head--stack">
+        <h2 id="areas-h">{L.areas.h2}</h2>
+        <p>{L.areas.lead}</p>
+        <p class="ex-areas__note">{L.areas.note}</p>
+      </div>
+      <table class="ex-table">
+        <thead><tr>{L.areas.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {L.areas.rows.map((r) => <tr><th scope="row"><span class="ex-area"><Fragment set:html={ic('pin')} />{r[0]}</span></th><td>{r[1]}</td><td><span class="ex-pill">{r[2]}</span></td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ex-sec ex-sec--surface" id="faq" aria-labelledby="faq-h">
+    <div class="ex-wrap ex-faq">
+      <div class="ex-head ex-head--stack">
+        <h2 id="faq-h">{L.faq.h2}</h2>
+        <p>{L.faq.lead}</p>
+      </div>
+      <div class="ex-qa">
+        {L.faq.items.map((f, i) => (
+          <details name="ex-faq" open={i === 0}>
+            <summary><span>{f.q}</span><span class="ex-qa__plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-sec ex-close" id="quote" aria-labelledby="close-h">
+    <div class="ex-wrap ex-close__in">
+      <div class="ex-close__text">
+        <h2 id="close-h">{L.close.h2}</h2>
+        <p>{L.close.lead}</p>
+      </div>
+      <div class="ex-close__ask">
+        <ul class="ex-chips ex-chips--lg">
+          {PROBLEM_IDS.map((id) => <li><button class="ex-chip" type="button" data-quote={id}>{L.problems[id]}</button></li>)}
+        </ul>
+        <div class="ex-btns">
+          <button class="ex-btn ex-btn--primary" type="button" data-quote>{L.close.cta}</button>
+          <p class="ex-close__hours"><span class="ex-live" aria-hidden="true"></span>{L.close.hours}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ex-foot">
+  <div class="ex-wrap ex-foot__grid">
+    <div>
+      <p class="ex-logo ex-logo--foot"><span class="ex-logo__mark" aria-hidden="true"></span><span class="ex-logo__name">Ferrule<small>Plumbing &amp; Heating</small></span></p>
+      <p>{L.footer.about}</p>
+    </div>
+    <div><p class="ex-foot__h">{L.footer.hours}</p>{L.footer.hoursText.map((t) => <p>{t}</p>)}</div>
+    <div><p class="ex-foot__h">{L.footer.areas}</p><p>{L.footer.areasText}</p></div>
+  </div>
+  <div class="ex-built">
+    <div class="ex-wrap ex-built__in">
+      <p><span class="ex-demo__mark" aria-hidden="true"></span>{L.footer.built}</p>
+      <a href={L.footer.builtHref}>{L.footer.builtLink}<span aria-hidden="true"> →</span></a>
+      <a href={privacy}>{L.footer.privacy}</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ex-bar" data-bar>
+  <button class="ex-btn ex-btn--primary" type="button" data-quote>{L.bar.quote}</button>
+  <button class="ex-btn ex-btn--line" type="button" data-chat-open>{L.bar.ask}</button>
+</div>
+
+<button class="ex-fab" type="button" data-chat-open aria-expanded="false" aria-controls="ex-chat">
+  <span class="ex-fab__dot" aria-hidden="true"></span>{L.chat.open}
+</button>
+
+<aside class="ex-chat" id="ex-chat" aria-label={L.chat.title} hidden data-assistant={assistant}>
+  <div class="ex-chat__head">
+    <span class="ex-logo__mark ex-logo__mark--inv" aria-hidden="true"></span>
+    <div><p class="ex-chat__title">{L.chat.title}</p><p class="ex-chat__status"><span class="ex-live" aria-hidden="true"></span>{L.chat.status}</p></div>
+    <button class="ex-chat__x" type="button" data-chat-close aria-label={L.chat.close}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="ex-chat__log" aria-live="polite" data-chat-log></div>
+  <div class="ex-chat__chips" data-chat-chips></div>
+  <p class="ex-chat__foot">{L.chat.foot} <a href={L.chat.footHref}>{L.chat.footLink}</a></p>
+</aside>
+
+<dialog class="ex-dlg" aria-labelledby="ex-dlg-h" data-dialog>
+  <form class="ex-form" method="dialog" novalidate data-form="example-plumber" data-steps>
+    <div class="ex-form__head">
+      <h2 id="ex-dlg-h">{F.title}</h2>
+      <button class="ex-chat__x" type="button" data-dlg-close aria-label={F.close}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+    <ol class="ex-form__steps" aria-hidden="true">{F.steps.map((s, i) => <li data-step-dot={i}><span>{i + 1}</span>{s}</li>)}</ol>
+
+    <fieldset class="ex-step" data-step="0">
+      <legend>{F.q1}</legend>
+      <div class="ex-opts">
+        {PROBLEM_IDS.map((id) => <label class="ex-opt"><input type="radio" name="problem" value={id}><span>{L.problems[id]}</span></label>)}
+      </div>
+      <p class="ex-err" data-err="problem" hidden>{F.errProblem}</p>
+      <label class="ex-photo"><input type="file" name="photo" accept="image/*" data-photo><Fragment set:html={ic('card')} /><span data-photo-label data-added={F.photoAdded}>{F.photo}</span><small>{F.photoNote}</small></label>
+      <img class="ex-photo__preview" alt="" data-photo-preview hidden>
+    </fieldset>
+
+    <fieldset class="ex-step" data-step="1" hidden>
+      <legend>{F.q2}</legend>
+      <div class="ex-opts ex-opts--2">
+        {F.when.map((w) => <label class="ex-opt ex-opt--tall"><input type="radio" name="when" value={w.id}><span>{w.label}<small>{w.note}</small></span></label>)}
+      </div>
+      <p class="ex-err" data-err="when" hidden>{F.errWhen}</p>
+      <label class="ex-field"><span>{F.area}</span>
+        <select name="area"><option value="">{F.areaPick}</option>{F.areaList.map((a) => <option>{a}</option>)}</select>
+      </label>
+      <p class="ex-err" data-err="area" hidden>{F.errArea}</p>
+    </fieldset>
+
+    <fieldset class="ex-step" data-step="2" hidden>
+      <legend>{F.q3}</legend>
+      <label class="ex-field"><span>{F.name}</span><input name="name" autocomplete="given-name"></label>
+      <p class="ex-err" data-err="name" hidden>{F.errName}</p>
+      <label class="ex-field"><span>{F.phone}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"><small>{F.phoneHint}</small></label>
+      <p class="ex-err" data-err="phone" hidden>{F.errPhone}</p>
+      <label class="ex-field"><span>{F.notes}</span><textarea name="notes" rows="2"></textarea><small>{F.notesHint}</small></label>
+    </fieldset>
+
+    <div class="ex-sent" data-sent hidden tabindex="-1">
+      <span class="ex-sent__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <p class="ex-sent__t">{F.sentTitle}</p>
+      <p>{F.sentText}</p>
+      <p class="ex-sent__demo">{F.sentDemo}</p>
+      <a class="ex-btn ex-btn--primary" href={F.sentHref} data-track="example-sent">{F.sentLink}</a>
+    </div>
+
+    <div class="ex-form__nav" data-form-nav>
+      <button class="ex-btn ex-btn--line" type="button" data-back hidden>{F.back}</button>
+      <button class="ex-btn ex-btn--primary" type="button" data-next>{F.next}</button>
+      <button class="ex-btn ex-btn--primary" type="button" data-send hidden>{F.send}</button>
+    </div>
+  </form>
+</dialog>
+
+<script>import '../scripts/example-plumber';</script>

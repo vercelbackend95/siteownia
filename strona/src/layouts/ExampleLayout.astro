@@ -1,0 +1,64 @@
+---
+// Layout for the example client sites under /examples/ and /pl/przyklady/: the client's own look (own fonts and
+// palette, no site.css), Tradesbury's head tags (canonical, hreflang, og, noindex until D0) and analytics.
+import '@fontsource-variable/red-hat-display/wght.css';
+import '@fontsource-variable/red-hat-text/wght.css';
+import displayLatin from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
+import { BUSINESS, type Lang } from '../data/business';
+import { OWN_CLIENT } from '../data/panel';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  pair?: { pl: string; en: string };
+  ogImage?: string;
+  ogLocale?: string;
+  schema?: unknown;
+  moments?: string[];
+}
+const { lang, title, description, path, pair, ogImage, ogLocale, schema, moments = [] } = Astro.props;
+const site = BUSINESS.siteUrl;
+const canonical = site + path;
+const og = ogImage ? site + ogImage : undefined;
+---
+<!doctype html>
+<html lang={lang === 'pl' ? 'pl-GB' : 'en-GB'} data-type="service" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{!BUSINESS.indexable && <meta name="robots" content="noindex, nofollow">}
+<link rel="canonical" href={canonical}>
+{pair && <link rel="alternate" hreflang="pl-GB" href={site + pair.pl}>}
+{pair && <link rel="alternate" hreflang="en-GB" href={site + pair.en}>}
+{pair && <link rel="alternate" hreflang="x-default" href={site + pair.en}>}
+<link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={BUSINESS.name}>
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{ogLocale && <meta property="og:locale" content={ogLocale}>}
+{og && <meta property="og:image" content={og}>}
+<meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'}>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#dedad3">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),900)</script>
+{moments.length > 0 && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+{moments.length > 0 && <link rel="modulepreload" href="/assets/moments/moments.js">}
+{moments.map((id) => <link rel="modulepreload" href={`/assets/moments/${id}/moment.js`}>)}
+</head>
+<body class="ex">
+<slot />
+<script is:inline src="/k/t.js" data-client={OWN_CLIENT} defer></script>
+<script>import { initAnalytics } from '../scripts/analytics'; initAnalytics();</script>
+{moments.length > 0 && <script is:inline type="module" src="/assets/moments/moments.js"></script>}
+</body>
+</html>

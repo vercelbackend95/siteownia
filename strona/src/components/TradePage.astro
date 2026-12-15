@@ -111,6 +111,7 @@ const siteLinks = [
 <a class="btn btn-line" href="#plans" data-mag><span>{H.cta2}</span></a>
 </div>
 <dl class="tm-facts">{TM.facts.map((f) => <div><dt>{f.n}</dt><dd class="mono">{f.k}</dd></div>)}</dl>
+{TM.example && <p class="tm-example"><a class="draw" href={TM.example.href} data-track="trade-example">{TM.example.text}<span aria-hidden="true"> →</span></a></p>}
 </div>
 </div>
 <div class="hero-side tm-side">

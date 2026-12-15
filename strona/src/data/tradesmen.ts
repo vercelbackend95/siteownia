@@ -221,4 +221,6 @@ export interface TradeGuide {
   more: Partial<Record<keyof typeof BUSINESS.pages, string>>;
 }
 
-export type TradeCopy = typeof TM & { guide?: TradeGuide };
+/** A link to a working example site (/examples/), shown under the hero's facts. */
+export interface TradeExample { text: string; href: string }
+export type TradeCopy = typeof TM & { guide?: TradeGuide; example?: TradeExample };

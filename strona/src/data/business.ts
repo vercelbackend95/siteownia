@@ -85,6 +85,8 @@ export const BUSINESS = {
     plumbersPl: { pl: '/pl/strony-dla-hydraulikow/' },
     constructionPl: { pl: '/pl/strony-dla-firm-budowlanych/' },
     roofersPl: { pl: '/pl/strony-dla-dekarzy/' },
+    // Example client sites (made-up firms, signed as examples): proof of what a Tradesbury site does (15.12.2026).
+    examplePlumber: { pl: '/pl/przyklady/strona-hydraulika/', en: '/examples/plumber-website/' },
   },
 } as const;
 
