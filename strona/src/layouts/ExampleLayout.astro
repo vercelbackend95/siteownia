@@ -1,9 +1,9 @@
 ---
 // Layout for the example client sites under /examples/ and /pl/przyklady/: the client's own look (own fonts and
 // palette, no site.css), Tradesbury's head tags (canonical, hreflang, og, noindex until D0) and analytics.
-import '@fontsource-variable/red-hat-display/wght.css';
+import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/red-hat-text/wght.css';
-import displayLatin from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
+import displayLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import { BUSINESS, type Lang } from '../data/business';
 import { OWN_CLIENT } from '../data/panel';
 
@@ -46,7 +46,7 @@ const og = ogImage ? site + ogImage : undefined;
 <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'}>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#dedad3">
+<meta name="theme-color" content="#061019">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

@@ -19,17 +19,20 @@ export interface ExampleCopy {
   firm: { name: string; short: string; owner: string };
   nav: { services: string; how: string; reviews: string; areas: string; faq: string; cta: string; menu: string; close: string };
   hero: {
-    kicker: string; h1: string; lead: string; ask: string; cta: string; second: string;
+    kicker: string; h1: string; h1Top: string; h1Big: string[]; h1Em: string; eta: string; etaArea: string; emergency: string;
+    lead: string; ask: string; cta: string; second: string;
+    stats: { n: string; to?: number; dec?: number; pre?: string; suf?: string; k: string; sample?: boolean }[];
     trust: { rating: string; ratingNote: string; gas: string; guarantee: string };
     slot: { label: string; today: string; tomorrow: string; area: string };
     alt: string;
   };
   problems: Record<ProblemId, string>;
+  marquee: string[];
   services: { h2: string; lead: string; book: string; items: { id: ProblemId; icon: IconId; name: string; note: string; price: string }[] };
   how: {
     h2: string; lead: string;
     steps: { title: string; text: string }[];
-    sms: { from: string; you: string; youText: string; reply: string; replyText: string; book: string; time: string };
+    sms: { from: string; you: string; youText: string; reply: string; replyText: string; book: string; time: string; done: string };
   };
   story: { h2: string; lead: string; chapters: { title: string; text: string; alt: string; img: string }[] };
   reviews: {
@@ -39,9 +42,9 @@ export interface ExampleCopy {
     ask: { title: string; text: string };
   };
   promise: { before: string; strong: string; after: string };
-  areas: { h2: string; lead: string; head: [string, string, string]; rows: [string, string, string][]; note: string };
+  areas: { h2: string; lead: string; head: [string, string, string]; rows: [string, string, string][]; note: string; van: string };
   faq: { h2: string; lead: string; items: { q: string; a: string }[] };
-  close: { h2: string; lead: string; cta: string; hours: string };
+  close: { kicker: string; h2: string; lead: string; cta: string; hours: string };
   footer: { about: string; hours: string; hoursText: string[]; areas: string; areasText: string; built: string; builtLink: string; builtHref: string; privacy: string };
   form: {
     title: string; steps: [string, string, string];
@@ -79,6 +82,15 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
     hero: {
       kicker: 'Gas Safe plumber, on the road today',
       h1: 'Plumber and heating engineer in Bournemouth and Poole',
+      h1Top: 'Plumber & heating engineer · Bournemouth & Poole',
+      h1Big: ['Leaks.', 'Boilers.', 'Drains.'], h1Em: 'Fixed today.',
+      eta: 'Dan is 23 min from', etaArea: 'Winton', emergency: 'Water pouring? Get help now',
+      stats: [
+        { n: '4.9', to: 4.9, dec: 1, k: 'on Google, 128 reviews', sample: true },
+        { n: '38 min', to: 38, suf: ' min', k: 'average emergency arrival' },
+        { n: '£0', to: 0, pre: '£', k: 'call-out fee, ever' },
+        { n: '12 months', to: 12, suf: ' mo', k: 'guarantee on every job' },
+      ],
       lead: 'Leaks, boilers, blocked drains and new bathrooms. Tell me what’s wrong, get a fixed price by text within 30 minutes, then pick a time that suits you.',
       ask: 'What needs fixing?',
       cta: 'Get a fixed price',
@@ -88,6 +100,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
       alt: 'A plumber kneeling at an open kitchen cabinet, tightening a fitting on copper pipe',
     },
     problems: { leak: 'Leak', boiler: 'Boiler', hotwater: 'No hot water', drain: 'Blocked drain', tap: 'Tap or toilet', bathroom: 'New bathroom' },
+    marquee: ['Burst pipes', 'Boiler repairs', 'Blocked drains', 'Gas safety certificates', 'New bathrooms', 'Leaking taps', 'Radiators', 'Power flushing'],
     services: {
       h2: 'Services and prices',
       lead: 'Every price includes travel inside my area and the first hour. You get the full price by text before I start, and it doesn’t change.',
@@ -114,7 +127,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
       sms: {
         from: 'Ferrule', you: 'You', youText: 'Kitchen tap dripping all night, photo attached', reply: 'Dan, Ferrule',
         replyText: 'Thanks Sarah. New mixer tap fitted, parts included: £145 fixed. Free Thu 9:00 or Fri 13:30. Reply with the time.',
-        book: 'Thu 9:00 please', time: '08:42',
+        book: 'Thu 9:00 please', time: '08:42', done: 'Booked: Thursday 9:00. I’ll text when I set off.',
       },
     },
     story: {
@@ -155,6 +168,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
         ['Highcliffe', 'next day', '75 min'],
       ],
       note: 'Further out? Ask anyway, I’ll say straight away if I can’t make it.',
+      van: 'Dan’s van',
     },
     faq: {
       h2: 'Questions before you book',
@@ -168,7 +182,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
         { q: 'How do I pay?', a: 'By card on my reader or by bank transfer once the job works. No deposit for repairs; bathrooms and new boilers take a third up front for parts.' },
       ],
     },
-    close: { h2: 'Get a fixed price for your job', lead: 'Pick the problem and I’ll text you a price within 30 minutes, 7am to 8pm, every day.', cta: 'Get a fixed price', hours: 'Usually replies in 12 minutes' },
+    close: { kicker: 'Water back where it belongs', h2: 'Get a fixed price for your job', lead: 'Pick the problem and I’ll text you a price within 30 minutes, 7am to 8pm, every day.', cta: 'Get a fixed price', hours: 'Usually replies in 12 minutes' },
     footer: {
       about: 'One Gas Safe plumber and heating engineer in Bournemouth, covering Poole and Christchurch.',
       hours: 'Hours', hoursText: ['Repairs: 8am to 6pm, Monday to Saturday', 'Emergencies: 7am to 10pm, every day'],
@@ -230,6 +244,15 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
     hero: {
       kicker: 'Hydraulik z Gas Safe, dziś w trasie',
       h1: 'Polski hydraulik i serwis kotłów w Bournemouth i Poole',
+      h1Top: 'Polski hydraulik i serwis kotłów · Bournemouth i Poole',
+      h1Big: ['Przecieki.', 'Kotły.', 'Odpływy.'], h1Em: 'Naprawione dziś.',
+      eta: 'Daniel jest 23 min od', etaArea: 'Winton', emergency: 'Leje się woda? Pomoc teraz',
+      stats: [
+        { n: '4,9', to: 4.9, dec: 1, k: 'w Google, 128 opinii', sample: true },
+        { n: '38 min', to: 38, suf: ' min', k: 'średni czas dojazdu do awarii' },
+        { n: '£0', to: 0, pre: '£', k: 'za dojazd, zawsze' },
+        { n: '12 mies.', to: 12, suf: ' mies.', k: 'gwarancji na każdą pracę' },
+      ],
       lead: 'Przecieki, kotły, zatkane odpływy i nowe łazienki. Napisz, co się dzieje, w 30 minut dostaniesz SMS-em stałą cenę i wybierzesz termin.',
       ask: 'Co trzeba naprawić?',
       cta: 'Poproś o wycenę',
@@ -239,6 +262,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
       alt: 'Hydraulik klęczy przy otwartej szafce kuchennej i dokręca złączkę na miedzianej rurze',
     },
     problems: { leak: 'Przeciek', boiler: 'Kocioł', hotwater: 'Brak ciepłej wody', drain: 'Zatkany odpływ', tap: 'Kran lub WC', bathroom: 'Nowa łazienka' },
+    marquee: ['Pęknięte rury', 'Naprawy kotłów', 'Zatkane odpływy', 'Certyfikaty gazowe', 'Nowe łazienki', 'Cieknące krany', 'Grzejniki', 'Płukanie instalacji'],
     services: {
       h2: 'Usługi i ceny',
       lead: 'Każda cena obejmuje dojazd w moim rejonie i pierwszą godzinę. Pełną cenę dostajesz SMS-em, zanim zacznę, i ona się nie zmienia.',
@@ -265,7 +289,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
       sms: {
         from: 'Ferrule', you: 'Ty', youText: 'Kran w kuchni kapie całą noc, wysyłam zdjęcie', reply: 'Daniel, Ferrule',
         replyText: 'Dzięki, Kasia. Nowa bateria z montażem i częściami: £145, cena stała. Wolne czw. 9:00 albo pt. 13:30. Odpisz z godziną.',
-        book: 'Czwartek 9:00 poproszę', time: '08:42',
+        book: 'Czwartek 9:00 poproszę', time: '08:42', done: 'Zarezerwowane: czwartek 9:00. Napiszę, kiedy wyjadę.',
       },
     },
     story: {
@@ -306,6 +330,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
         ['Highcliffe', 'następnego dnia', '75 min'],
       ],
       note: 'Dalej? Zapytaj, od razu powiem, jeśli nie dam rady.',
+      van: 'Bus Daniela',
     },
     faq: {
       h2: 'Pytania przed rezerwacją',
@@ -319,7 +344,7 @@ export const EXAMPLE_PLUMBER: Record<Lang, ExampleCopy> = {
         { q: 'Jak się płaci?', a: 'Kartą na terminalu albo przelewem, kiedy wszystko działa. Przy naprawach bez zaliczki; łazienki i nowe kotły to jedna trzecia z góry na części.' },
       ],
     },
-    close: { h2: 'Poproś o stałą cenę za swoje zlecenie', lead: 'Wybierz problem, a w 30 minut odpiszę z ceną, od 7:00 do 20:00, codziennie.', cta: 'Poproś o wycenę', hours: 'Zwykle odpisuję w 12 minut' },
+    close: { kicker: 'Woda tam, gdzie powinna być', h2: 'Poproś o stałą cenę za swoje zlecenie', lead: 'Wybierz problem, a w 30 minut odpiszę z ceną, od 7:00 do 20:00, codziennie.', cta: 'Poproś o wycenę', hours: 'Zwykle odpisuję w 12 minut' },
     footer: {
       about: 'Jeden hydraulik i serwisant kotłów z Gas Safe w Bournemouth, z dojazdem do Poole i Christchurch.',
       hours: 'Godziny', hoursText: ['Naprawy: 8:00–18:00, od poniedziałku do soboty', 'Awarie: 7:00–22:00, codziennie'],

@@ -1,7 +1,9 @@
 // Example plumber site (components/ExamplePlumber.astro): menu, the next-slot card, the three-step quote dialog
 // (a demo: it validates and shows the sent state, nothing leaves the browser), the scripted assistant and the
-// phone action bar. No libraries.
+// phone action bar; v2 adds the motion layer (GSAP + ScrollTrigger) and the lazy three.js pipes in the hero.
 import { track } from './analytics';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -85,7 +87,7 @@ function valid(i: number) {
   return !bad;
 }
 
-function openQuote(problem?: string, from?: HTMLElement | null) {
+function openQuote(problem?: string, from?: HTMLElement | null, when?: string) {
   if (!dlg || !form) return;
   opener = from || null;
   if (!dlg.open) {
@@ -103,6 +105,10 @@ function openQuote(problem?: string, from?: HTMLElement | null) {
     const r = $<HTMLInputElement>(`input[name="problem"][value="${problem}"]`, form);
     if (r) { r.checked = true; start = 1; }
   }
+  if (when && start === 1) {
+    const w = $<HTMLInputElement>(`input[name="when"][value="${when}"]`, form);
+    if (w) w.checked = true;
+  }
   showStep(start);
   dlg.showModal();
   track('quote_open', { problem: problem || 'none' });
@@ -115,7 +121,7 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   e.preventDefault();
   closeChat();
-  openQuote(b.dataset.quote || undefined, b);
+  openQuote(b.dataset.quote || undefined, b, b.dataset.when);
 });
 
 if (form && dlg) {
@@ -244,4 +250,89 @@ const bar = $('[data-bar]');
 const heroBtns = $('.ex-hero .ex-btns');
 if (bar && heroBtns && 'IntersectionObserver' in window) {
   new IntersectionObserver(([en]) => bar.classList.toggle('is-on', !en.isIntersecting && en.boundingClientRect.top < 0), { threshold: 0 }).observe(heroBtns);
+}
+
+/* ---------- Motion (v2) ---------- */
+document.documentElement.classList.add('ex-js');
+
+/* The 3D pipes: after first paint, only with WebGL and without reduced motion */
+const pipesCanvas = $<HTMLCanvasElement>('[data-pipes]');
+function hasGL() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+}
+if (pipesCanvas && !reduce && hasGL()) {
+  const go = () => import('./pipes').then(({ mountPipes }) => {
+    const p = mountPipes(pipesCanvas);
+    const hero = $('.ex-hero')!;
+    ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onUpdate: (st) => p.setScroll(st.progress) });
+  }).catch(() => {});
+  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 400);
+}
+
+/* Counters: count up once when seen */
+function countUp(el: HTMLElement) {
+  const to = parseFloat(el.dataset.count || '0');
+  const dec = Number(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  const fmt = (v: number) => pre + v.toFixed(dec) + suf;
+  if (!Number.isFinite(to)) return;
+  const o = { v: 0 };
+  el.textContent = fmt(0);
+  gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = fmt(o.v); }, onComplete: () => { el.textContent = fmt(to); } });
+}
+
+const route = $<SVGPathElement>('[data-route]');
+const van = $<SVGGElement>('[data-van]');
+function placeVan(t: number) {
+  if (!route || !van) return;
+  const pt = route.getPointAtLength(t * route.getTotalLength());
+  van.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+}
+
+if (reduce) {
+  placeVan(0.5);
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+
+  $$('[data-count]').forEach((el) => {
+    if (el.closest('.ex-hero')) setTimeout(() => countUp(el), 900);
+    else ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => countUp(el) });
+  });
+
+  /* Section headings rise word by word, once */
+  $$('[data-reveal]').forEach((h) => {
+    const text = (h.textContent || '').trim();
+    h.setAttribute('aria-label', text);
+    h.innerHTML = text.split(/\s+/).map((w) => `<span class="ex-rv" aria-hidden="true"><span>${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join(' ');
+    const inner = $$('.ex-rv > span', h);
+    gsap.set(inner, { yPercent: 110 });
+    ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: () => gsap.to(inner, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }) });
+  });
+
+  /* How it works: the phone stays while the steps run and the messages arrive */
+  const how = $('[data-how]');
+  const howSec = how?.closest('section');
+  if (how && howSec) {
+    const steps = $$('[data-step-i]', how);
+    const msgs = $$('[data-msg]', how);
+    const setStep = (i: number) => steps.forEach((s, n) => s.classList.toggle('is-on', n <= i));
+    setStep(0);
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: howSec, start: 'top top', end: '+=1400', pin: true, scrub: 0.6,
+        onUpdate: (st) => setStep(Math.min(steps.length - 1, Math.floor(st.progress * steps.length))) } });
+      [0, 1, 2, 3].forEach((i) => {
+        tl.to(msgs.filter((m) => m.dataset.msg === String(i)), { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, i * 1.2);
+      });
+      tl.to({}, { duration: 0.6 });
+    });
+    mm.add('(max-width: 1023px)', () => { setStep(steps.length - 1); });
+  }
+
+  /* The van drives the route while the map is on screen */
+  if (route && van) {
+    const o = { t: 0 };
+    placeVan(0);
+    const drive = gsap.to(o, { t: 1, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true, onUpdate: () => placeVan(o.t) });
+    ScrollTrigger.create({ trigger: route.closest('.ex-map') || route, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? drive.play() : drive.pause()) });
+  }
 }
