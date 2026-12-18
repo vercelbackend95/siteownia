@@ -107,6 +107,18 @@ Do każdego planu i każdej usługi jednorazowej. Na stronie jako lista do zazna
 
 **Na zamówienie** znaczy: pokazujemy na stronie, ale budujemy po zaliczce konkretnego klienta. **Po 10. kliencie** znaczy: na stronie tylko jako część planu Pro.
 
+### Lista życzeń (Wish List): jedna funkcja na zamówienie (decyzja Bartka 18.12.2026)
+
+Firma (fachowiec albo każda mała firma) zgłasza jedno „życzenie”, czyli narzędzie, którego jej brakuje; buduję je za stałą cenę ustaloną przed startem. Strona: `/bespoke-software-development/` + `/pl/oprogramowanie-na-zamowienie/`. Ceny w `pricing.ts` (`wishes`, `wishHosting`), propozycja Claude z 18.12 do potwierdzenia przez Bartka:
+
+| Rozmiar | Co się mieści | Cena | Czas |
+|---|---|---|---|
+| Małe | jeden ekran albo formularz: kalkulator wyceny, wycena ze zdjęć, zaliczka, prośba o opinię | £295 | ok. 5 dni roboczych |
+| Średnie | kilka ekranów z zapisem danych: rezerwacje z zaliczką, przypomnienia, strona postępu dla klienta | £695 | ok. 2 tygodnie |
+| Duże | logowanie, role, połączenia z innymi narzędziami: własny CRM, aplikacja zamiast arkusza | od £1,495 | 3–6 tygodni |
+
+Płatność 50/50 (połowa na start, reszta, kiedy działa). Życzenie, które trzyma dane, bez planu Wzrost/Pro: hosting £9/mies. Kod i dane należą do klienta. Gdy gotowe narzędzie (Calendly, Fresha, wtyczka) robi to samo, mówię to i podpinam je jako dodatek. **Święta 2026:** pierwsze małe życzenie gratis, jedno na firmę, zgłoszone do 6.01.2027, 10 miejsc, budowane w styczniu (`XMAS` w `data/wish-list.ts`). Popyt (Ubersuggest 18.12, UK): „custom software development firm” 880, „bespoke software development company/service” po 480, „bespoke web development” 140; PL (Polska): „oprogramowanie na zamówienie” 140.
+
 ## 6. Problem klienta → rozwiązanie
 
 Ta tabela to sekcja „Z czym przychodzisz?” na stronie głównej i plan każdej rozmowy.
@@ -162,7 +174,7 @@ PL bez zmian wg [08](08-mapa-fraz-seo.md) („strony internetowe uk” 320, „p
 
 | Pozycja | Dlaczego |
 |---|---|
-| Własny CRM, zarządzanie pracownikami i grafikami | budowanie produktu przed sprzedażą; fachowcy już używają Tradify, Jobbera, ServiceM8. Podpinamy się do nich. Wyjątek (decyzja Bartka 9.12.2026): własny panel wyników klienta i raporty (pkt 45–47), bo zastępują płatne narzędzia do raportów i są częścią abonamentu |
+| Własny CRM, zarządzanie pracownikami i grafikami | budowanie produktu przed sprzedażą; fachowcy już używają Tradify, Jobbera, ServiceM8. Podpinamy się do nich. Wyjątek (18.12.2026): CRM zbudowany dla jednego klienta jako duże życzenie z Listy życzeń, za stałą cenę, nie jako własny produkt. Wyjątek (decyzja Bartka 9.12.2026): własny panel wyników klienta i raporty (pkt 45–47), bo zastępują płatne narzędzia do raportów i są częścią abonamentu |
 | Numery śledzące połączenia | numer dostawcy na stronie i w wizytówce psuje spójność danych w Mapach; SMS po nieodebranym działa na **numerze klienta** (przekierowanie warunkowe) |
 | Filtrowanie opinii (do Google tylko zadowoleni) | zakazane przez Google; ustawa DMCC zakazuje też nagród za opinie |
 | „Usuwanie” opinii jako usługa | możemy tylko zgłosić opinię łamiącą zasady i przygotować odpowiedź |

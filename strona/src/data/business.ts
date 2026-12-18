@@ -71,6 +71,9 @@ export const BUSINESS = {
     // The "small business website design" / "web design for small business" searches, with a Polish pair led by
     // "strona internetowa dla małej firmy" (10.12.2026).
     smallBusiness: { pl: '/pl/strona-internetowa-dla-malej-firmy/', en: '/small-business-website-design/' },
+    // The Wish List (18.12.2026): one bespoke feature at a fixed price, for the "bespoke / custom software development"
+    // searches, with a Polish pair led by "oprogramowanie na zamówienie".
+    wishList: { pl: '/pl/oprogramowanie-na-zamowienie/', en: '/bespoke-software-development/' },
     about: { pl: '/pl/o-mnie/', en: '/about/' },
     contact: { pl: '/pl/kontakt/', en: '/contact/' },
     terms: { pl: '/pl/warunki/', en: '/terms/' },
