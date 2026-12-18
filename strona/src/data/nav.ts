@@ -15,6 +15,10 @@ const SERVICES: [PageKey, Label][] = [
     pl: { t: 'Strona dla małej firmy', d: 'Strona, Google i zapytania, ceny bez VAT' },
     en: { t: 'Small business websites', d: 'Website, Google and enquiries, final prices' },
   }],
+  ['wishList', {
+    pl: { t: 'Lista życzeń', d: 'Jedna funkcja na zamówienie, stała cena' },
+    en: { t: 'Wish List: bespoke software', d: 'One tool your business is missing, fixed price' },
+  }],
   ['webDesign', { pl: { t: 'Tworzenie stron internetowych', d: 'Strona za jednorazową opłatę' } }],
   ['webDesignBournemouth', { en: { t: 'Web design in Bournemouth', d: 'Websites for local firms, one-off or monthly' } }],
   ['gbp', {

@@ -1,0 +1,89 @@
+/* /bespoke-software-development/ and /pl/oprogramowanie-na-zamowienie/: only what tradesmen.css, website-cost.css and
+   site.css do not cover. Lime is a fill or a mark only, never text on white and never a tint over black (olive). */
+
+.wl .tm-hero .h1{font-size:clamp(2.5rem,4.6vw,4.5rem);max-width:13ch}
+
+/* The Christmas line under the answer: a small ink chip with a lime star, then one plain sentence */
+.wl .wl-xl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15.5px;font-weight:560;color:var(--ink)}
+.wl .wl-xl-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:var(--ink);color:var(--on-dark);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wl .wl-xl-chip .ic{width:14px;height:14px;color:var(--accent);fill:var(--accent);stroke:var(--accent)}
+
+/* Hero: the wish slip, and the tool it became */
+.wl .wl-hv{position:relative;width:min(520px,100%);margin-left:auto;display:flex;flex-direction:column}
+.wl .wl-slip{position:relative;display:flex;flex-direction:column;gap:18px;padding:30px clamp(24px,2.8vw,34px) 64px;border-radius:6px 6px 26px 26px;background:#FFFFFF;box-shadow:0 1px 0 rgba(0,0,0,.04),0 46px 80px -48px rgba(0,0,0,.45),inset 0 0 0 1px var(--rule)}
+/* The tear-off edge: a row of small half circles cut out of the top */
+.wl .wl-slip::before{content:"";position:absolute;left:14px;right:14px;top:-6px;height:12px;background:radial-gradient(circle at 6px 6px,var(--paper) 5px,transparent 5.5px) 0 0/16px 12px repeat-x}
+.wl .wl-slip-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1.5px dashed var(--rule);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.wl .wl-slip-w{font-size:clamp(1.55rem,2.3vw,2.05rem);font-weight:720;letter-spacing:-.03em;line-height:1.14;color:var(--ink);text-wrap:balance}
+.wl .wl-slip-w span{display:inline-block;white-space:pre}
+.wl .wl-slip-tag{align-self:flex-start;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+
+.wl .wl-app{position:relative;z-index:1;margin:-34px clamp(-16px,-3%,0px) 0 clamp(20px,9%,56px);display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;border-radius:24px;background:var(--ink);color:var(--on-dark);box-shadow:0 34px 60px -30px rgba(0,0,0,.65)}
+.wl .wl-app-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.wl .wl-app-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent);color:#000}
+.wl .wl-app-ic .ic{width:19px;height:19px}
+.wl .wl-app-t{font-size:14.5px;font-weight:640;min-width:0;color:#FFFFFF}
+.wl .wl-app-b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--on-dark2)}
+.wl .wl-app-opts{display:flex;gap:6px}
+.wl .wl-app-opts span{flex:1;display:grid;place-items:center;min-height:36px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px var(--rule-dark);color:var(--on-dark2)}
+.wl .wl-app-opts span.on{background:#FFFFFF;color:#000;box-shadow:none}
+.wl .wl-app-row{display:flex;justify-content:space-between;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:#141414;font-size:12px;color:var(--on-dark2)}
+.wl .wl-app-row b{color:var(--on-dark);font-weight:600}
+.wl .wl-app-price{font-size:clamp(1.9rem,2.8vw,2.4rem);font-weight:760;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.wl .wl-app-btn{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:#000;font-size:14.5px;font-weight:680}
+.wl .wl-app-btn .ic{width:18px;height:18px}
+
+/* Hero entrance: the wish writes itself word by word, then the tool lands. Transform and opacity only. */
+.m-enter .wl-slip-w span{animation:wlWord .55s var(--expo) backwards;animation-delay:calc(.4s + var(--i) * .07s)}
+.m-enter .wl-app{animation:wlApp .9s var(--expo) 1.25s backwards}
+.m-enter .wl-app-price{animation:wlWord .6s var(--expo) 1.75s backwards}
+@keyframes wlWord{from{opacity:0;transform:translateY(8px)}}
+@keyframes wlApp{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@media (hover:hover){
+.wl .wl-app{transition:transform .5s var(--ease)}
+.wl .wl-hv:hover .wl-app{transform:translateY(-4px)}
+}
+
+/* 01 The wish list: six cards, the wish as the heading, size, price and time at the foot */
+.wl .wl-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wl .wl-card{gap:12px}
+.wl .wl-card h3{font-size:clamp(1.2rem,1.5vw,1.38rem);text-wrap:balance}
+.wl .wl-card>p{color:var(--ink2);font-size:15.5px}
+.wl .wl-card-f{margin-top:auto;padding-top:14px;border-top:1px solid var(--paper3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.wl .wl-size{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;letter-spacing:.03em;color:var(--ink2)}
+.wl .wl-size b{display:inline-grid;place-items:center;min-height:24px;padding:0 9px;border-radius:6px;background:var(--ink);color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.wl .wl-size span+span::before{content:"·";margin-right:10px;color:var(--field)}
+.wl .wl-pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-weight:640;font-size:15px;cursor:pointer}
+.wl .wl-pick .ic{width:17px;height:17px;transition:transform .3s var(--ease)}
+@media (hover:hover){.wl-pick:hover .ic{transform:translateX(3px)}}
+.wl .wl-pick:active{transform:translateY(1px)}
+
+/* 02 Prices: the Christmas column reads as one more fact, the free row is the dark one */
+.wl .wl-tbl tbody th{width:14%}
+.wl .wl-tbl td:nth-of-type(1){width:44%}
+
+/* 04 Before you wish: three cards, the Christmas one in ink */
+.wl .wl-before{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wl .wl-before .tm-card p{color:var(--ink2);font-size:15.5px}
+.wl .wl-before .wl-xc{background:var(--ink);color:var(--on-dark)}
+.wl .wl-before .wl-xc p{color:var(--on-dark2)}
+.wl .wl-before .wl-xc .tm-ic{background:var(--accent);color:#000}
+@media (hover:hover){.wl-before .wl-xc:hover{background:#151515}}
+
+/* Contact: the wish box first and roomy */
+.wl .ct-f textarea{min-height:120px}
+
+@media (max-width:1023px){
+.wl .wl-wall,.wl .wl-before{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wl .wl-hv{margin:0 auto}
+}
+@media (max-width:639px){
+.wl .wl-wall,.wl .wl-before{grid-template-columns:1fr}
+.wl .wl-app{margin:-28px 0 0 14px}
+.wl .wl-app-top{grid-template-columns:auto 1fr}
+.wl .wl-app-b{display:none}
+.wl .wl-tbl tbody th,.wl .wl-tbl td:nth-of-type(1){width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+.m-enter .wl-slip-w span,.m-enter .wl-app,.m-enter .wl-app-price{animation:none}
+}

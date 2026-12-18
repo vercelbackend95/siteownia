@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import WishList from '../components/WishList.astro';
+import { WL_EN } from '../data/wish-list';
+import { BUSINESS } from '../data/business';
+import { wishListSchema } from '../data/wish-list-schema';
+---
+<Base lang="en" title={WL_EN.meta.title} description={WL_EN.meta.description} path={BUSINESS.pages.wishList.en} pair={BUSINESS.pages.wishList} ogImage="/og-en.jpg" ogLocale={WL_EN.meta.ogLocale} moments={['word-highlight']} schema={wishListSchema('en')}>
+  <WishList L={WL_EN} lang="en" />
+</Base>

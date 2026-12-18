@@ -28,6 +28,10 @@ export const PRICES = {
     extraPage: 75, businessEmail: 79, gbpRecovery: 149, citations: 99,
     reviewCards: 49, quoteForm: 149, payments: 49, booking: 99, softwareLink: 149,
   },
+  // Wish List (/bespoke-software-development/, 18.12.2026): one bespoke feature at a fixed price, by size.
+  // Proposed by Claude 18.12 from the market (ChatGPT cites £395–£499 starts); Bartek to confirm. large is a "from" price.
+  wishes: { small: 295, medium: 695, large: 1495 },
+  wishHosting: 9,             // a month, for a wish that keeps data (database, scheduled emails) without a Growth/Pro plan
 } as const;
 
 export type PlanId = keyof typeof PRICES.plans;

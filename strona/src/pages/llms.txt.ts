@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
 import { PRICES, PLAN_IDS, ADDON_IDS, planPrice, fromMonthly, gbp, isIntro, START } from '../data/pricing';
 import { CONTENT } from '../data/content';
+import { XMAS, xmasOn } from '../data/wish-list';
 
 export const GET: APIRoute = () => {
   const B = BUSINESS;
@@ -31,6 +32,8 @@ export const GET: APIRoute = () => {
     `- [Strona w abonamencie (Polski)](${site}${B.pages.payMonthly.pl})`,
     `- [Small business website design (UK): websites for small businesses, mostly trades and home services, with Google Business Profile and enquiry handling; UK small business website prices compared with sources (DIY, freelancer, studio, agency), pay monthly vs pay once, how many pages a small business needs; ${gbp(PRICES.website)} one-off or ${gbp(fromMonthly)} a month, no VAT, live in 7 days](${site}${B.pages.smallBusiness.en})`,
     `- [Strona internetowa dla małej firmy w UK (Polski): strona po angielsku z wizytówką Google dla polskich małych firm, obsługa po polsku, ceny rynkowe ze źródłem; ${gbp(PRICES.website)} jednorazowo albo ${gbp(fromMonthly)} miesięcznie](${site}${B.pages.smallBusiness.pl})`,
+    `- [The Wish List, bespoke software development for small businesses (UK): one tool a small business is missing (a quote calculator, a photo quote form, bookings with a deposit, renewal reminders, a client progress page, pre-orders, a spreadsheet turned into a web app, a custom CRM), built at a fixed price agreed before work starts: small wish ${gbp(PRICES.wishes.small)} (about 5 working days), medium ${gbp(PRICES.wishes.medium)} (about 2 weeks), large from ${gbp(PRICES.wishes.large)} (3 to 6 weeks); half to start, the rest when it works; the client owns the code and data; works on any site (WordPress, Wix, Squarespace, Shopify); no VAT${xmasOn() ? `. Christmas offer: the first small wish is free for each business, sent by ${XMAS.en.date}, ${XMAS.places} places, built in January` : ''}](${site}${B.pages.wishList.en})`,
+    `- [Oprogramowanie na zamówienie, Lista życzeń (Polski): jedna funkcja na zamówienie dla małej firmy za stałą cenę (małe życzenie ${gbp(PRICES.wishes.small)}, średnie ${gbp(PRICES.wishes.medium)}, duże od ${gbp(PRICES.wishes.large)}), obsługa po polsku${xmasOn() ? `; na święta pierwsze małe życzenie gratis do ${XMAS.pl.date}` : ''}](${site}${B.pages.wishList.pl})`,
     `- [Web design in Bournemouth: local web designer for trades and small firms in Bournemouth, Poole and Christchurch](${site}${B.pages.webDesignBournemouth.en})`,
     `- [Google Business Profile setup: verification, categories, services, photos, Bing and Apple, ${gbp(PRICES.googleListing)} one-off or included with every website](${site}${B.pages.gbp.en})`,
     `- [Local SEO services: Google Business Profile, reviews, Maps positions on 5 searches and a monthly report for UK trades, from ${gbp(PRICES.plans.start)} a month without a website, no promised rankings](${site}${B.pages.localSeo.en})`,
